@@ -1,0 +1,10 @@
+services:
+  klapskolonie:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      WELT_MAX: ${WELT_MAX:-12}
+      WELT_AUTO: ${WELT_AUTO:-8}
+      SERVER_MAX: ${SERVER_MAX:-100}

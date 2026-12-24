@@ -1,0 +1,49 @@
+# Klapskolonie auf dem eigenen Server
+
+Ein Container liefert das Spiel aus und verbindet die Spieler. Er braucht keine Datenbank und keinen dauerhaften Speicher. Spielstände liegen im Browser der Spieler.
+
+## In Coolify einrichten
+
+1. Lade diesen Ordner in ein Git-Repository.
+2. Lege in Coolify eine neue Anwendung aus dem Repository an, mit **Dockerfile** als Build Pack.
+3. Trage bei **Ports Exposes** `3000` ein.
+4. Trage deine Domain mit `https://` ein. WebSockets laufen über dieselbe Domain, dafür ist nichts weiter nötig.
+5. Starte das Deployment. Unter `/health` siehst du danach Spielerzahl und Welten.
+
+Lass nur **eine** Instanz laufen. Die Welten liegen im Arbeitsspeicher, zwei Instanzen würden die Spieler trennen.
+
+## Einstellungen
+
+Alle sind optionale Umgebungsvariablen.
+
+| Name | Standard | Wirkung |
+|---|---|---|
+| `WELT_MAX` | 12 | Höchstzahl Spieler in einer Welt |
+| `WELT_AUTO` | 8 | Bis hier wird automatisch aufgefüllt, der Rest bleibt für Freunde mit Link |
+| `SERVER_MAX` | 100 | Höchstzahl Spieler insgesamt |
+| `WELT_LEER_S` | 600 | Sekunden, bis eine leere Welt verschwindet |
+| `PLATZ_S` | 60 | Sekunden, die ein Platz nach einem Verbindungsabbruch reserviert bleibt |
+| `UNTAETIG_S` | 300 | Sekunden ohne Spiel, bis der Platz frei wird |
+| `TAKT_MS` / `FERN_MS` | 75 / 500 | Abstand der Updates von nahen und weit entfernten Spielern |
+| `NAH_M` | 130 | Bis zu dieser Entfernung gilt ein Spieler als nah |
+| `IP_MAX` | 30 | Verbindungen pro Internetanschluss |
+| `TRUST_PROXY` | 1 | Auf `0` setzen, wenn kein Proxy davor steht |
+
+## Spielstand von Claude mitnehmen
+
+1. Öffne das Spiel bei Claude, dann im Menü **Mitnehmen**. Der Spielstand wird als Text kopiert.
+2. Öffne das Spiel auf deinem Server, dann im Menü **Einsetzen**. Füge den Text ein und tippe auf **Übernehmen**.
+
+## Lokal starten und ändern
+
+```
+npm install
+npm start                  # http://localhost:3000
+npm test                   # Regeln der Welten
+npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
+node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
+```
+
+## Grenzen
+
+Das Gerät eines Mitspielers berechnet Robben, Menschen und Schiff. Der Server prüft Grösse und Tempo der Nachrichten, aber nicht, ob jemand schummelt. Einen Filter für Spielernamen gibt es nicht.
