@@ -91,7 +91,7 @@ function leuTick_S(dt){const t=ck(),cx=cam.position.x,cz=cam.position.z,cy=cam.p
  const g=gesucht();if(play&&g&&P.z>LZW&&!WAT.jg&&!(WAT.fl>now)&&hypot(WAT.x-P.x,WAT.z-P.z)<34&&now>(P.wt||0)&&S.wear!==10&&ZEL.off){P.wt=now+4;act('lsv')}
 }
 const LGE={t:0},SPRG={n:1,l:0};
-function haft(){const h=hTyp('polizei');P.safe=now+3;SFX.pfiff();fade(()=>{const[x,z]=hsW(h,3.200,-2.600);P.x=x;P.z=z;P.y=h.y+.14;P.vx=P.vy=P.vz=0;P.mode=0;P.fa=0;P.ze=0;ZEL.off=0;if(P.zw){toast(P.zw+' Zwerge beschlagnahmt.');P.zw=0}inc('lhaft');rede('Wachtmeister Watsch',['Name? Müller? Sie sind doch nicht Herr Müller.','Sie bleiben hier, bis Sie sich benehmen. Die Tür ist fast neu.'])})}
+function haft(){const h=hTyp('polizei');P.safe=now+3;SFX.pfiff();fade(()=>{const[x,z]=hsW(h,3.200,-2.600);P.x=x;P.z=z;P.y=h.y+.14;P.vx=P.vy=P.vz=0;P.mode=0;P.fa=0;P.ze=0;ZEL.off=0;if(P.zw){toast(P.zw+' Zwerge beschlagnahmt.');P.zw=0}inc('lhaft');rede('Wachtmeister Watsch',['Name? Müller? Sie sind doch nicht Herr Müller.',...(S.ru.length?['Und was ist DAS in Ihrem Rucksack? '+ruListe()+'? ... Ich will es gar nicht wissen.']:[]),'Sie bleiben hier, bis Sie sich benehmen. Die Tür ist fast neu.'])})}
 const ZTUE=new T.Group();bau(()=>{const h=hTyp('polizei');kFrame(h.x,h.y,h.z,h.w);if(kS)for(let a=0;a<6;a++)kCyl(1.350+a*.26,.13,-.8,.04,2.900,'#5a5566',6,1,0)},HFM,ZTUE);LAF.add(ZTUE);
 
 // ───────── Kühe ─────────
@@ -223,7 +223,7 @@ function slapLand(){if(P.z<LZW-26)return false;const fx=sin(P.yaw),fz=cos(P.yaw)
 const zelle=()=>{const h=hTyp('polizei'),[x,z]=hsL(h,P.x,P.z);return x>1.100&&x<h.b/2&&z<-.5&&z>-h.t/2};
 
 // ───────── Taste E ─────────
-function landCtx(){const m=P.mode;if(m===35||m===36||m===37||m===38)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;
+function landCtx(){const m=P.mode;if(m===35||m===36||m===37||m===38)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;if(m===30&&P.z>LZW)return undefined;
  const d=(x,z)=>hypot(P.x-x,P.z-z);if(P.z>322&&!offen()&&d(STR,326)<4)return{t:'schr',f:()=>act('lsa')};
  if(P.z<LZW)return undefined;if(m!==0&&m!==1)return null;
  for(const p of PIN)if(d(p.x,p.z)<2.400&&abs(p.y-P.y)<2)return{t:'rede_',k:p.i,f:()=>pinRede(p)};

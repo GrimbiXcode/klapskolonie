@@ -290,7 +290,7 @@ function fxSlap(o){const d=hypot(o.x-P.x,o.z-P.z);sfx('slap',d);puff(o.x,o.y+.7,
 function hitMe(dx,dz,pw,who){
   if(P.safe>now||P.mode>5&&P.mode!==10&&P.mode!==13&&P.mode!==19&&P.mode!==21||race&&race.on&&P.mode!==3)return;if(P.mode===10)endDrone();pw*=1-rk('stand')*.24;P.ride=null;P.vx=dx*pw;P.vz=dz*pw;P.vy=4.4;P.safe=now+2.2;fxSlap(P);shake=.5;
   if(P.mode===3){P.vy=1;return}if(P.kd){P.rsm=P.kd;P.rsT=now+1.6;P.kd=0;P.rl=null}P.mode=2;P.flatT=1;P.y+=.12;
-  toast(who+'!');if(S.st>0&&Math.random()<.6){S.st--;act('drop',NET.me.slice(0,8)+(now*10|0),r2(P.x),r2(P.z));dirty=true}
+  ruFall();toast(who+'!');if(S.st>0&&Math.random()<.6){S.st--;act('drop',NET.me.slice(0,8)+(now*10|0),r2(P.x),r2(P.z));dirty=true}
 }
 let shake=0;
 function chomped(){
