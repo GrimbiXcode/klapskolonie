@@ -162,17 +162,19 @@ const ev12=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me;
 
 // ───────── Aussehen ─────────
 const RUC=['#e8364f','#ff8a1f','#2f6bff'],RUKG=[0,1,2].map(i=>{const c=RUC[i],d=mixc(c,'#000000',.35),l=mixc(c,'#ffffff',.3),h=.42+i*.08,w=.44+i*.07;return merge([[RBX(w,h,.28),c,M4(0,0,0)],[RBX(w*1.04,h*.3,.31),d,M4(0,h*.42,-.005)],[RBX(w*.66,h*.42,.1),l,M4(0,-h*.2,-.16)],[RBX(.06,.09,.03),'#ffd23d',M4(0,h*.22,-.165)],[new T.TorusGeometry(.06,.016,6,12,PI),d,M4(0,h*.56,.04)],...(i?[-1,1].map(s=>[RBX(.09,h*.5,.18),l,M4(s*(w/2+.03),-h*.18,0)]):[]),...(i>1?[[cyl(.075,.075,w*1.05,12),'#ffd23d',M4(0,h*.68,0,0,0,PI/2)]]:[])])}),
- RUTG=merge([-1,1].map(s=>[new T.TorusGeometry(.4,.028,6,26),'#4a2d1e',M4(s*.2,0,0,0,PI/2,0,1.18,.9,1)])),BRKG=merge([[sph(16,12),p=>abs(p.x)<.02?'#fff':'#19a0d8',M4(0,0,0,0,0,0,.19,.75,.035)]]);
-for(const g of[...RUKG,RUTG,BRKG])SHARED.add(g);
+ BRKG=merge([[sph(16,12),p=>abs(p.x)<.02?'#fff':'#19a0d8',M4(0,0,0,0,0,0,.19,.75,.035)]]);
+for(const g of[...RUKG,BRKG])SHARED.add(g);
+// Träger folgen der Körperform: um jede Flosse eine Schlaufe
+const RUQ0={at:(a,y)=>({x:.42*sin(a),y,z:.42*cos(a)})},ruTrag=(q,fy,ch)=>{const g=merge([-1,1].map(s=>{const l=[[2.75,.02],[2.35,.13],[1.75,.17],[1.15,.13],[.85,0],[.9,-.17],[1.3,-.31],[1.95,-.33],[2.6,-.24]].map(([a,d])=>{const p=q.at(a,fy+d),k=ch?1.08:1.02;return[p.x*k*s,p.y,p.z*k]});return[TUB(l,.026,7,40),'#4a2d1e']}));SHARED.add(g);return g};
 const RUGU=['b','s','kr','zw','fi','h'],ruGuck=()=>{const l=[];for(const g of RUGU){const q=S.ru.find(q=>g==='b'||g==='s'||g==='h'?q[0][0]===g&&q[0]!=='st':q[0]===g);if(q&&l.length<3)l.push(q[0])}return l};
 const ruPack=()=>rk('ruck')||S.hd?[rk('ruck'),round(ruFill()*4),S.hd|0,ruGuck(),S.ru.length,P.seg>now-.15&&S.hd===3?1:0]:null;
 const ruLies=q=>Array.isArray(q)?{l:num(q[0],0,3)|0,f:num(q[1],0,4)|0,h:num(q[2],0,3)|0,g:(Array.isArray(q[3])?q[3]:[]).slice(0,3).filter(k=>Object.hasOwn(RU,k)),n:num(q[4],0,10)|0,o:q[5]===1}:null;
-function ruPose(o,q,mode){const u=o.u,ch=u.st===0,key=q?q.l+'|'+q.f+'|'+q.h+'|'+q.g:'';if(u.ruk!==key){u.ruk=key;for(const m of['rug','ruh','rus'])if(u[m]){u[m].removeFromParent();u[m]=null}
-  if(q&&q.l){const g=u.rug=new T.Group();g.add(mesh(RUKG[q.l-1],SHINY));g.children[0].scale.set(1+q.f*.05,1+q.f*.03,1+q.f*.16);const r=mesh(RUTG,SHINY);r.position.set(0,.02,.44);g.add(r);
+function ruPose(o,q,mode){const u=o.u,ch=u.st===0,key=q?q.l+'|'+q.f+'|'+q.h+'|'+q.g:'';if(u.ruk!==key){u.ruk=key;for(const m of['rug','ruh','rus','rut'])if(u[m]){u[m].removeFromParent();u[m]=null}
+  if(q&&q.l){const g=u.rug=new T.Group();g.add(mesh(RUKG[q.l-1],SHINY));g.children[0].scale.set(1+q.f*.05,1+q.f*.03,1+q.f*.16);const Q=u.q||RUQ0,fy=u.L.position.y;u.rut=mesh(Q.tr=Q.tr||ruTrag(Q,fy,ch),SHINY);u.b.add(u.rut);
    q.g.forEach((k,i)=>{const m=mesh(k[0]==='b'?BRKG:ruGeo(k),ruMat(k)),x=(i-(q.g.length-1)/2)*.2,y=.24+q.l*.04;if(k[0]==='b'){m.position.set(x,y+.32,.02);m.rotation.z=-x*.9}else if(k[0]==='s'){m.position.set(x,y+.28,0);m.rotation.set(-PI/2,0,.12);m.scale.setScalar(.7)}else if(k==='kr'){m.position.set(x,y+.02,-.02);m.scale.setScalar(.62);m.rotation.y=PI}else if(k==='zw'){m.position.set(x,y-.22,0);m.scale.setScalar(.62);m.rotation.y=PI}else if(k==='fi'){m.position.set(x,y+.08,0);m.rotation.set(-PI/2+.2,0,.3)}else{m.position.set(x,y+.2,0);m.rotation.set(PI,0,.15);m.scale.setScalar(.75)}m.userData.k=k;g.add(m)});
-   g.position.set(0,ch?.6:.68,ch?-.56:-.6);u.b.add(g)}
+   g.position.set(0,ch?.6:.68,Q.at(PI,ch?.6:.68).z*(ch?1.08:1)-.1);u.b.add(g)}
   if(q&&q.h){const m=u.ruh=mesh(WZG[q.h],SHINY);m.position.set(-.05,-.42,.12);m.rotation.set(1.05,0,0);m.scale.setScalar(.95);u.R.add(m);if(q.h===3){const s=u.rus=mesh(SCHUG,SCHM_R);s.position.set(-.1,1.35,0);s.visible=false;u.b.add(s)}}}
- if(u.rug){const w=mode===0?sin(u.ph*2)*.05:0;u.rug.rotation.x=w;u.rug.visible=mode!==7&&mode!==31;const kr=u.rug.children.find(c=>c.userData.k==='kr');if(kr)kr.position.x+=(sin(now*5)*.02-kr.position.x%.02)*.1}
+ if(u.rug){const w=mode===0?sin(u.ph*2)*.05:0;u.rug.rotation.x=w;u.rut.visible=u.rug.visible=mode!==7&&mode!==31;const kr=u.rug.children.find(c=>c.userData.k==='kr');if(kr)kr.position.x+=(sin(now*5)*.02-kr.position.x%.02)*.1}
  if(u.ruh){const an=!!(q&&q.o);if(u.rus)u.rus.visible=an;u.ruh.visible=!an&&mode!==7&&!(mode===40);if(an)u.R.rotation.set(0,0,-2.7)}}
 
 // ───────── Ablauf ─────────
