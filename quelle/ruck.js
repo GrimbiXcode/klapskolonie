@@ -90,8 +90,8 @@ function ruLoot(by,x,y,z,l,s,e){const r=rng(s),t=String(by).slice(0,8);l.slice(0
 function ruLootTick(dt){for(const[id,q]of LOOT){if(now>q.bis){q.o.removeFromParent();LOOT.delete(id);continue}q.t=min(1,q.t+dt*1.7);const u=q.t;if(u<1||q.y===undefined){q.y=max(gl(q.x,q.z,q.y0+1.5),-.1);q.o.position.set(lerp(q.x0,q.x,u),lerp(q.y0,q.y+.12,u)+sin(u*PI)*1.6,lerp(q.z0,q.z,u));q.o.rotation.set(u*TAU,u*9,0)}else{q.o.position.y=q.y+.14+sin(now*3+q.x)*.05;q.o.rotation.set(0,now*.9+q.x,0);
    if(play&&now>q.w&&P.mode<5&&P.mode!==2&&hypot(q.x-P.x,q.z-P.z)<1.15&&abs(q.y-P.y)<1.6){const pl=RUA[q.k]?RUA[q.k]()-(S[q.k]|0):q.k[0]==='h'&&!S.hd?1:0,m=RU[q.k].m(),fr=pl+max(0,ruN()-S.ru.length)*m+S.ru.reduce((s,a)=>a[0]===q.k?s+m-a[1]:s,0);if(fr<q.n){if(now>(P.ruT||0)){P.ruT=now+4;SFX.no();toast(rk('ruck')?'Der Rucksack ist voll.':'Dafür brauchst du einen Rucksack.')}}else{act('rln',id);ruGib(q.k,q.n);SFX.fish();toast(RU[q.k].n+(q.n>1?' × '+q.n:''))}}}}}
 
-// ───────── Werkzeuge liegen in der Welt, bis du sie hast ─────────
-const WZO=[[1,-20,44,60],[1,-88,262,9],[1,-30,405,60],[2,RS[0]-7,RS[1]+6,FY+.5],[2,16,520,60],[2,-86,302,9],[3,14,48,60],[3,34,300,9],[3,-12,566,60]].map(([k,x,z,y],i)=>{const o=mesh(WZG[k],SHINY);o.scale.setScalar(1.25);o.visible=false;scene.add(o);return{k,x,z,y0:y,o,i}});
+// ───────── Werkzeuge liegen in der Welt, bis du sie hast (auf der Startinsel bewusst keine im Freien) ─────────
+const WZO=[[1,-88,262,9],[1,-30,405,60],[2,RS[0]-7,RS[1]+6,FY+.5],[2,16,520,60],[2,-86,302,9],[3,34,300,9],[3,-12,566,60]].map(([k,x,z,y],i)=>{const o=mesh(WZG[k],SHINY);o.scale.setScalar(1.25);o.visible=false;scene.add(o);return{k,x,z,y0:y,o,i}});
 const wzHab=k=>S.hd===k||ruCnt('h'+k)>0;
 function wzTick(){for(const q of WZO){const d=hypot(q.x-cam.position.x,q.z-cam.position.z);q.o.visible=d<90&&!wzHab(q.k)&&(!P.ab||d>20);if(!q.o.visible)continue;q.y=gl(q.x,q.z,q.y0);q.o.position.set(q.x,q.y+.75+sin(now*2+q.i)*.08,q.z);q.o.rotation.set(0,now*1.1,.25)}}
 
