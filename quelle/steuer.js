@@ -26,12 +26,12 @@ function esc(){if(anyDlg()){if(performance.now()-menuT>400)dlgZu()}else if(play)
 // Standardbelegung der Browser: 0 unten, 1 rechts, 2 links, 3 oben, 4/5 Schultern, 6/7 Trigger, 8/9 Mitte, 11 rechter Stick, 12-15 Steuerkreuz
 const PADT={0:'jump',1:'dive',2:'slap',3:'act',4:'eat',5:'bld',6:'dive',7:'slap',11:'foto',12:'foto'},
  PADN={xbox:['A','B','X','Y','LB','RB'],ps:['✕','○','□','△','L1','R1'],nin:['B','A','Y','X','L','R']},
- KBD=[...document.querySelectorAll('#hud button kbd')].map(e=>({e,t:e.textContent,k:e.parentNode.id})),KBP={act:3,bs:2,bj:0,bd:1,be:4,bb:5,bf:'↑'};
+ KBD=[...document.querySelectorAll('#hud button kbd')].map(e=>({e,t:e.textContent,k:e.parentNode.id})),KBP={act:3,bs:2,bj:0,bd:1,be:4,bb:5,bf:'↑',brk:'→'};
 const PAD={i:-1,x:0,y:0,alt:[],nt:0,typ:'xbox',da:false};let gerA='tast';
 const padArt=id=>/054c|playstation|dualsense|dualshock|^wireless controller/i.test(id)?'ps':/057e|nintendo|joy-con|pro controller/i.test(id)?'nin':'xbox';
 function geraet(g){if(g===gerA)return;gerA=g;document.body.classList.toggle('pad',g==='pad');for(const q of KBD)if(q.k in KBP)q.e.textContent=g==='pad'?(PADN[PAD.typ][KBP[q.k]]??KBP[q.k]):q.t;$('stg').textContent=stText()}
-const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen.`}
-  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, Esc Menü.'};
+const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen, rechts Rucksack.`}
+  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, T Rucksack, Esc Menü.'};
 $('stg').textContent=stText();
 const rennTaste=()=>{if(!$('race').hidden&&!$('rbt').hidden)$('rbt').click()};
 addEventListener('gamepadconnected',e=>{PAD.da=true;PAD.typ=padArt(e.gamepad.id);if(play)toast('Controller erkannt');else status()});
@@ -61,7 +61,7 @@ function padTick(dt){
   PAD.x=lx;PAD.y=-ly;
   if(rx||ry){camYaw-=rx*abs(rx)**.5*2.9*blick*dt;camPit=clamp(camPit+ry*abs(ry)**.5*1.9*blick*dt,-.25,1.2);dragT=now}
   for(const i in PADT){if(neu[i])press(PADT[i]);if(los[i])release(PADT[i])}
-  if(neu[13])$('map').onclick();if(neu[14])rennTaste();if(neu[8])openSkills();else if(neu[9])menuAuf();
+  if(neu[13])$('map').onclick();if(neu[14])rennTaste();if(neu[15])ruAuf();if(neu[8])openSkills();else if(neu[9])menuAuf();
 }
 let hinT=0;function steuerTick(dt){
   padTick(dt);if(gefangen()&&anyDlg())lass();

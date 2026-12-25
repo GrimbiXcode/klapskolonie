@@ -86,7 +86,7 @@ function moTick(dt){for(const m of MOE){m.a+=dt*(.22+m.i*.015);let x=-70+m.i*26+
  if(moA.m===m){const k=moA.t-now;if(k>0){x=P.x;z=P.z;y=P.y+1.3*scl();f=16}else if(k>-3){y=16;if(k>-.05&&k<=0&&P.gl&&!moA.w){P.gl=0;SFX.moewe();toast('Die Möwe war schneller.');inc('moeglas')}}else moA.m=null}
  const q=1-exp(-dt*(moA.m===m?2.6:1.2)),X=m.x,Z=m.z;m.x=lerp(m.x,x,q);m.y=lerp(m.y,y,q);m.z=lerp(m.z,z,q);m.o.position.set(m.x,m.y,m.z);if(hypot(m.x-X,m.z-Z)>.001)m.o.rotation.y=atan2(m.x-X,m.z-Z);const s=sin(now*f+m.i)*.5;m.o.f[0].rotation.z=-s;m.o.f[1].rotation.z=s;m.o.scale.setScalar(1.25)}
  if(play&&P.gl&&strand()&&now>P.glM&&!moA.m&&P.mode<2){P.glM=now+99;const m=MOE.reduce((a,b)=>hypot(a.x-P.x,a.z-P.z)<hypot(b.x-P.x,b.z-P.z)?a:b);moA.m=m;moA.t=now+2.6;moA.w=0;sfxAt('moewe',m.x,m.z,80,1.3)}}
-function krTick(dt){for(const k of KRB){const a=ck()*.35+k.i*2,X=k.x,Z=k.z;if(k.t>now){k.o.rotation.set(PI,now*5,0);k.o.position.y=HS(k.x,k.z)+.35+max(0,sin((k.t-now)*1.05))*2;continue}k.x=k.x0+sin(a)*7+sin(a*2.7)*2;k.z=zU(k.x)+3+3*sin(a*1.3+k.i);k.o.position.set(k.x,HS(k.x,k.z)+abs(sin(now*14+k.i))*.03,k.z);k.o.rotation.set(0,atan2(k.x-X,k.z-Z)+PI/2,0);
+function krTick(dt){for(const k of KRB){k.o.visible=!(k.wg>now);if(k.wg>now)continue;const a=ck()*.35+k.i*2,X=k.x,Z=k.z;if(k.t>now){k.o.rotation.set(PI,now*5,0);k.o.position.y=HS(k.x,k.z)+.35+max(0,sin((k.t-now)*1.05))*2;continue}k.x=k.x0+sin(a)*7+sin(a*2.7)*2;k.z=zU(k.x)+3+3*sin(a*1.3+k.i);k.o.position.set(k.x,HS(k.x,k.z)+abs(sin(now*14+k.i))*.03,k.z);k.o.rotation.set(0,atan2(k.x-X,k.z-Z)+PI/2,0);
  if(play&&P.mode===0&&now>(P.krT||0)&&hypot(k.x-P.x,k.z-P.z)<.55&&abs(P.y-HS(k.x,k.z))<.4){P.krT=now+5;P.vy=5.5;P.y+=.1;toAir(0);SFX.squawk();SFX.klick();shake=.2;inc('kneif')}}}
 // Wasserbälle: einmal angestossen, rechnet jeder dieselbe Flugbahn
 const WBG=(()=>{const g=new T.SphereGeometry(.55,28,20);const o=merge([[g,p=>{const i=floor((atan2(p.z,p.x)/TAU+1)*6)%6;return abs(p.y)>.5?'#fff':['#e8364f','#fff','#1f8fd6','#fff','#ffb81c','#fff'][i]}]]);SHARED.add(o);return o})(),WBAL=[[-22,250],[36,248],[-84,240]].map(([x,z],i)=>{const o=mesh(WBG,SHINY);STF.add(o);return{i,o,x,z,y:HS(x,z),vx:0,vy:0,vz:0,k:0}});
@@ -137,7 +137,7 @@ function jsAll(dt){for(const o of JS){if(o.own&&o.own!==NET.me){const r=remotes.
 
 // ───────── Rollschuhe ─────────
 const aufProm=(x,z)=>abs(z-PRZ)<PRB+.3&&abs(x)<138||abs(x-STR)<4&&z>286&&z<326||z>287&&z<291;
-function rollTick(dt,wx,wz,mv,wy){const g0=gl(P.x,P.z,P.y),[a,b]=gradL(P.x,P.z,P.y),pr=aufProm(P.x,P.z),V=(pr?9.8+rk('roll')*.9:3)*boost()*(S.en<=0?.7:1),v0=hypot(P.vx,P.vz);
+function rollTick(dt,wx,wz,mv,wy){const g0=gl(P.x,P.z,P.y),[a,b]=gradL(P.x,P.z,P.y),pr=aufProm(P.x,P.z)||P.z>LZW&&(aufStr(P.x,P.z)||P.y>gl(P.x,P.z,-9)+.05||P.z>505),V=(pr?9.8+rk('roll')*.9:3)*boost()*(S.en<=0?.7:1),v0=hypot(P.vx,P.vz);
  if(mv){if(v0<.6)P.yaw+=adiff(wy,P.yaw)*min(1,dt*7);else P.yaw+=clamp(adiff(wy,P.yaw)*2.2,-1,1)*(2.6+rk('roll')*.3)*dt}const s=sin(P.yaw),c=cos(P.yaw),al=mv?wx*s+wz*c:0;let vf=P.vx*s+P.vz*c,vs=P.vx*c-P.vz*s;vs*=exp(-dt*(I.dive?1.2:5));vf+=(al>.1&&vf<V?6.2*al*(1-vf/V*.55):al<-.4?-9:0)*dt;vf*=exp(-dt*(pr?.12:2.6));vf-=(a*s+b*c)*9*dt;if(vf<0)vf*=exp(-dt*6);P.vx=s*vf+c*vs;P.vz=c*vf-s*vs;
  const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt,h=gl(nx,nz,P.y);if(h-P.y>max(.45,v0*dt*1.6+.08)){P.vx*=-.3;P.vz*=-.3}else{P.x=nx;P.z=nz}const q=aCollide(P,.42,1),v=P.sp=hypot(P.vx,P.vz);if(q&&v0-v>5){P.rol=1;P.mode=2;P.flatT=.6;P.vy=3;P.y+=.1;SFX.slap();SFX.squawk();shake=.35;return}
  const g=gl(P.x,P.z,P.y),vy=P.vx*a+P.vz*b;if(P.y-g>.4){toAir(0);P.vy=clamp(vy*1.15+v*.16,1,9);P.launch=true;P.hh=1;return}P.y=g;P.pitch=lerp(P.pitch,atan2(a*s+b*c,1),dt*12);P.roll=lerp(P.roll,clamp(-adiff(mv?wy:P.yaw,P.yaw),-1,1)*.35*min(1,v/6),dt*8);P.rph=(P.rph||0)+dt*(mv?6:0);
@@ -203,7 +203,7 @@ function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),h
  return false}
 const PALB={n:0};
 function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{const c=landCtx();if(c!==undefined)return c}if(m===34)return{t:'absteigen',f:()=>kurtAb()};
- if(m===29||m===32)return{t:'vonbord',f:vonBord};if(m===28)return P.sw?null:HS(P.x,P.z)>-1.6||rk('fed')?{t:'brettweg',h:.6,f:()=>{P.bd=0;P.mode=3;if(HS(P.x,P.z)>-1.6)strUfer();SFX.gate()}}:null;if(m===30)return{t:'schuhe',h:.5,f:()=>{P.rol=0;P.mode=0;P.roll=P.pitch=0;SFX.gate()}};if(m>27)return null;
+ if(m===29||m===32)return{t:'vonbord',f:vonBord};if(m===28)return P.sw?null:HS(P.x,P.z)>-1.6||rk('fed')?{t:'brettweg',h:.6,f:()=>{P.bd=0;P.mode=3;if(HS(P.x,P.z)>-1.6)strUfer();SFX.gate()}}:null;if(m===30)return{t:'schuhe',h:.5,f:()=>{if(rk('ruck'))ruPut('ro',1);P.rol=0;P.mode=0;P.roll=P.pitch=0;SFX.gate()}};if(m>27)return null;
  if(!P.ab&&(m===0||m===1||m===3))for(let i=0;i<2;i++){const o=FLAO[i].position;if(hypot(P.x-o.x,P.z-o.z)<3.4&&P.y>-1.5)return{t:'flamingo',k:i,f:()=>{P.x=o.x;P.z=o.z+(i?-3:3);P.mode=32;P.y=0;P.yaw=i?PI:0;camYaw=P.yaw;P.pv=0;P.jv=0;P.vx=P.vz=0;P.rol=P.bd=0;SFX.quietsch();inc('sflam')}}}
  if(!S.s.post&&(S.ka|0)===0&&hypot(P.x-FLPO[0],P.z-FLPO[1])<2)return{t:'post',f:()=>{inc('post');gain(25);SFX.plopp();rede('Zettel in der Flasche',['«An alle, die das lesen und einen Schnabel haben:»','«Im Süden, übers Wasser, liegt ein Strand. Der Sand ist warm. Er gehörte einmal uns.»','«Kommt. Nehmt den Flamingo. Und bringt Humor mit. Pasqual»'])}};
  if(!strand())return null;
@@ -271,7 +271,7 @@ let stLa=null;function strSync(dt){const h=NET.room&&NET.room.peers().find(p=>p.
 const burgV=new Map();function burgen(){for(const b of SBU){const g=SABG[b.t>now?0:b.k];if(b.o.geometry!==g)b.o.geometry=g}const seen=new Set(),ze=(id,q)=>{seen.add(id);let v=burgV.get(id);if(!v||v.x!==q[0]||v.z!==q[1]){v&&v.o.removeFromParent();v={x:q[0],z:q[1],o:setz(SABG[1],q[0],q[1],0,HS(q[0],q[1])-.03)};burgV.set(id,v)}v.o.geometry=SABG[clamp(q[2],0,5)]};if(P.sb)ze('me',P.sb);for(const[id,r]of remotes)if(r.sb&&r.sb[2]>0)ze(id,r.sb);for(const[id,v]of burgV)if(!seen.has(id)){v.o.removeFromParent();burgV.delete(id)}}
 let bpX=0,trT=0,trI=0;const TRL=[0,4,7,4,9,7,4,7,5,9,12,9,7,4,2,-1];
 function strTick(dt){const t=ck(),cz=cam.position.z,nah=cz>120&&cam.position.y>-8;STF.visible=nah;STG.visible=cam.position.y>-12;
- if(play){if(P.rol&&P.mode===0){if(strand()&&P.y>-.1)P.mode=30;else P.rol=0}if(P.rol&&![0,2,4,30].includes(P.mode))P.rol=0;if(P.bd&&![0,1,2,4,28].includes(P.mode)||P.z<166)P.bd=0;if(P.mode===28&&!P.bd)P.bd=1;if(P.mode!==28)P.sw=null;if(P.gl&&now>P.glT){P.gl=0;SFX.blub();toast('Geschmolzen.')}if(P.gl&&P.mode===3)P.gl=0;if(P.tu&&P.mode===3&&!strand()&&0)P.tu=0;
+ if(play){if(P.rol&&P.mode===0){if(ruRoll()&&P.y>-.1)P.mode=30;else P.rol=0}if(P.rol&&![0,2,4,30].includes(P.mode))P.rol=0;if(P.bd&&![0,1,2,4,28].includes(P.mode)||P.z<166)P.bd=0;if(P.mode===28&&!P.bd)P.bd=1;if(P.mode!==28)P.sw=null;if(P.gl&&now>P.glT){P.gl=0;SFX.blub();toast('Geschmolzen.')}if(P.gl&&P.mode===3)P.gl=0;if(P.tu&&P.mode===3&&!strand()&&0)P.tu=0;
   hitze(dt);if(strand()&&!S.s.strand&&P.z>222){inc('strand');gain(60);toast('Bad Klaps',1)}
   if(SPR.l.length&&now>SPR.t)weiter();
   if(P.mode===4&&P.rol&&P.launch&&P.y0!==undefined&&0)0;

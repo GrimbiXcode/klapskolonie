@@ -31,6 +31,10 @@ Die Taste steht auf dem Startbildschirm, im Spiel unter der Karte (auf flachen B
 
 Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustaste klapst, rechte führt die Aktion aus. **Esc** öffnet das Menü mit den Optionen und gibt die Maus frei. Controller werden erkannt, sobald man eine Taste drückt, und bedienen auch Menü und Startbildschirm. Die ganze Belegung steht im Menü unter **Steuerung**.
 
+## Rucksack
+
+Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.

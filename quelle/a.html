@@ -99,6 +99,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #hl{position:absolute;inset:0;display:grid;place-items:center;font:400 15px "Lilita One",sans-serif}
 #ring.low #he{stroke:#ff5a4a;animation:lo 1s infinite alternate}@keyframes lo{to{opacity:.35}}
 #ring.up{animation:up .7s}@keyframes up{40%{transform:scale(1.35)}}
+#brk{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:44px;padding:0 9px;border-radius:22px;font:800 13px Nunito,sans-serif;background:rgba(18,18,56,.45)!important}#brk[hidden]{display:none}#brk svg{width:23px;height:23px}#tl #brk kbd{top:auto;bottom:-15px}#brk.voll{color:#ffb052}#brk.pl svg{animation:up .45s}
 #bag{display:flex;gap:10px;font-size:14px;font-weight:800}
 #bag span{display:flex;align-items:center;gap:3px;padding:2px 8px 2px 5px;border-radius:12px;background:rgba(18,18,56,.45);transition:opacity .8s}#bag span:has(b[hidden]){display:none}#bag span.dim{opacity:.85}#bag .pl{animation:up .45s}#bag .vl{animation:vl .45s}@keyframes vl{25%{transform:translateX(-4px) scale(1.2)}60%{transform:translateX(4px) scale(1.2)}}#bag svg{width:19px;height:19px}
 /* Chaos, Freizappeln, Freundschaft: feine Linie an der Oberkante, wächst aus der Mitte */
@@ -151,6 +152,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
   <div id="wet"></div><div id="danger"></div>
   <div id="tl">
     <div id="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle class="tr" cx="25" cy="25" r="19"/><circle id="he" cx="25" cy="25" r="19" pathLength="100"/><circle id="hx" cx="25" cy="25" r="14.800" pathLength="100"/><circle id="ha" cx="25" cy="25" r="23" pathLength="100"/></svg><b id="hl"></b></div>
+    <button id="brk" hidden aria-label="Rucksack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11a6 6 0 0 1 12 0v9.500H6zM9.500 5V3.500h5V5M6 13.500h12M10 13.500V17h4v-3.500M3 14.500V19M21 14.500V19"/></svg><b id="rkn"></b><kbd>T</kbd></button>
     <div id="bag"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c0-5 4-8 9-8s7 4 7 7-3 5-8 5-8-1-8-4z"/></svg><b id="hs"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8z"/></svg><b id="hf"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM12 10v10M4 10V7h16v3M12 7c-5 0-5-4-2-4 2 0 2 4 2 4s0-4 2-4c3 0 3 4-2 4z"/></svg><b id="hg"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M9 10a4 4 0 0 1 3-2.500"/></svg><b id="hp"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 18 2 12 4 8c4-5 12-5 16 0 2 4-1 10-8 12zM12 20V5M12 20L7 6M12 20l5-14"/></svg><b id="hm"></b></span></div>
   </div>
   <div id="tr">
@@ -187,6 +189,7 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #wing{position:relative;z-index:1}#wing .nd svg{width:80px;height:80px;padding:18px;border:0;background:radial-gradient(var(--ds) 64%,transparent 65%),conic-gradient(var(--ac) var(--p),color-mix(in srgb,var(--df) 25%,transparent) 0);opacity:1!important}
 #apex::after{content:"";position:absolute;left:10%;right:10%;bottom:2px;height:20px;border:1.5px solid color-mix(in srgb,var(--df) 30%,transparent);border-bottom:0;border-radius:14px 14px 0 0}
 #tree{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#tree section:nth-child(9){grid-column:1/-1;grid-row:1;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(9) h3{display:none}#tree section:nth-child(9) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(9) .nd{flex:1;min-width:0}
 #tree section{display:grid;justify-items:center;align-content:start}
 @media (max-width:600px){#tree h3{font-size:12px!important}}
 #tree h3{margin:0 0 10px;font:800 14px Nunito,sans-serif;color:color-mix(in srgb,var(--df) 80%,transparent)}
@@ -196,6 +199,12 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}.nd b{font-weight:800}.nd.fremd svg{border-style:dashed;opacity:.5}.nd.fremd b{opacity:.55}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
 .ln{width:1.5px;height:12px;background:color-mix(in srgb,var(--df) 35%,transparent);margin:4px 0}
 #det{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 0 4px;position:sticky;bottom:-22px;z-index:5;background:var(--ds);box-shadow:0 0 0 100vmax var(--ds);clip-path:inset(0 -100vmax -30px);border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent);font-size:17px}
+#ruckd{left:auto;width:min(420px,100%)}#rkt{font:800 15px Nunito,sans-serif;color:var(--ac)}
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#ruckd h3{margin:18px 0 8px;font:800 15px Nunito,sans-serif;opacity:.8}
+.dlg .rf{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:88px;padding:8px 4px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--df) 32%,transparent);font-size:12px;line-height:1.1;hyphens:auto;overflow-wrap:anywhere}
+.dlg .rf.leer{border-style:dashed;opacity:.5}.dlg .rf[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.rf svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rf i{position:absolute;right:5px;top:5px;min-width:20px;padding:2px 5px;border-radius:10px;background:var(--df);color:var(--ds);font:800 12px/1.3 Nunito,sans-serif;text-align:center}
+#rdet{min-height:112px;margin-top:14px}#rdet p{margin:0 0 10px;line-height:1.4}#rdet p b{display:block;font-size:17px}#ruckd .row{display:flex;flex-wrap:wrap;gap:8px}#ruckd .rk{margin-top:6px;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent)}
 #menu{left:auto;width:min(380px,100%)}
 #menu ul{list-style:none;padding:0;margin:0 0 16px}
 #menu li{border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent);padding:9px 0;display:flex;justify-content:space-between;gap:10px}
@@ -221,6 +230,10 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <div id="apex"></div>
   <div id="tree"></div>
   <div id="det"><b id="dn"></b><button class="go" id="learn">Lernen</button></div>
+</div></div>
+<div class="dlg" id="ruckd" hidden><div>
+  <header><h2>Rucksack</h2><span class="big" id="rkt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="rkb"></div>
 </div></div>
 <div class="dlg" id="menu" hidden><div>
   <header><h2>Menü</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
