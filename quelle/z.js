@@ -17,12 +17,13 @@ Object.assign(SFX,{
  plopp:()=>{tone(260,640,.08,.3,'sine',0,.004);hiss(900,.06,.2,1,500)},
  trommel:()=>{const n=TRO;MAL(n,0,.10,.5);tone(n*2,n*2,.25,.05,'sine')}});let TRO=440;
 Object.assign(P,{tu:0,gl:0,glT:0,fa:0,bd:0,rol:0,hz:0,sw:null,fr3:0});
-const swimS=()=>strand()&&(P.mode===3||P.mode===0&&P.y<.1||P.mode===32||P.mode===28),strand=()=>inL(P.x,P.z),amS=()=>P.z>150;
+const swimS=()=>strand()&&(P.mode===3||P.mode===0&&P.y<.1||P.mode===32||P.mode===28),strand=()=>inL(P.x,P.z)&&P.z<LZW,amS=()=>P.z>150;
 
 // ───────── Sprechen: kurze Sätze, E oder Antippen blättert ─────────
+const PGN_=new Set(['Pasqual','Resi','Gemeindepräsident Frackmann','Herr Dreier','Meister Laib','Gustav']);
 const SPR={l:[],i:0,t:0,n:'',f:null},sprE=$('spr');
 function rede(n,l,f){SPR.l=l;SPR.i=-1;SPR.n=n;SPR.f=f||null;weiter()}
-function weiter(){SPR.i++;if(SPR.i>=SPR.l.length){sprE.hidden=true;SPR.l=[];const f=SPR.f;SPR.f=null;f&&f();return}const t=SPR.l[SPR.i];sprE.hidden=false;sprE.children[0].textContent=SPR.n;sprE.children[1].textContent=t;SPR.t=now+2.6+t.length*.062;if(SPR.n==='Pasqual')SFX.oerk();else SFX.murmel()}
+function weiter(){SPR.i++;if(SPR.i>=SPR.l.length){sprE.hidden=true;SPR.l=[];const f=SPR.f;SPR.f=null;f&&f();return}const t=SPR.l[SPR.i];sprE.hidden=false;sprE.children[0].textContent=SPR.n;sprE.children[1].textContent=t;SPR.t=now+2.6+t.length*.062;if(PGN_.has(SPR.n))SFX.oerk();else SFX.murmel()}
 sprE.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();weiter()});
 
 // ───────── Die Geschichte: Pasqual will seinen Strand zurück ─────────
@@ -38,7 +39,7 @@ const KAP=[
  {t:'Haialarm',k:'staf',n:3,o:()=>S.wear===8?[-8,222]:FUND,a:['Hast du ihre Gesichter gesehen? Ein Pinguin auf dem Brett!','Und trotzdem stehen die drei Tafeln noch. Moni sitzt auf dem Turm und passt auf.','Im Fundbüro liegt ein Haifisch. Aus Schaumstoff. Zieh ihn an und schwimm zu den Badenden.','Wenn alle rennen, schaut keiner auf die Tafeln. Klaps sie um. Alle drei.'],h:'Löse Haialarm aus und klapse die drei Tafeln um, solange alle fliehen.'},
  {t:'Ein Satz für die Freiheit',k:'ssieg',n:1,o:()=>[VBX-5,VBZ],a:['Ich habe Tränen gelacht. In diesem Alter ist das gefährlich.','Frau Zwicky war hier. Sie war rot wie ein Krebs. Sie sagt, wir sollen das wie Erwachsene klären.','Also mit Volleyball. Ein Satz auf fünf Punkte. Gewinnst du, bleiben wir.','Der Ring im Sand zeigt dir, wo der Ball landet. Im Sprung schmetterst du.'],h:'Gewinn einen Satz Volleyball.'},
  {t:'Das Strandfest',k:'sfest',n:1,o:()=>FEUER,a:['Fünf Punkte. Fünf! Sie hat mir die Flosse geschüttelt.','«Pinguine willkommen», steht jetzt auf den Tafeln. Ich habe es dreimal gelesen.','Neben mir liegt die alte Feuerstelle. Zünd sie an. Heute feiern wir.'],h:'Zünde das Feuer in Pasquals Bucht an.'},
- {t:'Landeinwärts',o:()=>[STR,322],a:['Schau sie dir an. Menschen und Pinguine auf demselben Sand.','Weisst du, die anderen sind damals nicht verschwunden. Sie sind losgewatschelt. Die Strasse hoch, landeinwärts.','Dahinter liegt Klapswil. Und dahinter noch so viel mehr.','Die Strasse ist gesperrt. Noch. Nimm meinen Hut, dort oben brennt die Sonne. Wenn sie aufgeht, geh sie suchen.'],h:'Die Strasse nach Klapswil ist noch gesperrt.'}];
+ {t:'Landeinwärts',o:()=>[STR,322],a:['Schau sie dir an. Menschen und Pinguine auf demselben Sand.','Weisst du, die anderen sind damals nicht verschwunden. Sie sind losgewatschelt. Die Strasse hoch, landeinwärts.','Dahinter liegt Klapswil. Und dahinter noch so viel mehr.','Die Strasse ist gesperrt. Aber die Schranke wackelt. Drei Klapse, höchstens. Nimm meinen Hut und geh sie suchen.'],h:'Klapse die Schranke auf und folge der Strasse nach Klapswil.'}];
 const kaN=()=>{const k=KAP[S.ka|0];return k&&k.k?min(k.n,max(0,(S.s[k.k]||0)-(S.kb|0))):0},kaF=()=>{const k=KAP[S.ka|0];return!!(k&&k.k)&&kaN()>=k.n};
 function kapitel(n){S.ka=n;const k=KAP[n];S.kb=k.k?S.s[k.k]||0:0;if(n===7){S.tf=0}dirty=true;tafNeu();toast(k.t,1);if(k.h)setTimeout(()=>{if(S.ka===n)toast(k.h)},900)}
 function pasRede(){const n=S.ka|0,k=KAP[n];
@@ -46,7 +47,7 @@ function pasRede(){const n=S.ka|0,k=KAP[n];
  if(n===1&&P.tu){P.tu=0;inc('spt');SFX.up();puff(PASQ[0],P.y+1,PASQ[1],14,2,3)}
  if(n===3&&P.gl){P.gl=0;inc('spg');SFX.eat()}
  if(kaF()){const lo=[0,60,80,80,100,120,140,180,220,260][n]|0;gain(lo);hearts(PASQ[0],P.y+2,PASQ[1],8);SFX.herz();rede('Pasqual',KAP[n+1].a,()=>{if(n===9){if(S.wear!==9){S.wear=9;dirty=true}S.pts+=2;inc('sende');toast('Zwei Fähigkeitspunkte');confetti(P.x,P.y+3,P.z,60)}kapitel(n+1)});return}
- rede('Pasqual',[n>=10?pick(['Hörst du das? Nichts. Nur Wellen und Schnarchen. So muss es sein.','Frau Zwicky lässt sich jeden Morgen klapsen. Links ein bisschen fester.','Die Strasse. Ich schaue jeden Tag, ob sie offen ist.','Wenn du sie findest: Sag ihnen, der Sand ist wieder warm.']):k.h,...(k.n>1?[kaN()+' von '+k.n+'.']:[])])}
+ rede('Pasqual',[n>=10?pick(['Hörst du das? Nichts. Nur Wellen und Schnarchen. So muss es sein.','Frau Zwicky lässt sich jeden Morgen klapsen. Links ein bisschen fester.','Klapswil! Sag allen einen Gruss. Und klaps den Bürgermeister von mir.','Wenn du sie findest: Sag ihnen, der Sand ist wieder warm.']):k.h,...(k.n>1?[kaN()+' von '+k.n+'.']:[])])}
 function tafNeu(){const ok=(S.ka|0)>=9;TAF.forEach((t,i)=>{const m=ok?TAF1:TAF0;if(t.m.material.map!==m)t.m.material.map=m;t.um=!ok&&((S.ka|0)===8||(S.ka|0)===7&&(S.tf>>i&1))})}
 const PASO=dress(makePenguin(2,'#ffb81c',0),9);STF.add(PASO);PASO.position.set(PASQ[0]+.9,HS(PASQ[0]+.9,PASQ[1]-2.2),PASQ[1]-2.2);const pasL=label('Pasqual','#ffe9b0'),pasX=label('!','#ffc22e');pasX.scale.set(7,1.4,1);STF.add(pasL,pasX);PASO.u.s.visible=false;
 const FLP_=(()=>{const g=merge([[LOFT([[-.32,.02,.02,0],[-.3,.17,.17,0],[.02,.18,.18,0],[.14,.08,.08,0],[.28,.075,.075,0],[.3,.03,.03,0]],16),'#7fd8b0'],[cyl(.045,.05,.12,10),'#a8743c',M4(0,0,.33,PI/2)],[RBX(.09,.09,.3),'#fff3d0',M4(0,0,-.1)]]),o=mesh(g,SHINY);scene.add(o);return o})(),FLPO=[2.5,(()=>{let z=50;while(H(2.5,z)>.5&&z<90)z+=.5;return z})()];
@@ -148,7 +149,7 @@ function rollTick(dt,wx,wz,mv,wy){const g0=gl(P.x,P.z,P.y),[a,b]=gradL(P.x,P.z,P
 
 // ───────── Eingebuddelt ─────────
 function sandWig(){if(now<(P.wl||0))return;P.wl=now+.06;P.wg=now+.18;P.fr3++;SFX.stone();puff(P.x,P.y+.9,P.z,4,2,2.4);if(P.fr3>=15-rk('entf')*2){P.mode=0;P.y=gl(P.x,P.z,P.y+2);P.vy=6;P.y+=.1;toAir(0);P.safe=now+4;P.fa=0;gain(14);SFX.up();puff(P.x,P.y+.3,P.z,30,4,5);inc('sfrei')}}
-function strModes(dt,wx,wz,mv,wy){const m=P.mode;if(m===28)surfTick(dt,wx,wz,mv,wy);else if(m===29)jetTick(dt,wx,wz,mv,wy);else if(m===30)rollTick(dt,wx,wz,mv,wy);else if(m===32)flaTick(dt,wx,wz,mv,wy);
+function strModes(dt,wx,wz,mv,wy){const m=P.mode;if(m===28)surfTick(dt,wx,wz,mv,wy);else if(m===29)jetTick(dt,wx,wz,mv,wy);else if(m===30)rollTick(dt,wx,wz,mv,wy);else if(m===32)flaTick(dt,wx,wz,mv,wy);else if(m>34)landModes(dt,wx,wz,mv);
  else if(m===31){P.vx=P.vz=P.vy=P.sp=0;P.y=HS(P.x,P.z)-.62*scl();P.pitch=P.roll=0;P.yaw+=mv?adiff(wy,P.yaw)*dt*3:0}
  else if(m===33){geist(dt,wx,wz,mv,wy)}
  else if(m===34)kurtRitt(dt,wx,wz,mv,wy)}
@@ -201,7 +202,7 @@ function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),h
  for(const k of KRB)if(k.t<now&&hit(k.x,k.z,1.9)){k.t=now+3;SFX.slap();SFX.klick();gain(3);inc('skrebs');return true}
  return false}
 const PALB={n:0};
-function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};if(m===34)return{t:'absteigen',f:()=>kurtAb()};
+function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{const c=landCtx();if(c!==undefined)return c}if(m===34)return{t:'absteigen',f:()=>kurtAb()};
  if(m===29||m===32)return{t:'vonbord',f:vonBord};if(m===28)return P.sw?null:HS(P.x,P.z)>-1.6||rk('fed')?{t:'brettweg',h:.6,f:()=>{P.bd=0;P.mode=3;if(HS(P.x,P.z)>-1.6)strUfer();SFX.gate()}}:null;if(m===30)return{t:'schuhe',h:.5,f:()=>{P.rol=0;P.mode=0;P.roll=P.pitch=0;SFX.gate()}};if(m>27)return null;
  if(!P.ab&&(m===0||m===1||m===3))for(let i=0;i<2;i++){const o=FLAO[i].position;if(hypot(P.x-o.x,P.z-o.z)<3.4&&P.y>-1.5)return{t:'flamingo',k:i,f:()=>{P.x=o.x;P.z=o.z+(i?-3:3);P.mode=32;P.y=0;P.yaw=i?PI:0;camYaw=P.yaw;P.pv=0;P.jv=0;P.vx=P.vz=0;P.rol=P.bd=0;SFX.quietsch();inc('sflam')}}}
  if(!S.s.post&&(S.ka|0)===0&&hypot(P.x-FLPO[0],P.z-FLPO[1])<2)return{t:'post',f:()=>{inc('post');gain(25);SFX.plopp();rede('Zettel in der Flasche',['«An alle, die das lesen und einen Schnabel haben:»','«Im Süden, übers Wasser, liegt ein Strand. Der Sand ist warm. Er gehörte einmal uns.»','«Kommt. Nehmt den Flamingo. Und bringt Humor mit. Pasqual»'])}};
@@ -218,9 +219,9 @@ function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};if(
  if(!VBN.on&&P.x<VBX+1&&abs(P.x-VBX+4)<5&&abs(P.z-VBZ)<4.6)return{t:'volley',f:vbStart};
  if(!P.tu)for(const u of TUX)if(u.t<now&&d(u.x,u.z)<2){const w=BP.find(o=>o.tu===u.i),l=w&&w.da;return{t:'tuch',k:u.i,h:l?1.25-rk('tuch')*.3:.25,f:()=>{act('stu',u.i);P.tu=u.c+1;inc('stuch');gain(l?14:5);SFX.rip();if(l)fahnd();tuHilf()}}}
  if(P.sb&&d(P.sb[0],P.sb[1])<2.6||!P.sb&&P.sp<.6&&P.mode===0&&!P.bd&&!P.tu&&!nahTl(5)&&HS(P.x,P.z)>.25&&P.z<zU(P.x)+13&&!SBU.some(b=>d(b.x,b.z)<4)){const n=P.sb?P.sb[2]:0;if(n<4||n===4&&(S.mu|0)>=3)return{t:'burg',k:n,h:1.05-rk('burg')*.2,f:()=>{if(!P.sb){P.sb=[r2(P.x+sin(P.yaw)*1.7),r2(P.z+cos(P.yaw)*1.7),0,0];inc('sburg')}P.sb[2]++;P.sb[3]=now;if(P.sb[2]===5){S.mu-=3;inc('sburg5');gain(60);SFX.up();confetti(P.sb[0],P.y+2,P.sb[1],30)}else{gain(8);SFX.stone()}puff(P.sb[0],HS(P.sb[0],P.sb[1])+.4,P.sb[1],14,2,3);dirty=true}};if(n===4&&now>(P.muH||0)){P.muH=now+14;toast('Für die Fahne fehlen Muscheln: '+(S.mu|0)+' von 3')}}
- if(d(STR,325)<4&&now>(P.stT||0))return{t:'sperre',f:()=>{P.stT=now+6;inc('sperre');rede('Schild',(S.ka|0)>=10?['«Klapswil, 3 km. Strasse gesperrt.»','Im frischen Teer: ein Watschelpfad. Ganz viele kleine Füsse, alle in dieselbe Richtung.']:['«Klapswil, 3 km. Strasse gesperrt.»'])}};
+ if(d(STR,325)<4&&now>(P.stT||0))return{t:'sperre',f:()=>{P.stT=now+6;inc('sperre');rede('Schild',['«Klapswil, 3 km. Klapsen verboten.»','Darunter ganz klein, mit Flosse geschrieben: «Hihi.»'])}};
  return null}
-function strUfer(){P.sw=null;P.rl=null;P.kd=0;P.ab=0;P.x=clamp(P.x,-138,138);P.z=zU(P.x)+4;P.y=HS(P.x,P.z);P.vx=P.vy=P.vz=0;P.mode=0;P.pitch=P.roll=0;P.yaw=0;P.safe=now+2;P.ride=null}
+function strUfer(){if(P.z>LZW){P.sw=P.rl=P.ride=null;P.kd=P.ab=0;P.x=P.z>505?0:lrX(P.z);P.z=min(P.z,800);P.y=HS(P.x,P.z)+.1;P.vx=P.vy=P.vz=0;P.mode=0;P.pitch=P.roll=0;P.safe=now+2;return}P.sw=null;P.rl=null;P.kd=0;P.ab=0;P.x=clamp(P.x,-138,138);P.z=zU(P.x)+4;P.y=HS(P.x,P.z);P.vx=P.vy=P.vz=0;P.mode=0;P.pitch=P.roll=0;P.yaw=0;P.safe=now+2;P.ride=null}
 // Beim Eintauchen: mit Brett wird gepaddelt, Rollschuhe bleiben zurück
 function strNass(){if(P.rol){P.rol=0}if(P.bd&&strand()){P.mode=28;P.y=0;P.vy=0;P.vx*=.4;P.vz*=.4;P.sw=null;P.launch=false;P.pitch=P.roll=0;puff(P.x,.05,P.z,12,2,3);SFX.splash();return true}P.bd=0;return false}
 function strDive(){if((P.tu||nahTl(1.6))&&strand()&&P.mode===0&&P.y>.3){P.mode=33;P.vst=now+.3;SFX.swing();inc('starn');return true}return false}
@@ -260,10 +261,10 @@ function strPose(o,m,st,q){const u=o.u,s=SCALE[st],an=(k,g,mat,f)=>{let e=u[k];i
  if(m===32){u.tilt.rotation.set(-q.pi,0,q.ro);u.L.rotation.set(-.5,0,.8+sin(now*3)*.1);u.R.rotation.set(-.5,0,-.8-sin(now*3)*.1);u.b.position.y=-.46;u.fl8=1}else if(u.fl8){u.fl8=0;u.b.position.y=-.62}
  if(m===34){u.L.rotation.set(0,0,2.5+sin(now*8)*.3);u.R.rotation.set(0,0,-2.5+sin(now*8)*.3)}
  if(m===33&&!(q.tu&&q.sp>.5)){u.tilt.rotation.set(PI/2,0,0);u.tilt.position.y=.42;u.L.rotation.set(0,0,.2);u.R.rotation.set(0,0,-.2)}}
-const strD=()=>P.mode===34?14:P.mode===28?P.sw?9.2:7.5:P.mode===29?10.5+min(4,P.sp*.18):P.mode===30?8.2+min(2,P.sp*.15):P.mode===31?5.5:P.mode===32?10:7;
+const strD=()=>P.mode>34?landD():P.mode===34?14:P.mode===28?P.sw?9.2:7.5:P.mode===29?10.5+min(4,P.sp*.18):P.mode===30?8.2+min(2,P.sp*.15):P.mode===31?5.5:P.mode===32?10:7;
 
 // ───────── Netz und Ablauf ─────────
-const strPack=()=>NET.host&&plyr().some(p=>p.z>165)?[...GD.map(o=>[r2(o.x),r2(o.y),r2(o.z),r2(o.yaw%TAU),o.st,r2(o.sp),o.tg?1:0]),round(max(0,HAIA.t-now))]:null,vbPack=()=>VBN.on===1&&VBN.own===NET.me?[...[VBN.x,VBN.y,VBN.z,VBN.vx,VBN.vy,VBN.vz].map(r2),VBN.a,VBN.b,VBN.s,...VO.flatMap(o=>[r2(o.x),r2(o.z)]),r2(VBN.lx),r2(VBN.lz)]:null;
+const strPack=()=>NET.host&&plyr().some(p=>p.z>165&&p.z<LZW)?[...GD.map(o=>[r2(o.x),r2(o.y),r2(o.z),r2(o.yaw%TAU),o.st,r2(o.sp),o.tg?1:0]),round(max(0,HAIA.t-now))]:null,vbPack=()=>VBN.on===1&&VBN.own===NET.me?[...[VBN.x,VBN.y,VBN.z,VBN.vx,VBN.vy,VBN.vz].map(r2),VBN.a,VBN.b,VBN.s,...VO.flatMap(o=>[r2(o.x),r2(o.z)]),r2(VBN.lx),r2(VBN.lz)]:null;
 const strM=()=>[P.tu,P.gl,gesucht(),P.bd,P.sw?1:0,P.rol];
 let stLa=null;function strSync(dt){const h=NET.room&&NET.room.peers().find(p=>p.peer===NET.hostId),q=h&&h.presence.st;if(Array.isArray(q)&&q!==stLa){stLa=q;GD.forEach((o,i)=>{const a=q[i];if(Array.isArray(a)){o.n_=[num(a[0],-150,150),num(a[1],-3,30),num(a[2],200,331),num(a[3],-9,9)];o.st=num(a[4],0,2)|0;o.sp=num(a[5],0,9);o.tg=a[6]===1?1:0}});const r=num(q[3],0,40);if(r>1&&HAIA.t<now){HAIA.t=now+r;HAIA.cd=HAIA.t+18}}
  const k=1-exp(-dt*9);for(const o of GD)if(o.n_){const f=hypot(o.n_[0]-o.x,o.n_[2]-o.z)>10?1:k;o.x=lerp(o.x,o.n_[0],f);o.y=lerp(o.y,o.n_[1],f);o.z=lerp(o.z,o.n_[2],f);o.yaw+=adiff(o.n_[3],o.yaw)*k}}
@@ -285,7 +286,7 @@ function strTick(dt){const t=ck(),cz=cam.position.z,nah=cz>120&&cam.position.y>-
  FLAO.forEach((o,i)=>{o.position.y=sin(now*1.4+i)*.07;o.rotation.z=sin(now*1.1+i)*.05;o.visible=!(P.mode===32&&hypot(P.x-o.position.x,P.z-o.position.z)<5)});jsAll(dt);
  for(const r of remotes.values())if(r.o&&(r.z>150||r.mode>27||r.stq&&r.stq.tu))strPose(r.o,r.mode,r.o.u.st,Object.assign(r.stq||{},{sp:r.sp,pi:r.pitch,ro:r.roll}));else if(r.o&&r.o.u.stu)strPose(r.o,r.mode,r.o.u.st,{});
  if(avatar&&play){strPose(avatar,P.mode,avatar.u.st,{tu:P.tu,wh:P.wh,gl:P.gl,bd:P.bd,sw:P.sw,rol:P.rol,sp:P.sp,pi:P.pitch,ro:P.roll});if(P.hz>70&&P.mode===0&&P.brand)avatar.u.tilt.rotation.z=sin(now*3)*.06}
- if(NET.host){if(plyr().some(p=>p.z>165))gdAI(plyr().map(p=>({...p,fa:p.id===NET.me?gesucht():remotes.get(p.id)?.stq?.fa||0})),dt)}else strSync(dt);
+ if(NET.host){if(plyr().some(p=>p.z>165&&p.z<LZW))gdAI(plyr().filter(p=>p.z<LZW).map(p=>({...p,fa:p.id===NET.me?gesucht():remotes.get(p.id)?.stq?.fa||0})),dt)}else strSync(dt);
  if(!nah&&!(play&&P.z>165))return;
  wellenTick();lebTick(dt);bpTick(dt);gdDraw(dt);muTick();moTick(dt);krTick(dt);wbTick(dt);vbTick(dt);burgen();
  for(const u of TUX)if(!u.o.visible&&now>u.t)u.o.visible=true;BOO.forEach((o,i)=>{const w=wvAt(BOJ[i][0],BOJ[i][1],t);o.position.y=(w?w.y:0)+sin(now*1.6+i)*.07;o.rotation.z=sin(now*1.3+i)*.12});
