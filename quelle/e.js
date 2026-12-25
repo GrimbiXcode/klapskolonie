@@ -213,7 +213,7 @@ function ctxTick(dt){
 const cp=new V3(),ct=new V3();let camInit=false;
 function camera(dt){
   if(P.sw&&now-dragT>1.1)camPit+=(.74-camPit)*(1-exp(-dt*3));const s=scl(),fast=P.mode===5||P.mode===6||P.mode===14||P.cu>now||P.mode>18&&P.mode<22||P.mode>27&&P.mode<31||P.mode===32||P.mode===34||P.mode===36||P.mode===38||P.mode===3&&race&&race.on;
-  if(now-dragT>1.1&&P.sp>1.2&&P.mode!==2&&P.mode!==7&&(I.y>-.35||fast))camYaw+=adiff(P.mode===4?atan2(P.vx,P.vz):P.yaw,camYaw)*(1-exp(-dt*(fast?3.4:P.mode===4?1:.95)));
+  if(now-dragT>1.1&&P.sp>1.2&&P.mode!==2&&P.mode!==7&&(I.y>-.35||fast)&&(fast||!gefangen()))camYaw+=adiff(P.mode===4?atan2(P.vx,P.vz):P.yaw,camYaw)*(1-exp(-dt*(fast?3.4:P.mode===4?1:.95)));
   const D=(P.mode>27?strD():P.mode===5||P.mode===4&&P.launch?8.4:P.mode===3?6.8:P.mode===6?12.5:P.mode===8?11:P.mode===12?9:P.mode===13?7.5:P.mode===14?9.5:P.mode===16?12:P.mode===19?7.4+P.sp*.07:P.mode===21?7.4:P.mode===20||P.mode===24?14:P.mode===18?8.5:P.mode>25?16+min(7,P.sp*.3):P.mode===25?14:P.kd?8.6:6)*(.62+.38*s),pt=P.mode===3?clamp(camPit-P.pitch*.35,-.5,1.2):P.mode===19||P.mode===21?clamp(camPit-P.pitch*.75-.03,-.3,1.25):camPit;camD=lerp(camD,D,dt*3);
   const dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+1.1*s+.25,P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+sin(pt)*camD+.3,ct.z-cos(camYaw)*cos(pt)*camD);
   const h=H(cp.x,cp.z)+.5;if(cp.y<h)cp.y=h;const wet=(P.mode===3||P.mode===6)&&P.y<-1.15||!!(dr&&dr.sub&&dr.y<-1);if(wet||P.y<-12)cp.y=min(cp.y,-.35);else if(cp.y<.35)cp.y=.35;
@@ -230,18 +230,18 @@ let ambK=0;function ambience(dt){
 }
 
 // ───────── Eingabe ─────────
-const keys={},typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
+const keys={},typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='range';
 const KM={KeyF:'slap',KeyE:'act',KeyQ:'eat',KeyB:'bld',KeyC:'foto',Space:'jump',ShiftLeft:'dive',ShiftRight:'dive',ControlLeft:'dive'};
 function press(k){if(!play)return;audioOn();if(k==='act'&&SPR.l.length){weiter();return}if(P.mode===31){sandWig();return}if(P.mode===7){wiggle();return}if(P.mode===12){wig2();return}if(P.mode===15||P.mode===17){wig3();return}if(P.mode===22||P.mode===23){wigB();return}if(k==='slap')doSlap();else if(k==='eat')eat();else if(k==='foto')shoot();else if(k==='bld'){if(P.mode===3)blowBub();else if(rk('bau'))buildBtn()}else if(k==='jump'){I.jump=1;I.jp=1}else if(k==='dive'){I.dive=1;I.dp=1}else if(k==='act'){I.act=1;I.ap=1}}
 function release(k){if(k==='jump')I.jump=0;else if(k==='dive')I.dive=0;else if(k==='act')I.act=0}
 const anyDlg=()=>document.querySelector('.dlg:not([hidden])');
 $('map').onclick=()=>{const g=$('map').classList.toggle('gross');$('tr').classList.toggle('gross',g);drawMap()};$('menu').parentNode.addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!$('menu').contains(e.target)&&!e.target.closest('#tr'))$('menu').hidden=true},true);
-addEventListener('keydown',e=>{if(e.code==='Escape'){const d=anyDlg();if(d)d.hidden=true;return}if(typing()||e.metaKey||!play||anyDlg())return;if(e.code==='KeyK'){openSkills();return}if(KM[e.code]||/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(KM[e.code])press(KM[e.code])});
+addEventListener('keydown',e=>{if(e.code==='Escape'){if(!e.repeat)esc();return}if(typing()||e.metaKey||!play||anyDlg())return;geraet('tast');if(e.code==='KeyK'){openSkills();return}if(e.code==='KeyM'&&!e.repeat){$('map').onclick();return}if(e.code==='KeyR'&&!e.repeat){rennTaste();return}if(KM[e.code]||/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(KM[e.code])press(KM[e.code])});
 addEventListener('keyup',e=>{keys[e.code]=0;if(KM[e.code])release(KM[e.code])});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;I.jump=I.dive=I.act=0;stk=null;I.x=I.y=0});
 for(const[i,k]of[['bs','slap'],['bj','jump'],['bd','dive'],['be','eat'],['bb','bld'],['bf','foto'],['act','act']]){const b=$(i);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}press(k)});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>release(k));b.addEventListener('contextmenu',e=>e.preventDefault())}
 let stk=null,drg=null;const cv=$('c'),STK=$('stick');
-cv.addEventListener('pointerdown',e=>{if(!play)return;audioOn();if(P.mode===31)sandWig();if(P.mode===7)wiggle();if(P.mode===12)wig2();if(P.mode===15||P.mode===17)wig3();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+cv.addEventListener('pointerdown',e=>{if(!play)return;audioOn();if(gefangen())return;if(e.pointerType==='mouse')fang();if(P.mode===31)sandWig();if(P.mode===7)wiggle();if(P.mode===12)wig2();if(P.mode===15||P.mode===17)wig3();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   if(e.pointerType!=='mouse'&&e.clientX<innerWidth*.46&&!stk){stk={id:e.pointerId,x:e.clientX,y:e.clientY};STK.className='an';STK.style.left=e.clientX-52+'px';STK.style.top=e.clientY-52+'px';STK.style.bottom='auto'}
   else if(!drg)drg={id:e.pointerId,x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointermove',e=>{
@@ -249,11 +249,11 @@ cv.addEventListener('pointermove',e=>{
   else if(drg&&e.pointerId===drg.id){camYaw-=(e.clientX-drg.x)*.0062;camPit=clamp(camPit+(e.clientY-drg.y)*.0045,-.25,1.2);drg.x=e.clientX;drg.y=e.clientY;dragT=now}});
 const pup=e=>{if(stk&&e.pointerId===stk.id){stk=null;I.x=I.y=0;STK.firstElementChild.style.transform='';STK.style.cssText='';STK.className=''}if(drg&&e.pointerId===drg.id)drg=null};
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);cv.addEventListener('contextmenu',e=>e.preventDefault());
-function readKeys(){if(stk)return;const k=(a,b)=>(keys[a]||keys[b])?1:0;I.x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');I.y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown')}
+function readKeys(){if(stk)return;const k=(a,b)=>(keys[a]||keys[b])?1:0;I.x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');I.y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');if(PAD.x||PAD.y){I.x=PAD.x;I.y=PAD.y}}
 
 // ───────── Dialoge ─────────
-function open_(i){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);$(i).hidden=false;I.jump=I.dive=I.act=0;for(const k in keys)keys[k]=0}
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('.dlg').hidden=true);
+function open_(i){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);$(i).hidden=false;lass();I.jump=I.dive=I.act=0;for(const k in keys)keys[k]=0}
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=dlgZu);
 let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).some(canL)}return hkV};let sel='fuss';const canL=k=>S.pts>0&&kennt(k)&&rk(k)<SK[k].m&&(k==='flug'?allMax():!SK[k].r||rk(SK[k].r)>0);
 const node=(k,s)=>`<button class="nd" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.g}"/></svg><b lang="de">${s.n}</b><span></span></button>`;
 $('apex').innerHTML='<div id="wing">'+node('flug',SK.flug)+'</div>';
@@ -277,11 +277,11 @@ $('snd').onclick=()=>{mute=!mute;if(master)master.gain.setTargetAtTime(mute?0:VO
 const SN_L=['Original','Aquarell','Comic','Bilderbuch'],sLab=()=>{setT('stil','Stil: '+SN_L[STY]);document.body.dataset.stil=STY};sLab();
 $('stil').onclick=()=>{STY=(STY+1)%4;fc=0;slow=.016;try{localStorage.setItem(SK_,STY)}catch(e){}resize();sLab()};
 const GN_={auto:'Auto','2':'Hoch','1':'Mittel','0':'Sparsam'},gLab=()=>setT('gfx','Grafik: '+GN_[gfxSet]);gLab();
-$('gfx').onclick=()=>{const k=['auto','2','1','0'];gfxSet=k[(k.indexOf(gfxSet)+1)%4];Q=gfxSet==='auto'?(touch?1:2):+gfxSet;fc=0;slow=.016;try{localStorage.setItem(GK,gfxSet)}catch(e){}resize();gLab()};
+$('gfx').onclick=()=>{const k=['auto','2','1','0'];gfxSet=k[(k.indexOf(gfxSet)+1)%4];Q=gfxSet==='auto'?(touch?1:2):+gfxSet;feinK=feinMax=1;fc=0;slow=.016;try{localStorage.setItem(GK,gfxSet)}catch(e){}resize();gLab()};
 // Vollbild; wo der Browser es nicht kann (iPhone), bleiben die Tasten weg
 const vbAn=()=>document.fullscreenElement||document.webkitFullscreenElement,vbLab=()=>{const an=!!vbAn(),t=an?'Vollbild beenden':'Vollbild';setT('vb2',t);document.querySelectorAll('[data-vb]').forEach(b=>{b.setAttribute('aria-label',t);b.title=t;b.querySelector('path').setAttribute('d',an?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')})};
 if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
-  const um=async()=>{const d=document,e=d.documentElement;try{await(vbAn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen())}catch(x){}};
+  const um=async()=>{const d=document,e=d.documentElement;try{await(vbAn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}).then(()=>navigator.keyboard?.lock?.(['Escape'])):e.webkitRequestFullscreen())}catch(x){}};
   for(const i of['vb0','vb1','vb2']){$(i).hidden=false;$(i).onclick=e=>{e.currentTarget.blur();um()}}
   for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,vbLab);vbLab();
 }
@@ -356,7 +356,7 @@ function begin(quiet){
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;
-async function losGehts(){if(play||gehtLos||$('play').disabled)return;gehtLos=true;audioOn();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
+async function losGehts(){if(play||gehtLos||$('play').disabled)return;gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
 $('play').onclick=losGehts;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')losGehts()});
 
 // ───────── Hauptschleife ─────────
@@ -388,13 +388,13 @@ function step(dt){
 }
 function frame(t){
   requestAnimationFrame(frame);let dt=(t-last)/1000||.016;if(dt>3){NET.joinT=Date.now()}last=t;
-  if(dt<.2){slow=lerp(slow,dt,.03);if(++fc>140&&slow>.027&&gfxSet==='auto'&&Q>0){fc=0;slow=.016;Q--;resize()}}
+  feinTick(dt);steuerTick(min(dt,.1));
   dt=min(dt,.1);const n=dt>.034?2:1;for(let i=0;i<n;i++)step(dt/n);drawFrame();afterDraw();
   if(bilder<3&&++bilder===3&&!gehtLos)window.LADE?.weg();
 }
 // ───────── Verbindung ─────────
 function KO_(){return window.KOLONIE}
-function netTxt(){const K=KO_();if(solo)return play?'Du spielst allein':'';if(K){if(!play)return'';if(K.frei)return'In '+rName(K.frei)+' ist ein Platz frei';const n=NET.live?NET.room.peers().length:0;
+function netTxt(){const K=KO_();if(!play&&PAD.da)return'Controller erkannt';if(solo)return play?'Du spielst allein':'';if(K){if(!play)return'';if(K.frei)return'In '+rName(K.frei)+' ist ein Platz frei';const n=NET.live?NET.room.peers().length:0;
     if(!n)return K.grund==='voll'?'Gerade ist alles voll. Du spielst solange allein.':K.grund==='anderswo'?'Du spielst schon in einem anderen Fenster':'Verbinde …';
     return(K.will?rName(K.will)+' ist voll, du rückst nach · ':'')+rName(K.welt)+(rPriv(K.welt)?' (privat)':'')+' · '+(n>1?n+' auf dem Eis':'Noch allein auf dem Eis')}
   if(!NET.room)return NET.why==='null'?'Einzelspieler · kein Zugang zum Raum':NET.why?'Einzelspieler · '+NET.why:'Einzelspieler';
@@ -409,7 +409,7 @@ async function connect(){
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(96,'Gleich geht es los …',5);(window.LADE?.bild()||Promise.resolve()).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
+  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},freeze(){requestAnimationFrame=()=>0}}));

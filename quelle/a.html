@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light;--db:rgba(22,20,62,.8);--ds:#25234f;--df:#fff;--ac:#ffb052;--gl:rgba(18,18,56,.26);--ln:rgba(255,255,255,.6);--sh:drop-shadow(0 1px 2px rgba(14,14,50,.75));--ink:#16224a;--snow:#fff;--ice:#dff1fb;--beak:#ff7a1a;--deep:#12406b;--pink:#ff9f94}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{touch-action:none;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:#d9735c;color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
@@ -24,6 +24,7 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <style>
+#start,#start *,.dlg *{touch-action:pan-y}
 #lade{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:#fff;background:linear-gradient(#3b2a63,#7d3f6c 60%,#a34f62);transition:opacity .35s}
 #lade.weg{opacity:0;pointer-events:none}#lade b{font:400 clamp(38px,11vw,64px)/1.05 "Lilita One",Nunito,sans-serif}#lade p{margin:0;font-weight:800;font-size:17px;min-height:1.4em;max-width:32ch}
 #lei{width:84px;height:104px;transform-origin:50% 92%;animation:lei 1.5s ease-in-out infinite;will-change:transform}#lei svg{display:block;width:100%;height:100%}
@@ -141,7 +142,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #stick{position:absolute;width:104px;height:104px;border-radius:50%;border:1.5px solid var(--ln);left:20px;bottom:26px;opacity:.4}#stick.an{opacity:.9}
 #stick i{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.6);left:30px;top:30px}
 @media (max-width:600px){#tl,#bag{flex-direction:column;align-items:flex-start}#tl{gap:8px}#bag{gap:6px;margin-left:4px}}
-@media (hover:hover) and (pointer:fine){#stick{display:none}#hud kbd{display:block}
+@media (hover:hover) and (pointer:fine){#stick{display:none}#hud kbd{display:block}#rbt::after{content:" (R)"}
  #pad{width:auto;height:auto;display:flex;flex-direction:row-reverse;gap:10px;align-items:end;padding:26px 0 0 26px;pointer-events:auto}
  #pad button,#pad #bs{position:relative;inset:auto;width:40px;height:40px}#pad svg,#bs svg{width:20px;height:20px}
  #act{left:50%;right:auto;margin-left:-24px;bottom:22px}}
@@ -175,6 +176,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 </div>
 
 <style>
+body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start,.dlg) :focus{outline:3px solid var(--beak);outline-offset:2px}
 .dlg{position:fixed;inset:0;z-index:30;background:var(--db);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--df);overflow:auto;touch-action:pan-y;padding:14px 18px 22px}
 .dlg>div{max-width:600px;margin:0 auto}
 .dlg header{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dlg h2{font-size:26px;flex:1}
@@ -191,7 +193,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 .dlg .nd{width:100%;padding:0;display:grid;justify-items:center;gap:3px;font-size:clamp(11px,3vw,13px);line-height:1.15;min-height:0;hyphens:auto;border-radius:12px}
 .nd svg{width:48px;height:48px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--df) 55%,transparent);padding:11px;fill:none;stroke:var(--df);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nd.lock svg{opacity:.4}.nd.lock b,.nd.lock span{opacity:.7}.nd.has svg{background:var(--df);stroke:var(--ds)}.nd.can svg{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.nd[aria-pressed=true] svg{outline:2px solid var(--df);outline-offset:4px}
-#cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;overflow-wrap:anywhere}.nd b{font-weight:800}.nd.fremd svg{border-style:dashed;opacity:.5}.nd.fremd b{opacity:.55}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
+#cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}.nd b{font-weight:800}.nd.fremd svg{border-style:dashed;opacity:.5}.nd.fremd b{opacity:.55}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
 .ln{width:1.5px;height:12px;background:color-mix(in srgb,var(--df) 35%,transparent);margin:4px 0}
 #det{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 0 4px;position:sticky;bottom:-22px;z-index:5;background:var(--ds);box-shadow:0 0 0 100vmax var(--ds);clip-path:inset(0 -100vmax -30px);border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent);font-size:17px}
 #menu{left:auto;width:min(380px,100%)}
@@ -199,6 +201,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #menu li{border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent);padding:9px 0;display:flex;justify-content:space-between;gap:10px}
 #menu h3{margin:22px 0 8px;font:800 15px Nunito,sans-serif;opacity:.8}
 #album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}#album[hidden]{display:none}#album button{background:#fdfcf7;border-radius:4px;padding:6px 6px 20px;transform:rotate(-2deg)}#album button:nth-child(even){transform:rotate(2deg)}#album img{display:block;width:100%;aspect-ratio:1}#album button.gross{grid-column:1/-1;transform:none;order:-1}
+#weiter{width:100%;min-height:50px;font-size:18px}#blw{display:block;margin:14px 0 0;font-weight:800;font-size:15px}#blick{display:block;width:100%;height:44px;margin:0;accent-color:var(--beak);touch-action:none}#stg{margin:0;line-height:1.45}
 #menu .row{display:flex;flex-wrap:wrap;gap:8px}
 #win{display:grid;place-items:center;text-align:center;background:var(--db)}#win h2{font-size:44px;margin-bottom:18px}
 /* Bedienung im gewählten Stil */
@@ -220,11 +223,16 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <div id="det"><b id="dn"></b><button class="go" id="learn">Lernen</button></div>
 </div></div>
 <div class="dlg" id="menu" hidden><div>
-  <header><h2>Kolonie</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><h2>Menü</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <button class="go" id="weiter" data-x>Weiterspielen</button>
   <p id="net1"></p>
   <ul id="plist"></ul>
   <div id="ges" hidden><b></b><span></span></div>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <h3>Optionen</h3>
+  <div class="row"><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button></div>
+  <label id="blw">Tempo beim Umsehen<input type="range" id="blick" min="0.3" max="2.5" step="0.1"></label>
+  <h3>Steuerung</h3><p id="stg"></p>
   <div id="album" hidden></div>
   <h3>Spielstand</h3>
   <div class="row"><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
