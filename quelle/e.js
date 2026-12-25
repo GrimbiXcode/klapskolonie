@@ -268,7 +268,7 @@ function openSkills(){open_('skills');drawSkills()}
 $('learn').onclick=()=>{if(canL(sel)){S.sk[sel]=rk(sel)+1;S.pts--;SFX.up();drawSkills();save()}};
 $('bsk').onclick=openSkills;
 $('bme').onclick=()=>{open_('menu');$('rsx').hidden=true;drawMenu()};
-function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('wchs').hidden=!K.frei}
+function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei}
   drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?'Setz dich im Süden der Insel auf den Flamingo und such Pasqual am Strand.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}
   const l=[{name:S.name+' (du)',lvl:S.lvl,fam:S.fam},...remotes.values()].sort((a,b)=>b.fam-a.fam||b.lvl-a.lvl);
   $('plist').replaceChildren(...l.map(r=>{const e=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span');a.textContent=r.name;b.textContent='Stufe '+r.lvl+(r.fam?', '+r.fam+(r.fam>1?' Familien':' Familie'):'');e.append(a,b);return e}));
@@ -278,9 +278,17 @@ const SN_L=['Original','Aquarell','Comic','Bilderbuch'],sLab=()=>{setT('stil','S
 $('stil').onclick=()=>{STY=(STY+1)%4;fc=0;slow=.016;try{localStorage.setItem(SK_,STY)}catch(e){}resize();sLab()};
 const GN_={auto:'Auto','2':'Hoch','1':'Mittel','0':'Sparsam'},gLab=()=>setT('gfx','Grafik: '+GN_[gfxSet]);gLab();
 $('gfx').onclick=()=>{const k=['auto','2','1','0'];gfxSet=k[(k.indexOf(gfxSet)+1)%4];Q=gfxSet==='auto'?(touch?1:2):+gfxSet;fc=0;slow=.016;try{localStorage.setItem(GK,gfxSet)}catch(e){}resize();gLab()};
+// Vollbild; wo der Browser es nicht kann (iPhone), bleiben die Tasten weg
+const vbAn=()=>document.fullscreenElement||document.webkitFullscreenElement,vbLab=()=>{const an=!!vbAn(),t=an?'Vollbild beenden':'Vollbild';setT('vb2',t);document.querySelectorAll('[data-vb]').forEach(b=>{b.setAttribute('aria-label',t);b.title=t;b.querySelector('path').setAttribute('d',an?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')})};
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
+  const um=async()=>{const d=document,e=d.documentElement;try{await(vbAn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen())}catch(x){}};
+  for(const i of['vb0','vb1','vb2']){$(i).hidden=false;$(i).onclick=e=>{e.currentTarget.blur();um()}}
+  for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,vbLab);vbLab();
+}
 // Link zur eigenen Welt teilen
 $('frnd').onclick=async()=>{const url=KO_().link(),b=$('frnd');try{if(navigator.share&&touch){await navigator.share({title:'Klapskolonie',text:'Komm aufs Eis!',url});return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);b.textContent='Link kopiert';setTimeout(()=>b.textContent='Freunde holen',2200)}catch(e){prompt('Link für deine Freunde',url)}};
+$('rwahl').onclick=()=>{save();location.href='/'};
 $('wchs').onclick=()=>{save();KO_().geh(KO_().frei)};
 // Spielstand als Text mitnehmen, etwa von Claude auf den eigenen Server
 const zip_=async(b,m)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(m)).arrayBuffer());
@@ -310,8 +318,36 @@ const setArt=d=>{S.art=(S.art+d+ART.length)%ART.length;heroT=now+.12;audioOn();S
 const drawCols=()=>{setT('an',ART[S.art|0]);document.querySelectorAll('#cols button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.color))};
 $('cols').onclick=e=>{const c=e.target.dataset.c;if(c){S.color=c;drawCols()}};
 const NAMES=['Pingo','Flocke','Schnabelina','Watschel','Frosti','Plumps','Tollpatsch','Kiesel'];
+// ───────── Raumwahl: beitreten, eigener Raum oder allein ─────────
+let solo=false,rList=null,rWahl='',rMax=0,rAuto=0,rHtml='';
+try{solo=!KO_()?.einladung&&localStorage.getItem('kk-allein')==='1'}catch(e){}
+const rName=w=>w.split('-').map(t=>t[0].toUpperCase()+t.slice(1)).join(' ');
+// Ohne eigene Wahl: Einladung, letzter Raum, vollster Raum mit Platz, sonst ein neuer. '' überlässt es dem Server
+function rZiel(){
+  const K=KO_(),l=rList||[],ok=w=>l.some(r=>r.w===w&&r.n<rMax);
+  if(rWahl==='neu'||rWahl&&(rWahl===K.einladung||ok(rWahl)))return rWahl;
+  if(K.einladung)return K.einladung;if(!rList)return'';if(ok(K.zuletzt))return K.zuletzt;
+  return l.find(r=>r.n<rAuto)?.w||'neu';
+}
+function drawRooms(){
+  $('wm').setAttribute('aria-pressed',!solo);$('wa').setAttribute('aria-pressed',solo);
+  const K=KO_(),box=$('rl');box.hidden=solo||!K;if(box.hidden)return;
+  const z=rZiel(),l=(rList||[]).slice(),e=K.einladung,row=(w,n,t,off)=>`<button data-w="${w}" aria-pressed="${w===z}"${off?' disabled':''}><b>${n}</b><span>${t}</span></button>`;
+  if(e){const i=l.findIndex(r=>r.w===e);l.unshift(i<0?{w:e,n:0}:l.splice(i,1)[0])}
+  const h=l.map(r=>row(r.w,rName(r.w),r.w===e&&!r.n?'Einladung':r.n+' von '+rMax,r.n>=rMax&&r.w!==e)).join('')+(rList?row('neu','Neuer Raum',l.length?'':'Noch niemand da'):'<p>Räume werden gesucht …</p>');
+  if(h===rHtml)return;rHtml=h;const f=box.contains(document.activeElement)&&document.activeElement.dataset.w,y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;if(f)box.querySelector(`[data-w="${f}"]`)?.focus({preventScroll:true});
+}
+async function roomTick(){
+  const K=KO_();if(play||!K)return;
+  if(!document.hidden&&!solo)try{const d=await K.raeume();rList=d.raeume;rMax=d.max;rAuto=d.auto}catch(e){rList=null}
+  if(play)return;drawRooms();setTimeout(roomTick,3000);
+}
+$('rl').onclick=e=>{const b=e.target.closest('button');if(b){rWahl=b.dataset.w;drawRooms()}};
+const setSolo=v=>{solo=v;try{localStorage.setItem('kk-allein',v?'1':'0')}catch(e){}drawRooms()};
+$('wm').onclick=()=>setSolo(false);$('wa').onclick=()=>setSolo(true);
 function begin(quiet){
-  if(play)return;audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
+  if(play)return;NET.joinT=Date.now();if(solo){NET.room=null;NET.live=false;NET.me='me';NET.host=true}else KO_()?.los(rZiel());
+  audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
   if(S.nest&&H(S.nest.x,S.nest.z)<.4){S.nest.x=NEST0[0]+3;S.nest.z=NEST0[1]+16}
   if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
   rebuildMine();save();
@@ -351,23 +387,23 @@ function frame(t){
   dt=min(dt,.1);const n=dt>.034?2:1;for(let i=0;i<n;i++)step(dt/n);drawFrame();afterDraw();
 }
 // ───────── Verbindung ─────────
-const KO_=()=>window.KOLONIE;
-function netTxt(){const K=KO_();if(K){if(K.frei)return'In der Welt deiner Freunde ist ein Platz frei';const n=NET.live?NET.room.peers().length:0;
+function KO_(){return window.KOLONIE}
+function netTxt(){const K=KO_();if(solo)return play?'Du spielst allein':'';if(K){if(!play)return'';if(K.frei)return'In '+rName(K.frei)+' ist ein Platz frei';const n=NET.live?NET.room.peers().length:0;
     if(!n)return K.grund==='voll'?'Gerade ist alles voll. Du spielst solange allein.':K.grund==='anderswo'?'Du spielst schon in einem anderen Fenster':'Verbinde …';
-    return(K.will?'Bei deinen Freunden ist es voll, du rückst nach · ':'')+(n>1?n+' auf dem Eis':'Noch allein auf dem Eis')}
+    return(K.will?rName(K.will)+' ist voll, du rückst nach · ':'')+rName(K.welt)+' · '+(n>1?n+' auf dem Eis':'Noch allein auf dem Eis')}
   if(!NET.room)return NET.why==='null'?'Einzelspieler · kein Zugang zum Raum':NET.why?'Einzelspieler · '+NET.why:'Einzelspieler';
   if(!NET.live)return'Verbinde …';const n=NET.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').length,k=peers().length;return(n?'Verbunden · '+(n+1)+' im Raum'+(k<n?', '+k+' davon im Spiel':''):'Verbunden · nur du im Raum')+(NET.err?' · '+NET.err:'')}
 function status(){setT('net0',netTxt())}
 async function connect(){
   const C=window.claude;if(!C?.use){status();return}
-  C.use('room').then(r=>{if(!r){NET.why='null';status();return}NET.room=r;const off=e=>{NET.why=e&&e.code==='not_granted'?'kein Zugang zum Raum':e&&e.code||'getrennt';NET.live=false;NET.room=null;NET.me='me';NET.host=true;status()};
+  C.use('room').then(r=>{if(solo&&play)return;if(!r){NET.why='null';status();return}NET.room=r;const off=e=>{NET.why=e&&e.code==='not_granted'?'kein Zugang zum Raum':e&&e.code||'getrennt';NET.live=false;NET.room=null;NET.me='me';NET.host=true;status()};
     r.onConnection(c=>{NET.live=c;status()},off);r.onPeers(()=>{if(!play)status()},off)}).catch(status);
   try{const u=await C.use('user'),db=u&&await C.use('db'),id=u&&await u.id();if(db&&id){const d=db.doc('data/users/'+id+'/klapskolonie'),s=await d.get();
     if(s.exists){const o=JSON.parse(JSON.stringify(s.data()));const pw=x=>x.lvl*1e4+x.xp;if(!play&&pw(o)>=pw(S)&&adopt(o)){$('nm').value=S.name;drawCols();setT('play','Weiterspielen')}}
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');requestAnimationFrame(frame);connect();if(d?.on)begin(true);
+  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');requestAnimationFrame(frame);connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({STG,STF,BP,GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},freeze(){requestAnimationFrame=()=>0}}));

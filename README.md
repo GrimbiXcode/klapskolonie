@@ -12,6 +12,19 @@ Ein Container liefert das Spiel aus und verbindet die Spieler. Er braucht keine 
 
 Lass nur **eine** Instanz laufen. Die Welten liegen im Arbeitsspeicher, zwei Instanzen würden die Spieler trennen.
 
+## Räume und Einzelspieler
+
+Auf dem Startbildschirm wählt man, wo man spielt:
+
+- **Mit anderen**: Die Liste zeigt alle Räume, in denen gerade jemand spielt. Man tritt einem bei oder öffnet einen neuen. Ein Link von Freunden (`/w/…`) wählt deren Raum vor.
+- **Allein**: Das Spiel läuft nur im eigenen Browser und belegt keinen Platz auf dem Server.
+
+Verbunden wird erst beim Losspielen. Über **Zur Raumwahl** im Menü kommt man zurück. Private Räume gibt es nicht: Jeder aktive Raum steht in der Liste (`/raeume`).
+
+## Vollbild
+
+Die Taste steht auf dem Startbildschirm, im Spiel unter der Karte (auf flachen Bildschirmen nur im Menü). Safari auf dem iPhone kann Webseiten nicht im Vollbild zeigen, dort fehlt sie.
+
 ## Einstellungen
 
 Alle sind optionale Umgebungsvariablen.
@@ -19,7 +32,7 @@ Alle sind optionale Umgebungsvariablen.
 | Name | Standard | Wirkung |
 |---|---|---|
 | `WELT_MAX` | 12 | Höchstzahl Spieler in einer Welt |
-| `WELT_AUTO` | 8 | Bis hier wird automatisch aufgefüllt, der Rest bleibt für Freunde mit Link |
+| `WELT_AUTO` | 8 | Bis hier schlägt der Startbildschirm einen Raum von selbst vor. Wer ihn antippt oder einen Link hat, kommt bis `WELT_MAX` hinein |
 | `SERVER_MAX` | 100 | Höchstzahl Spieler insgesamt |
 | `WELT_LEER_S` | 600 | Sekunden, bis eine leere Welt verschwindet |
 | `PLATZ_S` | 60 | Sekunden, die ein Platz nach einem Verbindungsabbruch reserviert bleibt |

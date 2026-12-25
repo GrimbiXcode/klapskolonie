@@ -20,7 +20,7 @@ export const CFG = {
   ipMax: zahl('IP_MAX', 30, 1, 5000),            // Verbindungen pro Internetanschluss
   leerS: zahl('WELT_LEER_S', 600, 1, 86400),     // leere Welt verschwindet
   platzS: zahl('PLATZ_S', 60, 1, 3600),          // Platz bleibt nach Verbindungsabbruch reserviert
-  untaetigS: zahl('UNTAETIG_S', 300, 5, 86400),  // Tab im Hintergrund oder nur auf dem Startbildschirm
+  untaetigS: zahl('UNTAETIG_S', 300, 5, 86400),  // Tab im Hintergrund
   taktMs: zahl('TAKT_MS', 75, 20, 1000),         // nahe Spieler, 75 ms sind rund 13 pro Sekunde
   fernMs: zahl('FERN_MS', 500, 50, 3000),        // weit entfernte Spieler
   nah: zahl('NAH_M', 130, 10, 5000),
@@ -53,6 +53,7 @@ function http_(req, res) {
   let weg = '/'; try { weg = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { /* bleibt / */ }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SICHER).end(); return; }
   if (weg === '/health') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(stand())); return; }
+  if (weg === '/raeume') { res.writeHead(200, { ...SICHER, 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(raeume())); return; }
   if (weg === '/' || /^\/w\/[^/]*\/?$/.test(weg)) weg = '/index.html';
   const d = DATEI.get(weg);
   if (!d) { res.writeHead(404, { ...SICHER, 'content-type': 'text/plain; charset=utf-8' }).end('Hier ist nur Eis.'); return; }
@@ -85,6 +86,11 @@ function zuteilen() {
   for (const w of welten.values()) if (w.voll < CFG.weltAuto && (!best || w.voll > best.voll)) best = w;
   if (best) return best;
   const n = neuerName(); return n && welt(n);
+}
+// Für die Auswahl beim Start: Welten, in denen gerade jemand spielt, die vollsten zuerst
+export function raeume() {
+  const l = []; for (const w of welten.values()) if ([...w.leute.values()].some(s => s.ws)) l.push({ w: w.name, n: w.voll });
+  return { max: CFG.weltMax, auto: CFG.weltAuto, raeume: l.sort((a, b) => b.n - a.n || (a.w < b.w ? -1 : 1)) };
 }
 export function stand() {
   let leute = 0, aktiv = 0; for (const w of welten.values()) { leute += w.leute.size; if (w.leute.size) aktiv++; }
@@ -184,9 +190,10 @@ function verbinden(ws, req) {
   ipZahl.set(ip, (ipZahl.get(ip) || 0) + 1); ws.lebt = true; ws.on('pong', () => { ws.lebt = true; }); ws.on('error', () => {});
   const abIp = () => { const n = ipZahl.get(ip) - 1; if (n > 0) ipZahl.set(ip, n); else ipZahl.delete(ip); };
   let wunsch = q.get('w'); if (!nameOk(wunsch)) wunsch = null;
+  const eigene = !wunsch && q.get('neu') === '1';                 // ausdrücklich ein neuer Raum
   const alt = sitzung.get(q.get('s') || '');
   let s, extra = '';
-  if (alt && (!wunsch || alt.w.name === wunsch)) { // gleicher Spieler, Verbindung war kurz weg
+  if (alt && !eigene && (!wunsch || alt.w.name === wunsch)) { // gleicher Spieler, Verbindung war kurz weg
     s = alt; if (s.ws) { const v = s.ws; s.ws = null; v.close(4009, 'anderswo'); } s.weg = 0; s.ade = false; s.minus = 0;
   } else {
     let zusage = false;
@@ -195,6 +202,7 @@ function verbinden(ws, req) {
     if (sitzung.size >= CFG.serverMax) { ws.send('{"t":"voll"}'); ws.close(4003, 'voll'); ws.on('close', abIp); return; }
     let w = null, wartet = null;
     if (wunsch) { const z = welten.get(wunsch) || welt(wunsch); if (zusage || z.voll < CFG.weltMax) w = z; else wartet = z; }
+    if (eigene) { const n = neuerName(); w = n && welt(n); }
     if (!w) w = zuteilen(); if (!w) { ws.close(4003, 'voll'); ws.on('close', abIp); return; }
     s = new Spieler(randomBytes(6).toString('base64url').replace(/[^a-zA-Z0-9]/g, 'x'), randomBytes(18).toString('base64url'), w);
     while (w.leute.has(s.id)) s.id += 'a';

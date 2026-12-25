@@ -21,6 +21,9 @@ b.ws.terminate(); await warte(400); const b2 = await geh({ s: b.s, w: b.w }); ok
 b2.ws.terminate(); await warte(3300); const b3 = await geh({ s: b.s }); ok('nach Ablauf ist der Platz weg', b3.id !== b.id);
 const eig = await geh({ w: 'flinker-kiesel' }); ok('Link auf eine verschwundene Welt belebt sie wieder', eig.w === 'flinker-kiesel');
 const mist = await geh({ w: '<script>' }); ok('fremde Namen werden ignoriert', /^[a-z]+-[a-z]+$/.test(mist.w) && mist.w !== '<script>');
+const neu = await geh({ neu: '1' }), neu2 = await geh({ neu: '1', s: neu.s }); ok('neuer Raum auf Wunsch, auch wenn anderswo Platz ist', !Object.keys(neu.leute).length && neu2.w !== neu.w, [neu.w, neu2.w]);
+const rl = async () => (await fetch(`http://localhost:${port}/raeume`)).json(), r1 = await rl(); ok('Raumliste zeigt aktive Räume mit Belegung', r1.max === 4 && r1.raeume.find(r => r.w === a.w)?.n === 3 && r1.raeume.some(r => r.w === neu2.w), r1); ok('leere Räume fehlen in der Liste', !r1.raeume.some(r => r.w === neu.w), r1);
+neu2.ws.send('{"t":"ade"}'); await warte(200); ok('verlassener Raum verschwindet sofort aus der Liste', !(await rl()).raeume.some(r => r.w === neu2.w));
 const boese = await geh({}, { origin: 'https://boese.example' }); ok('fremde Webseiten werden abgewiesen', !!boese.fehler, boese);
 p(a, { gross: 'x'.repeat(7000), __proto__x: 1, 'a"b': 1 }); a.ws.send('kein json'); a.ws.send('[]'); await warte(200); ok('zu Grosses und Unsinn wird verworfen', a.ws.readyState === 1 && !f1.leute[a.id]?.gross);
 a.ws.send('x'.repeat(9000)); await warte(300); ok('übergrosse Nachricht trennt', a.zu === 1009, a.zu);
