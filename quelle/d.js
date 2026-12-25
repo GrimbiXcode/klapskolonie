@@ -5,7 +5,7 @@ const I={x:0,y:0,jump:0,dive:0,act:0,jp:0,dp:0,sp:0};
 const toastBox=$('toasts');
 function toast(t,big){const d=document.createElement('div');d.textContent=t;if(big)d.className='t';toastBox.append(d);while(toastBox.children.length>3)toastBox.firstChild.remove();setTimeout(()=>d.remove(),big?2200:3400)}
 function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
-function gain(n){
+function gain(n){S.spu[2]+=n;
   S.xp+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts++;SFX.up();toast('Stufe '+S.lvl+'!',1);
     if(S.lvl===3)0;if(S.lvl===5)0;puff(P.x,P.y+1,P.z,24,4,5)}
   dirty=true;

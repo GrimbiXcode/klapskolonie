@@ -199,6 +199,7 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}.nd b{font-weight:800}.nd.fremd svg{border-style:dashed;opacity:.5}.nd.fremd b{opacity:.55}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
 .ln{width:1.5px;height:12px;background:color-mix(in srgb,var(--df) 35%,transparent);margin:4px 0}
 #det{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 0 4px;position:sticky;bottom:-22px;z-index:5;background:var(--ds);box-shadow:0 0 0 100vmax var(--ds);clip-path:inset(0 -100vmax -30px);border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent);font-size:17px}
+#zeich>div{position:relative;width:min(560px,100%);margin:6vh auto 0}#zeich .zu{position:absolute;right:6px;top:6px;z-index:1;color:#26263a}#zbild{display:block;width:100%;height:auto;max-height:82vh;background:#fff8e6;border-radius:4px 14px 6px 18px;transform:rotate(-1.6deg);box-shadow:0 14px 40px rgba(0,0,0,.4);fill:none}
 #ruckd{left:auto;width:min(420px,100%)}#rkt{font:800 15px Nunito,sans-serif;color:var(--ac)}
 .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#ruckd h3{margin:18px 0 8px;font:800 15px Nunito,sans-serif;opacity:.8}
 .dlg .rf{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:88px;padding:8px 4px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--df) 32%,transparent);font-size:12px;line-height:1.1;hyphens:auto;overflow-wrap:anywhere}
@@ -230,6 +231,17 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <div id="apex"></div>
   <div id="tree"></div>
   <div id="det"><b id="dn"></b><button class="go" id="learn">Lernen</button></div>
+</div></div>
+<div class="dlg" id="zeich" hidden><div role="img" aria-label="Kinderzeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes">
+  <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <svg id="zbild" viewBox="0 0 360 260" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+  <path stroke="#f5b400" d="M58 58c-22 2-26-34-2-36s36 30 10 38c-20 6-34-20-16-30s30 6 20 16M58 78l-2 16M86 66l14 10M94 40l17-3M80 18l9-13M24 58l-12 12"/>
+  <path stroke="#f0c46a" d="M8 214c60-10 110 6 170-2s110-8 172 2M20 230c50-6 90 6 140 0M200 236c40-6 90 4 140-2"/>
+  <path stroke="#3f9ad8" d="M10 184c14-10 20 8 34 0s20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0 20 8 34 0"/>
+  <path stroke="#26263a" d="M130 104c-6-34 44-36 42-2 18 20 12 72-20 72s-42-50-22-70zM126 122l-20 18M178 122l22 12"/><path stroke="#26263a" stroke-width="8" d="M142 98v1M160 97v1"/>
+  <path stroke="#f08a24" d="M146 108l8 8 6-9M136 176l-10 4M164 176l12 3"/>
+  <path stroke="#ff5a9e" d="M226 168c-10-26 84-30 86-4s-84 26-86 4zM246 164c10-10 46-10 48 0M304 158c14-20-4-40 4-62 6-18 28-12 24 6M332 100l12 8M314 94v1"/><path stroke="#ff8fbf" stroke-width="4" d="M232 166l10-9M250 178l10-14M274 180l8-14M296 174l6-12"/>
+  <path stroke="#e8364f" stroke-width="5" d="M214 60c-4-5-12 1-6 7l8 8 7-9c5-8-6-13-9-6"/></g></svg>
 </div></div>
 <div class="dlg" id="ruckd" hidden><div>
   <header><h2>Rucksack</h2><span class="big" id="rkt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>

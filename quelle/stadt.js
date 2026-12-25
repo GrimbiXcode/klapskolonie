@@ -234,7 +234,7 @@ function landCtx(){const m=P.mode;if(m===35||m===36||m===37||m===38)return{t:'ab
  if(d(RRD[0],RRD[1])<6){let b=0,y=1e9;for(let i=0;i<12;i++){const q=rrP(i);if(q[1]<y){y=q[1];b=i}}return{t:'riese',f:()=>{P.mode=37;P.go=b;P.vx=P.vz=0;P.roll=P.pitch=0;SFX.pling()}}}
  if(d(...KAN_)<3.400)return{t:'kan',f:()=>{P.mode=39;ZUND.t=now+1.600;P.vx=P.vz=0;camYaw=2.460;SFX.trommel()}};
  return null}
-const landD=()=>({35:13,36:11.500,37:15,38:10.500,39:12})[P.mode]||7;
+const landD=()=>({41:14,42:10,35:13,36:11.500,37:15,38:10.500,39:12})[P.mode]||7;
 
 // ───────── Ereignisse für alle ─────────
 const ev11=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d]=e,my=by===NET.me,L=()=>LEU_S[num(a,0,LEU_S.length-1,-1)|0];

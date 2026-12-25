@@ -204,8 +204,7 @@ function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),h
 const PALB={n:0};
 function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{const c=landCtx();if(c!==undefined)return c}if(m===34)return{t:'absteigen',f:()=>kurtAb()};
  if(m===29||m===32)return{t:'vonbord',f:vonBord};if(m===28)return P.sw?null:HS(P.x,P.z)>-1.6||rk('fed')?{t:'brettweg',h:.6,f:()=>{P.bd=0;P.mode=3;if(HS(P.x,P.z)>-1.6)strUfer();SFX.gate()}}:null;if(m===30)return{t:'schuhe',h:.5,f:()=>{if(rk('ruck'))ruPut('ro',1);P.rol=0;P.mode=0;P.roll=P.pitch=0;SFX.gate()}};if(m>27)return null;
- if(!P.ab&&(m===0||m===1||m===3))for(let i=0;i<2;i++){const o=FLAO[i].position;if(hypot(P.x-o.x,P.z-o.z)<3.4&&P.y>-1.5)return{t:'flamingo',k:i,f:()=>{P.x=o.x;P.z=o.z+(i?-3:3);P.mode=32;P.y=0;P.yaw=i?PI:0;camYaw=P.yaw;P.pv=0;P.jv=0;P.vx=P.vz=0;P.rol=P.bd=0;SFX.quietsch();inc('sflam')}}}
- if(!S.s.post&&(S.ka|0)===0&&hypot(P.x-FLPO[0],P.z-FLPO[1])<2)return{t:'post',f:()=>{inc('post');gain(25);SFX.plopp();rede('Zettel in der Flasche',['«An alle, die das lesen und einen Schnabel haben:»','«Im Süden, übers Wasser, liegt ein Strand. Der Sand ist warm. Er gehörte einmal uns.»','«Kommt. Nehmt den Flamingo. Und bringt Humor mit. Pasqual»'])}};
+ if(!P.ab&&(m===0||m===1||m===3))for(let i=flaOk()?0:1;i<2;i++){const o=FLAO[i].position;if(hypot(P.x-o.x,P.z-o.z)<3.4&&P.y>-1.5)return{t:'flamingo',k:i,f:()=>{P.x=o.x;P.z=o.z+(i?-3:3);P.mode=32;P.y=0;P.yaw=i?PI:0;camYaw=P.yaw;P.pv=0;P.jv=0;P.vx=P.vz=0;P.rol=P.bd=0;SFX.quietsch();inc('sflam')}}}
  if(!strand())return null;
  if(m===3||m===0)for(const o of JS)if(!o.own&&hypot(P.x-o.x,P.z-o.z)<4.2)return{t:'jetski',k:o.i,f:()=>act('sjk',o.i)};if(m!==0&&m!==1)return null;const d=(x,z)=>hypot(P.x-x,P.z-z);
  if(d(PASO.position.x,PASO.position.z)<2.6)return{t:'reden',f:()=>{P.yaw=atan2(PASO.position.x-P.x,PASO.position.z-P.z);pasRede()}};
@@ -253,12 +252,12 @@ function strPose(o,m,st,q){const u=o.u,s=SCALE[st],an=(k,g,mat,f)=>{let e=u[k];i
  const g=an('sgl',q.gl?GLAG[q.gl-1]:null,LAM,e=>u.b.add(e));if(g){g.position.set(-.42,.98,.36);g.scale.setScalar(1.35);u.R.rotation.set(-1.5,0,-.35)}
  const b=an('sbd',q.bd?BRG[q.bd-1]:null,SHINY,e=>o.add(e));if(b){const au=m===28;b.scale.setScalar((au?1.15:1)/s*.82);if(au){b.position.set(0,.02,0);b.rotation.set(-q.pi,0,0)}else{b.position.set(-.62,.75,0);b.rotation.set(-.25,0,PI/2)}}
  const r=an('srl',q.rol?ROLG:null,SHINY,e=>u.b.add(e));if(r){r.position.set(0,-.05,.03);r.scale.setScalar(1.25)};
- const f=an('sfl',m===32?FLAG:null,SHINY,e=>o.add(e));if(f)f.scale.setScalar(1/s);const h=an('shg',m===31?HUEG:null,LAM,e=>o.add(e));if(h){h.position.set(0,.55,0);h.scale.setScalar(.95)}
+ const f=an('sfl',m===32||m===41?FLAG:null,SHINY,e=>o.add(e));if(f)f.scale.setScalar((m===41?.8+sin(now*21)*.12:1)/s);const h=an('shg',m===31?HUEG:null,LAM,e=>o.add(e));if(h){h.position.set(0,.55,0);h.scale.setScalar(.95)}
  if(m===28){if(q.sw){u.tilt.rotation.set(-q.pi+.12,0,q.ro);u.b.rotation.y=1.05;u.L.rotation.set(0,0,1.25+sin(now*6)*.15);u.R.rotation.set(0,0,-1.25-sin(now*5)*.15);u.b.position.y=-.52}else{u.tilt.rotation.set(PI/2,0,0);u.tilt.position.y=.5;u.L.rotation.set(sin(now*7)*.9*min(1,q.sp/2),0,.9);u.R.rotation.set(-sin(now*7)*.9*min(1,q.sp/2),0,-.9)}}else if(u.sb8){u.b.position.y=-.62}u.sb8=m===28;
  if(m===29){o.position.y+=.42;u.tilt.rotation.set(-q.pi+.1,0,q.ro);u.L.rotation.set(-1.35,0,.15);u.R.rotation.set(-1.35,0,-.15)}
  if(m===30){const w=sin(now*6.5)*min(1,q.sp/4);o.position.y+=.13*s;u.tilt.rotation.set(-q.pi+.2*min(1,q.sp/7),0,q.ro+w*.16);u.L.rotation.set(-w*.8,0,.6);u.R.rotation.set(w*.8,0,-.6);u.A.position.z=.08+w*.16;u.B.position.z=.08-w*.16}
  if(m===31){const w=u.wig>now;u.tilt.rotation.z=w?sin(now*40)*.14:sin(now*2)*.03;u.L.rotation.set(-.6,0,2.2+(w?sin(now*30)*.5:0));u.R.rotation.set(-.6,0,-2.2-(w?sin(now*28)*.5:0))}
- if(m===32){u.tilt.rotation.set(-q.pi,0,q.ro);u.L.rotation.set(-.5,0,.8+sin(now*3)*.1);u.R.rotation.set(-.5,0,-.8-sin(now*3)*.1);u.b.position.y=-.46;u.fl8=1}else if(u.fl8){u.fl8=0;u.b.position.y=-.62}
+ if(m===32||m===41||m===42){u.tilt.rotation.set(-q.pi,0,q.ro);u.L.rotation.set(-.5,0,.8+sin(now*3)*.1);u.R.rotation.set(-.5,0,-.8-sin(now*3)*.1);u.b.position.y=-.46;u.fl8=1}else if(u.fl8){u.fl8=0;u.b.position.y=-.62}
  if(m===34){u.L.rotation.set(0,0,2.5+sin(now*8)*.3);u.R.rotation.set(0,0,-2.5+sin(now*8)*.3)}
  if(m===33&&!(q.tu&&q.sp>.5)){u.tilt.rotation.set(PI/2,0,0);u.tilt.position.y=.42;u.L.rotation.set(0,0,.2);u.R.rotation.set(0,0,-.2)}}
 const strD=()=>P.mode>34?landD():P.mode===34?14:P.mode===28?P.sw?9.2:7.5:P.mode===29?10.5+min(4,P.sp*.18):P.mode===30?8.2+min(2,P.sp*.15):P.mode===31?5.5:P.mode===32?10:7;
@@ -282,8 +281,8 @@ function strTick(dt){const t=ck(),cz=cam.position.z,nah=cz>120&&cam.position.y>-
   if(P.mode===1&&P.sp>3.5)for(const c of SBU)if(c.t<now&&hypot(c.x-P.x,c.z-P.z)<1.2)act('sbz','#'+c.i);
   if(P.sb&&now-P.sb[3]>420)P.sb=null;
   if(strand()&&P.mode===2&&P.rol){}}
- FLP_.visible=!S.s.post&&(S.ka|0)===0&&hypot(FLPO[0]-cam.position.x,FLPO[1]-cz)<120;if(FLP_.visible){FLP_.position.set(FLPO[0],H(FLPO[0],FLPO[1])+.2,FLPO[1]);FLP_.rotation.set(-.4,.7,sin(now*1.6)*.12);if(Math.random()<dt*1.2)puff(FLPO[0],FLP_.position.y+.4,FLPO[1],1,.4,1.2,-.5,1.2)}
- FLAO.forEach((o,i)=>{o.position.y=sin(now*1.4+i)*.07;o.rotation.z=sin(now*1.1+i)*.05;o.visible=!(P.mode===32&&hypot(P.x-o.position.x,P.z-o.position.z)<5)});jsAll(dt);
+ FLP_.visible=gutDa(4)&&hypot(FLPO[0]-cam.position.x,FLPO[1]-cz)<120;if(FLP_.visible){FLP_.position.set(FLPO[0],H(FLPO[0],FLPO[1])+.2,FLPO[1]);FLP_.rotation.set(-.4,.7,sin(now*1.6)*.12);if(Math.random()<dt*1.2)puff(FLPO[0],FLP_.position.y+.4,FLPO[1],1,.4,1.2,-.5,1.2)}
+ FLAO.forEach((o,i)=>{o.position.y=sin(now*1.4+i)*.07;o.rotation.z=sin(now*1.1+i)*.05;o.visible=(i>0||flaOk())&&!(P.mode===32&&hypot(P.x-o.position.x,P.z-o.position.z)<5)});jsAll(dt);
  for(const r of remotes.values())if(r.o&&(r.z>150||r.mode>27||r.stq&&r.stq.tu))strPose(r.o,r.mode,r.o.u.st,Object.assign(r.stq||{},{sp:r.sp,pi:r.pitch,ro:r.roll}));else if(r.o&&r.o.u.stu)strPose(r.o,r.mode,r.o.u.st,{});
  if(avatar&&play){strPose(avatar,P.mode,avatar.u.st,{tu:P.tu,wh:P.wh,gl:P.gl,bd:P.bd,sw:P.sw,rol:P.rol,sp:P.sp,pi:P.pitch,ro:P.roll});if(P.hz>70&&P.mode===0&&P.brand)avatar.u.tilt.rotation.z=sin(now*3)*.06}
  if(NET.host){if(plyr().some(p=>p.z>165&&p.z<LZW))gdAI(plyr().filter(p=>p.z<LZW).map(p=>({...p,fa:p.id===NET.me?gesucht():remotes.get(p.id)?.stq?.fa||0})),dt)}else strSync(dt);
