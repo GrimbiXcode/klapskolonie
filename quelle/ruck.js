@@ -183,7 +183,7 @@ function ruckTick(dt){
  for(const r of remotes.values()){r.ru=ruLies(NET.room&&NET.room.peers().find(p=>p.peer===r.id)?.presence?.ru);if(r.o)ruPose(r.o,r.ru,r.mode)}
  if(avatar&&play)ruPose(avatar,ruLies(ruPack()),P.mode);
  if(!play)return;
- if(ruLv!==rk('ruck')){if(!ruLv)setTimeout(()=>toast(touch?'Dein Rucksack ist oben links.':'Dein Rucksack: Taste R'),500);ruLv=rk('ruck')}
+ if(ruLv!==rk('ruck')){if(!ruLv)setTimeout(()=>toast(touch?'Dein Rucksack ist oben links.':gerA==='pad'?'Dein Rucksack: Steuerkreuz rechts':'Dein Rucksack: Taste T'),500);ruLv=rk('ruck')}
  // Neue Verkleidung angezogen: die alte kommt in den Rucksack
  if((S.wear|0)!==ruW){if(ruW>0&&S.wear>0&&rk('ruck')&&!ruCnt('w'+ruW)&&ruPut('w'+ruW,1))toast(RU['w'+ruW].n+' eingepackt.');ruW=S.wear|0}
  if(P.rol&&P.mode===30&&P.z>LZW){const v=P.sp;if(v>4.5){const o=ruNah(1);if(o){ruHau(o,P.vx,P.vz,5);inc('rkegel')}}}
@@ -204,11 +204,11 @@ function ruZeig(){const n=ruN(),kb=ruKoerper(),z=(q,i,w)=>`<button class="rf" da
  setT('rkt',n?S.ru.length+' von '+n:'');if(h===ruHtml)return;ruHtml=h;const f=document.activeElement?.closest?.('#rkb button'),fs=f&&(f.dataset.r!==undefined?`[data-r="${f.dataset.r}"]`:f.dataset.k!==undefined?`[data-k="${f.dataset.k}"]`:f.dataset.a?`[data-a="${f.dataset.a}"]`:'');$('rkb').innerHTML=h;if(fs)$('rkb').querySelector(fs)?.focus({preventScroll:true})}
 function ruAuf(){if(!rk('ruck')&&!S.hd)return;ruSel=null;ruHtml='';open_('ruckd');ruZeig()}
 $('brk').onclick=e=>{e.currentTarget.blur();ruAuf()};
-$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.a){const i=+(ruSel||'').slice(1),zu=()=>$('ruckd').hidden=true;
+$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.a){const i=+(ruSel||'').slice(1),zu=dlgZu;
   if(d.a==='raus'){const k=S.ru[i]?.[0]||'';if(ruRaus(i)){ruSel=null;if('bhkrst'.includes(k[0])&&k!=='gs')zu()}}
   else if(d.a==='weg'){const q=S.ru[i];if(q){S.ru.splice(i,1);ruWirf([q.slice()]);SFX.stone();dirty=true}ruSel=null}
   else if(d.a==='rein'){const q=ruKoerper()[i];if(q&&ruRein(q))ruSel=null}
   else if(d.a==='ab'){const k='h'+S.hd;S.hd=0;ruWirf([[k,1]]);ruSel=null;dirty=true}
   else if(d.a==='kipp'){zu();kippen();return}}
  ruKnopf();ruZeig()});
-function ruTaste(e){if(e.code==='KeyR'){ruAuf();return true}const m=/^Digit(\d)$/.exec(e.code);if(m&&rk('ruck')){const i=(+m[1]+9)%10;if(S.ru[i])ruRaus(i);return true}return false}
+function ruTaste(e){if(e.code==='KeyT'){ruAuf();return true}const m=/^Digit(\d)$/.exec(e.code);if(m&&rk('ruck')){const i=(+m[1]+9)%10;if(S.ru[i])ruRaus(i);return true}return false}
