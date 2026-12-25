@@ -319,22 +319,24 @@ const drawCols=()=>{setT('an',ART[S.art|0]);document.querySelectorAll('#cols but
 $('cols').onclick=e=>{const c=e.target.dataset.c;if(c){S.color=c;drawCols()}};
 const NAMES=['Pingo','Flocke','Schnabelina','Watschel','Frosti','Plumps','Tollpatsch','Kiesel'];
 // ───────── Raumwahl: beitreten, eigener Raum oder allein ─────────
-let solo=false,rList=null,rWahl='',rMax=0,rAuto=0,rHtml='';
+let solo=false,rList=null,rWahl='',rMax=0,rAuto=0,rHtml='',rHin=false;
 try{solo=!KO_()?.einladung&&localStorage.getItem('kk-allein')==='1'}catch(e){}
-const rName=w=>w.split('-').map(t=>t[0].toUpperCase()+t.slice(1)).join(' ');
+const rPriv=w=>!!w&&w.split('-').length===3; // privat: der dritte Teil ist der Schlüssel, er steht nur im Link
+const rName=w=>w.split('-').slice(0,2).map(t=>t[0].toUpperCase()+t.slice(1)).join(' ');
 // Ohne eigene Wahl: Einladung, letzter Raum, vollster Raum mit Platz, sonst ein neuer. '' überlässt es dem Server
 function rZiel(){
   const K=KO_(),l=rList||[],ok=w=>l.some(r=>r.w===w&&r.n<rMax);
-  if(rWahl==='neu'||rWahl&&(rWahl===K.einladung||ok(rWahl)))return rWahl;
-  if(K.einladung)return K.einladung;if(!rList)return'';if(ok(K.zuletzt))return K.zuletzt;
+  if(rWahl==='neu'||rWahl==='privat'||rWahl&&(rWahl===K.einladung||rPriv(rWahl)||ok(rWahl)))return rWahl;
+  if(K.einladung)return K.einladung;if(rPriv(K.zuletzt))return K.zuletzt;if(!rList)return'';if(ok(K.zuletzt))return K.zuletzt;
   return l.find(r=>r.n<rAuto)?.w||'neu';
 }
 function drawRooms(){
   $('wm').setAttribute('aria-pressed',!solo);$('wa').setAttribute('aria-pressed',solo);
   const K=KO_(),box=$('rl');box.hidden=solo||!K;if(box.hidden)return;
   const z=rZiel(),l=(rList||[]).slice(),e=K.einladung,row=(w,n,t,off)=>`<button data-w="${w}" aria-pressed="${w===z}"${off?' disabled':''}><b>${n}</b><span>${t}</span></button>`;
+  if(rPriv(K.zuletzt)&&K.zuletzt!==e)l.unshift({w:K.zuletzt,n:0});
   if(e){const i=l.findIndex(r=>r.w===e);l.unshift(i<0?{w:e,n:0}:l.splice(i,1)[0])}
-  const h=l.map(r=>row(r.w,rName(r.w),r.w===e&&!r.n?'Einladung':r.n+' von '+rMax,r.n>=rMax&&r.w!==e)).join('')+(rList?row('neu','Neuer Raum',l.length?'':'Noch niemand da'):'<p>Räume werden gesucht …</p>');
+  const h=l.map(r=>row(r.w,rName(r.w),r.w===e&&!r.n?'Einladung':rPriv(r.w)?'Privat':r.n+' von '+rMax,r.n>=rMax&&r.w!==e)).join('')+(rList?row('neu','Neuer Raum',l.length?'':'Noch niemand da')+row('privat','Privater Raum','Nur per Link'):'<p>Räume werden gesucht …</p>');
   if(h===rHtml)return;rHtml=h;const f=box.contains(document.activeElement)&&document.activeElement.dataset.w,y=box.scrollTop;box.innerHTML=h;box.scrollTop=y;if(f)box.querySelector(`[data-w="${f}"]`)?.focus({preventScroll:true});
 }
 async function roomTick(){
@@ -346,7 +348,7 @@ $('rl').onclick=e=>{const b=e.target.closest('button');if(b){rWahl=b.dataset.w;d
 const setSolo=v=>{solo=v;try{localStorage.setItem('kk-allein',v?'1':'0')}catch(e){}drawRooms()};
 $('wm').onclick=()=>setSolo(false);$('wa').onclick=()=>setSolo(true);
 function begin(quiet){
-  if(play)return;NET.joinT=Date.now();if(solo){NET.room=null;NET.live=false;NET.me='me';NET.host=true}else KO_()?.los(rZiel());
+  if(play)return;NET.joinT=Date.now();if(solo){NET.room=null;NET.live=false;NET.me='me';NET.host=true}else{const z=KO_()&&rZiel();rHin=z==='privat';KO_()?.los(z)}
   audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
   if(S.nest&&H(S.nest.x,S.nest.z)<.4){S.nest.x=NEST0[0]+3;S.nest.z=NEST0[1]+16}
   if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
@@ -390,14 +392,14 @@ function frame(t){
 function KO_(){return window.KOLONIE}
 function netTxt(){const K=KO_();if(solo)return play?'Du spielst allein':'';if(K){if(!play)return'';if(K.frei)return'In '+rName(K.frei)+' ist ein Platz frei';const n=NET.live?NET.room.peers().length:0;
     if(!n)return K.grund==='voll'?'Gerade ist alles voll. Du spielst solange allein.':K.grund==='anderswo'?'Du spielst schon in einem anderen Fenster':'Verbinde …';
-    return(K.will?rName(K.will)+' ist voll, du rückst nach · ':'')+rName(K.welt)+' · '+(n>1?n+' auf dem Eis':'Noch allein auf dem Eis')}
+    return(K.will?rName(K.will)+' ist voll, du rückst nach · ':'')+rName(K.welt)+(rPriv(K.welt)?' (privat)':'')+' · '+(n>1?n+' auf dem Eis':'Noch allein auf dem Eis')}
   if(!NET.room)return NET.why==='null'?'Einzelspieler · kein Zugang zum Raum':NET.why?'Einzelspieler · '+NET.why:'Einzelspieler';
   if(!NET.live)return'Verbinde …';const n=NET.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').length,k=peers().length;return(n?'Verbunden · '+(n+1)+' im Raum'+(k<n?', '+k+' davon im Spiel':''):'Verbunden · nur du im Raum')+(NET.err?' · '+NET.err:'')}
 function status(){setT('net0',netTxt())}
 async function connect(){
   const C=window.claude;if(!C?.use){status();return}
   C.use('room').then(r=>{if(solo&&play)return;if(!r){NET.why='null';status();return}NET.room=r;const off=e=>{NET.why=e&&e.code==='not_granted'?'kein Zugang zum Raum':e&&e.code||'getrennt';NET.live=false;NET.room=null;NET.me='me';NET.host=true;status()};
-    r.onConnection(c=>{NET.live=c;status()},off);r.onPeers(()=>{if(!play)status()},off)}).catch(status);
+    r.onConnection(c=>{NET.live=c;status();if(c&&rHin&&rPriv(KO_()?.welt)){rHin=false;toast('Privater Raum. Den Link gibt es im Menü bei «Freunde holen».')}},off);r.onPeers(()=>{if(!play)status()},off)}).catch(status);
   try{const u=await C.use('user'),db=u&&await C.use('db'),id=u&&await u.id();if(db&&id){const d=db.doc('data/users/'+id+'/klapskolonie'),s=await d.get();
     if(s.exists){const o=JSON.parse(JSON.stringify(s.data()));const pw=x=>x.lvl*1e4+x.xp;if(!play&&pw(o)>=pw(S)&&adopt(o)){$('nm').value=S.name;drawCols();setT('play','Weiterspielen')}}
     store=d}}catch(e){}
