@@ -16,10 +16,12 @@ Lass nur **eine** Instanz laufen. Die Welten liegen im Arbeitsspeicher, zwei Ins
 
 Auf dem Startbildschirm wählt man, wo man spielt:
 
-- **Mit anderen**: Die Liste zeigt alle Räume, in denen gerade jemand spielt. Man tritt einem bei oder öffnet einen neuen. Ein Link von Freunden (`/w/…`) wählt deren Raum vor.
+- **Mit anderen**: Die Liste zeigt alle Räume, in denen gerade jemand spielt. Man tritt einem bei, öffnet einen neuen oder einen privaten. Ein Link von Freunden (`/w/…`) wählt deren Raum vor.
 - **Allein**: Das Spiel läuft nur im eigenen Browser und belegt keinen Platz auf dem Server.
 
-Verbunden wird erst beim Losspielen. Über **Zur Raumwahl** im Menü kommt man zurück. Private Räume gibt es nicht: Jeder aktive Raum steht in der Liste (`/raeume`).
+Verbunden wird erst beim Losspielen. Über **Zur Raumwahl** im Menü kommt man zurück. 
+
+**Private Räume** stehen nicht in der Liste (`/raeume`), und niemand wird ihnen zugeteilt. Hinein kommt nur, wer den Link hat (Menü, **Freunde holen**). Er endet mit einem zufälligen Schlüssel, etwa `/w/flinker-kiesel-x7k2m9qa4b`. Wer ihn kennt, kann ihn weitergeben. Alle anderen aktiven Räume sind für jeden sichtbar.
 
 ## Vollbild
 

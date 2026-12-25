@@ -23,6 +23,10 @@ const eig = await geh({ w: 'flinker-kiesel' }); ok('Link auf eine verschwundene 
 const mist = await geh({ w: '<script>' }); ok('fremde Namen werden ignoriert', /^[a-z]+-[a-z]+$/.test(mist.w) && mist.w !== '<script>');
 const neu = await geh({ neu: '1' }), neu2 = await geh({ neu: '1', s: neu.s }); ok('neuer Raum auf Wunsch, auch wenn anderswo Platz ist', !Object.keys(neu.leute).length && neu2.w !== neu.w, [neu.w, neu2.w]);
 const rl = async () => (await fetch(`http://localhost:${port}/raeume`)).json(), r1 = await rl(); ok('Raumliste zeigt aktive Räume mit Belegung', r1.max === 4 && r1.raeume.find(r => r.w === a.w)?.n === 3 && r1.raeume.some(r => r.w === neu2.w), r1); ok('leere Räume fehlen in der Liste', !r1.raeume.some(r => r.w === neu.w), r1);
+const pr = await geh({ neu: 'privat' }), r2 = JSON.stringify(await rl()); ok('privater Raum mit Schlüssel im Namen', /^[a-z]+-[a-z]+-[a-z0-9]{10}$/.test(pr.w), pr.w); ok('privater Raum fehlt in der Liste', !r2.includes(pr.w.split('-')[2]), r2);
+const gast = await geh({ w: pr.w }); ok('per Link kommt man in den privaten Raum', gast.w === pr.w, gast.w); gast.ws.send('{"t":"ade"}'); await warte(100);
+const rat = await geh({ w: pr.w.split('-').slice(0, 2).join('-') }); ok('ohne Schlüssel kommt man nicht hinein', rat.w !== pr.w, rat.w); rat.ws.send('{"t":"ade"}');
+const auto = []; for (let i = 0; i < 3; i++) auto.push(await geh()); ok('niemand wird einem privaten Raum zugeteilt', auto.every(o => o.w && o.w !== pr.w) && Object.keys(pr.leute).length === 0, auto.map(o => o.w)); for (const o of [pr, ...auto]) o.ws.send('{"t":"ade"}');
 neu2.ws.send('{"t":"ade"}'); await warte(200); ok('verlassener Raum verschwindet sofort aus der Liste', !(await rl()).raeume.some(r => r.w === neu2.w));
 const boese = await geh({}, { origin: 'https://boese.example' }); ok('fremde Webseiten werden abgewiesen', !!boese.fehler, boese);
 p(a, { gross: 'x'.repeat(7000), __proto__x: 1, 'a"b': 1 }); a.ws.send('kein json'); a.ws.send('[]'); await warte(200); ok('zu Grosses und Unsinn wird verworfen', a.ws.readyState === 1 && !f1.leute[a.id]?.gross);
