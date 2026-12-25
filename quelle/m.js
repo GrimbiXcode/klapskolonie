@@ -1,6 +1,6 @@
 // ═════════ Skiberg: Lage, Gelände, Pisten, Rinnen (reine Daten, bei allen gleich) ═════════
 // Ortsmasse: a = Meter bergauf ab Ufer (Osten), b = quer
-const BGX=180,BGZ=20,BX0=165,BZ0=-180,BN=160,BGS=2.5,bw=(a,b)=>[BGX+a,BGZ+b],inG=(x,z)=>x>165&&z>-181;
+const BGX=180,BGZ=20,BX0=165,BZ0=-180,BN=160,BGS=2.5,bw=(a,b)=>[BGX+a,BGZ+b],inG=(x,z)=>x>165&&z>-181&&z<=220;
 const crv=(P,st=2)=>{ // Catmull-Rom, gleichmässig abgetastet
   const o=[];for(let i=0;i<P.length-1;i++){const p0=P[max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[min(P.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*p1[j]+(p2[j]-p0[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*t3)))}}
   o.push(P.at(-1));const r=[o[0]];let l=0;for(let i=1;i<o.length;i++){let a=o[i-1];const b=o[i];let d=hypot(b[0]-a[0],b[1]-a[1]);while(l+d>=st){const k=(st-l)/d;a=[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];r.push(a);d=hypot(b[0]-a[0],b[1]-a[1]);l=0}l+=d}return r};
@@ -49,4 +49,4 @@ function HB(x,z){const u=clamp((x-BX0)/BGS,0,BN-.001),v=clamp((z-BZ0)/BGS,0,BN-.
 const HBg=(x,z)=>{const g=gutAt(x,z);return g?max(HB(x,z),g[0]):HB(x,z)};
 const glG=(x,z,y)=>max(HBg(x,z),aFloor(x,z,y));
 const gradG=(x,z,y)=>{const g=HBg(x,z),f=aFloor(x,z,y);if(f>g+.03)return aSlope(x,z,y,f);return[(HBg(x+.5,z)-HBg(x-.5,z)),(HBg(x,z+.5)-HBg(x,z-.5))]};
-const solidZ=o=>o.z<-165||o.x>165;
+const solidZ=o=>o.z<-165||o.x>165||o.z>165;

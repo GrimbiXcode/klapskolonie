@@ -173,7 +173,7 @@ function chisel(r,n,fl=1,seg=5){ // Kugel mit zufälligen Ebenen behauen
 {
   const r=rng(11),pa=[],W='#eaf4ff';
   for(let i=0;i<20;i++){const a=i/20*TAU+r()*.25,d=190+r()*140,s=11+r()*24,x=cos(a)*d,z=sin(a)*d,tall=r()<.45,sk=min(fDist(x,z)-14,hypot(x-RS[0],z-RS[1]))<s*1.6+34||z<-120&&atR(x,z)<215+s*1.6;
-    for(let k=0;k<(tall?3:2);k++)(sk||x>100&&abs(z)<230?[]:pa).push([chisel(r,16,1.2,4),W,M4(x+(r()-.5)*s*1.3,k?-s*.05:0,z+(r()-.5)*s*1.3,(r()-.5)*.25,r()*6,(r()-.5)*.25,s*(.6+r()*.5)*(k?.7:1),s*(tall?.95:.42)*(k?.6:1),s*(.6+r()*.5)*(k?.7:1))])}
+    for(let k=0;k<(tall?3:2);k++)(sk||x>100&&abs(z)<230||z>110&&abs(x)<290?[]:pa).push([chisel(r,16,1.2,4),W,M4(x+(r()-.5)*s*1.3,k?-s*.05:0,z+(r()-.5)*s*1.3,(r()-.5)*.25,r()*6,(r()-.5)*.25,s*(.6+r()*.5)*(k?.7:1),s*(tall?.95:.42)*(k?.6:1),s*(.6+r()*.5)*(k?.7:1))])}
   // Eisbogen als Landmarke im Sonnenuntergang
   {const g=new T.TorusGeometry(17,5.2,14,40,PI),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.22*sin(x*.5+z)*cos(y*.6)+.12*sin(y*1.7+x);p.setXYZ(i,x*k,y*1.05*k-1,z*k*1.3)}g.computeVertexNormals();pa.push([g,W,M4(-150,0,92,0,1.05,0)])
    for(const s of[-1,1])pa.push([chisel(r,16,1,4),W,M4(-150+s*9,0,92-s*15,0,r()*6,0,12,9,11)])}
@@ -184,19 +184,20 @@ function chisel(r,n,fl=1,seg=5){ // Kugel mit zufälligen Ebenen behauen
 }
 
 // ───────── Wasser ─────────
-const watU={t:U.t,q:U.q,cp:{value:cam.position},fogColor:{value:scene.fog.color},ff:{value:new T.Vector2(70,420)},hm:{value:null},rf:{value:null},rm:{value:new T.Matrix4()},hb:{value:null},ur:{value:0}};
+const watU={t:U.t,q:U.q,cp:{value:cam.position},fogColor:{value:scene.fog.color},ff:{value:new T.Vector2(70,420)},hm:{value:null},rf:{value:null},rm:{value:new T.Matrix4()},hb:{value:null},hs:{value:null},ur:{value:0}};
 {
   const d=new Uint8Array((GN+1)**2);for(let i=0;i<d.length;i++)d[i]=clamp((HG[i]+20)/24*255,0,255);
   const tx=new T.DataTexture(d,GN+1,GN+1,T.RedFormat);tx.unpackAlignment=1;tx.minFilter=tx.magFilter=T.LinearFilter;tx.needsUpdate=true;watU.hm.value=tx;
   const e=new Uint8Array((BN+1)**2);for(let i=0;i<e.length;i++)e[i]=clamp((HAG[i]+20)/24*255,0,255);const ty=new T.DataTexture(e,BN+1,BN+1,T.RedFormat);ty.unpackAlignment=1;ty.minFilter=ty.magFilter=T.LinearFilter;ty.needsUpdate=true;watU.hb.value=ty;
+  const f=new Uint8Array(HLG.length);for(let i=0;i<f.length;i++)f[i]=clamp((HLG[i]+20)/24*255,0,255);const tz=new T.DataTexture(f,LNX+1,LNZ+1,T.RedFormat);tz.unpackAlignment=1;tz.minFilter=tz.magFilter=T.LinearFilter;tz.needsUpdate=true;watU.hs.value=tz;
 }
 const water=only1(new T.Mesh(new T.PlaneGeometry(2200,2200),new T.ShaderMaterial({transparent:true,side:T.DoubleSide,uniforms:watU,
  vertexShader:`varying vec3 w;varying vec4 rp;uniform mat4 rm;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;rp=rm*p;gl_Position=projectionMatrix*viewMatrix*p;}`,
- fragmentShader:`varying vec3 w;varying vec4 rp;uniform float t,ur,q;uniform vec3 cp,fogColor;uniform vec2 ff;uniform sampler2D hm,hb,rf;${SKYG}${NOI}
+ fragmentShader:`varying vec3 w;varying vec4 rp;uniform float t,ur,q;uniform vec3 cp,fogColor;uniform vec2 ff;uniform sampler2D hm,hb,hs,rf;${SKYG}${NOI}
  vec2 gn(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f);float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),e=h21(i+vec2(1,1));return du*(vec2(b-a,c-a)+(a-b-c+e)*u.yx);}
  void main(){vec2 p=w.xz;float dist=length(cp-w);vec3 V=(cp-w)/dist;float lod=1./(1.+dist*.018);
  vec2 n=gn(p*.16+vec2(t*.10,t*.06))*.13+gn(p*.42-vec2(t*.16,-t*.11))*.12+gn(p*1.15+vec2(-t*.35,t*.3))*.09*lod;if(q>.5)n+=gn(p*3.1+vec2(t*.7,t*.5))*.06*lod*lod;
- vec2 uv=(p+${(GS/2).toFixed(1)})/${GS.toFixed(1)};float h=texture2D(hm,uv).r*24.-20.;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)h=-20.;if(p.x>165.&&p.y>-180.&&p.x<565.&&p.y<220.)h=texture2D(hb,(p-vec2(165.,-180.))/400.).r*24.-20.;
+ vec2 uv=(p+${(GS/2).toFixed(1)})/${GS.toFixed(1)};float h=texture2D(hm,uv).r*24.-20.;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)h=-20.;if(p.x>165.&&p.y>-180.&&p.x<565.&&p.y<220.)h=texture2D(hb,(p-vec2(165.,-180.))/400.).r*24.-20.;if(p.y>165.&&p.y<375.&&abs(p.x)<240.&&(p.x<165.||p.y>220.))h=texture2D(hs,(p-vec2(-240.,165.))/vec2(480.,210.)).r*24.-20.;
  vec3 c;float a;
  if(cp.y<0.){ // von unten: helles Fenster nach oben, sonst Spiegelung der Tiefe
   vec3 N=normalize(vec3(n.x*2.2,1.,n.y*2.2));vec3 D=-V;float up=dot(D,N);vec3 R=refract(D,-N,1.33);float win=smoothstep(.62,.76,up);
@@ -211,7 +212,7 @@ const water=only1(new T.Mesh(new T.PlaneGeometry(2200,2200),new T.ShaderMaterial
   if(ur>.5){vec2 s=rp.xy/rp.w+n*vec2(.5,.9)*.55*(.25+.75*lod);vec4 m=texture2D(rf,clamp(s,.002,.998));if(m.a<.5){vec4 m2=texture2D(rf,clamp(rp.xy/rp.w+vec2(n.x*.2,-.012-.03*lod*abs(n.y)),.002,.998));if(m2.a>.5)m=m2;}oc=mix(1.,smoothstep(.35,.8,m.r/max(rc.r,.01)),m.a);rc=min(m.rgb,vec3(3.));}
   c=mix(body,rc,F);
   float sp=max(dot(R,${v3s(SUNV)}),0.);c+=vec3(1.,.52,.22)*(pow(sp,420.)*22.+pow(sp,60.)*.75+pow(sp,10.)*.14)*oc;
-  float fn=fbm(p*1.3+vec2(t*.12,-t*.08)),fz=fbm(p*4.1-t*.15);float edge=-h;
+  float fn=fbm(p*1.3+vec2(t*.12,-t*.08)),fz=fbm(p*4.1-t*.15);float edge=-h*mix(1.,3.4,smoothstep(172.,205.,p.y)*step(abs(p.x),240.));
   float l1=smoothstep(.42,.0,abs(edge-.55-.45*sin(t*.55+fbm(p*.12)*7.)))*smoothstep(.38,.62,fz),l2=smoothstep(.55,.02,edge)*smoothstep(.2,.5,fn+.15),l3=smoothstep(3.4,.3,edge)*smoothstep(.52,.80,fn)*smoothstep(.3,.7,fz);
   float fo=clamp(l1*.8+l2+l3*.55,0.,1.);c=mix(c,vec3(.88,.87,.93),fo*.85);
   a=mix(.42,.965,smoothstep(0.,.42,dp));a=max(max(a,F),fo*.95);
@@ -315,7 +316,7 @@ const DN=420,SN=40,DEC=(()=>{const g=new T.PlaneGeometry(1,1);g.rotateX(-PI/2);g
 const dO=new T.Object3D(),dN=new V3(),dU=new V3(0,1,0),dQ=new T.Quaternion();
 function putDecal(i,x,z,yaw,sx,sz,al,kd,lift=.02,y=null){const[a,b]=y===null?grad(x,z):gradL(x,z,y);dN.set(-a,1,-b).normalize();dO.position.set(x,(y===null?H(x,z):gl(x,z,y))+lift+(inB(x,z)?.05:0),z);dO.quaternion.setFromUnitVectors(dU,dN).multiply(dQ.setFromAxisAngle(dU,yaw));dO.scale.set(sx,1,sz);dO.updateMatrix();DEC.setMatrixAt(i,dO.matrix);DEC.geometry.attributes.k.setXY(i,al,kd)}
 function trail(o,x,y,z,yaw,mode,sp,s){ // Fussabdrücke und Rutschspuren
-  const h=H(x,z);if(inB(x,z,.6)||h<1.5||y-h>.25||near2({x,z})>2500)return;if(mode>17)return;const g=mode===1||mode===2,L=g?.5:.34*s+.1;if(o.tx0===undefined){o.tx0=x;o.tz0=z}const dx=x-o.tx0,dz=z-o.tz0,d=hypot(dx,dz);if(d>4){o.tx0=x;o.tz0=z;return}if(d<L)return;
+  const h=H(x,z);if(inB(x,z,.6)||h<1.5||y-h>.25||near2({x,z})>2500)return;if(mode>17&&mode!==33)return;const g=mode===1||mode===2,L=g?.5:.34*s+.1;if(o.tx0===undefined){o.tx0=x;o.tz0=z}const dx=x-o.tx0,dz=z-o.tz0,d=hypot(dx,dz);if(d>4){o.tx0=x;o.tz0=z;return}if(d<L)return;
   const a=atan2(dx,dz),u=DEC.userData;o.tf=-(o.tf||1);const i=u.i=u.i+1>=DN?SN:u.i+1;u.l[i]=26;
   if(g)putDecal(i,(x+o.tx0)/2,(z+o.tz0)/2,a,.95*s,d*1.35,.34,2,.03);else putDecal(i,x+cos(a)*.15*s*o.tf,z-sin(a)*.15*s*o.tf,a+o.tf*-.25,.2*s,.32*s,.4,1,.025);o.tx0=x;o.tz0=z;
 }
@@ -331,7 +332,7 @@ function fxTick(dt,t){
   for(let i=0;i<PN;i++)if(PA.l[i]>0){PA.l[i]-=dt;const k=i*3;PA.v[k+1]-=PA.g[i]*dt;for(let j=0;j<3;j++)PA.p[k+j]+=PA.v[k+j]*dt;if(PA.l[i]<=0||PA.g[i]<0&&PA.p[k+1]>-.1)PA.p[k+1]=-999,PA.l[i]=0}
   PT.geometry.attributes.position.needsUpdate=true;
   const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]+=dt*1.4;a[i+1]-=dt*2.1;for(let j=0;j<3;j++){const c=cam.position.getComponent(j);a[i+j]=c-22+(((a[i+j]-c+22)%44)+44)%44}}
-  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
+  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!inL(cam.position.x,cam.position.z)&&!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
   SHAFT.visible=wetK>.05;if(SHAFT.visible){SHAFT.userData.o.forEach(([a,b,w],i)=>{const x=cam.position.x-28+(((a-cam.position.x)%56)+56)%56,z=cam.position.z-28+(((b-cam.position.z)%56)+56)%56;D.position.set(x,-9.5,z);D.rotation.set(0,atan2(cam.position.x-x,cam.position.z-z),0);D.scale.set(w,19,1);D.updateMatrix();SHAFT.setMatrixAt(i,D.matrix)});SHAFT.instanceMatrix.needsUpdate=true}
 }
 
@@ -540,7 +541,7 @@ const GCOL=['#e2263f','#2f7bff','#22a86b','#ffc22e','#ff6fae','#f4f0ff'].map(c=>
 // ───────── Nester ─────────
 function nestView(){const o=new T.Group();scene.add(o);return{o,key:'',ch:[],pa:null,egg:null,lb:null}}
 function drawNest(v,n,name,tm,dt){ // n:[x,z,steine,partnerSeit(s),ei,küken[],hunger]
-  const key=[n[0],n[1],n[2],n[7]|0,n[8]|0,n[9]|0,n[5].length,n[5].join(),name].join('|');
+  const key=[n[0],n[1],n[2],n[7]|0,n[8]|0,n[9]|0,n[10]|0,n[11]|0,n[5].length,n[5].join(),name].join('|');
   if(v.key!==key){
     v.key=key;v.o.clear();v.ch=[];v.pa=null;v.egg=null;if(v.lb)freeLabel(v.lb);
     v.y=H(n[0],n[1]);v.o.position.set(n[0],v.y,n[1]);const pa=[[new T.CylinderGeometry(1.02,1.5,.16,40),'#f3f4ff',M4(0,.0,0)]];
@@ -550,6 +551,8 @@ function drawNest(v,n,name,tm,dt){ // n:[x,z,steine,partnerSeit(s),ei,küken[],h
     for(let i=20;i<min(n[2],38);i++)add(1.5,(i-20)/18*TAU,.1,i);for(let i=38;i<min(n[2],NSM);i++){const j=(i-38)/6|0;add(2.12+sin(i*2.3)*.03,(i%6)/6*TAU,.1+j*.17,i*3+j,1.35-j*.075)}
     for(let i=0;i<(n[7]|0);i++){const a=i/6*TAU+.5,m=giftGroup();m.children[0].material=GCOL[i%6];m.position.set(cos(a)*1.62,.02,sin(a)*1.62);m.rotation.y=a*2;m.scale.setScalar(.85);v.o.add(m)}
     for(let i=0;i<min(12,n[8]|0);i++){const a=i/12*TAU+.13;pa.push([SPH,'#fff3ee',M4(cos(a)*1.32,.34,sin(a)*1.32,0,0,0,.12)])}
+    for(let i=0;i<min(16,n[10]|0);i++){const a=i/16*TAU+.2,r=1.72+(i%2)*.16;pa.push([MUG[i%3],['#ffd9c9','#f3c98f','#ff8a5a'][i%3],M4(cos(a)*r,H(n[0]+cos(a)*r,n[1]+sin(a)*r)-v.y+.08,sin(a)*r,.2,-a,0,1.35)])}
+    if(n[11]){const c=TUC[n[11]-1];pa.push([new T.CylinderGeometry(.98,1.0,.05,30),p=>floor((p.x+3)*4.4)%2?c[0]:c[1],M4(0,.12,0)])}
     v.geo&&v.geo.dispose();v.geo=merge(pa);const m=mesh(v.geo,STONE);m.receiveShadow=true;v.o.add(m);
     v.egg=mesh(EGGG,SHINY);v.egg.scale.setScalar(.3);v.egg.position.y=.36;v.o.add(v.egg);
     v.pa=makePenguin(2,'#ff6fae',n[9]|0);v.o.add(v.pa);

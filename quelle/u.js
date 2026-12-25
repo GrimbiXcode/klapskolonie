@@ -1,6 +1,6 @@
 // ═════════ Atlantis: Lage, Gelände, Luft und feste Körper (reine Daten, sofort da; Gitter und Bauten kommen erst in der Nähe) ═════════
 const AX=40,AZ=-345,ABY=-47,ACR=-43,DMR=40,DMH=27,ARCH=[24,-139],KPIT=[AX,AZ-131];
-const atR=(x,z)=>hypot(x-AX,z-AZ),inA=(x,z)=>(z<-165||x<-165)&&!(x>165&&z>-181),aP=(r,a)=>[AX+cos(a)*r,AZ+sin(a)*r];
+const atR=(x,z)=>hypot(x-AX,z-AZ),inA=(x,z)=>(z<-165||x<-165&&z<=165)&&!(x>165&&z>-181),aP=(r,a)=>[AX+cos(a)*r,AZ+sin(a)*r];
 function rawA(x,z){
   const d=atR(x,z),a=atan2(z-AZ,x-AX),out=-22+wob(x,z)*1.1,rg=(p,q)=>sst(p-1,p+1.6,d)*sst(q+1,q-1.6,d);let h;
   if(d>134){const ri=-13+3.5*sin(a*7+1)+2.4*sin(a*13+d*.06)+1.6*sin(a*29);h=d>156?lerp(out,ri,sst(176,156,d)):lerp(ri,ABY,sst(155,135,d));h+=wob(x*2.3,z*2.3)*.9*sst(134,142,d)}
@@ -36,7 +36,7 @@ function aCollide(o,r,walk){
 }
 const aIn=(x,y,z,m)=>{for(const b of aNear(x,z)){if(b.off||b.th||y>b.y1+m||y<b.y0-m)continue;const dx=x-b.x,dz=z-b.z;if(b.t===1){if(dx*dx+dz*dz<(b.r+m)**2)return b;continue}const lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c;if(abs(lx)<b.hx+m&&abs(lz)<b.hz+m&&y<sTop(b,lz)+m)return b}return null};
 const aLos=(a,b)=>{const d=hypot(b.x-a.x,b.y-a.y,b.z-a.z),n=max(1,Math.ceil(d/.7));for(let i=1;i<n;i++)if(aIn(lerp(a.x,b.x,i/n),lerp(a.y,b.y,i/n)+1,lerp(a.z,b.z,i/n),0))return false;return true};
-function aCam(a,p){if(!inA(a.x,a.z)&&!inG(a.x,a.z))return;const n=18;for(let i=1;i<=n;i++){const k=i/n,x=lerp(a.x,p.x,k),y=lerp(a.y,p.y,k),z=lerp(a.z,p.z,k);if(aIn(x,y,z,.28)||y<H(x,z)+.3){const q=max(.16,k-.08);p.set(lerp(a.x,p.x,q),lerp(a.y,p.y,q)+(1-q)*.45,lerp(a.z,p.z,q));return}}}
+function aCam(a,p){if(!inA(a.x,a.z)&&!inG(a.x,a.z)&&!inL(a.x,a.z))return;const n=18;for(let i=1;i<=n;i++){const k=i/n,x=lerp(a.x,p.x,k),y=lerp(a.y,p.y,k),z=lerp(a.z,p.z,k);if(aIn(x,y,z,.28)||y<H(x,z)+.3){const q=max(.16,k-.08);p.set(lerp(a.x,p.x,q),lerp(a.y,p.y,q)+(1-q)*.45,lerp(a.z,p.z,q));return}}}
 // Weltgrenze: Heimatmeer, Strasse zum Krater, Krater
-const inWorld=(x,z)=>x>167&&x<563&&z>-178&&z<218||x>100&&x<200&&abs(z)<62||hypot(x,z)<153||atR(x,z)<179||abs(x-32)<34&&z<-110&&z>-215;
-function bound(o){if(o.y>14&&o.mode===4){o.okx=undefined;return false}if(o.x>165&&o.z>-181&&!inWorld(o.x,o.z)){o.x=clamp(o.x,167.5,562.5);o.z=clamp(o.z,-177.5,217.5);return true}if(inWorld(o.x,o.z)){o.okx=o.x;o.okz=o.z;return false}const A=atR(o.x,o.z)<hypot(o.x,o.z),cx=A?AX:0,cz=A?AZ:0,R=A?178.5:152.5,d=hypot(o.x-cx,o.z-cz);let x=cx+(o.x-cx)*R/d,z=cz+(o.z-cz)*R/d;if(hypot(x-o.x,z-o.z)>3&&o.okx!==undefined){x=o.okx;z=o.okz}o.x=x;o.z=z;return true}
+const inWorld=(x,z)=>inLW(x,z)||x>167&&x<563&&z>-178&&z<218||x>100&&x<200&&abs(z)<62||hypot(x,z)<153||atR(x,z)<179||abs(x-32)<34&&z<-110&&z>-215;
+function bound(o){if(o.y>14&&o.mode===4){o.okx=undefined;return false}if(inL(o.x,o.z)&&!inWorld(o.x,o.z)){if(o.mode===26||o.mode===27)return false;if(o.x>150&&o.okx>165){o.z=219;return true}o.x=clamp(o.x,-LXR+.5,LXR-.5);o.z=min(o.z,LZE-.5);return true}if(o.x>165&&o.z>-181&&!inWorld(o.x,o.z)){o.x=clamp(o.x,167.5,562.5);o.z=clamp(o.z,-177.5,217.5);return true}if(inWorld(o.x,o.z)){o.okx=o.x;o.okz=o.z;return false}const A=atR(o.x,o.z)<hypot(o.x,o.z),cx=A?AX:0,cz=A?AZ:0,R=A?178.5:152.5,d=hypot(o.x-cx,o.z-cz);let x=cx+(o.x-cx)*R/d,z=cz+(o.z-cz)*R/d;if(hypot(x-o.x,z-o.z)>3&&o.okx!==undefined){x=o.okx;z=o.okz}o.x=x;o.z=z;return true}

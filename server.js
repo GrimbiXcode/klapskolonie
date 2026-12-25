@@ -107,9 +107,10 @@ function nahDran(an, von, feld) {
   if (feld === 'n') return an.x < 170 && an.z > -200;             // Figuren der Kolonie
   if (feld === 'bk') return an.x > 90;                            // Skiberg
   if (feld === 'at') return an.z < -170;                          // Atlantis
+  if (feld === 'st' || feld === 'vb') return an.z > 150;          // Strand
   const dx = an.x - von.x, dz = an.z - von.z; return dx * dx + dz * dz < CFG.nah * CFG.nah;
 }
-const DROSSEL = new Set(['p', 'n', 'bk', 'at', 'sh', 'dr']);      // laufende Bewegung; alles andere geht sofort
+const DROSSEL = new Set(['p', 'n', 'bk', 'at', 'st', 'vb', 'sh', 'dr']);      // laufende Bewegung; alles andere geht sofort
 
 function takt() {
   const t = Date.now();

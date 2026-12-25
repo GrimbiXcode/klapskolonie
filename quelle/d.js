@@ -44,7 +44,7 @@ function collect(){
   }else if(ITM.some((it,i)=>i<PEB&&!it.t&&hypot(it.x-P.x,it.z-P.z)<.9)&&now>(P.fullT||0)){P.fullT=now+9;SFX.no()}
   if(S.fi<capFi())for(let i=PEB;i<PEB+BFI;i++){const it=ITM[i];if(!it.t&&hypot(it.x-P.x,it.z-P.z)<1.1){act('take',i);S.fi++;pulse('hf');gain(8);SFX.fish();break}}
 }
-function eat(){if(bergEat())return;if(S.fi<1){SFX.no();return}S.fi--;S.en=min(100,S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
+function eat(){if(strEat()||bergEat())return;if(S.fi<1){SFX.no();return}S.fi--;S.en=min(100,S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
 
 // ───────── Fische (lokal, jeder sieht seine eigenen) ─────────
 const SCH=16,FPS=7,fish=[],fishM=only1(IM(FISHG,SCH*FPS,SHINY)),sch=[];fishM.castShadow=false;
@@ -178,20 +178,20 @@ function syncRemotes(dt){
   const seen=new Set();
   for(const q of peers()){
     const a=q.presence.p;if(!Array.isArray(a))continue;seen.add(q.peer);let r=remotes.get(q.peer);
-    const m=Array.isArray(q.presence.m)?q.presence.m:[],nm=cleanN(m[0]),cl=COLS.includes(m[1])?m[1]:COLS[0],st=num(m[2],0,2)|0,wr=num(m[5],0,7)|0,rg=m[6]===1,ar=num(m[10],0,6)|0,key=nm+cl+st+'|'+wr+rg+ar;
-    let x=num(a[0],-260,570),y=num(a[1],-90,170),z=num(a[2],-560,225);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
+    const m=Array.isArray(q.presence.m)?q.presence.m:[],nm=cleanN(m[0]),cl=COLS.includes(m[1])?m[1]:COLS[0],st=num(m[2],0,2)|0,wr=num(m[5],0,WMAX)|0,rg=m[6]===1,ar=num(m[10],0,6)|0,key=nm+cl+st+'|'+wr+rg+ar;
+    let x=num(a[0],-260,570),y=num(a[1],-90,170),z=num(a[2],-560,345);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
     if(!r){r={id:q.peer,x,y,z,yaw:0,pitch:0,roll:0,sc:num(a[8],0,1e9),nv:nestView(),sl:new Map()};remotes.set(q.peer,r);toast(nm+' ist da!')}
     if(r.key!==key){r.key=key;r.art=ar;(r.fo||[]).forEach(o=>o.removeFromParent());r.fo=[];r.name=nm;r.col=cl;r.o&&r.o.removeFromParent();r.o=dress(makePenguin(st,cl,ar),wr,rg);scene.add(r.o);r.lb&&freeLabel(r.lb);r.lb=label(nm);scene.add(r.lb)}
     const k=1-exp(-dt*11);if(hypot(x-r.x,z-r.z)>20){r.x=x;r.y=y;r.z=z}
-    r.x=lerp(r.x,x,k);r.y=lerp(r.y,y,k);r.z=lerp(r.z,z,k);r.yaw+=adiff(yw,r.yaw)*k;r.ab=ab?1:0;r.cy=num(a[15],-9,9);{const h_=q.presence.hl;r.hl=Array.isArray(h_)?[num(h_[0],-1,1),num(h_[1],-1,1)]:null}r.pitch+=adiff(num(a[4],-99,99),r.pitch)*min(1,k*1.5);r.roll+=adiff(num(a[5],-99,99),r.roll)*k;r.mode=num(a[6],0,27)|0;r.kd=num(m[11],0,3)|0;r.gk=num(m[12],0,3)|0;r.es=num(m[13],0,5)|0;r.ek=num(m[14],0,7)|0;r.slb=num(m[15],0,999);r.pbi=(num(m[16],0,3)|0)-1;r.sp=num(a[7],0,40);r.safe=a[9]>0;r.fr=a[9]===2;r.pk=a[12]===1;if(a[13]===1)r.o.u.wig=now+.2;r.lvl=num(m[3],1,999)|0;r.fam=num(m[4],0,999)|0;r.pr=num(m[7],0,3)|0;r.sl_=num(m[8],0,2)|0;r.au=m[9]===1;{const q_=q.presence.dr;r.dr=Array.isArray(q_)?[num(q_[0],-160,160),num(q_[1],-5,60),num(q_[2],-160,160),num(q_[3],-9,9)]:null}
+    r.x=lerp(r.x,x,k);r.y=lerp(r.y,y,k);r.z=lerp(r.z,z,k);r.yaw+=adiff(yw,r.yaw)*k;r.ab=ab?1:0;r.cy=num(a[15],-9,9);{const h_=q.presence.hl;r.hl=Array.isArray(h_)?[num(h_[0],-1,1),num(h_[1],-1,1)]:null}r.pitch+=adiff(num(a[4],-99,99),r.pitch)*min(1,k*1.5);r.roll+=adiff(num(a[5],-99,99),r.roll)*k;r.mode=num(a[6],0,MMAX)|0;r.kd=num(m[11],0,3)|0;r.gk=num(m[12],0,3)|0;r.es=num(m[13],0,5)|0;r.ek=num(m[14],0,7)|0;r.slb=num(m[15],0,999);r.pbi=(num(m[16],0,3)|0)-1;r.sp=num(a[7],0,40);r.safe=a[9]>0;r.fr=a[9]===2;r.pk=a[12]===1;if(a[13]===1)r.o.u.wig=now+.2;r.lvl=num(m[3],1,999)|0;r.fam=num(m[4],0,999)|0;r.pr=num(m[7],0,3)|0;r.sl_=num(m[8],0,2)|0;r.au=m[9]===1;{const q_=q.presence.dr;r.dr=Array.isArray(q_)?[num(q_[0],-160,160),num(q_[1],-5,60),num(q_[2],-160,160),num(q_[3],-9,9)]:null}
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
     r.o.position.set(r.x,r.y,r.z);r.o.rotation.y=r.yaw;posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);
     const n=q.presence.ns;
-    if(Array.isArray(n)&&n.length>=7){r.nest=[num(n[0],-150,150),num(n[1],-150,150),num(n[2],0,NSM)|0,num(n[3],-1,99,-1),num(n[4],-1,100,-1),(Array.isArray(n[5])?n[5]:[]).slice(0,3).map(v=>num(v,0,3)|0),num(n[6],0,100),num(n[7],0,6)|0,num(n[8],0,12)|0,num(n[9],0,6)|0];r.nv.o.visible=true;r.nv.out=r.out;drawNest(r.nv,r.nest,nm,now,dt)}else{r.nest=null;r.nv.o.visible=false}
+    if(Array.isArray(n)&&n.length>=7){r.nest=[num(n[0],-150,150),num(n[1],-150,150),num(n[2],0,NSM)|0,num(n[3],-1,99,-1),num(n[4],-1,100,-1),(Array.isArray(n[5])?n[5]:[]).slice(0,3).map(v=>num(v,0,3)|0),num(n[6],0,100),num(n[7],0,6)|0,num(n[8],0,12)|0,num(n[9],0,6)|0,num(n[10],0,16)|0,num(n[11],0,6)|0];r.nv.o.visible=true;r.nv.out=r.out;drawNest(r.nv,r.nest,nm,now,dt)}else{r.nest=null;r.nv.o.visible=false}
     const sl=JSON.stringify(q.presence.sl||[]);if(sl!==r.slk){r.slk=sl;for(const s of r.sl.values())freeObj(s.o);r.sl.clear();let a=[];try{a=JSON.parse(sl)}catch(e){}if(Array.isArray(a))a.slice(0,3).forEach((l,i)=>{if(!Array.isArray(l))return;l=l.slice(0,64).map(v=>num(v,-150,150));if(l.length%2)l.pop();const s=buildSlide(l);if(s){scene.add(s.o);r.sl.set(i,s)}})}
-    r.rc=Array.isArray(q.presence.rc)?q.presence.rc:null;
+    r.rc=Array.isArray(q.presence.rc)?q.presence.rc:null;r.stq={tu:num(m[17],0,6)|0,gl:num(m[18],0,4)|0,fa:num(m[19],0,2)|0,bd:num(m[20],0,3)|0,sw:m[21]===1,rol:m[22]===1};r.tu=r.stq.tu;{const b=q.presence.sb;r.sb=Array.isArray(b)?[num(b[0],-146,146),num(b[1],225,275),num(b[2],0,5)|0]:null}
   }
   for(const[id,r]of remotes)if(!seen.has(id)){toast(r.name+' ist weg.');r.o.removeFromParent();freeLabel(r.lb);r.nv.o.removeFromParent();if(r.nv.lb)freeLabel(r.nv.lb);for(const s of r.sl.values())freeObj(s.o);if(r.do)r.do.removeFromParent();(r.fo||[]).forEach(o=>o.removeFromParent());remotes.delete(id)}
 }
