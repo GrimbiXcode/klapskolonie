@@ -4,7 +4,7 @@ import http from 'node:http';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes, randomInt, createHash } from 'node:crypto';
 import { gzipSync, brotliCompressSync, constants as Z } from 'node:zlib';
 import { WebSocketServer } from 'ws';
 
@@ -68,7 +68,10 @@ function http_(req, res) {
 const W1 = 'flinker frecher stiller runder kleiner dicker mutiger kecker munterer sanfter schneller weiser wilder tapferer bunter kalter heller lustiger fauler hungriger nasser rutschiger glatter weicher schlauer froher milder satter wacher zarter'.split(' ');
 const W2 = 'kiesel hering pinguin eisberg schneeball gletscher seehund walfisch schal schnabel frost gipfel krill anker kompass schlitten husky sturm nordstern polarfuchs schornstein leuchtturm dampfer wollschal eiszapfen fisch tintenfisch dorsch lachs schneemann'.split(' ');
 const S1 = new Set(W1), S2 = new Set(W2);
-export const nameOk = n => { if (typeof n !== 'string' || n.length > 60) return false; const t = n.split('-'); return t.length === 2 && S1.has(t[0]) && S2.has(t[1]); };
+export const nameOk = n => { if (typeof n !== 'string' || n.length > 60) return false; const t = n.split('-'); return (t.length === 2 || t.length === 3 && /^[a-z0-9]{10}$/.test(t[2])) && S1.has(t[0]) && S2.has(t[1]); };
+// Private Räume tragen einen zufälligen dritten Teil: nicht zu erraten, und privat auch nach einem Neustart des Servers
+const privat = n => n.split('-').length === 3;
+const schluessel = () => Array.from({ length: 10 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[randomInt(36)]).join('');
 const wahl = a => a[Math.floor(Math.random() * a.length)];
 const welten = new Map(), sitzung = new Map(), ipZahl = new Map();
 let raus = 0, rein = 0, bytesRaus = 0;
@@ -78,18 +81,18 @@ class Welt {
   // belegte Plätze, dazu die kurz zugesagten für Nachrücker
   get voll() { return this.leute.size + this.frei.size; }
 }
-function neuerName() { for (let i = 0; i < 400; i++) { const n = wahl(W1) + '-' + wahl(W2); if (!welten.has(n)) return n; } return null; }
+function neuerName(p) { for (let i = 0; i < 400; i++) { const n = wahl(W1) + '-' + wahl(W2) + (p ? '-' + schluessel() : ''); if (!welten.has(n)) return n; } return null; }
 function welt(name) { let w = welten.get(name); if (!w) { w = new Welt(name); welten.set(name, w); } return w; }
 // Ohne Wunsch: die vollste Welt mit Platz, damit man nicht allein ist
 function zuteilen() {
   let best = null;
-  for (const w of welten.values()) if (w.voll < CFG.weltAuto && (!best || w.voll > best.voll)) best = w;
+  for (const w of welten.values()) if (!privat(w.name) && w.voll < CFG.weltAuto && (!best || w.voll > best.voll)) best = w;
   if (best) return best;
   const n = neuerName(); return n && welt(n);
 }
-// Für die Auswahl beim Start: Welten, in denen gerade jemand spielt, die vollsten zuerst
+// Für die Auswahl beim Start: Welten, in denen gerade jemand spielt, die vollsten zuerst. Private fehlen
 export function raeume() {
-  const l = []; for (const w of welten.values()) if ([...w.leute.values()].some(s => s.ws)) l.push({ w: w.name, n: w.voll });
+  const l = []; for (const w of welten.values()) if (!privat(w.name) && [...w.leute.values()].some(s => s.ws)) l.push({ w: w.name, n: w.voll });
   return { max: CFG.weltMax, auto: CFG.weltAuto, raeume: l.sort((a, b) => b.n - a.n || (a.w < b.w ? -1 : 1)) };
 }
 export function stand() {
@@ -190,7 +193,7 @@ function verbinden(ws, req) {
   ipZahl.set(ip, (ipZahl.get(ip) || 0) + 1); ws.lebt = true; ws.on('pong', () => { ws.lebt = true; }); ws.on('error', () => {});
   const abIp = () => { const n = ipZahl.get(ip) - 1; if (n > 0) ipZahl.set(ip, n); else ipZahl.delete(ip); };
   let wunsch = q.get('w'); if (!nameOk(wunsch)) wunsch = null;
-  const eigene = !wunsch && q.get('neu') === '1';                 // ausdrücklich ein neuer Raum
+  const eigene = !wunsch && ['1', 'privat'].includes(q.get('neu')); // ausdrücklich ein neuer Raum
   const alt = sitzung.get(q.get('s') || '');
   let s, extra = '';
   if (alt && !eigene && (!wunsch || alt.w.name === wunsch)) { // gleicher Spieler, Verbindung war kurz weg
@@ -202,7 +205,7 @@ function verbinden(ws, req) {
     if (sitzung.size >= CFG.serverMax) { ws.send('{"t":"voll"}'); ws.close(4003, 'voll'); ws.on('close', abIp); return; }
     let w = null, wartet = null;
     if (wunsch) { const z = welten.get(wunsch) || welt(wunsch); if (zusage || z.voll < CFG.weltMax) w = z; else wartet = z; }
-    if (eigene) { const n = neuerName(); w = n && welt(n); }
+    if (eigene) { const n = neuerName(q.get('neu') === 'privat'); w = n && welt(n); }
     if (!w) w = zuteilen(); if (!w) { ws.close(4003, 'voll'); ws.on('close', abIp); return; }
     s = new Spieler(randomBytes(6).toString('base64url').replace(/[^a-zA-Z0-9]/g, 'x'), randomBytes(18).toString('base64url'), w);
     while (w.leute.has(s.id)) s.id += 'a';

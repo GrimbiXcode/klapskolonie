@@ -1,26 +1,26 @@
 // Verbindung zum eigenen Server. Bietet dem Spiel denselben Raum an wie Claude: peers, presence, onPeers, onConnection
 (()=>{
 const LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
-const linkW=(location.pathname.match(/^\/w\/([a-z]+-[a-z]+)\/?$/)||[])[1]||'';
+const linkW=(location.pathname.match(/^\/w\/([a-z]+-[a-z]+(?:-[a-z0-9]{10})?)\/?$/)||[])[1]||'';
 // Verbunden wird erst, wenn beim Start ein Raum gewählt ist (K.los). Wer allein spielt, bleibt ohne Verbindung.
-let welt='',los=false,frisch=false,geheim=LS('kk-sitz')||'',ws=null,an=false,warte=0,uhr=0,ich='ich',ver='',mein={},neu=null,sendT=0,still=false,zu=false;
+let welt='',los=false,frisch='',geheim=LS('kk-sitz')||'',ws=null,an=false,warte=0,uhr=0,ich='ich',ver='',mein={},neu=null,sendT=0,still=false,zu=false;
 const leute=new Map(),hoerP=new Set(),hoerC=new Set();let foto=Object.freeze([]),pq=false;
 const selbst=()=>Object.freeze({peer:ich,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:Object.freeze({...mein}),updatedAt:Date.now()});
 const sofort=!!linkW&&LS('kk-los')==='1';LS('kk-los',null);
 const K=window.KOLONIE={einladung:linkW,zuletzt:LS('kk-welt')||'',sofort,
   raeume:()=>fetch('/raeume',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
-  los(w){los=true;frisch=w==='neu';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu' oder '' für automatisch
+  los(w){los=true;frisch=w==='neu'?'1':w==='privat'?w:'';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu', 'privat' oder '' für automatisch
   welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
 function melde(){if(pq)return;pq=true;queueMicrotask(()=>{pq=false;foto=Object.freeze([selbst(),...(an?leute.values():[])]);for(const f of hoerP)try{f({peers:foto,joined:[],left:[],updated:[]})}catch(e){}})}
 function verb(v){an=v;for(const f of hoerC)try{f(v)}catch(e){}melde()}
 const setze=(id,p)=>leute.set(id,Object.freeze({peer:id,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false,presence:Object.freeze(p),updatedAt:Date.now()}));
 function ade(){zu=true;if(still)return;try{ws&&ws.readyState===1&&ws.send('{"t":"ade"}')}catch(e){}}
 function auf(){
-  clearTimeout(uhr);uhr=0;if(!los||ws||zu)return;const q=new URLSearchParams();if(welt)q.set('w',welt);else if(frisch)q.set('neu','1');if(geheim)q.set('s',geheim);
+  clearTimeout(uhr);uhr=0;if(!los||ws||zu)return;const q=new URLSearchParams();if(welt)q.set('w',welt);else if(frisch)q.set('neu',frisch);if(geheim)q.set('s',geheim);
   let s;try{s=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?'+q)}catch(e){spaeter();return}
   ws=s;const lang=setTimeout(()=>s.close(),9000);
   s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
-    if(m.t==='hallo'){clearTimeout(lang);warte=0;frisch=false;
+    if(m.t==='hallo'){clearTimeout(lang);warte=0;frisch='';
       if(ver&&ver!==m.v&&LS('kk-ver')!==m.v){LS('kk-ver',m.v);location.reload();return}ver=m.v; // neue Fassung auf dem Server
       ich=m.id;geheim=m.s;welt=K.welt=m.w;K.max=m.max;K.will=m.will||'';K.frei='';K.grund='';LS('kk-sitz',geheim);LS('kk-welt',welt);
       leute.clear();for(const i in m.p)setze(i,m.p[i]);neu={...mein};verb(true);schick()}
