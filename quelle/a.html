@@ -40,15 +40,28 @@ button:disabled{opacity:.45;cursor:default}
 #card .go{width:100%;min-height:52px;font-size:19px;border-radius:26px}
 @media (min-aspect-ratio:11/10){#start{align-items:flex-start;padding-left:max(24px,6vw)}#start h1{text-align:left;margin-left:0}#card{margin:0;width:min(330px,44vw)}#start h1{font-size:clamp(44px,9vw,116px)}}
 @media (max-height:560px){#start{flex-direction:row;align-items:center;gap:20px;overflow:auto;padding:12px 20px}#start{gap:min(150px,17vw);justify-content:space-between}#start>div:first-child{flex:1;margin:0}#start #card{flex:0 0 310px;width:310px;margin:0}#start h1{font-size:clamp(30px,6.4vw,58px)}#cols{margin:10px 0}}
-#net0{margin:10px 0 0;font-size:14px;text-align:center}
+#wo{display:flex;gap:4px;margin-bottom:6px;padding:3px;border-radius:25px;background:rgba(22,20,62,.55)}#wo button{flex:1;background:none;color:#fff;padding:0;border-radius:22px;text-shadow:none}
+#wo button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#rl{max-height:116px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;margin:0 0 12px;padding:3px;border-radius:17px;background:rgba(22,20,62,.55);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.6) transparent}
+#rl button{display:flex;align-items:center;gap:10px;width:100%;padding:0 10px;background:none;color:#fff;border-radius:14px;text-align:left;text-shadow:none}#rl button:focus-visible{outline-offset:-3px}
+#rl button::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #fff}#rl button[aria-pressed=true]{background:rgba(255,255,255,.18)}#rl button[aria-pressed=true]::before{background:var(--beak);box-shadow:inset 0 0 0 2px #fff}
+#rl b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rl span{font-size:14px;font-variant-numeric:tabular-nums}#rl p{margin:10px}
+#vb0{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;display:grid;place-content:center;background:none;color:#fff}#vb0 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(20,16,60,.7))}
+@media (max-height:560px){#start{align-items:safe center}#vb0{right:auto;left:10px}}
+@media (max-height:460px){#card{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}#card>*{grid-column:1/-1}#card label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start #nm{grid-column:1}#start #art{grid-column:2;margin:0 -8px 0 0}#art b{font-size:14px}#start #cols{margin:6px 0 6px -9px}#rl{max-height:78px;margin-bottom:8px}#card .go{min-height:48px}}
+@media (max-height:560px){#tr #vb1{display:none!important}}
+#net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
   <div><h1>Klapskolonie</h1></div>
+  <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
     <input id="nm" maxlength="14" autocomplete="off" placeholder="Name">
     <div id="art" role="group" aria-label="Pinguinart"><button id="a0" aria-label="Vorherige Art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="an" aria-live="polite"></b><button id="a1" aria-label="Nächste Art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="cols" role="group" aria-label="Schalfarbe"></div>
+    <div id="wo" role="group" aria-label="Spielart"><button id="wm">Mit anderen</button><button id="wa">Allein</button></div>
+    <div id="rl" role="group" aria-label="Räume"></div>
     <button class="go" id="play" disabled>Eis wird gefroren …</button>
     <p id="net0"></p>
   </div>
@@ -88,7 +101,7 @@ button:disabled{opacity:.45;cursor:default}
 #danger{position:absolute;inset:0;box-shadow:inset 0 0 70px 6px #c3122f;opacity:0}
 #wet{display:none}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}@keyframes blitz{from{opacity:.8}to{opacity:0}}
-#pol{position:absolute;right:14px;top:186px;width:92px;background:#fdfcf7;padding:5px 5px 17px;border-radius:3px;box-shadow:0 3px 12px rgba(18,18,56,.4);animation:pola 3.6s both;transform-origin:80% 0}#pol img{display:block;width:100%;aspect-ratio:1}
+#pol{position:absolute;right:14px;top:230px;width:92px;background:#fdfcf7;padding:5px 5px 17px;border-radius:3px;box-shadow:0 3px 12px rgba(18,18,56,.4);animation:pola 3.6s both;transform-origin:80% 0}#pol img{display:block;width:100%;aspect-ratio:1}
 @keyframes pola{0%{transform:translateX(130%) rotate(14deg)}10%{transform:rotate(-4deg)}88%{transform:rotate(-3deg);opacity:1}100%{transform:translateY(-40px) scale(.2);opacity:0}}
 #fade{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .35s}
 /* unten rechts: durchsichtige Tasten, eng um den Daumen */
@@ -122,6 +135,7 @@ button:disabled{opacity:.45;cursor:default}
     <canvas id="map" width="208" height="208" role="button" aria-label="Karte"></canvas>
     <button id="bsk" aria-label="Skilltree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.700z"/></svg><b id="skn"></b></button>
     <button id="bme" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="vb1" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   </div>
   <div id="xb" hidden><i id="xi"></i></div>
   <div id="top"><div id="race" hidden><div id="rtx"></div><button id="rbt"></button></div><div id="toasts" aria-live="polite"></div></div>
@@ -187,7 +201,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <header><h2>Kolonie</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <p id="net1"></p>
   <ul id="plist"></ul>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="home">Zum Strand zurück</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button><button id="home">Zum Strand zurück</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
   <div id="album" hidden></div>
   <h3>Spielstand</h3>
   <div class="row"><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
