@@ -179,7 +179,7 @@ function syncRemotes(dt){
   for(const q of peers()){
     const a=q.presence.p;if(!Array.isArray(a))continue;seen.add(q.peer);let r=remotes.get(q.peer);
     const m=Array.isArray(q.presence.m)?q.presence.m:[],nm=cleanN(m[0]),cl=COLS.includes(m[1])?m[1]:COLS[0],st=num(m[2],0,2)|0,wr=num(m[5],0,WMAX)|0,rg=m[6]===1,ar=num(m[10],0,6)|0,key=nm+cl+st+'|'+wr+rg+ar;
-    let x=num(a[0],-260,570),y=num(a[1],-90,170),z=num(a[2],-560,345);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
+    let x=num(a[0],-260,570),y=num(a[1],-90,170),z=num(a[2],-560,850);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
     if(!r){r={id:q.peer,x,y,z,yaw:0,pitch:0,roll:0,sc:num(a[8],0,1e9),nv:nestView(),sl:new Map()};remotes.set(q.peer,r);toast(nm+' ist da!')}
     if(r.key!==key){r.key=key;r.art=ar;(r.fo||[]).forEach(o=>o.removeFromParent());r.fo=[];r.name=nm;r.col=cl;r.o&&r.o.removeFromParent();r.o=dress(makePenguin(st,cl,ar),wr,rg);scene.add(r.o);r.lb&&freeLabel(r.lb);r.lb=label(nm);scene.add(r.lb)}
     const k=1-exp(-dt*11);if(hypot(x-r.x,z-r.z)>20){r.x=x;r.y=y;r.z=z}
