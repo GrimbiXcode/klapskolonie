@@ -28,7 +28,7 @@ function rawH(x,z){
 const GN=224,GS=330,GC=GS/GN,HG=new Float32Array((GN+1)**2);
 for(let j=0;j<=GN;j++)for(let i=0;i<=GN;i++)HG[j*(GN+1)+i]=rawH(i*GC-GS/2,j*GC-GS/2);
 function H(x,z){
-  if(x>165&&z>-181)return HB(x,z);if(z<-165||x>165||x<-165)return HA(x,z);
+  if(inL(x,z))return HS(x,z);if(x>165&&z>-181)return HB(x,z);if(z<-165||x>165||x<-165)return HA(x,z);
   const u=clamp((x+GS/2)/GC,0,GN-.001),v=clamp((z+GS/2)/GC,0,GN-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(GN+1)+i;
   // gleiche Dreiecke wie das Mesh
   const A=HG[k],B=HG[k+1],C=HG[k+GN+1],D=HG[k+GN+2];
@@ -36,9 +36,9 @@ function H(x,z){
 }
 // Stockwerke: Plattformen und Rampen über dem Gelände. gl = höchster Boden, der von Höhe y aus erreichbar ist
 const PLAT=[],RAMP=[],rampY=(q,x,z)=>lerp(q.y0,q.y1,clamp(((q.ax==='x'?x:z)-q.a)/(q.b-q.a),0,1));
-function gl(x,z,y){if(inG(x,z))return glG(x,z,y);if(z<-165)return max(HA(x,z),aFloor(x,z,y));return max(glB(x,z,y),shipFloor(x,z,y),floeAt(x,z,y))}
+function gl(x,z,y){if(inL(x,z))return glS(x,z,y);if(inG(x,z))return glG(x,z,y);if(z<-165)return max(HA(x,z),aFloor(x,z,y));return max(glB(x,z,y),shipFloor(x,z,y),floeAt(x,z,y))}
 function glB(x,z,y){let g=H(x,z);if(abs(x-FC[0]-3)>40||abs(z-FC[1])>20)return g;for(const q of PLAT)if(q.y>g&&q.y<=y+.75&&x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1)g=q.y;for(const q of RAMP)if(x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1){const h=rampY(q,x,z);if(h>g&&h<=y+.75)g=h}return g}
-function gradL(x,z,y){if(inG(x,z))return gradG(x,z,y);const g=gl(x,z,y);if(z<-165)return g>HA(x,z)+.04?aSlope(x,z,y,g):grad(x,z);if(g>H(x,z)+.05&&shipFloor(x,z,y)===g)return shipSlope(x,z,y);if(floeAt(x,z,y)===g)return[0,0];if(g<=H(x,z)+.05)return grad(x,z);for(const q of RAMP)if(x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1&&abs(rampY(q,x,z)-g)<.02){const s=(q.y1-q.y0)/(q.b-q.a);return q.ax==='x'?[s,0]:[0,s]}return[0,0]}
+function gradL(x,z,y){if(inL(x,z))return gradS(x,z,y);if(inG(x,z))return gradG(x,z,y);const g=gl(x,z,y);if(z<-165)return g>HA(x,z)+.04?aSlope(x,z,y,g):grad(x,z);if(g>H(x,z)+.05&&shipFloor(x,z,y)===g)return shipSlope(x,z,y);if(floeAt(x,z,y)===g)return[0,0];if(g<=H(x,z)+.05)return grad(x,z);for(const q of RAMP)if(x>=q.x0&&x<=q.x1&&z>=q.z0&&z<=q.z1&&abs(rampY(q,x,z)-g)<.02){const s=(q.y1-q.y0)/(q.b-q.a);return q.ax==='x'?[s,0]:[0,s]}return[0,0]}
 const grad=(x,z)=>[(H(x+.6,z)-H(x-.6,z))/1.2,(H(x,z+.6)-H(x,z-.6))/1.2];
 
 // ───────── Skills ─────────
@@ -81,7 +81,7 @@ const BR=['Eis','Wasser','Familie','Forschung','Tiefe'];
 // ───────── Spielstand ─────────
 const fresh=()=>({v:1,name:'',color:COLS[floor(Math.random()*COLS.length)],xp:0,lvl:1,pts:0,sk:{},st:0,fi:0,gi:0,en:85,nest:null,slides:[],s:{},best:0,fam:0,q:0,art:0,gk:0});
 const KEY='klapskolonie1';let S=fresh();
-function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.gk=num(S.gk,0,3)|0;return true}}
+function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.gk=num(S.gk,0,3)|0;S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,9)|0;return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
 const STN=['Küken','Jungvogel','Erwachsen'];

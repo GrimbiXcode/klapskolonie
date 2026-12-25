@@ -177,7 +177,7 @@ onEvent=(e,by)=>{
 function resCtx(){
   if(P.mode!==0||!inR(P.x,P.z))return null;
   if(now>bagT+2&&hypot(P.x-BPOS[0],P.z-BPOS[1])<1.7)return{t:'ballon',f:()=>{act('ball');P.mode=8;P.vy=2;P.vx=P.vz=0;P.y+=.1;SFX.jump();inc('ballon')}};
-  for(let i=1;i<6;i++)if(items[i].visible&&hypot(P.x-ISPOT[i][0],P.z-ISPOT[i][2])<1.75)return{t:'ding',k:i,h:.7,f:()=>{if(S.wear)items[S.wear].t=now+1;S.wear=i;inc('ding');gain(14);SFX.gate();act('mops',r2(P.x),r2(P.z));dirty=true}};
+  for(let i=1;i<6;i++)if(items[i].visible&&hypot(P.x-ISPOT[i][0],P.z-ISPOT[i][2])<1.75)return{t:'ding',k:i,h:.7,f:()=>{if(items[S.wear])items[S.wear].t=now+1;S.wear=i;inc('ding');gain(14);SFX.gate();act('mops',r2(P.x),r2(P.z));dirty=true}};
   if(hypot(P.x-RS[0]-2.05,P.z-RS[1]-6.5)<1.6&&S.fi<capFi()&&now>coolT)return{t:'fisch',f:()=>{coolT=now+7;S.fi++;inc('mops');gain(5);SFX.fish();act('mops',r2(P.x),r2(P.z));dirty=true}};
   return null;
 }
