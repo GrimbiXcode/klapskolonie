@@ -229,4 +229,4 @@ function pisteTick(dt){for(const r of remotes.values()){const a=NET.room&&NET.ro
  if(P.mode!==20&&gp)gp=null;gpD.hidden=!gp;gpP.visible=!!gp;if(gp){gpD.textContent=tFmt(now-gp.t)+'  '+(gp.n-1)+'/'+(GPL.length-1);const g=GPL[gp.n];gpP.position.set(g.x,g.y+5+sin(now*4)*.4,g.z);gpP.rotation.y=now*2}
  evTick(dt);kugTick(dt);wbTickpi(dt);if(play&&inG(P.x,P.z))jury();if(now>(gpB.n||0)){gpB.n=now+1;gpTafel()}
  for(let i=kuI;i<KUP.length;i++)KUP[i].visible=false;for(let i=maI;i<MAN.length;i++)MAN[i].visible=false}
-const DISC_P=[()=>S.s.psam,()=>S.s.ptaxi,()=>S.s.pkata,()=>S.s.pziel,()=>S.s.pkugel,()=>S.s.pkug,()=>S.s.pspr,()=>S.s.pgp,()=>S.s.pgau,()=>S.s.pgau1,()=>S.s.pchaes,()=>S.s.pyk,()=>S.s.papres,()=>S.s.pball];
+const DISC_P=[()=>S.s.psam,()=>S.s.ptaxi,()=>S.s.pkata,()=>S.s.pziel,()=>S.s.pkugel,()=>S.s.pkug,()=>S.s.pspr,()=>S.s.pgp,()=>S.s.pgau,()=>S.s.pgau1,()=>S.s.pchaes,()=>S.s.pyk,()=>S.s.papres,()=>S.s.pball,()=>S.s.imb,()=>S.s.igrill,()=>S.s.imel,()=>S.s.ikok,()=>S.s.ipik,()=>S.s.imoe,()=>S.s.iwin,()=>S.s.lkino,()=>(S.s.lkost||0)>2];

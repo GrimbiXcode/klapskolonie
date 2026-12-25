@@ -43,6 +43,15 @@ Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil 
 
 Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in `quelle/bunkr.js`, Bau, Leute, Mechaniken und Geschichte in `quelle/bunker.js`. Er liegt genau unter der Fabrik auf y = −46; `inU(x, y, z)` schaltet dort Boden, Wasser, Kamera und Licht um. Agenten und Ersatz-Santas laufen nach der gemeinsamen Uhr, ein Verfolger wird von der verfolgten Person übertragen. Der Eingang wird im Spiel bewusst nicht angekündigt.
 
+## Pistenleben, Show und Strandküche
+
+- **Leute auf der Piste** (`quelle/piste.js`): Ein Klaps löst eine von neun Reaktionen aus (Schneekugel, kopfüber im Schnee, Schneeballrache, Rakete …). Danach rennen alle an ihren Platz zurück.
+- **Ereignisse** laufen alle 125 Sekunden nach der gemeinsamen Uhr: Riesenkugel, Gaudirennen, Fonduewelle, Yeti auf dem Snowboard, Après-Ski.
+- **Pistenfahrzeug:** Leute aufladen und an Tal, Hütte oder Gipfel abladen, Kugel schieben, Shift schleudert Kugel oder Gäste weg, Leertaste ist Turbo. Start des Bully-GP beim gelben Tor im Tal.
+- **Goldener Koch und Kino** (`quelle/show.js`): Der Ablauf der Show steht in `SCHR`, die Filmszenen in `film()`.
+- **Essen am Strand** (`quelle/imbiss.js`): Grill, Pommes mit Möwen, Melonen, Kokosnüsse, Picknickkörbe, Wettessen.
+- **Zurück-Taste:** `quelle/steuer.js` legt beim Start einen Verlaufseintrag an. Zurück öffnet deshalb das Menü, statt die Seite zu verlassen.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.
