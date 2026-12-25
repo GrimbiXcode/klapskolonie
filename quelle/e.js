@@ -303,8 +303,8 @@ $('rst').onclick=()=>{if($('rsx').hidden){$('rsx').hidden=false;return}const n=S
 
 // ───────── Speichern ─────────
 let store=null,busy=false;
-function save(){dirty=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
-addEventListener('pagehide',()=>play&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)save()});
+function save(){dirty=false;const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
+addEventListener('pagehide',()=>{if(play)save();kontoSend(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(play)save();kontoSend(true)}});
 
 // ───────── Schlüpfen und Start ─────────
 const shell=mesh(EGGG,SHINY);shell.visible=false;scene.add(shell);let hatT=0;const hat0=()=>hatT;
@@ -356,7 +356,7 @@ function begin(quiet){
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;
-async function losGehts(){if(play||gehtLos||$('play').disabled)return;gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
+async function losGehts(){if(play||gehtLos||$('play').disabled)return;if(kFrage){kontoFrag();return}gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
 $('play').onclick=losGehts;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')losGehts()});
 
 // ───────── Hauptschleife ─────────
@@ -409,7 +409,8 @@ async function connect(){
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
+  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort&&!kFrage)begin(true);else roomTick();
 }
+await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},freeze(){requestAnimationFrame=()=>0}}));

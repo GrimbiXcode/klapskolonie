@@ -5,6 +5,6 @@
   "type": "module",
   "main": "server.js",
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js", "test": "node test/regeln.js", "last": "node test/last.js" },
-  "dependencies": { "ws": "^8.18.0" }
+  "scripts": { "start": "node server.js", "test": "node test/regeln.js", "test:konto": "node test/konto.js", "last": "node test/last.js" },
+  "dependencies": { "pg": "^8.18.0", "ws": "^8.18.0" }
 }

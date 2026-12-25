@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, randomInt, createHash } from 'node:crypto';
 import { gzipSync, brotliCompressSync, constants as Z } from 'node:zlib';
 import { WebSocketServer } from 'ws';
+import { konto, kontoStand, kontoZu } from './konto.js';
 
 const zahl = (name, std, min, max) => {
   const v = Number(process.env[name] || std);
@@ -49,8 +50,15 @@ const SICHER = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
   'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
 };
+// Nur die eigene Seite darf sich verbinden und Konten ändern
+function eigeneSeite(req) {
+  const o = req.headers.origin; if (!o) return true;
+  let h = ''; try { h = new URL(o).host; } catch { /* leer */ }
+  return !!h && (h === req.headers.host || h === ((CFG.proxy && req.headers['x-forwarded-host']) || req.headers.host));
+}
 function http_(req, res) {
   let weg = '/'; try { weg = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { /* bleibt / */ }
+  if (weg === '/konto' || weg.startsWith('/konto/')) { konto(weg, req, res, { sicher: SICHER, proxy: CFG.proxy, eigen: eigeneSeite, raumOk: nameOk }); return; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SICHER).end(); return; }
   if (weg === '/health') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(stand())); return; }
   if (weg === '/raeume') { res.writeHead(200, { ...SICHER, 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(raeume())); return; }
@@ -97,7 +105,7 @@ export function raeume() {
 }
 export function stand() {
   let leute = 0, aktiv = 0; for (const w of welten.values()) { leute += w.leute.size; if (w.leute.size) aktiv++; }
-  return { ok: true, version: VERSION, spieler: leute, welten: aktiv, rein, raus, mbRaus: Math.round(bytesRaus / 1e5) / 10 };
+  return { ok: true, version: VERSION, spieler: leute, welten: aktiv, rein, raus, mbRaus: Math.round(bytesRaus / 1e5) / 10, konten: kontoStand() };
 }
 
 // ───────── Spieler ─────────
@@ -224,8 +232,7 @@ server.on('upgrade', (req, sock, head) => {
   sock.on('error', () => {});
   let u; try { u = new URL(req.url, 'http://x'); } catch { return nein(400, 'Bad Request'); }
   if (u.pathname !== '/ws') return nein(404, 'Not Found');
-  const o = req.headers.origin; // nur die eigene Seite darf sich verbinden
-  if (o) { let h = ''; try { h = new URL(o).host; } catch { /* leer */ } const host = (CFG.proxy && req.headers['x-forwarded-host']) || req.headers.host; if (h !== host && h !== req.headers.host) return nein(403, 'Forbidden'); }
+  if (!eigeneSeite(req)) return nein(403, 'Forbidden');
   req.ip_ = adresse(req); if ((ipZahl.get(req.ip_) || 0) >= CFG.ipMax) return nein(429, 'Too Many Requests');
   wss.handleUpgrade(req, sock, head, ws => verbinden(ws, req));
 });
@@ -248,5 +255,5 @@ const uhren = [setInterval(takt, CFG.taktMs), setInterval(ordnen, Math.min(1000,
   setInterval(() => { for (const ws of wss.clients) { if (!ws.lebt) { ws.terminate(); continue; } ws.lebt = false; ws.ping(); } }, 20000)];
 
 export const bereit = new Promise(r => server.listen(CFG.port, () => { const p = server.address().port; console.log(`Klapskolonie ${VERSION} auf Port ${p}: ${CFG.weltAuto}/${CFG.weltMax} pro Welt, ${CFG.serverMax} insgesamt`); r(p); }));
-export function beenden() { uhren.forEach(clearInterval); for (const ws of wss.clients) ws.close(1012, 'neustart'); server.close(); setTimeout(() => process.exit(0), 1500).unref(); }
+export function beenden() { uhren.forEach(clearInterval); for (const ws of wss.clients) ws.close(1012, 'neustart'); server.close(); kontoZu(); setTimeout(() => process.exit(0), 1500).unref(); }
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, beenden);

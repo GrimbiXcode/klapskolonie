@@ -9,6 +9,7 @@ const selbst=()=>Object.freeze({peer:ich,by:null,isMe:true,sameTab:true,kind:'vi
 const sofort=!!linkW&&LS('kk-los')==='1';LS('kk-los',null);
 const K=window.KOLONIE={einladung:linkW,zuletzt:LS('kk-welt')||'',sofort,
   raeume:()=>fetch('/raeume',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
+  konto:()=>fetch('/konto',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
   los(w){los=true;frisch=w==='neu'?'1':w==='privat'?w:'';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu', 'privat' oder '' für automatisch
   welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
 function melde(){if(pq)return;pq=true;queueMicrotask(()=>{pq=false;foto=Object.freeze([selbst(),...(an?leute.values():[])]);for(const f of hoerP)try{f({peers:foto,joined:[],left:[],updated:[]})}catch(e){}})}

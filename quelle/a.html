@@ -70,6 +70,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 @media (max-height:560px){#start{align-items:safe center}#vb0{right:auto;left:10px}}
 @media (max-height:460px){#card{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}#card>*{grid-column:1/-1}#card label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start #nm{grid-column:1}#start #art{grid-column:2;margin:0 -8px 0 0}#art b{font-size:14px}#start #cols{margin:6px 0 6px -9px}#rl{max-height:78px;margin-bottom:8px}#card .go{min-height:48px}}
 @media (max-height:560px){#tr #vb1{display:none!important}}
+#koi{margin:8px 0 0;font-size:14px;text-align:center}.ko{display:flex;align-items:center;justify-content:center;gap:4px 10px;font-size:14px}.ko[hidden]{display:none}.ko span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ko0{margin-top:4px}#ko0 button{flex:none;font-size:15px;color:#fff;background:none;text-shadow:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}#menu .ko{justify-content:space-between;margin-bottom:10px}#kwahl .row{display:grid;gap:10px}#kwahl .row button{display:grid;gap:5px;text-align:left;padding:14px 18px}#kwahl .row span{font-weight:600;opacity:.85}
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
@@ -84,6 +85,8 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
     <div id="rl" role="group" aria-label="Räume"></div>
     <button class="go" id="play" disabled>Eis wird gefroren …</button>
     <p id="net0"></p>
+    <p id="koi" role="status" hidden></p>
+    <div id="ko0" class="ko" hidden><span id="ko0t" hidden></span><button id="ko0b"></button></div>
   </div>
 </section>
 
@@ -260,6 +263,12 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <h3>Steuerung</h3><p id="stg"></p>
   <div id="album" hidden></div>
   <h3>Spielstand</h3>
+  <div id="ko1" class="ko row" hidden><span id="ko1t" hidden></span><button id="ko1b"></button></div>
   <div class="row"><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
+</div></div>
+<div class="dlg" id="kwahl" hidden><div>
+  <header><h2>Welcher Pinguin?</h2></header>
+  <p>Hier und in deinem Konto liegen verschiedene Spielstände. Welchen willst du behalten? Der andere wird ersetzt.</p>
+  <div class="row"><button id="kwb"><b>Aus dem Konto</b><span id="kwk"></span></button><button id="kwa"><b>Von diesem Gerät</b><span id="kwg"></span></button></div>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>
