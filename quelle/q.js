@@ -90,7 +90,7 @@ function klangTick(dt){
   // Beiz: Stimmen, Geschirr, Ländler
   const rx=BGX+RA+3,rz=BGZ+RB,rd=hypot(P.x-rx,P.z-rz);if(rd<42){if(t>gsT){gsT=t+rnd(.18,.7);const[x,z]=rw(rnd(-8,8),rnd(-7,7));sfxAt(Math.random()<.8?'murmel':'teller',x,z,44,schl>t?1.5:.9);if(schl>t&&Math.random()<.35)sfxAt(pick(['hm','aww','juhu']),x,z,50)}
     if(t>wzT){wzT=max(t,wzT+.31);if(t-wzT>.5)wzT=t+.31;const i=wzI++%24,c=WB[i/3|0],k=sfxK=>{const[x,z]=rw(6,-7);LAN=sfxK;sfxAt('land',x,z,48,.8)};k([i%3?c.map(n=>n-12):[c[0]-24],WZ[i],i%3===0,(wzI/24|0)%2])}}else wzT=t;
-  if(t>jhT){jhT=t+rnd(5,12);const l=SKF.filter(q=>q.hu&&q.o.visible&&q.hit<t&&hypot(q.ox-P.x,q.oz-P.z)<45);if(l.length){const q=pick(l);sfxAt('juhu',q.ox,q.oz,60)}}
+  if(t>jhT){jhT=t+rnd(5,12);const l=SKF.filter(q=>q.hu&&q.o.visible&&leer_(q)&&hypot(q.ox-P.x,q.oz-P.z)<45);if(l.length){const q=pick(l);sfxAt('juhu',q.ox,q.oz,60)}}
 }
 let LAN=[[],0,0,0];SFX.land=()=>{const[c,m,b,u]=LAN,f=n=>261.6*2**(n/12);for(const n of c)vox([f(n),f(n)],b?.28:.14,b?.16:.05,{fo:[[f(n)*2,1.2,1],[1400,2,.35]],type:b?'triangle':'sawtooth',a:.02});if(m>=0)vox([f(m+(u?12:0)),f(m+(u?12:0))],.29,.055,{fo:[[900,1.2,1],[2100,2,.5]],vib:3,vr:6.5,a:.025})};
 // Lautstärken abgleichen: Klapsen vorn, Rückmeldungen dahinter

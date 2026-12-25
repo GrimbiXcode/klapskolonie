@@ -55,6 +55,9 @@ function rigP(o,dt,w={}){const r=o.r,p=r.p;o.ph+=o.sp*dt*2.9/(o.sc||1);const s=s
  if(w.polo){a0=a1=-1.45;b.rotation.z=.14*sin(n*5.5);b.position.y+=abs(sin(n*5.5))*.1}else b.rotation.z=0;if(w.tanz){a0=-1.4+1.3*sin(n*7);a1=-1.4-1.3*sin(n*7);b.rotation.z=.25*sin(n*7);b.position.y=abs(sin(n*7))*.25}
  if(w.hd){b.rotation.x=PI;b.position.y=1.45}if(w.kick||w.hd){l0=.9*sin(n*13+i);l1=-l0;b.rotation.z=.1*sin(n*9)}if(w.wurf){a1=-1.5;z1=-1.2+2*w.wurf}
  if(w.sk!==undefined){b.rotation.z=w.sk*.12;l0=w.sk*.6;l1=-l0}
+ // Auf einem Stuhl: Oberschenkel nach vorn, Unterschenkel hängen vom Knie
+ const st_=w.sit===2&&r.h&&r.h.l1;if(st_){b.position.y+=.28+(w.uh||0);b.rotation.x=0;l0=-1.28;l1=-1.24;if(!r.k){r.k=[2,3].map(j=>{const m=mesh(r.h.l2);m.position.y=-.34;p[j].add(m);return m})}}
+ if(r.k){const q=!!st_;if(r.kn!==q){r.kn=q;for(const j of[2,3])p[j].geometry=q?r.h.l1:r.h.l;r.k.forEach(m=>m.visible=q)}if(q)r.k.forEach((m,j)=>m.rotation.x=1.26+.1*sin(n*1.3+i+j*2))}
  p[0].rotation.set(a0,0,z0);p[1].rotation.set(a1,0,z1);p[2].rotation.x=l0;p[3].rotation.x=l1;
  const bl=o.bl>now;if(bl&&!o.bm){o.bm=mesh(TUG[(o.bc||1)-1]);o.bm.scale.set(.75,1.6,.42);r.b.add(o.bm)}if(o.bm){o.bm.visible=bl;if(bl){o.bm.geometry=TUG[(o.bc||1)-1];o.bm.position.set(0,1.62,.24);o.bm.rotation.set(PI/2+.1*sin(n*6),0,.1*sin(n*4))}}}
 

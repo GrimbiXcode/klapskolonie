@@ -10,7 +10,7 @@ const sofort=!!linkW&&LS('kk-los')==='1';LS('kk-los',null);
 const K=window.KOLONIE={einladung:linkW,zuletzt:LS('kk-welt')||'',sofort,
   raeume:()=>fetch('/raeume',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
   los(w){los=true;frisch=w==='neu'?'1':w==='privat'?w:'';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu', 'privat' oder '' für automatisch
-  welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
+  welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=K.weg=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
 function melde(){if(pq)return;pq=true;queueMicrotask(()=>{pq=false;foto=Object.freeze([selbst(),...(an?leute.values():[])]);for(const f of hoerP)try{f({peers:foto,joined:[],left:[],updated:[]})}catch(e){}})}
 function verb(v){an=v;for(const f of hoerC)try{f(v)}catch(e){}melde()}
 const setze=(id,p)=>leute.set(id,Object.freeze({peer:id,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false,presence:Object.freeze(p),updatedAt:Date.now()}));
@@ -21,7 +21,7 @@ function auf(){
   ws=s;const lang=setTimeout(()=>s.close(),9000);
   s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='hallo'){clearTimeout(lang);warte=0;frisch='';
-      if(ver&&ver!==m.v&&LS('kk-ver')!==m.v){LS('kk-ver',m.v);location.reload();return}ver=m.v; // neue Fassung auf dem Server
+      if(ver&&ver!==m.v&&LS('kk-ver')!==m.v){LS('kk-ver',m.v);K.weg=true;location.reload();return}ver=m.v; // neue Fassung auf dem Server
       ich=m.id;geheim=m.s;welt=K.welt=m.w;K.max=m.max;K.will=m.will||'';K.frei='';K.grund='';LS('kk-sitz',geheim);LS('kk-welt',welt);
       leute.clear();for(const i in m.p)setze(i,m.p[i]);neu={...mein};verb(true);schick()}
     else if(m.t==='u'){for(const i in m.u){const a=leute.get(i);if(!a)continue;const p={...a.presence};for(const k in m.u[i])if(m.u[i][k]===null)delete p[k];else p[k]=m.u[i][k];setze(i,p)}melde()}
