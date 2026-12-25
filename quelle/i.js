@@ -9,7 +9,7 @@ const lrD=(x,z)=>{let m=99;for(let i=1;i<LRD.length;i++)m=min(m,segD(x,z,...LRD[
 const RGX=68,RG0=504,RG1=808,STRS=[[0,500,0,812,4],[-RGX,RG0,RGX,RG0,4.5],[RGX,RG0,RGX,RG1,4.5],[-RGX,RG1,RGX,RG1,4.5],[-RGX,RG0,-RGX,RG1,4.5],[-64,636,64,636,4],[-20,566,20,566,16],[6,522.500,62,522.500,3],[-6,522.500,-62,522.500,3],[9,603.500,62,603.500,3.500],[-9,603.500,-62,603.500,3.500],[72,562,160,562,8],[70,700,168,700,4.500],[-70,562,-150,562,3.500],[72,741,150,741,3],[-172,727,-72,727,3],[-130,690,-130,765,4],[14,735,4,735,6],[-14,735,-4,735,6]];
 const aufStr=(x,z)=>z>LZW?z<505?lrD(x,z)<4.3:STRS.some(s=>abs(x-clamp(x,min(s[0],s[2]),max(s[0],s[2])))<=(s[0]===s[2]?s[4]:0)&&abs(z-clamp(z,min(s[1],s[3]),max(s[1],s[3])))<=(s[1]===s[3]?s[4]:0)):false;
 // Stadtteile: Name, Mittelpunkt, Bereich
-const BEZ=[['Kuhweid',0,420,-184,341,184,498],['Altstadt',0,565,-64,498,64,632],['Bahnhofquartier',118,562,64,498,184,640],['Sonnenhalde',-120,562,-184,498,-64,640],['Käseviertel',120,715,64,640,184,830],['Blockhausen',0,730,-64,632,64,830],['Chilbiplatz',-125,725,-184,640,-64,830]],bezI=(x,z)=>BEZ.findIndex(b=>x>=b[3]&&z>=b[4]&&x<b[5]&&z<b[6]);
+const BEZ=[['Kuhweid',0,420,-184,341,184,498],['Altstadt',0,565,-64,498,64,632],['Bahnhofquartier',118,562,64,498,184,640],['Sonnenhalde',-120,562,-184,498,-64,640],['Käseviertel',120,715,64,640,184,830],['Blockhausen',0,730,-64,632,64,830],['Chilbiplatz',-125,725,-184,640,-64,830],['Klapsalp',0,1000,-184,896,184,1300]],bezI=(x,z)=>BEZ.findIndex(b=>x>=b[3]&&z>=b[4]&&x<b[5]&&z<b[6]);
 // Häuser: x, z, Drehung (Viertel; 0 = Tür nach +z), Breite, Tiefe, Stockwerke, Art, Name
 const HAUS=[
  [-70,428,1,15,12,1,'hof','Hof Muhmentaler'],[-72,462,1,20,13,1,'stall','Stall'],
@@ -20,7 +20,8 @@ const HAUS=[
  [110,543,0,26,11,1,'bahnhof','Bahnhof Klapswil'],[90,583,2,13,11,1,'post','Post'],[115,583,2,13,10,2,'wohn'],[141,584,2,18,12,2,'hotel','Hotel Bahnhöfli'],
  [-100,541,0,17,12,2,'villa','Villa Zwicky'],[-135,541,0,17,12,2,'villa'],[-100,586,2,17,12,2,'villa'],[-135,586,2,17,12,2,'villa'],[-163,562,1,15,12,2,'villa'],
  [120,674,0,24,15,1,'kaese','Käserei Rundlauf'],[150,675,0,14,11,2,'wohn'],[98,721,2,14,11,1,'fondue','Fonduestube'],[132,721,2,16,11,1,'lager','Käselager'],[92,755,2,12,9,2,'wohn'],[110,755,2,12,9,1,'wohn'],[128,755,2,12,9,2,'wohn'],
- [-31,664,1,20,15,1,'markt','Klapsi-Markt'],[31,664,3,20,16,1,'kino','Kino Rex'],[25,735,3,24,19,7,'turm','Klapstower'],[-25,735,1,24,16,5,'block','Block B'],[34,779,3,14,11,1,'salon','Waschsalon']
+ [-31,664,1,20,15,1,'markt','Klapsi-Markt'],[31,664,3,20,16,1,'kino','Kino Rex'],[25,735,3,24,19,7,'turm','Klapstower'],[-25,735,1,24,16,5,'block','Block B'],[34,779,3,14,11,1,'salon','Waschsalon'],
+ [-120,1001,2,11,9,1,'alp','Hütte'],[-34,936,0,16,11,1,'alp','Alpbeizli zum Klaps'],[-72,962,1,12,10,1,'alp','Käsekeller']                     // Klapsalp, Höhe siehe alpr.js
 ].map(([x,z,q,w,d,st,k,n],i)=>({i,x,z,w:[0,PI/2,PI,-PI/2][q],q,b:w,t:d,st,k,n:n||'',X:q%2?d/2:w/2,Z:q%2?w/2:d/2,c:cos([0,PI/2,PI,-PI/2][q]),s:sin([0,PI/2,PI,-PI/2][q])}));
 const hsW=(h,x,z)=>[h.x+x*h.c+z*h.s,h.z-x*h.s+z*h.c],hsL=(h,x,z)=>[(x-h.x)*h.c-(z-h.z)*h.s,(x-h.x)*h.s+(z-h.z)*h.c];
 const landR=(x,z)=>{ // ohne Hausplätze
@@ -29,7 +30,7 @@ const landR=(x,z)=>{ // ohne Hausplätze
  h+=9*sst(78,112,-x)*sst(500,520,z)*sst(640,618,z);                                             // Sonnenhalde
  h+=15*sst(84,158,x)*sst(645,662,z)*sst(800,770,z);                                             // Käsegasse am Hang
  const rim=max(sst(166,204,ax+4*sin(z*.05)),sst(815,848,z));h+=rim*(24+7*sin(x*.07+z*.05)+4*sin(z*.13-x*.03));
- return lerp(h,-22,max(sst(214,238,ax),sst(858,879,z)))};
+ return lerp(h,-22,sst(214,238,ax))};
 for(const h of HAUS)h.y=landR(h.x,h.z);
 function rawW(x,z){let h=landR(x,z);if(z>400)for(const q of HAUS){const d=hypot(max(0,abs(x-q.x)-q.X),max(0,abs(z-q.z)-q.Z));if(d<7)h=lerp(h,q.y,sst(7,2.600,d))}return z<376?lerp(rawL(x,z),h,sst(LZW,376,z)):h}
 const HWG=new Float32Array((LNX+1)*(LNW+1));for(let j=0;j<=LNW;j++)for(let i=0;i<=LNX;i++)HWG[j*(LNX+1)+i]=rawW(LX0+i*LGS,LZW+j*LGS);

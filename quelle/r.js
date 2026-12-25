@@ -1,6 +1,6 @@
 // ═════════ Strand «Bad Klaps»: Lage und Gelände (reine Daten, bei allen gleich) ═════════
 // Erste Stufe der grossen Landmasse im Süden. +z führt landeinwärts; ab z=340 übernimmt i.js (Kuhweid, Klapswil).
-const LX0=-240,LZ0=165,LGS=2.5,LNX=192,LNZ=70,LXR=146,LZE=836,inL=(x,z)=>z>220||z>165&&x<=165,nahL=(m=0)=>P.z>165-m;
+const LX0=-240,LZ0=165,LGS=2.5,LNX=192,LNZ=70,LXR=146,LZE=1262,inL=(x,z)=>z>220||z>165&&x<=165,nahL=(m=0)=>P.z>165-m;
 const zU=x=>230+5*sin(x*.023+.6)+3*sin(x*.061+2);                     // Uferlinie
 const PRZ=282,PRB=6,PRY=2.7,STR=72;                                   // Promenade: Mitte, halbe Breite, Höhe; Strasse ins Landesinnere bei x=STR
 function rawL(x,z){
@@ -14,7 +14,7 @@ function rawL(x,z){
   h=lerp(h,-22,sst(196,236,ax));return lerp(h,-22,sst(180,165,z));
 }
 const HLG=new Float32Array((LNX+1)*(LNZ+1));for(let j=0;j<=LNZ;j++)for(let i=0;i<=LNX;i++)HLG[j*(LNX+1)+i]=rawL(LX0+i*LGS,LZ0+j*LGS);
-function HS(x,z){if(z>LZW)return HW(x,z);const u=clamp((x-LX0)/LGS,0,LNX-.001),v=clamp((z-LZ0)/LGS,0,LNZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(LNX+1)+i,A=HLG[k],B=HLG[k+1],C=HLG[k+LNX+1],E=HLG[k+LNX+2];return f+g<1?A+(B-A)*f+(C-A)*g:E+(C-E)*(1-f)+(B-E)*(1-g)}
+function HS(x,z){if(z>ALZ)return HAl(x,z);if(z>LZW)return HW(x,z);const u=clamp((x-LX0)/LGS,0,LNX-.001),v=clamp((z-LZ0)/LGS,0,LNZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(LNX+1)+i,A=HLG[k],B=HLG[k+1],C=HLG[k+LNX+1],E=HLG[k+LNX+2];return f+g<1?A+(B-A)*f+(C-A)*g:E+(C-E)*(1-f)+(B-E)*(1-g)}
 const glS=(x,z,y)=>max(HS(x,z),aFloor(x,z,y)),gradS=(x,z,y)=>{const f=aFloor(x,z,y);return f>HS(x,z)+.03?aSlope(x,z,y,f):grad(x,z)};
 // Weltrand am Strand: Meerenge zur Heimat, Kaps, Strassensperre
 const inLW=(x,z)=>z>165&&abs(x)<XR(z)&&z<LZE||abs(x)<110&&z>60&&z<=165;

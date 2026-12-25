@@ -7,7 +7,7 @@ Object.assign(SK,{
  schleu:{b:5,n:'Essens\u00adschleuder',m:2,r:'tabl',g:'M4 16a8 8 0 0 1 13-6M17 5v5h-5M7 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M15 17l5 2'},
  raupe:{b:5,n:'Raupenfahrer',m:2,r:'schleu',g:'M4 13h11l3-5h3M4 13V8h7v5M3 17a3 3 0 0 1 3-3h10a3 3 0 0 1 0 6H6a3 3 0 0 1-3-3zM21 8v11'},
  lawi:{b:5,n:'Lawinenreiter',m:2,r:'raupe',g:'M3 5l18 14M5 17c2-3 4-3 5 0M9 13c2-3 4-3 5 0M13 21c2-3 5-3 6 0M14 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'}
-});SK.flug.b=9;BR.push('Berg');
+});SK.flug.b=99;BR.push('Berg');
 const BMO=new Set([18,20,22,23,24,25,26,27]); // Modi des Berges; 19 Ski/Board, 21 Schlitten
 
 // ───────── Ausrüstung ─────────
