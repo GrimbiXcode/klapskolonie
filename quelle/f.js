@@ -17,7 +17,7 @@ const TOYC=['#e2263f','#ffc22e','#22a86b','#2f7bff','#f4f0ff','#ff6fae'].map(col
 const CH_FULL=15;
 // Zusammenstösse: Kreis gegen Kästen. Liefert den getroffenen Kasten.
 function collide(o,r,bounce){const a=shipCollide(o,r,bounce);return collideB(o,r,bounce)||a}
-function collideB(o,r,bounce){
+function collideB(o,r,bounce){if(o.y<-12)return null;
   if(!fNear(o.x,o.z))return null;let hit=null;
   for(const b of FB){if(b.p>=0&&PROP[b.p].br&&(PROP[b.p].k==='s'||PROP[b.p].k==='g'))continue;if(o.y>(b.y1??FY+5)-.05||o.y+1.1<(b.y0??-99))continue;
     const cx=clamp(o.x,b.x0,b.x1),cz=clamp(o.z,b.z0,b.z1);let dx=o.x-cx,dz=o.z-cz,d=hypot(dx,dz);if(d>=r)continue;
@@ -246,7 +246,7 @@ const giCap=2,ev0=onEvent;
 onEvent=(e,by)=>{
   const[k,a,b,c]=e,mine=by===NET.me;
   if(k==='chaos')breakProp(num(a,0,PROP.length-1,-1)|0,by);
-  else if(k==='gdrop'){if(giftsW.size<26)giftsW.set(kn(a),{x:num(b,-160,160),z:num(c,-160,160),y:num(e[4],-1,40,FY),t:now+55,s:now,w:now+.7})}
+  else if(k==='gdrop'){if(giftsW.size<26)giftsW.set(kn(a),{x:num(b,-160,160),z:num(c,-160,160),y:num(e[4],-50,40,FY),t:now+55,s:now,w:now+.7})}
   else if(k==='gtake')giftsW.delete(kn(a));
   else if(k==='pack'){const h=num(b,13,22,13)|0;if(a===NET.me&&play&&hat0()<=0&&P.mode!==7&&P.mode!==6&&P.pk<now)packMe(h)}
   else if(k==='toss'&&a===NET.me&&P.mode===7&&P.car){P.car=0;P.vy=6.5;P.vz=7;P.vx=(Math.random()-.5)*5;P.y+=.1;SFX.swing();0}

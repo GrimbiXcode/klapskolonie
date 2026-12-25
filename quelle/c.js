@@ -44,7 +44,10 @@ vec3 fogMix(vec3 c,vec3 v){float d=length(v);vec3 n=v/max(d,.001);
 SC.fog_fragment='#ifdef USE_FOG\ngl_FragColor.rgb=fogMix(gl_FragColor.rgb,vFogV);\n#endif';
 
 const LAMPG=`
-vec3 lampL(vec3 p,vec3 n){vec3 q=p-vec3(${FC[0].toFixed(1)},2.6,${FC[1].toFixed(1)});vec2 a=abs(q.xz);vec3 o=vec3(0.);if(p.y<-16.)return vec3(.36,.40,.42)*smoothstep(-16.,-34.,p.y)*(.62+.38*n.y);
+vec3 lampL(vec3 p,vec3 n){vec3 q=p-vec3(${FC[0].toFixed(1)},2.6,${FC[1].toFixed(1)});vec2 a=abs(q.xz);vec3 o=vec3(0.);
+ if(p.y<-28.&&a.x<43.6&&a.y<40.6){vec2 c=(floor(q.xz/11.+.5))*11.;float d=length(q.xz-c),h=p.y+46.,w=smoothstep(15.5,18.5,a.x),s=smoothstep(12.5,15.5,a.y)*(1.-w);vec3 k=vec3(1.,.84,.66);k=mix(k,q.z>0.?vec3(.86,1.,.74):vec3(.60,.70,1.25),s);k=mix(k,q.x>0.?vec3(1.05,.66,.74):vec3(1.15,.66,.36),w);
+  o=k*(.27+.05*n.y+.07*abs(n.x)+.95*exp(-d*d*.055)*(.35+.65*max(n.y,0.))+.16*clamp(1.-h*.1,0.,1.));vec2 f=q.xz-vec2(-38.,-20.);o+=vec3(1.4,.45,.10)*(.8+.2*sin(t*11.))/(1.+dot(f,f)*.10);f=q.xz-vec2(0.,-23.);o+=vec3(.25,.55,1.1)*exp(-abs(length(f)-7.6)*.7)*.7;return o;}
+ if(p.y<-16.)return vec3(.36,.40,.42)*smoothstep(-16.,-34.,p.y)*(.62+.38*n.y);
  if(a.x<13.02&&a.y<9.02&&q.y<9.){for(int i=-1;i<=1;i++)for(int j=0;j<2;j++){vec3 l=vec3(float(i)*8.6,3.7,j==0?-4.5:4.5)-q;float d=dot(l,l);o+=vec3(1.,.66,.36)*(.09+max(dot(n,normalize(l)),0.))*2.3/(1.+d*.10);}vec3 f=vec3(-11.3,.8,-2.7)-q;o+=vec3(1.,.38,.10)*(.2+max(dot(n,normalize(f)),0.))*(1.7+.3*sin(t*13.)+.2*sin(t*21.))/(1.+dot(f,f)*.22);}
  else{
   vec2 t0=abs(q.xz-vec2(-23.,0.))-5.72,w0=abs(q.xz-vec2(26.,0.))-7.72;float f=floor((q.y+.05)/4.6);
@@ -336,7 +339,7 @@ function fxTick(dt,t){
   for(let i=0;i<PN;i++)if(PA.l[i]>0){PA.l[i]-=dt;const k=i*3;PA.v[k+1]-=PA.g[i]*dt;for(let j=0;j<3;j++)PA.p[k+j]+=PA.v[k+j]*dt;if(PA.l[i]<=0||PA.g[i]<0&&PA.p[k+1]>-.1)PA.p[k+1]=-999,PA.l[i]=0}
   PT.geometry.attributes.position.needsUpdate=true;
   const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]+=dt*1.4;a[i+1]-=dt*2.1;for(let j=0;j<3;j++){const c=cam.position.getComponent(j);a[i+j]=c-22+(((a[i+j]-c+22)%44)+44)%44}}
-  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!inL(cam.position.x,cam.position.z)&&!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
+  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!inU(cam.position.x,cam.position.y,cam.position.z)&&!inL(cam.position.x,cam.position.z)&&!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
   SHAFT.visible=wetK>.05;if(SHAFT.visible){SHAFT.userData.o.forEach(([a,b,w],i)=>{const x=cam.position.x-28+(((a-cam.position.x)%56)+56)%56,z=cam.position.z-28+(((b-cam.position.z)%56)+56)%56;D.position.set(x,-9.5,z);D.rotation.set(0,atan2(cam.position.x-x,cam.position.z-z),0);D.scale.set(w,19,1);D.updateMatrix();SHAFT.setMatrixAt(i,D.matrix)});SHAFT.instanceMatrix.needsUpdate=true}
 }
 

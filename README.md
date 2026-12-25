@@ -39,6 +39,10 @@ Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: 
 
 Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil an), Zug, Mechaniken und Geschichte in `quelle/alp.js`. Der Zug fährt nach der gemeinsamen Uhr und steht deshalb bei allen am selben Ort.
 
+## Unartigen-Amt
+
+Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in `quelle/bunkr.js`, Bau, Leute, Mechaniken und Geschichte in `quelle/bunker.js`. Er liegt genau unter der Fabrik auf y = −46; `inU(x, y, z)` schaltet dort Boden, Wasser, Kamera und Licht um. Agenten und Ersatz-Santas laufen nach der gemeinsamen Uhr, ein Verfolger wird von der verfolgten Person übertragen. Der Eingang wird im Spiel bewusst nicht angekündigt.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.
