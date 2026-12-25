@@ -147,10 +147,12 @@ const rigB=h=>{const g=new T.Group(),b=new T.Group();g.add(b);b.add(mesh(h.b));c
 const GLAG=['#ff9ecb','#fff3c8','#7a4a2c','#9ae07a'].map(c=>{const g=merge([[new T.ConeGeometry(.075,.26,12),p=>floor((p.y+atan2(p.x,p.z)*.05)*26)%2?'#d79a5e':'#e9b878',M4(0,.0,0,PI)],[sph(14,10),c,M4(0,.17,0,0,0,0,.105,.1,.105)],[sph(12,8),mixc(c,'#ffffff',.3),M4(.02,.27,.01,0,0,0,.075)]]);SHARED.add(g);return g});
 const BP=[],neuP=(k,i,x,z,yaw,o={})=>{const r=rigB(BADH[i%8]),s=k==='l'?mesh(BLG[i%8]):k==='b'?mesh(BWG[i%8]):null,q={i:BP.length,v:i%8,k,x,z,y:HS(x,z),hx:x,hz:z,w0:yaw,yaw,r,s,pr:null,fl:0,ph:i,sp:0,dx:0,dz:0,sc:k==='k'?.66:1,rq:0,jg:null,jt:0,gl:0,n:i,...o};r.g.scale.setScalar(q.sc);STF.add(r.g);if(s)STF.add(s);if(k==='l'){const m=mesh(PRTG);m.position.set(.04,1.2,-.195);m.visible=false;m.rotation.z=.3;s.add(m);const n=mesh(PRTG);n.position.copy(m.position);n.rotation.z=.3;n.visible=false;r.b.add(n);q.pr=[m,n]}BP.push(q);return q};
 LIEG.forEach((l,i)=>{if(i%5!==3)neuP('l',i,l.x,l.z,l.w,{tu:i})});                                   // Sonnenbadende
-for(let i=0;i<9;i++)neuP('b',i*3+1,-52+i*11.4+3*sin(i*4),220.5+3.4*sin(i*2.3),i*2.1);                 // Badende
+for(let i=0;i<9;i++){const x=-52+i*11.4+3*sin(i*4);neuP('b',i*3+1,x,i%2?zU(x)-2.7:219.5+2*sin(i*2.3),i*2.1)}                 // Badende
 for(let i=0;i<8;i++)neuP('w',i*5+3,-120+i*31,PRZ+(i%2?-2.6:1.4),0,{gl:i%2?0:1+i%4,rs:i%4===1});         // Spaziergänger, einige mit Glace
 const SBU=[[52,243],[60,240.5],[66,245],[47,239.5]].map(([x,z],i)=>({i,x,z,k:3+i%3,t:0,o:null}));
 for(let i=0;i<4;i++)neuP('k',i*3+2,SBU[i].x+1.3,SBU[i].z+1.2,-2.4);
+for(let i=0;i<4;i++)neuP('k',i*3+4,30+i*1.5,247,0,{fang:1});                                        // spielen Fangen
+for(let i=0;i<2;i++)neuP('f',i*3+5,-93+i*11,247,i?-PI/2:PI/2,{fi:i});                                  // Frisbee
 // Sandburgen: Stufe 0 (Trümmer) bis 5
 const SABG=[0,1,2,3,4,5].map(n=>{const c='#e0b476',d='#c99a5c',L=[],tw=(x,z,h,r)=>{L.push([cyl(r*.86,r,h,16),p=>p.y>h-.09?c:mixc(d,c,p.y/h),M4(x,h/2,z)]);for(let k=0;k<7;k++)L.push([RBX(r*.34,.11,r*.2),c,M4(x+cos(k*.898)*r*.8,h+.05,z+sin(k*.898)*r*.8,0,-k*.898+PI/2)])};
   if(!n){for(let i=0;i<9;i++)L.push([sph(9,7),i%2?c:d,M4(cos(i*2.4)*.13*i*.6,.03,sin(i*2.4)*.13*i*.6,0,0,0,.24-.01*i,.12,.2)]);return merge(L)}
@@ -167,7 +169,7 @@ const KRBG=merge([[sph(20,12),'#e8482f',M4(0,.13,0,0,0,0,.24,.11,.17)],...[-1,1]
   [LOFT([[0,.075,.46,0,2.2],[.2,.062,.34,-.05,2.2],[.42,.045,.2,-.13,2.2],[.6,.02,.05,-.2,2]],14),B,M4(0,.80,-.40,PI,0,0)],[LOFT([[0,.12,.14,0],[.24,.05,.34,.0],[.4,.02,.52,.02]],12),B,M4(0,.14,-.36,PI-.2,0,0)]]);
  WEAR[9]=merge([[LOFT([[-.52,.34,.02,0],[-.3,.9,.03,.03],[.1,1.0,.03,.04],[.5,.42,.02,0]],24),'#efcf8d',M4(0,1.28,-.02,-.1)],[new T.SphereGeometry(.27,24,12,0,TAU,0,PI/2),'#efcf8d',M4(0,1.27,-.03,-.1,0,0,1,.95,1)],[cyl(.275,.28,.06,24),'#e8364f',M4(0,1.31,-.03,-.1)],...[-1,1].map(s=>[sph(14,10),'#14101c',M4(s*.125,1.135,.235,0,s*.35,0,.095,.075,.035)]),[cyl(.012,.012,.12,6),'#14101c',M4(0,1.15,.265,0,0,PI/2)]]);
  SHARED.add(WEAR[8]);SHARED.add(WEAR[9])}
-const WMAX=9,MMAX=33;
+const WMAX=9,MMAX=34;
 // Jetski, Flamingo, Rollschuhe
 const JETG=c=>merge([[LOFT([[-1.35,.8,.34,.22,3.4],[-.9,1.02,.46,.24,3.4],[.1,1.02,.5,.26,3.2],[.9,.74,.44,.34,2.6],[1.45,.2,.2,.5,2]],24),p=>p.y<.18?'#f4f6ff':c],[LOFT([[-1.15,.4,.2,.62,3],[-.5,.42,.3,.64,3],[.2,.34,.26,.62,3]],16),'#232b47'],[LOFT([[.1,.5,.3,.62,3],[.5,.56,.5,.7,3],[1.0,.3,.26,.6,2.4]],16),p=>p.y>.8?'#f4f6ff':c],[cyl(.028,.028,.86,8),'#232b47',M4(0,1.08,.3,0,0,PI/2)],[LIMB([[0,.7,.6],[0,.95,.42],[0,1.08,.3]],[.07,.05,.045],8),'#232b47'],[LOFT([[0,.46,.04,0],[.26,.3,.02,.1]],12),'#a6dcff',M4(0,.98,.62,-.75)],[RBX(.5,.16,.3),'#232b47',M4(0,.14,-1.4)]]);
 const JSG=['#e8364f','#ffb81c','#19b3b0'].map(JETG);JSG.forEach(g=>SHARED.add(g));

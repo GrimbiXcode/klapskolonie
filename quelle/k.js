@@ -3,6 +3,7 @@ const wired=()=>(P.kof||0)>now,boost=()=>wired()?1.42:1;
 // Flugversuche: Jeder Punkt halbiert, was noch fehlt. Ganz oben kommt man nie an.
 const flyP=()=>1-.5**rk('flug'),allMax=()=>Object.keys(SK).every(k=>k==='flug'||rk(k)>=SK[k].m);
 function flap(dt){ // in der Luft mit gehaltener Sprungtaste
+  if(segel(dt))return;
   const n=rk('flug');if(!n||!I.jump||P.flT<=0||P.vy>2.4)return;P.flT-=dt;P.vy+=17*dt*(.35+.5*flyP());if(now>(P.flS||0)){P.flS=now+.13;hiss(700,.07,.18,1,1500);puff(P.x+(Math.random()-.5),P.y+.4,P.z+(Math.random()-.5),1,1,.5,2,.5)}
 }
 
