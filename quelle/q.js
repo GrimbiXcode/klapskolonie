@@ -77,7 +77,7 @@ function klangTick(dt){
   lpM.frequency.setTargetAtTime(wet?620:19000,AC.currentTime,.07);const drin=b&&inRe(P.x,P.z)&&P.x>BGX+RA-1;revS.gain.setTargetAtTime(wet?.4:drin?.12:b?.26:.14,AC.currentTime,.2);
   const v=play?hypot(P.vx,P.vz,P.mode===4||P.mode===3?P.vy:0):0,ho=clamp(P.y/100,0,1),bo=.5+.5*sin(t*.23)*sin(t*.61+1),lu=P.mode===4||P.mode===5?1:P.mode===19||P.mode===21?.8:.25;
   setK('wind',wet?0:2.2*(drin?.25:1)*off*(.018+ho*.075*(.5+bo*.7)+min(.16,v*v*.00023)*lu),300+ho*220+bo*140+v*17);setK('boe',wet||drin?0:2*off*(ho*.03*bo**3+(P.mode===4?min(.05,v*.0025):0)),760+500*bo+v*14);
-  const nah=wet?0:b?clamp(1-P.y/16,0,1):clamp(1.1-P.y/30,.15,1);setK('meer',2*nah*off*(.055+.035*sin(t*.72)+.018*sin(t*.31+2)),360+190*(.5+.5*sin(t*.72)));setK('tief',wet?.4+min(.3,v*.03):0,130+v*14);
+  const nah=wet||inU(P.x,P.y,P.z)?0:b?clamp(1-P.y/16,0,1):clamp(1.1-P.y/30,.15,1);setK('meer',2*nah*off*(.055+.035*sin(t*.72)+.018*sin(t*.31+2)),360+190*(.5+.5*sin(t*.72)));setK('tief',wet?.4+min(.3,v*.03):0,130+v*14);
   const bd=P.mode===19||P.mode===21?P.rl?0:1:P.mode===1||P.mode===5||P.mode===2?.8:0;setK('gleit',bd*min(.2,v*.0085),(P.mode===1||P.mode===5?700:950)+v*52);setK('kant',bd&&P.kd?min(.15,abs(P.trn||0)*v*.0085+(I.dive&&v>3?.09:0)):0,3300+v*50);setK('schiene',P.rl?.3:0,2600+P.sp*70);
   let o=null,ok=[0,0];if(b||P.x>120)for(const q of PB){if(!q.own&&!q.pat)continue;const k=ortK(q.x,q.z,95);if(k[0]>ok[0]){ok=k;o=q}}const mv=o?abs(o.v):0;setK('motor',o?ok[0]*(.17+mv*.012):0,240+mv*42,44+mv*5.2+sin(t*9)*.6,ok[1]);setK('kette',o?ok[0]*min(.1,mv*.014):0,700+mv*40+250*abs(sin(t*mv*1.6)),0,ok[1]);
   const s=ortK(SH.x,SH.z,95);setK('schiff',s[0]*(.13+min(.1,abs(SH.v)*.012)),120+abs(SH.v)*12,45+abs(SH.v)*1.7,s[1]);
