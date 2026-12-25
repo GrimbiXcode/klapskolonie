@@ -35,6 +35,10 @@ Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustast
 
 Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.
 
+## Klapsalp
+
+Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil an), Zug, Mechaniken und Geschichte in `quelle/alp.js`. Der Zug fährt nach der gemeinsamen Uhr und steht deshalb bei allen am selben Ort.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.
