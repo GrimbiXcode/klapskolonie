@@ -141,3 +141,16 @@ Grubenlicht, Sprengmeister, Weichenklaps und Maulwurfsgang folgen mit den Stolle
 - man mit Entenjet, Helikopter und Dosenanzug hinein- und hinausfliegen kann
 - beide Kapitel allein und zu zweit spielbar sind
 - `npm test` durchläuft und die Bildrate im Kessel nicht unter der von Klapswil liegt
+
+---
+
+# Etappe 2: der obere Stollen (gebaut)
+
+- **Lorennetz:** Bahnhof → Weiche 1 → Ostkurve oder Kristallkammer; Ostkurve → Weiche 2 → Südkurve oder Schanze mit Lücke. Weichen stellt man mit dem Hebel oder mit einem Klaps aus der fahrenden Lore. In Kurven lehnen, sonst bremst die Lore.
+- **Licht:** Das Helmlicht hält rund 40 Sekunden und lädt sich bei Lampen und Kristallen auf.
+- **Sprengen:** Dynamit bei Dora holen, an die Wand setzen, rennen. Drei Wände bis zur Goldkammer.
+- **Schlagwetter:** 15 Sekunden bis zur Druckwelle, sicher ist man in den Hallen.
+- **Kapitel:** Kein Licht für Kari, Der Streik, Dora zählt bis drei.
+- **Fähigkeiten:** Grubenlicht (ab Stufe 2 leuchten die Adern), Sprengmeister (Ducken und Springen: Raketensprung, überall), Weichenklaps.
+
+Noch nicht gebaut: Einsturz, Geisterlore, Draisine zu zweit, Maulwurfsgang. Danach Etappe 3: nasser Stollen und Knusperhöhle.

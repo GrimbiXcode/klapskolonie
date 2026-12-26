@@ -220,7 +220,7 @@ function slapLand(){if(P.z<LZW-26)return false;const fx=sin(P.yaw),fz=cos(P.yaw)
 const zelle=()=>{const h=hTyp('polizei'),[x,z]=hsL(h,P.x,P.z);return x>1.100&&x<h.b/2&&z<-.5&&z>-h.t/2};
 
 // ───────── Taste E ─────────
-function landCtx(){const m=P.mode;{const v=vCtx();if(v!==undefined)return v;const g=grCtx();if(g!==undefined)return g;const u=uCtx();if(u!==undefined)return u;const a=alpCtx();if(a!==undefined)return a}if(m===35||m===36||m===37||m===38)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;if(m===30&&P.z>LZW)return undefined;
+function landCtx(){const m=P.mode;{const v=vCtx();if(v!==undefined)return v;if(inS(P.x,P.y,P.z))return sCtx();const g=grCtx();if(g!==undefined)return g;const u=uCtx();if(u!==undefined)return u;const a=alpCtx();if(a!==undefined)return a}if(m===35||m===36||m===37||m===38)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;if(m===30&&P.z>LZW)return undefined;
  const d=(x,z)=>hypot(P.x-x,P.z-z);if(P.z>322&&!offen()&&d(STR,326)<4)return{t:'schr',f:()=>act('lsa')};
  if(P.z<LZW)return undefined;if(m!==0&&m!==1)return null;
  for(const p of PIN)if(d(p.x,p.z)<2.400&&abs(p.y-P.y)<2)return{t:'rede_',k:p.i,f:()=>pinRede(p)};
