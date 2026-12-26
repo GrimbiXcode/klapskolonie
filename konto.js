@@ -102,6 +102,11 @@ export async function konto(weg, req, res, o) {
       await db.query('DELETE FROM sitzung WHERE hash = $1', [hash(keks(req, 'kk_konto'))]);
       return json(200, {}, { 'set-cookie': setze('kk_konto', '', 0, '/', sicher) });
     }
+    if (was === 'DELETE /konto') { // samt Spielstand und allen Anmeldungen
+      const k = await wer(req); if (!k) return json(401, {});
+      await db.query('DELETE FROM konto WHERE id = $1', [k.id]);
+      return json(200, {}, { 'set-cookie': setze('kk_konto', '', 0, '/', sicher) });
+    }
     json(404, {});
   } catch (e) {
     console.error('Konten:', e.message || e.code); if (!res.headersSent) json(503, {}); else res.destroy();

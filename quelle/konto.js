@@ -38,6 +38,7 @@ $('kwa').onclick=()=>{kStd={id:kFrage.id,r:kFrage.rev,p:[],d:1};kJ=JSON.stringif
 $('kwb').onclick=()=>{const k=kFrage;kAn=kontoNimm(k.stand,k.rev);kFrage=null;$('kwahl').hidden=true;kontoTitel();kontoZeig()};
 function kontoZeig(){
   for(const i of['ko0','ko1']){$(i).hidden=!kOffen;setT(i+'t',!kIch?'':(kAn?'Gespeichert im Konto von ':'Angemeldet als ')+kIch.name);$(i+'t').hidden=!kIch;setT(i+'b',kIch?'Abmelden':'Mit Discord anmelden')}
+  $('kdel').hidden=!kIch;if(!kIch)$('kdelx').hidden=true;
 }
 async function kontoKnopf(){
   if(play)save();
@@ -46,6 +47,16 @@ async function kontoKnopf(){
   kIch=null;kAn=false;kFrage=null;$('kwahl').hidden=true;kSag('');kontoZeig();
 }
 $('ko0b').onclick=$('ko1b').onclick=kontoKnopf;
+$('kdel').onclick=async()=>{
+  if($('kdelx').hidden){$('kdelx').hidden=false;return}
+  const b=$('kdel');b.disabled=true;
+  try{const r=await fetch('/konto',{method:'DELETE'});if(!r.ok&&r.status!==401)throw 0;
+    if(r.status===401)kSag('Deine Anmeldung ist abgelaufen. Melde dich neu an, um das Konto zu löschen.');
+    else{kStd=null;try{localStorage.removeItem(kStdK)}catch(e){}kSag('Dein Konto ist gelöscht.')}
+    kWeg?.ab.abort();kIch=null;kAn=false;kFrage=null;
+  }catch(e){kSag('Löschen hat nicht geklappt. Versuch es nochmals.')}
+  b.disabled=false;$('kdelx').hidden=true;kontoZeig();
+};
 let kSpaet=false;
 async function kontoLies(p){try{const k=await p;kSpaet=false;kOffen=k.an;if(k.id)abgleich(k)}catch(e){kSpaet=true}kontoZeig()}
 // Vor dem Titelbild, damit gleich der richtige Pinguin dasteht. Ein stummer Server hält das Spiel nicht auf

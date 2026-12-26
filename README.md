@@ -40,7 +40,7 @@ Freiwillig. Sie erscheint auf dem Startbildschirm und im Menü bei **Spielstand*
 
 Meldet Discord eine ungültige Weiterleitung, erkennt der Server die eigene Adresse falsch. Setze dann `OEFFENTLICHE_URL` auf `https://deine-domain`.
 
-Gespeichert werden Discord-ID, Anzeigename und Spielstand, sonst nichts. Eine Anmeldung gilt 180 Tage. Fotos und Einstellungen bleiben im Browser. Liegen im Browser und im Konto verschiedene Spielstände, fragt das Spiel, welcher gelten soll. Fällt die Datenbank aus, geht das Spiel weiter und holt das Speichern nach.
+Gespeichert werden Discord-ID, Anzeigename und Spielstand, sonst nichts. Eine Anmeldung gilt 180 Tage. Im Menü bei **Spielstand** löscht **Konto löschen** alles davon auf dem Server. Fotos und Einstellungen bleiben im Browser. Liegen im Browser und im Konto verschiedene Spielstände, fragt das Spiel, welcher gelten soll. Fällt die Datenbank aus, geht das Spiel weiter und holt das Speichern nach.
 
 ## Vollbild
 

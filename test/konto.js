@@ -38,4 +38,7 @@ ok('fremde Webseiten können nicht speichern', await setze(e.keks, { ...d, alt: 
 ok('Unsinn wird abgewiesen', await setze(e.keks, { ...d, stand: { v: 2 } }) === 400 && await setze(e.keks, { ...d, alt: [1] }) === 400 && await setze(e.keks, null) === 400);
 ok('zu Grosses wird abgewiesen', await setze(e.keks, { ...d, alt: ['bb'], stand: { ...S('x'), z: 'x'.repeat(250000) } }) === 413);
 const l = await hol('/konto/ab', e.keks, { method: 'POST' }); ok('Abmelden', l.status === 200 && !(await lies(e.keks)).id && !!(await lies(g2.keks)).id);
+ok('Löschen nur angemeldet und von der eigenen Seite', (await hol('/konto', e.keks, { method: 'DELETE' })).status === 401 && (await hol('/konto', g2.keks, { method: 'DELETE', headers: { origin: 'https://boese.example' } })).status === 403 && (await lies(g2.keks)).stand.lvl === 5);
+const g3 = await rein(X), w = await hol('/konto', g2.keks, { method: 'DELETE' }); ok('Löschen meldet alle Geräte ab', w.status === 200 && /kk_konto=;.*Max-Age=0/.test(w.headers.get('set-cookie')) && !(await lies(g2.keks)).id && !(await lies(g3.keks)).id);
+ok('andere Konten bleiben', (await lies(y.keks)).id === Y); const n = await lies((await rein(X)).keks); ok('danach beginnt das Konto leer', n.stand === null && n.rev === '' && n.zuletzt === '', n);
 console.log(`\n${gut} in Ordnung, ${schlecht} fehlerhaft`); D.zu(); beenden(); process.exit(schlecht ? 1 : 0);
