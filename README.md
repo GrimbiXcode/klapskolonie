@@ -50,7 +50,7 @@ Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die St
 - **Wagen:** Tretauto, Glacewagen, Rasenmäher und Golfwagen lassen sich kapern. Klaps löst die Wagenwaffe aus, Fressen schaltet das Radio um, Springen lässt den Wagen hüpfen, Bauch driftet.
 - **Seesterne:** Unfug bringt bis zu fünf. Die Kurverwaltung kommt mit Trottinett, Golfwagen und zuletzt mit dem Schwanenboot. Abstand, Wasser oder der Torbogen «Lack & Klaps» helfen.
 - **Geschichte:** Don Pasquale vergibt neun Kapitel mit Lieferungen, Schutzgeld in Muscheln, Pedalo-Rennen und der Jagd auf Don Flamingo. Geschäfte verdienen nachts Stäbli.
-- **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler.
+- **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler. Freie Wagen fahren nach der Uhr des Gastgebers (`presence.ci[5]`), die anderen Spieler gleichen ihre sanft an.
 
 ## Pistenleben, Show und Strandküche
 
