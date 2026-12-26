@@ -73,7 +73,7 @@ kRnd=kAlp;
  F(hu,h=>{const W=h.b/2,D=h.t/2;M_.teppich(h,0,-.4,4,3,'#b8322f');M_.bett(h,-W+1.4,-D+1.6,0,'#8a5bc0');M_.herd(h,W-1.6,-D+.65);M_.tv(h,.6,-D+.65);M_.sofa(h,.6,1.2,0,PI,'#c9b6d6');M_.klo(h,W-.8,D-1,0,PI);M_.lampe(h,0,0);M_.pflanze(h,-W+.8,D-.9)});
  F(be,h=>{const W=h.b/2,D=h.t/2;M_.theke(h,2,-D+1.8,7);M_.kuehl(h,W-.8,-D+.7);M_.regal(h,1.5,-D+.4,6);for(const[x,z]of[[-4,-1.5],[-4,2],[4.6,1.8]])M_.tisch(h,x,z,0,1.8,1,2);dg(h,'fondue',-4,-.6,0);M_.klav(h,-W+.7,-3.2,0,PI/2);M_.klo(h,W-.8,D-.9,0,PI);M_.lampe(h,0,0)});
  F(ka,h=>{const W=h.b/2,D=h.t/2,c=['#f0b93a','#e0a32a','#ffd25a'];M_.regal(h,-W+.5,0,7,PI/2,0,c);M_.regal(h,W-.5,-1,6,-PI/2,0,c);kCyl(0,.13,-1.4,1.7,1.1,'#b8642a',22,1.1,0);kCyl(0,1.12,-1.4,1.62,.12,'#fff3c8',22,1,0);pra(0,1.25,-1.4,2.6,2.6,10.5,{kb:1});M_.lampe(h,0,1)});
- for(const[h,x,z,k,a]of[[be,2,-3.4,'a','markt'],[be,-5.3,-1.5,'a','jass'],[be,-2.7,-1.5,'a','jass'],[ka,-1.8,1.8,'a','lehr']])inH(h,x,z,0,k==='a'&&a==='jass'?x<-4?PI/2:-PI/2:0,k,a)}
+ for(const[h,x,z,k,a]of[[be,2,-4.4,'a','markt'],[be,-5.3,-1.5,'a','jass'],[be,-2.7,-1.5,'a','jass'],[ka,-1.8,1.8,'a','lehr']])inH(h,x,z,0,k==='a'&&a==='jass'?x<-4?PI/2:-PI/2:0,k,a)}
 
 // ───────── Leute auf der Alp ─────────
 Object.assign(SPRU,{a:['Grüezi! Hier oben sagt man Du. Und dann nichts mehr.','Der Berg? Der schnarcht schon immer.','Mein Käse kann mehr als mein Hund.','Letzten Sommer hat sie eine Geiss zum Gemeinderat gewählt. Gute Geiss.','Bist du der mit den Kläpsen? Chapeau.','Geh nicht zum See, wenn die Geissen Hunger haben.'],s:['Sägemehl im Schnabel, das gehört dazu.','Ich habe schon Munis umgeworfen. Pinguine sind neu.','Hosen gut festhalten. Ach so. Keine Hosen.']});
