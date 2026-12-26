@@ -1,5 +1,5 @@
 // Orte: Skiberg. Restaurant «Zum Kevin» und die drei Gondelstationen
-{const A=bildAtlas(2048),F='"Lilita One",sans-serif';
+{const A=bildAtlas(2048,1),F='"Lilita One",sans-serif';
 const re=(x,c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},kr=(x,c,a,b,r,s=r)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,r,s,0,0,TAU);x.fill()};
 const tx=(x,t,a,b,g,c,m)=>{x.fillStyle=c;x.font=g+'px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b,m)};
 const tri=(x,c,...p)=>{x.fillStyle=c;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()};
