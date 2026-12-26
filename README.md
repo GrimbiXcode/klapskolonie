@@ -135,6 +135,10 @@ npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```
 
+## Version
+
+Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md`.
+
 ## Grenzen
 
 Das Gerät eines Mitspielers berechnet Robben, Menschen und Schiff. Der Server prüft Grösse und Tempo der Nachrichten, aber nicht, ob jemand schummelt. Einen Filter für Spielernamen gibt es nicht.

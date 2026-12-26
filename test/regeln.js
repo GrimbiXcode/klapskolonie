@@ -1,4 +1,5 @@
 // Prüft die Regeln der Weltenverteilung mit kurzen Fristen. Aufruf: npm test
+import { readFileSync } from 'node:fs';
 Object.assign(process.env, { PORT: '0', WELT_MAX: '4', WELT_AUTO: '2', SERVER_MAX: '14', PLATZ_S: '2', WELT_LEER_S: '2', UNTAETIG_S: '30', IP_MAX: '50' });
 const { bereit, stand, beenden } = await import('../server.js'); const { default: WS } = await import('ws');
 const port = await bereit, warte = ms => new Promise(r => setTimeout(r, ms));
@@ -33,6 +34,7 @@ p(a, { gross: 'x'.repeat(7000), __proto__x: 1, 'a"b': 1 }); a.ws.send('kein json
 a.ws.send('x'.repeat(9000)); await warte(300); ok('übergrosse Nachricht trennt', a.zu === 1009, a.zu);
 const viele = []; for (let i = 0; i < 16; i++) viele.push(await geh()); ok('Obergrenze des Servers', viele.some(v => v.voll) && stand().spieler <= 14, stand());
 const h = await (await fetch(`http://localhost:${port}/w/flinker-kiesel`)).text(); ok('Weltlink liefert das Spiel', h.includes('<title>Klapskolonie</title>'));
+const pk = JSON.parse(readFileSync(new URL('../package.json', import.meta.url))); ok('Startbildschirm zeigt die Version aus package.json (sonst: npm run bauen)', h.includes(`<p id="ver">Version ${pk.version}</p>`), pk.version);
 const bad = await fetch(`http://localhost:${port}/..%2fserver.js`); ok('keine Dateien ausserhalb', bad.status === 404, bad.status); ok('Gesundheitsprüfung', (await (await fetch(`http://localhost:${port}/health`)).json()).ok);
 for (const o of [b3, c, f1, f3b, eig, mist, ...viele]) if (o.ws.readyState === 1) o.ws.send('{"t":"ade"}'); await warte(4800); ok('leere Welten verschwinden', stand().spieler === 0 && stand().welten === 0, stand());
 console.log(`\n${gut} in Ordnung, ${schlecht} fehlerhaft`); beenden(); process.exit(schlecht ? 1 : 0);
