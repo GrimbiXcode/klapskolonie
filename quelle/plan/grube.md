@@ -153,4 +153,9 @@ Grubenlicht, Sprengmeister, Weichenklaps und Maulwurfsgang folgen mit den Stolle
 - **Kapitel:** Kein Licht für Kari, Der Streik, Dora zählt bis drei.
 - **Fähigkeiten:** Grubenlicht (ab Stufe 2 leuchten die Adern), Sprengmeister (Ducken und Springen: Raketensprung, überall), Weichenklaps.
 
-Noch nicht gebaut: Einsturz, Geisterlore, Draisine zu zweit, Maulwurfsgang. Danach Etappe 3: nasser Stollen und Knusperhöhle.
+- **Einsturz:** Schutt auf dem Gleis, zwölf Klapse oder eine schnelle Lore räumen ihn weg.
+- **Geisterlore:** hält alle acht Minuten 15 Sekunden im Bahnhof und fährt ins geheime Znünizimmer.
+- **Draisine:** Springen pumpt, abwechselnd zu zweit geht es schneller.
+- **Maulwurfsgang:** Shift halten, überall.
+
+Als Nächstes Etappe 3: nasser Stollen und Knusperhöhle.

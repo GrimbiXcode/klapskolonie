@@ -12,7 +12,7 @@ function sAt(k,s){const{p,L}=SEDt[k];s=clamp(s,0,L-.001);let a=0,b=p.length-1;wh
 const sNah=(k,x,z)=>{let b=0,d=1e9;for(const q of SEDt[k].p){const e=(q[0]-x)**2+(q[2]-z)**2;if(e<d){d=e;b=q[3]}}return b};
 const SLK=[sNah('F',-26,23.500),sNah('F',-35,21)];                           // Lücke im Gleis F
 // ── Hohlräume: Räume [x,z,r] und Gänge ohne Gleis [Breite, Punkte] ──
-const SRM=[[-7,-42,10],[7,-42,10],[0,8,13],[62,24,9],[-62,-49,6.500],[24,53,6],[-62,50,7]],SGA=[[3,[0,-42],[0,-56]],[3.200,[51,22],[62,24]],[2.700,[-46,-28],[-57,-34],[-62,-49]],[3.200,[23,45],[24,53]],[2.700,[-53,14],[-63,21],[-65,38],[-62,50]]];
+const SRM=[[-7,-42,10],[7,-42,10],[0,8,13],[62,24,9],[-62,-49,6.500],[24,53,6],[-62,50,7],[0,-21,6.500]],SGA=[[3,[0,-42],[0,-56]],[3.200,[51,22],[62,24]],[2.700,[-46,-28],[-57,-34],[-62,-49]],[3.200,[23,45],[24,53]],[2.700,[-53,14],[-63,21],[-65,38],[-62,50]]];
 const sSeg=(x,z,a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],t=clamp(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v),0,1);return hypot(x-a[0]-u*t,z-a[1]-v*t)};
 const SNX=SHW*2,SNZ=SHD*2,SDF=new Float32Array((SNX+1)*(SNZ+1)),SFH=new Float32Array(SDF.length),SDH=new Float32Array(SDF.length);
 {const P_=[];for(const k in SEDt)SEDt[k].p.forEach((q,i)=>i%6||P_.push([q[0],q[2]]));
