@@ -213,8 +213,8 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 .dlg .rf.leer{border-style:dashed;opacity:.5}.dlg .rf[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.rf svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rf i{position:absolute;right:5px;top:5px;min-width:20px;padding:2px 5px;border-radius:10px;background:var(--df);color:var(--ds);font:800 12px/1.3 Nunito,sans-serif;text-align:center}
 #rdet{min-height:112px;margin-top:14px}#rdet p{margin:0 0 10px;line-height:1.4}#rdet p b{display:block;font-size:17px}#ruckd .row{display:flex;flex-wrap:wrap;gap:8px}#ruckd .rk{margin-top:6px;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent)}
-#trapp>div{max-width:440px}#trm{min-height:2.8em;margin:0 0 10px;line-height:1.4;font-weight:800;color:#7dff3a}#trl{display:grid;gap:7px;margin-bottom:14px}
-.dlg #trl button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 12px 6px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--df) 28%,transparent);text-align:left;line-height:1.2}#trl span{flex:1}#trl i{flex:none;width:42px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--df) 28%,transparent);position:relative}#trl i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}#trl [aria-checked=true] i{background:#35b02a}#trl [aria-checked=true] i::after{transform:translateX(18px)}#trapp .row{display:flex;flex-wrap:wrap;gap:8px}#trapp button:disabled{opacity:.45}
+#trapp>div{max-width:400px}#trs{margin:0 0 14px;font-weight:800;color:#7dff3a}#trapp h3{margin:0 0 8px;font-size:24px}#trx{min-height:4.4em;margin:0 0 12px;line-height:1.45;font-size:17px}#trf{position:relative;height:210px}
+.dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
 #menu{left:auto;width:min(380px,100%)}
 #menu ul{list-style:none;padding:0;margin:0 0 16px}
 #menu li{border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent);padding:9px 0;display:flex;justify-content:space-between;gap:10px}
@@ -256,8 +256,9 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
 </div></div>
 <div class="dlg" id="trapp" hidden><div>
   <header><h2>Trotti-App</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <p id="trm" role="status"></p><div id="trl"></div>
-  <div class="row"><button class="go" id="trgo" disabled></button><button id="trno">Alles ablehnen</button></div>
+  <p id="trs"></p><div role="status"><h3 id="trt"></h3><p id="trx"></p></div>
+  <div id="trf"><button class="go" id="trgo"></button><button id="trno"></button></div>
+  <p id="trm" role="status"></p>
 </div></div>
 <div class="dlg" id="ruckd" hidden><div>
   <header><h2>Rucksack</h2><span class="big" id="rkt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
