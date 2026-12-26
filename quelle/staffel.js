@@ -56,7 +56,7 @@ const MALT=(()=>{const k=document.createElement('canvas');k.width=k.height=2048;
  [[0,-12],[2,-17],[5,-22],[7,-34]].forEach(([i,z],n)=>B(i,l,-4.300,z,1.900,2.380,PI/2,(n%2?-1:1)*.03));[[1,-9],[4,-14.500],[6,-25],[3,-33],[0,-36]].forEach(([i,z],n)=>B(i,r_,-4.300,z,1.900,2.380,-PI/2,(n%2?1:-1)*.035));
  B(8,-15.950,-4.900,13.800,5.600,2.100,PI/2);B(9,15.950,-4.900,21.500,5.600,2.100,-PI/2);B(3,-15.950,-4.500,22.500,1.500,1.900,PI/2,.06);B(5,15.950,-4.500,26.800,1.500,1.900,-PI/2,-.04);
  for(const s of[-1,1])B(10,s*17.200,-3.400,s>0?-26:-30,13,4.900,s*PI/2);
- B(11,3,.035,14,11,4.100,.5,0,1);B(11,-13,-10.900,8.660,6,2.250,PI,.05);B(1,13.340,-12.300,-14,1.900,2.380,-PI/2,.05);B(2,13.340,-12.300,-9,1.900,2.380,-PI/2,-.04);B(6,-13.340,-12.300,-3,1.900,2.380,PI/2,.04);B(4,-13.340,-12.300,1,1.900,2.380,PI/2,-.05);B(10,2.500,-12.200,8.660,8,3,PI);
+ B(11,3,.035,14,11,4.100,3.400,0,1);B(11,-13,-10.900,8.660,6,2.250,PI,.05);B(1,13.340,-12.300,-14,1.900,2.380,-PI/2,.05);B(2,13.340,-12.300,-9,1.900,2.380,-PI/2,-.04);B(6,-13.340,-12.300,-3,1.900,2.380,PI/2,.04);B(4,-13.340,-12.300,1,1.900,2.380,PI/2,-.05);B(10,2.500,-12.200,8.660,8,3,PI);
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new T.Float32BufferAttribute(U_,2));g.setIndex(I_);const m=new T.Mesh(g,MALT);m.position.set(VX,VY,VZ);m.receiveShadow=true;VG.add(m)}
 // Bewegte Bildschirme: Radar, Weltlage, Kurve, Überwachung
 const SCHIpi=(()=>{const k=document.createElement('canvas');k.width=768;k.height=192;const x=k.getContext('2d'),tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const m=new T.MeshBasicMaterial({map:tx,color:hdr(1.150,1.150,1.150)});
