@@ -83,6 +83,27 @@ Weichen (`gwe`) und Ladungen (`gbm`) gehen übers Netz. Gesprengte Wände stehen
 - **Essen am Strand** (`quelle/imbiss.js`): Grill, Pommes mit Möwen, Melonen, Kokosnüsse, Picknickkörbe, Wettessen.
 - **Zurück-Taste:** `quelle/steuer.js` legt beim Start einen Verlaufseintrag an. Zurück öffnet deshalb das Menü, statt die Seite zu verlassen.
 
+## E-Trottis, Putschautos und Chilbi
+
+- **E-Trottis** (`quelle/trotti.js`): 18 Stück stehen in Klapswil im Weg. Mieten geht erst nach vier Schritten in der App, abgeben nur in der Zone beim Bahnhof (`TZO`). Wer sonst wo absteigt, wird vom Trotti verfolgt, bis es drei Klapse bekommt oder nach 50 Sekunden aufgibt. Dazu fahren fünf Raser durch die Stadt.
+- **Putschauto auf der Flucht** (`bandeHau`): Dreimal mit Schwung dieselbe Stelle der Bande rammen, dann bricht das Auto aus und fährt überall.
+- **Chilbi-Ereignisse** (`quelle/chilbi.js`): alle 75 Sekunden nach der gemeinsamen Uhr eines von fünf: Säulirennen mit Wette, Ballonjagd, durchdrehendes Riesenrad, goldene Wurst, Feuerwerk. «Klaps den Lukas» steht immer.
+
+## Stände und bunte Stadt
+
+- **Stände** (`quelle/buden.js`): Vier auf dem Markt, fünf auf der Chilbi, jeder mit eigenem Spiel, Kundschaft und Verkäufer. Ein Klaps auf den Stand räumt ihn für 13 Sekunden ab.
+- **Bilder statt Polygone** (`quelle/bunt.js`): Alle Wandbilder, Plakate, Wimpel, Beete und Bodenmarkierungen liegen in einem Atlas, der beim Start gemalt wird. Neues Bild: Feld mit `F('name', breite, höhe, malen)` anlegen, dann mit `bWand`, `bBoden`, `bKreuz` oder `bSchnur` platzieren. Ziegel, Mauersockel und Dielen entstehen im Shader `HAUM` (`quelle/j.js`).
+- **Ferne Leute, Bäume und Mais** werden beim Start in Texturen gebacken und ab 28 beziehungsweise rund 45 Metern als Bild gezeichnet.
+
+## Räume
+
+Jedes Stockwerk in Klapswil und auf der Klapsalp ist eingerichtet, verteilt auf `quelle/raum_*.js`: `turm1` und `turm2` (Klapstower), `block` (Block B), `laden`, `amt`, `werk` und `wohn` (Wohnhäuser nach neun Bewohner-Themen, fünf Villen).
+
+- **Gerüst** (`quelle/raum.js`): `raum(haus, stock, y=>{…})` baut Möbel samt Kollision, `raumDing` setzt bewegliche Teile, `raumLeben` bewegt sie nur in der Nähe. Ein Stockwerk wird nur gezeichnet, wenn die Kamera auf ähnlicher Höhe ist.
+- **Bilder**: Poster, Teppiche, Schilder und Regalinhalte liegen pro Datei in einem `bildAtlas`. Auf Handys hat er die halbe Auflösung.
+- **Rahmen**: rund 6000 Dreiecke pro Stockwerk, in Wohnhäusern 2500. Gänge mindestens 1.2 breit, Tür, Treppe und Lift frei.
+- **Ausserhalb der Stadt** (`quelle/ort_*.js`: Fabrik, Turm und Lager, Station, Skiberg, Bunker): gleich, aber mit `ORT.fabrik`, `ORT.kevin` usw. statt eines Hauses und der Fussbodenhöhe in Metern statt des Stockwerks. Aktionen setzt dort `ortDing`. In Fabrik und Station werden Möbel zu Kästen in `FB`, damit Helfer und Forscher ihnen ausweichen.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.

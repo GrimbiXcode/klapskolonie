@@ -73,14 +73,14 @@ kRnd=kAlp;
  F(hu,h=>{const W=h.b/2,D=h.t/2;M_.teppich(h,0,-.4,4,3,'#b8322f');M_.bett(h,-W+1.4,-D+1.6,0,'#8a5bc0');M_.herd(h,W-1.6,-D+.65);M_.tv(h,.6,-D+.65);M_.sofa(h,.6,1.2,0,PI,'#c9b6d6');M_.klo(h,W-.8,D-1,0,PI);M_.lampe(h,0,0);M_.pflanze(h,-W+.8,D-.9)});
  F(be,h=>{const W=h.b/2,D=h.t/2;M_.theke(h,2,-D+1.8,7);M_.kuehl(h,W-.8,-D+.7);M_.regal(h,1.5,-D+.4,6);for(const[x,z]of[[-4,-1.5],[-4,2],[4.6,1.8]])M_.tisch(h,x,z,0,1.8,1,2);dg(h,'fondue',-4,-.6,0);M_.klav(h,-W+.7,-3.2,0,PI/2);M_.klo(h,W-.8,D-.9,0,PI);M_.lampe(h,0,0)});
  F(ka,h=>{const W=h.b/2,D=h.t/2,c=['#f0b93a','#e0a32a','#ffd25a'];M_.regal(h,-W+.5,0,7,PI/2,0,c);M_.regal(h,W-.5,-1,6,-PI/2,0,c);kCyl(0,.13,-1.4,1.7,1.1,'#b8642a',22,1.1,0);kCyl(0,1.12,-1.4,1.62,.12,'#fff3c8',22,1,0);pra(0,1.25,-1.4,2.6,2.6,10.5,{kb:1});M_.lampe(h,0,1)});
- for(const[h,x,z,k,a]of[[be,2,-3.4,'a','markt'],[be,-5.3,-1.5,'a','jass'],[be,-2.7,-1.5,'a','jass'],[ka,-1.8,1.8,'a','lehr']])inH(h,x,z,0,k==='a'&&a==='jass'?x<-4?PI/2:-PI/2:0,k,a)}
+ for(const[h,x,z,k,a]of[[be,2,-4.4,'a','markt'],[be,-5.3,-1.5,'a','jass'],[be,-2.7,-1.5,'a','jass'],[ka,-1.8,1.8,'a','lehr']])inH(h,x,z,0,k==='a'&&a==='jass'?x<-4?PI/2:-PI/2:0,k,a)}
 
 // ───────── Leute auf der Alp ─────────
 Object.assign(SPRU,{a:['Grüezi! Hier oben sagt man Du. Und dann nichts mehr.','Der Berg? Der schnarcht schon immer.','Mein Käse kann mehr als mein Hund.','Letzten Sommer hat sie eine Geiss zum Gemeinderat gewählt. Gute Geiss.','Bist du der mit den Kläpsen? Chapeau.','Geh nicht zum See, wenn die Geissen Hunger haben.'],s:['Sägemehl im Schnabel, das gehört dazu.','Ich habe schon Munis umgeworfen. Pinguine sind neu.','Hosen gut festhalten. Ach so. Keine Hosen.']});
 WEGE_S.push({...(p=>{const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{p,s,l:s.at(-1)}})(AWEG.slice(0,8))});
 const aufA=o=>{o.y=lerp(o.y,HS(o.x,o.z)+(o.uf||.05),.2);return null};
 {const w=WEGE_S.length-1;for(let i=0;i<4;i++){const o=neuL(i===3?'k':'w',0,0,ALY,0,{weg:w,v:1.3+i*.2}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z)}
- for(let k=0;k<5;k++)for(const s of[-1,1]){const a=.5+k*.55,x=RING[0]+cos(a)*11.5-sin(a)*s,z=RING[1]+sin(a)*11.5+cos(a)*s;neuL((k+s)%3?'a':'k',x,z,RING[3]-.02,atan2(RING[0]-x,RING[1]-z),{a:'sitz',eig:o=>SW.jub>now?{sit:1,up:1,hop:abs(sin(now*9+o.i))*.25}:aufA(o),uf:.02})}
+ for(let k=0;k<5;k++)for(const s of[-1,1]){const a=.5+k*.55,x=RING[0]+cos(a)*11.5-sin(a)*s,z=RING[1]+sin(a)*11.5+cos(a)*s;neuL((k+s)%3?'a':'k',x,z,RING[3]-.02,atan2(RING[0]-x,RING[1]-z),{a:'sitz',uh:(k+s)%3?.16:.43,eig:o=>SW.jub>now?{sit:2,up:1,hop:abs(sin(now*9+o.i))*.25}:null})}
  neuL('a',-70,980,HS(-70,980),1,{a:'essen',eig:aufA})}
 const LOKF=neuL('r',134,524.6,LY+.6,PI,{a:'warten',g:4,eig:o=>{o.y=LY+.58;return zOk()?null:{lie:1,kopf:1}}});let lokN=0;
 const zOk=()=>!!S.s.zauf;
