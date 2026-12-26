@@ -7,9 +7,9 @@ BR.push('Grube');ORTZ.grube='M2 20h20M4 20l3-5h3l2-4h3l2-4h4M5 9l5-5M4 5c3-2 6 0
 SK.spitz.o=SK.panz.o='grube';SK.spitz.q=()=>S.s.gbrk||0;SK.panz.q=()=>S.s.gpan||0;
 Object.assign(LBT,{gsepp:'Mit Sepp reden',ghelm:'Helm nehmen',gstem:'Stempeln',gbros:'Brocken aufs Band legen',gband:'Aufs Band liegen',gab:'Vom Band springen',gkant:'Paniertes essen',glift:'Lift rufen',gdir:'Anklopfen',gtor:'Am Tor rütteln',gnull:'Lauschen',grohr:'Ins Rohr schauen'});
 Object.assign(SFX,{
- sirene:()=>{tone(330,660,.9,.2,'sawtooth',0,.1);tone(660,330,1.100,.2,'sawtooth',.9,.05)},
+ gsirene:()=>{tone(330,660,.9,.2,'sawtooth',0,.1);tone(660,330,1.100,.2,'sawtooth',.9,.05)},
  stempel:()=>{tone(150,60,.1,.5,'square',0,.002);tone(1900,1700,.25,.16,'triangle',.09,.002)},
- klopf:()=>{tone(75,32,.5,.8,'sine',0,.003);hiss(140,.3,.5,.8)},
+ gklopf:()=>{tone(75,32,.5,.8,'sine',0,.003);hiss(140,.3,.5,.8)},
  knusper:()=>{for(let i=0;i<4;i++)hiss(2600+i*500,.035,.4,2,1800,i*.045)},
  zisch:()=>{hiss(5200,.8,.45,.8,2600);hiss(1900,.5,.3,1)},
  hicks:()=>{tone(180,520,.12,.45,'square',0,.004);tone(95,60,.25,.4,'sine',.1,.01)},
@@ -191,8 +191,8 @@ const evGr=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e,my=by===NET.me;
  else if(k==='ghk'){hKitz=now+3;const o=GFZ[0];sfxAt('slap',o.x,o.z);sfxAt('hicks',o.x,o.z,90);sag_({x:o.x,y:o.y+5,z:o.z},pick(['Hihi! Nicht das Rad!','Hör auf! Ich bin im Dienst!','HAHA! Nochmal!']),2);if(my){inc('gkitz');gain(5)}}
  else evGr(e,by)};
 function evTickg(){const e=GEV=gEv();if(!play||!inGr(P.x,P.z)){gEvL=e.k<0?-9:e.n;return}
- if(e.k>=0&&gEvL!==e.n){gEvL=e.n;P.gkl=0;if(e.t<4){if(e.k===0){toast('Goldrausch!',1);SFX.sirene();setTimeout(()=>toast('Eine Stelle glänzt golden. Sei schneller als die Maulwürfe.'),900)}else if(e.k===1){toast('Feierabend!',1);SFX.sirene();setTimeout(()=>toast('Weg von der Rampe!'),900);setTimeout(()=>{if(play&&inGr(P.x,P.z))toast('Es ist erst zehn Uhr. Alle zurück.')},29e3)}else if(e.k===2){toast('Hannes hat Schluckauf!',1)}}}
- if(e.k===3){const n=min(3,floor((e.t-1.500)/2.200)+1);if(n>(P.gkl||0)&&e.t>1.500){P.gkl=n;SFX.klopf();shake=max(shake,.35);puff(GNUL[0],HGr(...GNUL)+1.500,GNUL[1],16,3,3);if(n===3){inc('gklopf');setTimeout(()=>toast('Niemand sagt etwas.'),1800)}}}}
+ if(e.k>=0&&gEvL!==e.n){gEvL=e.n;P.gkl=0;if(e.t<4){if(e.k===0){toast('Goldrausch!',1);SFX.gsirene();setTimeout(()=>toast('Eine Stelle glänzt golden. Sei schneller als die Maulwürfe.'),900)}else if(e.k===1){toast('Feierabend!',1);SFX.gsirene();setTimeout(()=>toast('Weg von der Rampe!'),900);setTimeout(()=>{if(play&&inGr(P.x,P.z))toast('Es ist erst zehn Uhr. Alle zurück.')},29e3)}else if(e.k===2){toast('Hannes hat Schluckauf!',1)}}}
+ if(e.k===3){const n=min(3,floor((e.t-1.500)/2.200)+1);if(n>(P.gkl||0)&&e.t>1.500){P.gkl=n;SFX.gklopf();shake=max(shake,.35);puff(GNUL[0],HGr(...GNUL)+1.500,GNUL[1],16,3,3);if(n===3){inc('gklopf');setTimeout(()=>toast('Niemand sagt etwas.'),1800)}}}}
 
 // ───────── Aussehen, Karte, Takt ─────────
 const PANG=merge([[LOFT([[.02,.80,.77,0],[.2,1.180,1.150,0],[.6,1.140,1.100,0],[.95,.84,.84,0],[1.220,.69,.69,0],[1.340,.32,.32,0]],20).rotateX(-PI/2),'#b9742a'],...(()=>{const r=rng(3);return Array.from({length:46},(_,i)=>{const y=.1+r()*1.050,a=r()*TAU,q=(y<.65?.57:lerp(.57,.36,(y-.65)/.55));return[new T.IcosahedronGeometry(1,0),pick(['#e0a64c','#c98a34','#a5651f']),M4(cos(a)*q,y,sin(a)*q,r()*6,r()*6,0,.05+r()*.04)]})})()]);SHARED.add(PANG);
