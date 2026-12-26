@@ -4,7 +4,9 @@ const touch=!matchMedia('(hover:hover) and (pointer:fine)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});
 // Grafikstufen: 2 hoch, 1 mittel, 0 sparsam. «Auto» senkt die Stufe, wenn es ruckelt.
 const GK='klapskolonie-grafik';let gfxSet='auto';try{gfxSet=localStorage.getItem(GK)||'auto'}catch(e){}
-let Q=gfxSet==='auto'?(touch?1:2):+gfxSet,PR=1,feinK=1,bildN=0;
+// Ging das Spiel letztes Mal ohne Abschied zu Ende, war es dem Gerät wohl zu viel: eine Stufe sparsamer beginnen
+let ABSTURZ=false;try{ABSTURZ=localStorage.getItem('kk-lauf')==='1';localStorage.removeItem('kk-lauf')}catch(e){}
+let Q=gfxSet==='auto'?(touch?1:2)-(ABSTURZ?1:0):+gfxSet,PR=1,feinK=1,bildN=0;
 ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.toneMapping=T.NoToneMapping;ren.info.autoReset=true;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.1,1100);cam.layers.enable(1);cam.layers.enable(2);
 const only1=o=>{o.traverse(m=>m.layers.set(1));return o}; // Ebene 1: nicht in der Spiegelung
@@ -279,7 +281,7 @@ function pass(m,rt){FSQ.material=m;ren.setRenderTarget(rt);ren.render(fScene,fCa
 function resize(){
   const w=innerWidth,h=innerHeight;PR=min(devicePixelRatio||1,[1,1.5,2][Q]);if(gfxSet==='auto')PR=min(PR,sqrt([1.6e6,2.4e6,3.7e6][Q]/(w*h)))*feinK;U.q.value=Q;ren.setPixelRatio(PR);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const W=max(2,floor(w*PR)),X=max(2,floor(h*PR)),o={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false};
-  RT&&RT.depthTexture&&RT.depthTexture.dispose();[RT,rRT,GR,...BL].forEach(r=>r&&r.dispose());RT=new T.WebGLRenderTarget(W,X,{...o,depthBuffer:true,samples:[0,4,4][Q]});if(RT2){RT2.dispose();RT2=null}if(STY){RT.depthTexture=new T.DepthTexture(W,X,T.UnsignedIntType);RT2=new T.WebGLRenderTarget(W,X,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false})}
+  RT&&RT.depthTexture&&RT.depthTexture.dispose();[RT,rRT,GR,...BL].forEach(r=>r&&r.dispose());RT=new T.WebGLRenderTarget(W,X,{...o,depthBuffer:true,samples:[0,touch?2:4,4][Q]});if(RT2){RT2.dispose();RT2=null}if(STY){RT.depthTexture=new T.DepthTexture(W,X,T.UnsignedIntType);RT2=new T.WebGLRenderTarget(W,X,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false})}
   BL=[];for(let i=0,d=Q?4:8;i<5;i++,d*=2)BL.push(new T.WebGLRenderTarget(max(2,W/d|0),max(2,X/d|0),o));GR=new T.WebGLRenderTarget(max(2,W/8|0),max(2,X/8|0),o);
   const k=[.0,.4,.55][Q];rRT=k?new T.WebGLRenderTarget(max(2,W*k|0),max(2,X*k|0),{...o,depthBuffer:true}):null;watU.rf.value=rRT&&rRT.texture;
   const s=[1024,1536,2048][Q];if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null}

@@ -150,6 +150,16 @@ Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Fig
 
 `vorbereiten()` in `quelle/schlank.js` übersetzt vor dem Startbild nur die Shader, die die Startkamera sieht. Die übrigen folgen danach mit `vorbereitenRest()` portionsweise im Hintergrund. Beim Messen bis zum Verschwinden des Ladeschirms warten, nicht nur bis der Startknopf frei ist.
 
+## Stabilität und Speicherstand
+
+`quelle/stabil.js` hält das Spiel am Laufen:
+
+- **Speicher:** `packen()` verkleinert nach dem Aufbau Normalen und Farben auf 16 Bit. `raeumen()` nimmt lange nicht gesehene Gebiete von der Grafikkarte.
+- **Fehler:** `sicher()` fängt Fehler pro Bild ab. Hören sie nicht auf, geht es zurück ans Nest.
+- **Grafikverlust:** Nimmt der Browser die Grafik weg, baut das Spiel sie neu auf.
+- **Ort:** `ortTick()` speichert alle drei Sekunden Fortschritt und letzten festen Boden (`S.ort`). `ortZurueck()` setzt den Spieler beim Start dorthin.
+- **Neue Fassung:** Läuft auf dem Server eine neue Fassung, meldet das Spiel das im Menü. Es lädt sich nie selbst neu.
+
 ## Version
 
 Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md`.

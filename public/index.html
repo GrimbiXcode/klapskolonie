@@ -74,7 +74,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.3.0</p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.4.0</p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -262,7 +262,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <p id="net1"></p>
   <ul id="plist"></ul>
   <div id="ges" hidden><b></b><span></span></div>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
   <h3>Optionen</h3>
   <div class="row"><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button></div>
   <label id="blw">Tempo beim Umsehen<input type="range" id="blick" min="0.3" max="2.5" step="0.1"></label>
@@ -296,7 +296,7 @@ function auf(){
   ws=s;const lang=setTimeout(()=>s.close(),9000);
   s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='hallo'){clearTimeout(lang);warte=0;frisch='';
-      if(ver&&ver!==m.v&&LS('kk-ver')!==m.v){LS('kk-ver',m.v);K.weg=true;location.reload();return}ver=m.v; // neue Fassung auf dem Server
+      if(ver&&ver!==m.v&&!K.neu){K.neu=true;K.beiNeu?.()}ver=ver||m.v; // neue Fassung auf dem Server: melden, nie mitten im Spiel neu laden
       ich=m.id;geheim=m.s;welt=K.welt=m.w;K.max=m.max;K.will=m.will||'';K.frei='';K.grund='';LS('kk-sitz',geheim);LS('kk-welt',welt);
       leute.clear();for(const i in m.p)setze(i,m.p[i]);neu={...mein};verb(true);schick()}
     else if(m.t==='u'){for(const i in m.u){const a=leute.get(i);if(!a)continue;const p={...a.presence};for(const k in m.u[i])if(m.u[i][k]===null)delete p[k];else p[k]=m.u[i][k];setze(i,p)}melde()}
@@ -406,7 +406,7 @@ const BR=['Eis','Wasser','Familie','Forschung','Tiefe'];
 // ───────── Spielstand ─────────
 const fresh=()=>({v:1,name:'',color:COLS[floor(Math.random()*COLS.length)],xp:0,lvl:1,pts:0,sk:{},st:0,fi:0,gi:0,en:85,nest:null,slides:[],s:{},best:0,fam:0,q:0,art:0,gk:0,ru:[],hd:0,fu:0,spu:[0,0,0,0,0]});
 const KEY='klapskolonie1';let S=fresh();
-function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.gk=num(S.gk,0,3)|0;S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,24)|0;S.mk=num(S.mk,0,7)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
+function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,24)|0;S.mk=num(S.mk,0,7)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
 const STN=['Küken','Jungvogel','Erwachsen'];
@@ -767,7 +767,9 @@ const touch=!matchMedia('(hover:hover) and (pointer:fine)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});
 // Grafikstufen: 2 hoch, 1 mittel, 0 sparsam. «Auto» senkt die Stufe, wenn es ruckelt.
 const GK='klapskolonie-grafik';let gfxSet='auto';try{gfxSet=localStorage.getItem(GK)||'auto'}catch(e){}
-let Q=gfxSet==='auto'?(touch?1:2):+gfxSet,PR=1,feinK=1,bildN=0;
+// Ging das Spiel letztes Mal ohne Abschied zu Ende, war es dem Gerät wohl zu viel: eine Stufe sparsamer beginnen
+let ABSTURZ=false;try{ABSTURZ=localStorage.getItem('kk-lauf')==='1';localStorage.removeItem('kk-lauf')}catch(e){}
+let Q=gfxSet==='auto'?(touch?1:2)-(ABSTURZ?1:0):+gfxSet,PR=1,feinK=1,bildN=0;
 ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.toneMapping=T.NoToneMapping;ren.info.autoReset=true;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.1,1100);cam.layers.enable(1);cam.layers.enable(2);
 const only1=o=>{o.traverse(m=>m.layers.set(1));return o}; // Ebene 1: nicht in der Spiegelung
@@ -1042,7 +1044,7 @@ function pass(m,rt){FSQ.material=m;ren.setRenderTarget(rt);ren.render(fScene,fCa
 function resize(){
   const w=innerWidth,h=innerHeight;PR=min(devicePixelRatio||1,[1,1.5,2][Q]);if(gfxSet==='auto')PR=min(PR,sqrt([1.6e6,2.4e6,3.7e6][Q]/(w*h)))*feinK;U.q.value=Q;ren.setPixelRatio(PR);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const W=max(2,floor(w*PR)),X=max(2,floor(h*PR)),o={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false};
-  RT&&RT.depthTexture&&RT.depthTexture.dispose();[RT,rRT,GR,...BL].forEach(r=>r&&r.dispose());RT=new T.WebGLRenderTarget(W,X,{...o,depthBuffer:true,samples:[0,4,4][Q]});if(RT2){RT2.dispose();RT2=null}if(STY){RT.depthTexture=new T.DepthTexture(W,X,T.UnsignedIntType);RT2=new T.WebGLRenderTarget(W,X,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false})}
+  RT&&RT.depthTexture&&RT.depthTexture.dispose();[RT,rRT,GR,...BL].forEach(r=>r&&r.dispose());RT=new T.WebGLRenderTarget(W,X,{...o,depthBuffer:true,samples:[0,touch?2:4,4][Q]});if(RT2){RT2.dispose();RT2=null}if(STY){RT.depthTexture=new T.DepthTexture(W,X,T.UnsignedIntType);RT2=new T.WebGLRenderTarget(W,X,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false})}
   BL=[];for(let i=0,d=Q?4:8;i<5;i++,d*=2)BL.push(new T.WebGLRenderTarget(max(2,W/d|0),max(2,X/d|0),o));GR=new T.WebGLRenderTarget(max(2,W/8|0),max(2,X/8|0),o);
   const k=[.0,.4,.55][Q];rRT=k?new T.WebGLRenderTarget(max(2,W*k|0),max(2,X*k|0),{...o,depthBuffer:true}):null;watU.rf.value=rRT&&rRT.texture;
   const s=[1024,1536,2048][Q];if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null}
@@ -11226,6 +11228,57 @@ function himTick(dt){if($('skills').hidden||!HIM.W)return false;HIM.t+=dt;const 
  });
  x.globalCompositeOperation='lighter';HIM.fu=HIM.fu.filter(f=>(f.t+=dt)<f.l);for(const f of HIM.fu){const d=hiDn(HI_S.indexOf(f.s)),e=G/100,w=1-exp(-f.t*3),a=1-f.t/f.l,X=W/2+d*HIM.D+(f.x-50+f.vx*w*.6)*e,Y=cy+((f.y-50)*HIM.V+f.vy*w*.6)*e,R=9*a+2;x.globalAlpha=a;x.drawImage(HIM.or,X-R,Y-R,R*2,R*2)}
  x.globalCompositeOperation='source-over';x.globalAlpha=1;return true}
+// ═════════ Stabil bleiben: weniger Speicher, Fehler abfangen, Grafikverlust überstehen, Ort merken ═════════
+// Normalen und Farben brauchen keine 32 Bit: 16 Bit sparen einen Drittel der Geometrie, im Arbeitsspeicher und auf der Grafikkarte
+const STAB=new Set();                                                   // feste Geometrien, die niemand teilt: dürfen von der Grafikkarte weichen
+function packen(){
+  const G=new Set(),A=new Map(),neu=new Map();scene.traverse(o=>{if(o.isMesh&&o.geometry)G.add(o.geometry)});
+  for(const g of G)for(const k in g.attributes){const a=g.attributes[k];A.set(a,(A.get(a)||0)+1)}
+  for(const g of G){
+    if(Object.values(g.attributes).every(a=>A.get(a)===1&&!a.isInterleavedBufferAttribute&&a.usage===T.StaticDrawUsage))STAB.add(g);
+    for(const k of['normal','color']){const a=g.attributes[k];if(!a||!(a.array instanceof Float32Array)||a.isInterleavedBufferAttribute||a.usage!==T.StaticDrawUsage||a.version)continue;
+      let b=neu.get(a);if(!b){const q=a.array,n=q.length;
+        if(k==='normal'){const z=new Int16Array(n);for(let i=0;i<n;i++)z[i]=Math.round(max(-1,min(1,q[i]))*32767);b=new T.BufferAttribute(z,a.itemSize,true)}
+        else{const z=new Uint16Array(n);for(let i=0;i<n;i++)z[i]=T.DataUtils.toHalfFloat(q[i]);b=new T.Float16BufferAttribute(0,a.itemSize);b.array=z;b.count=n/a.itemSize} // Lämpchen sind heller als 1, darum Gleitkomma
+        neu.set(a,b)}
+      g.setAttribute(k,b)}
+  }
+}
+// Was lange nicht zu sehen war, gibt seinen Platz auf der Grafikkarte frei und wird beim nächsten Anblick wieder hochgeladen
+const GZEIT=new Map(),GFRIST=touch?40e3:120e3;let gzT=0;
+{const alt=ren.renderBufferDirect;ren.renderBufferDirect=(c,s,g,m,o,r)=>{if(STAB.has(g))GZEIT.set(g,gzT);const t=m.map;if(t&&t.isCanvasTexture&&t.image.width>=512)GZEIT.set(t,gzT);alt(c,s,g,m,o,r)}}
+function raeumen(){const t=performance.now();if(t-gzT<3000)return;gzT=t;for(const[g,z]of GZEIT)if(z&&t-z>GFRIST){GZEIT.delete(g);g.dispose()}}
+
+// Ein Fehler in einem Gebiet darf nicht das ganze Spiel anhalten
+let fehlN=0,fehlT=0;
+function sicher(f){try{f();return true}catch(e){const t=performance.now();if(t-fehlT>5000){fehlN=0;fehlT=t;console.error(e)}
+  if(++fehlN===90&&play){toast('Hoppla. Zurück ans Nest.');S.ort=null;try{P.mode=0;P.ab=0;P.ride=null;heim()}catch(x){}}return false}}
+
+// Die Grafikkarte kann dem Browser jederzeit weggenommen werden. three.js baut alles neu auf, sobald sie wieder da ist
+{const c=$('c');let uhr=0;
+ c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(play)save();window.LADE?.zeig(60,'Grafik wird neu gestartet …');clearTimeout(uhr);uhr=setTimeout(()=>{ZUR.weg=1;location.reload()},8000)});
+ c.addEventListener('webglcontextrestored',()=>{clearTimeout(uhr);GZEIT.clear();bilder=0;resize()})}
+
+// ───────── Weiter, wo man aufgehört hat ─────────
+const ORTM=new Set([4,5,6,48,49,50]);                                   // in der Luft, auf der Rutsche, in Haft: letzter fester Boden gilt
+let ortT=0,ortS=0;
+const boden=(x,y,z)=>{const g=gl(x,z,y+.4);return Number.isFinite(g)&&abs(g-y)<.7?g:null};
+function ortTick(){
+  if(now<ortT||hatT>0)return;ortT=now+1;
+  if(!P.ab&&!P.ride&&!ORTM.has(P.mode)&&[P.x,P.y,P.z,P.yaw].every(Number.isFinite)&&boden(P.x,P.y,P.z)!==null)S.ort=[r2(P.x),r2(P.y),r2(P.z),r2(P.yaw%TAU)];
+  if(now>ortS){ortS=now+3;S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+}
+function heim(){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1);P.vx=P.vy=P.vz=0}else beach()}
+// Stürzt es am selben Ort gleich wieder ab, geht es beim nächsten Mal beim Nest weiter
+const LSS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+function ortZurueck(){
+  const o=S.ort,n=+LSS('kk-versuch')||0;LSS('kk-versuch',n+1);setTimeout(()=>LSS('kk-versuch',null),20000);
+  if(!o||n>1)return false;const g=boden(o[0],o[1],o[2]);if(g===null)return false;
+  P.x=o[0];P.y=g;P.z=o[2];P.yaw=o[3];P.vx=P.vy=P.vz=P.sp=0;P.mode=0;P.ab=0;P.safe=now+3;return true;
+}
+// Merken, ob das Spiel ordentlich beendet wurde (siehe ABSTURZ in c.js)
+const lauf=()=>LSS('kk-lauf',play&&!document.hidden?'1':null);
+document.addEventListener('visibilitychange',lauf);addEventListener('pagehide',()=>{LSS('kk-lauf',null);LSS('kk-versuch',null)});
 await LADE.schritt(87,'Karte wird gezeichnet …');
 // ───────── Bewegung ─────────
 const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
@@ -11490,7 +11543,7 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=dlgZu);
 let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).some(canL)}return hkV};
 $('bsk').onclick=openSkills;
 $('bme').onclick=()=>{open_('menu');$('rsx').hidden=true;drawMenu()};
-function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei}
+function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei;$('nver').hidden=!K.neu}
   drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
   const l=[{name:S.name+' (du)',lvl:S.lvl,fam:S.fam},...remotes.values()].sort((a,b)=>b.fam-a.fam||b.lvl-a.lvl);
   $('plist').replaceChildren(...l.map(r=>{const e=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span');a.textContent=r.name;b.textContent='Stufe '+r.lvl+(r.fam?', '+r.fam+(r.fam>1?' Familien':' Familie'):'');e.append(a,b);return e}));
@@ -11511,6 +11564,8 @@ if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
 $('frnd').onclick=async()=>{const url=KO_().link(),b=$('frnd');try{if(navigator.share&&touch){await navigator.share({title:'Klapskolonie',text:'Komm aufs Eis!',url});return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);b.textContent='Link kopiert';setTimeout(()=>b.textContent='Freunde holen',2200)}catch(e){prompt('Link für deine Freunde',url)}};
 $('rwahl').onclick=()=>{ZUR.weg=1;save();location.href='/'};
+$('nver').onclick=()=>{ZUR.weg=1;save();location.reload()};
+if(KO_())KO_().beiNeu=()=>toast('Neue Version da. Im Menü kannst du sie laden.');
 $('wchs').onclick=()=>{save();KO_().geh(KO_().frei)};
 // Spielstand als Text mitnehmen, etwa von Claude auf den eigenen Server
 const zip_=async(b,m)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(m)).arrayBuffer());
@@ -11573,8 +11628,8 @@ function begin(quiet){
   if(play)return;bilder=0;NET.joinT=Date.now();if(solo){NET.room=null;NET.live=false;NET.me='me';NET.host=true}else{const z=KO_()&&rZiel();rHin=z==='privat';KO_()?.los(z)}
   audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;zurSchutz();$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
   if(S.nest&&H(S.nest.x,S.nest.z)<.4){S.nest.x=NEST0[0]+3;S.nest.z=NEST0[1]+16}
-  if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
-  rebuildMine();save();
+  if(ortZurueck()){camYaw=P.yaw;camInit=false}else if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
+  rebuildMine();save();lauf();
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;
@@ -11606,12 +11661,12 @@ function step(dt){
     o.j=NET.joinT;const lp=P.ab?toL(P.x,P.z):[P.x,P.z];o.p=[r2(lp[0]),r2(P.y),r2(lp[1]),r2((P.ab?P.yaw-SH.yaw:P.yaw)%TAU),r2(P.pitch),r2(P.roll),hatT>0?0:P.mode,r2(P.sp),P.slaps,friend()?2:P.safe>now||race&&race.on?1:0,S.fi>0?1:0,floor(Date.now()/1000)%1000,P.pk>now||hatT>0?1:0,P.wg>now?1:0,P.ab?1:0,r2(camYaw%TAU)];o.at=atlPack();o.hl=P.mode===13?[r2(I.x),r2(I.y)]:null;
     o.m=[S.name,S.color,stage(),S.lvl,S.fam,S.wear|0,S.ring?1:0,rk('promi'),rk('schleich'),rk('ausflug')?1:0,S.art|0,P.kd||0,P.mode===0?S.gk|0:0,P.es.length,P.es.length?P.es.at(-1):0,S.s.slal||0,P.mode===20?P.pb+1:0,...strM()];o.st=strPack();o.lz=P.zw|0;o.al=alpPack();o.um=uPack();o.av=vPack();o.ru=ruPack();o.vb=vbPack();o.sb=P.sb||P.tl?[...(P.sb||[0,0,0]).slice(0,3),...(P.tl?[P.tl.x,P.tl.z,P.tl.c,P.tl.w]:[])]:null;o.bk=bergPack();o.pi=piPack();o.ci=cityPack();o.hk=heliPack();o.dr=P.mode===10&&P.dr&&!P.dr.sub?[r2(P.dr.x),r2(P.dr.y),r2(P.dr.z),r2(P.dr.yaw%TAU)]:null;o.ns=S.nest?nArr():null;o.sl=S.slides;o.rc=race&&race.on?[race.id,race.g,race.end?r2(race.end):0]:null;
     if(NET.host){o.n=packN();o.nn=nNest;o.sh=[r2(SH.x),r2(SH.z),Math.round((SH.yaw%TAU)*1e4)/1e4,r2(SH.v),round(max(0,SH.hold)),round(SH.steam),SH.i]}else{o.n=null;o.nn=null;o.sh=null}flush()}
-  if(play&&now>tS){tS=now+12;if(dirty||S.nest)save()}
+  if(play){ortTick();if(now>tS){tS=now+12;if(dirty||S.nest||S.ort)save()}}
 }
 function frame(t){
   requestAnimationFrame(frame);let dt=(t-last)/1000||.016;if(dt>3){NET.joinT=Date.now()}last=t;
   feinTick(dt);steuerTick(min(dt,.1));
-  dt=min(dt,.1);const n=dt>.034?2:1;for(let i=0;i<n;i++)step(dt/n);if(!himTick(dt))drawFrame();afterDraw();
+  dt=min(dt,.1);const n=dt>.034?2:1;sicher(()=>{for(let i=0;i<n;i++)step(dt/n)});if(!sicher(()=>{if(!himTick(dt))drawFrame()})){schlankEnde();scene.matrixWorldAutoUpdate=true;ren.autoClear=true}sicher(afterDraw);raeumen();
   if(bilder<2&&!gehtLos)window.LADE?.zeig(97+bilder,'Gleich geht es los …');
   if(bilder<3&&++bilder===3&&!gehtLos){window.LADE?.weg();if(shRest.length)setTimeout(vorbereitenRest,500)}
 }
@@ -11628,11 +11683,11 @@ async function connect(){
   C.use('room').then(r=>{if(solo&&play)return;if(!r){NET.why='null';status();return}NET.room=r;const off=e=>{NET.why=e&&e.code==='not_granted'?'kein Zugang zum Raum':e&&e.code||'getrennt';NET.live=false;NET.room=null;NET.me='me';NET.host=true;status()};
     r.onConnection(c=>{NET.live=c;status();if(c&&rHin&&rPriv(KO_()?.welt)){rHin=false;toast('Privater Raum. Den Link gibt es im Menü bei «Freunde holen».')}},off);r.onPeers(()=>{if(!play)status()},off)}).catch(status);
   try{const u=await C.use('user'),db=u&&await C.use('db'),id=u&&await u.id();if(db&&id){const d=db.doc('data/users/'+id+'/klapskolonie'),s=await d.get();
-    if(s.exists){const o=JSON.parse(JSON.stringify(s.data()));const pw=x=>x.lvl*1e4+x.xp;if(!play&&pw(o)>=pw(S)&&adopt(o)){$('nm').value=S.name;drawCols();setT('play','Weiterspielen')}}
+    if(s.exists){const o=JSON.parse(JSON.stringify(s.data()));const pw=x=>x.lvl*1e4+x.xp;if(!play&&(pw(o)>pw(S)||pw(o)===pw(S)&&(o.at||0)>=(S.at||0))&&adopt(o)){$('nm').value=S.name;drawCols();setT('play','Weiterspielen')}}
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
+  if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({P,S_:()=>S,grSch:step,grBild:()=>{drawFrame();afterDraw()},grBlick:(y,p)=>{camYaw=y;if(p!==undefined)camPit=p;camInit=false},grKam:cam,landC:()=>landCtx(),inS,sBod,sDek,SEDt,SPF,SWE,SSTR,SLU,sKafig:SKAF,sSepp:SEPU,SKARI,SDOR,sOrt,gps:()=>({x:P.x-SX,z:P.z-SZ}),S_BA:SBA,GFZ,GBD,GUHR,GKIS,GBU,GNUL,GKAN,GML_:GML,GML,SPO,EVG,grEv,HAN:GFZ[0],RMP,rmpAt,bdAt,BDL,MKA,mGo,mN,mF_,SEPP,grCtx,slapGr,HGr,gFl,gruR,inGr,gPol,BRK,kipAt,hanAt,setCk:v=>{ckO=v-now},get now(){return now},FERN,finLos,LUE,KRA_,ROBO,ALLI,FIN,RADL,P_ORT,fernZ,vCtx2,ANZP,VE,VL,VBO,KONL,VZI,KEK,VHD,VKA,QUI,TEA,TE_,RIV,FIRE,VPAD,GRP,GRG,VG,WOLK,VX,VY,VZ,inV,vCtx,vStart,ziele,deckel,vGo,vF,vN,bossLos,bossHit,evS:(...a)=>act(...a),ck:()=>ck(),cuhr:()=>cU,cuVer:d=>{cU+=d},copSicht:()=>COPV.filter(v=>v.g.visible).length,bossSicht:()=>BOSG.visible,CN,CW,CAR,COPS,BOS,CKA,CY,CTA,ZAH,WERK,DONP,SKA,FLIPO,PEDK,BALF,WURF_,PRZ,PRY,SK,CRE,RAD,cStart,donRede,cityCtx,stern_,erwischt,SPRu:SPR,weiter_:()=>weiter(),get cm(){return CM},doSlap,WT,WUF,MELpi,LEU,SKF_:SKF,PB_:PB,pbCtx,pbWurf,zoneAn,HBg,BGX_:BGX,BGZ_:BGZ,kochen,ev:(e,b)=>onEvent(e,b),get uhr(){return now},imEss,GST,KOK,PIK,PALM,GRIL,WETT,imCtx,strCtx,GRpi,schritt,SCHR,FINA,KIN,FILM,shWeiter,shStart,get miT(){return miT},get spT(){return spT},MIs,KB_,mY,imK,shSlap,kinoSlap,shRing,imKi,I,EV,KUGN,GR,Y2,GPL,ZON,evAn,evOrt,pbLeu,pHau,leer_,reak,get gp(){return gp},HINT_:0,ava:()=>avatar,UG,cam,ZGL:ZGC,UL,KLO,SMU,KOH,UKA,uGo,uN,uF_,uC,uZiel,uCtx,slapU,U_,UX,UZ,UY,UH,UGL,uGl,ULU,uLuck,NUL,KUGL,UAKT,UKNO,UKAM,ZGC,SMO,HAUF,PROP,UBAU,breakProp,inU,uJagd,uSchreib,smParry,uHaft,FC,uMap,slapAlp,GEI,MUR_A,ZUEG,SW,GEIER,RIE,AKA,GROS,alGo,alN,alF,alZiel,zugAt,HAl,ALZ,GFELS,HORST,FSEE,RING,RIES,RODX,ECHOP,MURB,alpCtx,alpMap,LOKF,GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},freeze(){requestAnimationFrame=()=>0}}));

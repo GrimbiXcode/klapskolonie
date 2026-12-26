@@ -21,7 +21,7 @@ function auf(){
   ws=s;const lang=setTimeout(()=>s.close(),9000);
   s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='hallo'){clearTimeout(lang);warte=0;frisch='';
-      if(ver&&ver!==m.v&&LS('kk-ver')!==m.v){LS('kk-ver',m.v);K.weg=true;location.reload();return}ver=m.v; // neue Fassung auf dem Server
+      if(ver&&ver!==m.v&&!K.neu){K.neu=true;K.beiNeu?.()}ver=ver||m.v; // neue Fassung auf dem Server: melden, nie mitten im Spiel neu laden
       ich=m.id;geheim=m.s;welt=K.welt=m.w;K.max=m.max;K.will=m.will||'';K.frei='';K.grund='';LS('kk-sitz',geheim);LS('kk-welt',welt);
       leute.clear();for(const i in m.p)setze(i,m.p[i]);neu={...mein};verb(true);schick()}
     else if(m.t==='u'){for(const i in m.u){const a=leute.get(i);if(!a)continue;const p={...a.presence};for(const k in m.u[i])if(m.u[i][k]===null)delete p[k];else p[k]=m.u[i][k];setze(i,p)}melde()}
