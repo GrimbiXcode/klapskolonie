@@ -50,7 +50,19 @@ Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die St
 - **Wagen:** Tretauto, Glacewagen, Rasenmäher und Golfwagen lassen sich kapern. Klaps löst die Wagenwaffe aus, Fressen schaltet das Radio um, Springen lässt den Wagen hüpfen, Bauch driftet.
 - **Seesterne:** Unfug bringt bis zu fünf. Die Kurverwaltung kommt mit Trottinett, Golfwagen und zuletzt mit dem Schwanenboot. Abstand, Wasser oder der Torbogen «Lack & Klaps» helfen.
 - **Geschichte:** Don Pasquale vergibt neun Kapitel mit Lieferungen, Schutzgeld in Muscheln, Pedalo-Rennen und der Jagd auf Don Flamingo. Geschäfte verdienen nachts Stäbli.
-- **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler.
+- **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler. Freie Wagen fahren nach der Uhr des Gastgebers (`presence.ci[5]`), die anderen Spieler gleichen ihre sanft an.
+
+
+## Der Klapsträger
+Über dem Meer neben der Startinsel brummt eine Wolke. Ab Stufe 7 hängt daraus ein Greifarm bis ans Ufer. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
+
+- **Geschichte:** neun Kapitel bei Käpt’n Klappe (`VKA`), Spielstand `S.vk`, `S.vb`, `S.vm`. Gegner ist Thunos aus Thun, der alles halbieren will.
+- **Ereignisse:** Der Gastgeber löst sie aus, sobald jemand an Bord ist (`vev`, 0 bis 5): Schieflage, Triebwerk aus, Halbtax-Kontrolle, Selbstzerstörung, Fischregen, Gewitter.
+- **Entenjet:** Modus 55, fliegt durch alle Gebiete. Modus 54 ist der Greifarm.
+- **Fähigkeiten:** Ast «Helden». `ziele()` liefert die klapsbaren Leute aller Gebiete, damit Deckelwurf, Klapswut, Heldenlandung und Team überall wirken.
+- **Abgleich:** Präsenzfeld `av` mit Zustand (halb, gross, Blitz), Endgegner und Kontrolleuren.
+- **Zweite Staffel** (`quelle/staffel.js`): Kapitel 10 bis 16, Ereignisse 6 bis 8 (Krake, Doppelgänger, Sicherheitsübung), Maschinenraum mit Hamsterrad (Modus 56), Dosenanzug (Modus 57), Fernklaps (`vfk`), Heldenkreis (`vkr`) und Finale mit alten Bekannten (`vpor`, Endgegner 3).
+- **Oberflächen:** `vtMat()` in `traeger.js` malt Platten, Nieten, Riffelblech, Pfützen, Kacheln, Gitterrost, Holz und abgeblätterte Farbe im Shader; `VMAT` folgt dem Weltort, `VMOV` dem Bauteil. Plakate und Tafeln stehen im gemalten Atlas `MALT`, die bewegten Bildschirme in `SCHI`.
 
 ## Pistenleben, Show und Strandküche
 

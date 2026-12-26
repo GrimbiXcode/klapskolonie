@@ -343,7 +343,7 @@ function fxTick(dt,t){
   for(let i=0;i<PN;i++)if(PA.l[i]>0){PA.l[i]-=dt;const k=i*3;PA.v[k+1]-=PA.g[i]*dt;for(let j=0;j<3;j++)PA.p[k+j]+=PA.v[k+j]*dt;if(PA.l[i]<=0||PA.g[i]<0&&PA.p[k+1]>-.1)PA.p[k+1]=-999,PA.l[i]=0}
   PT.geometry.attributes.position.needsUpdate=true;
   const a=SNOW.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]+=dt*1.4;a[i+1]-=dt*2.1;for(let j=0;j<3;j++){const c=cam.position.getComponent(j);a[i+j]=c-22+(((a[i+j]-c+22)%44)+44)%44}}
-  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!inU(cam.position.x,cam.position.y,cam.position.z)&&!inL(cam.position.x,cam.position.z)&&!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
+  SNOW.geometry.attributes.position.needsUpdate=true;SNOW.visible=!inU(cam.position.x,cam.position.y,cam.position.z)&&!inV(cam.position.x,cam.position.y,cam.position.z)&&!inL(cam.position.x,cam.position.z)&&!(inB(cam.position.x,cam.position.z)&&cam.position.y<FY+13.7);SNOW.material.opacity=cam.position.y>.2?.9:.35;SNOW.material.size=cam.position.y>.2?.17:.09;
   SHAFT.visible=wetK>.05;if(SHAFT.visible){SHAFT.userData.o.forEach(([a,b,w],i)=>{const x=cam.position.x-28+(((a-cam.position.x)%56)+56)%56,z=cam.position.z-28+(((b-cam.position.z)%56)+56)%56;D.position.set(x,-9.5,z);D.rotation.set(0,atan2(cam.position.x-x,cam.position.z-z),0);D.scale.set(w,19,1);D.updateMatrix();SHAFT.setMatrixAt(i,D.matrix)});SHAFT.instanceMatrix.needsUpdate=true}
 }
 
