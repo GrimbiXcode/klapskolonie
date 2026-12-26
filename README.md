@@ -58,6 +58,12 @@ Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in
 - **Putschauto auf der Flucht** (`bandeHau`): Dreimal mit Schwung dieselbe Stelle der Bande rammen, dann bricht das Auto aus und fährt überall.
 - **Chilbi-Ereignisse** (`quelle/chilbi.js`): alle 75 Sekunden nach der gemeinsamen Uhr eines von fünf: Säulirennen mit Wette, Ballonjagd, durchdrehendes Riesenrad, goldene Wurst, Feuerwerk. «Klaps den Lukas» steht immer.
 
+## Stände und bunte Stadt
+
+- **Stände** (`quelle/buden.js`): Vier auf dem Markt, fünf auf der Chilbi, jeder mit eigenem Spiel, Kundschaft und Verkäufer. Ein Klaps auf den Stand räumt ihn für 13 Sekunden ab.
+- **Bilder statt Polygone** (`quelle/bunt.js`): Alle Wandbilder, Plakate, Wimpel, Beete und Bodenmarkierungen liegen in einem Atlas, der beim Start gemalt wird. Neues Bild: Feld mit `F('name', breite, höhe, malen)` anlegen, dann mit `bWand`, `bBoden`, `bKreuz` oder `bSchnur` platzieren. Ziegel, Mauersockel und Dielen entstehen im Shader `HAUM` (`quelle/j.js`).
+- **Ferne Leute, Bäume und Mais** werden beim Start in Texturen gebacken und ab 28 beziehungsweise rund 45 Metern als Bild gezeichnet.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.
