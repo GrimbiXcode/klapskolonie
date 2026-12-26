@@ -79,12 +79,13 @@ function muTick(){MUL.forEach((m,i)=>{if(m.t){if(now>m.t){m.g++;setMu(m,i)}}else
 function hitze(dt){const im=P.mode===3||P.mode===28||P.mode===29||P.mode===32||P.y<.15,sc=SCHAT.some(s=>hypot(s[0]-P.x,s[1]-P.z)<s[2])||aIn(P.x-SUND.x*4,P.y+1+SUND.y*4,P.z-SUND.z*4,0),k=!strand()?-20:im?-26:sc||P.mode===33?-7:P.gl?-1:1.15*(1-rk('creme')*.22);P.hz=clamp(P.hz+k*dt,0,100);
  if(P.hz>=100&&!P.brand){P.brand=1;inc('sbrand');SFX.oerk();toast('Zu heiss! Ab ins Wasser oder in den Schatten.')}if(P.brand){if(P.hz<55)P.brand=0;else{S.en=max(0,S.en-dt*1.1);if(Math.random()<dt*5)puff(P.x,P.y+1.2*scl(),P.z,1,.4,1.6,-1,1)}}}
 function nimmGl(k){P.gl=k;P.glT=now+42;P.glM=now+9+Math.random()*9;inc('sgla');gain(6);SFX.fish()}
-function strEat(){if(!P.gl||P.mode>3&&P.mode<28)return false;const k=P.gl;P.gl=0;S.en=min(100,S.en+18);P.hz=max(0,P.hz-55);SFX.eat();gain(4);inc('sess');P.kof=max(P.kof||0,now+7);P.hf=now-(P.hfT||-99)<25?(P.hf|0)+1:1;P.hfT=now;if(P.hf>=3){P.hf=0;P.mode===0&&(P.mode=2,P.flatT=1.1,P.vy=2,P.y+=.1);SFX.brr();toast('Hirnfrost!',1);inc('hirn')}return true}
+function strEat(){if(pomEss())return true;if(!P.gl||P.mode>3&&P.mode<28)return false;const k=P.gl;P.gl=0;S.en=min(100,S.en+18);P.hz=max(0,P.hz-55);SFX.eat();gain(4);inc('sess');P.kof=max(P.kof||0,now+7);P.hf=now-(P.hfT||-99)<25?(P.hf|0)+1:1;P.hfT=now;if(P.hf>=3){P.hf=0;P.mode===0&&(P.mode=2,P.flatT=1.1,P.vy=2,P.y+=.1);SFX.brr();toast('Hirnfrost!',1);inc('hirn')}return true}
 // Möwe: hat es auf offene Glaces abgesehen
 const MOWG=merge([[LOFT([[-.42,.05,.04,.02],[-.2,.2,.16,0],[.15,.24,.22,0],[.36,.15,.16,.05],[.5,.05,.05,.05]],14),p=>p.z<-.3?'#8d98ad':'#fff'],[new T.ConeGeometry(.03,.16,6),'#ffb02a',M4(0,.05,.56,PI/2)]]),MOWF=[-1,1].map(s=>merge([[LOFT([[0,.34,.03,0],[.5,.28,.03,.05],[1.0,.12,.02,0]],10).rotateY(s*PI/2),p=>abs(p.x)>.82?'#232b47':'#c9d3e4']])),MOE=Array.from({length:7},(_,i)=>{const o=new T.Group();o.add(mesh(MOWG));o.f=MOWF.map(g=>{const m=mesh(g);o.add(m);return m});STF.add(o);return{o,i,a:i*1.7,x:0,y:9,z:250}}),moA={t:0,m:null};
 function moTick(dt){for(const m of MOE){m.a+=dt*(.22+m.i*.015);let x=-70+m.i*26+cos(m.a)*(12+m.i*2),z=246+sin(m.a)*(14+m.i),y=9+m.i*1.3+sin(m.a*2.3)*1.5,f=4;
  if(moA.m===m){const k=moA.t-now;if(k>0){x=P.x;z=P.z;y=P.y+1.3*scl();f=16}else if(k>-3){y=16;if(k>-.05&&k<=0&&P.gl&&!moA.w){P.gl=0;SFX.moewe();toast('Die Möwe war schneller.');inc('moeglas')}}else moA.m=null}
- const q=1-exp(-dt*(moA.m===m?2.6:1.2)),X=m.x,Z=m.z;m.x=lerp(m.x,x,q);m.y=lerp(m.y,y,q);m.z=lerp(m.z,z,q);m.o.position.set(m.x,m.y,m.z);if(hypot(m.x-X,m.z-Z)>.001)m.o.rotation.y=atan2(m.x-X,m.z-Z);const s=sin(now*f+m.i)*.5;m.o.f[0].rotation.z=-s;m.o.f[1].rotation.z=s;m.o.scale.setScalar(1.25)}
+ if(P.pom||P.auf){const a=m.i*.9+now*2.4;x=P.x+cos(a)*(P.auf?.9:1.8);z=P.z+sin(a)*(P.auf?.9:1.8);y=P.y+(P.auf?2.1:3.4-min(1.6,(now-P.pomT)*.18))*scl();f=18}
+ const q=1-exp(-dt*(P.auf?9:moA.m===m||P.pom?2.6:1.2)),X=m.x,Z=m.z;m.x=lerp(m.x,x,q);m.y=lerp(m.y,y,q);m.z=lerp(m.z,z,q);m.o.position.set(m.x,m.y,m.z);if(hypot(m.x-X,m.z-Z)>.001)m.o.rotation.y=atan2(m.x-X,m.z-Z);const s=sin(now*f+m.i)*.5;m.o.f[0].rotation.z=-s;m.o.f[1].rotation.z=s;m.o.scale.setScalar(1.25)}
  if(play&&P.gl&&strand()&&now>P.glM&&!moA.m&&P.mode<2){P.glM=now+99;const m=MOE.reduce((a,b)=>hypot(a.x-P.x,a.z-P.z)<hypot(b.x-P.x,b.z-P.z)?a:b);moA.m=m;moA.t=now+2.6;moA.w=0;sfxAt('moewe',m.x,m.z,80,1.3)}}
 function krTick(dt){for(const k of KRB){k.o.visible=!(k.wg>now);if(k.wg>now)continue;const a=ck()*.35+k.i*2,X=k.x,Z=k.z;if(k.t>now){k.o.rotation.set(PI,now*5,0);k.o.position.y=HS(k.x,k.z)+.35+max(0,sin((k.t-now)*1.05))*2;continue}k.x=k.x0+sin(a)*7+sin(a*2.7)*2;k.z=zU(k.x)+3+3*sin(a*1.3+k.i);k.o.position.set(k.x,HS(k.x,k.z)+abs(sin(now*14+k.i))*.03,k.z);k.o.rotation.set(0,atan2(k.x-X,k.z-Z)+PI/2,0);
  if(play&&P.mode===0&&now>(P.krT||0)&&hypot(k.x-P.x,k.z-P.z)<.55&&abs(P.y-HS(k.x,k.z))<.4){P.krT=now+5;P.vy=5.5;P.y+=.1;toAir(0);SFX.squawk();SFX.klick();shake=.2;inc('kneif')}}}
@@ -196,7 +197,7 @@ function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),h
   L_.sort((a,b)=>a[0]-b[0]);const t=L_[0];if(t&&t[1].k==='k'&&!P.tu){act('shf',t[1].i);return true}
   const T=L_.filter(q=>q[1].k!=='k').slice(0,P.tu?4:1);if(T.length){for(const[,o,dx,dz]of T){act('srk',o.i,folgeW(o),r2(dx),r2(dz));inc('sruck')}P.ser=now-(P.seT||-9)<7?(P.ser|0)+T.length:T.length;P.seT=now;if(P.ser>1){toast('Klapskur × '+P.ser,1);gain(P.ser*3)}shake=max(shake,.15);fahnd();bande();return true}}
  for(const o of VO)if(!(o.fl>now)&&hit(o.x,o.z,P.tu?4.4:2.6)){act('svk',o.i);return true}
- if(slapLeb(hit))return true;
+ if(slapLeb(hit)||slapIm(hit))return true;
  for(const c of SBU)if(c.t<now&&hit(c.x,c.z,2.3)){act('sbz','#'+c.i);return true}for(const[id,r]of remotes)if(r.sb&&r.sb[2]>0&&hit(r.sb[0],r.sb[1],2.2)){act('sbz',id);return true}if(P.sb&&hit(P.sb[0],P.sb[1],1.9)){act('sbz',NET.me);return true}
  for(const q of WBAL)if(hit(q.x,q.z,2.2)){stoss(q,fx,fz,13);SFX.plopp();SFX.slap();return true}
  for(const k of KRB)if(k.t<now&&hit(k.x,k.z,1.9)){k.t=now+3;SFX.slap();SFX.klick();gain(3);inc('skrebs');return true}
@@ -208,7 +209,7 @@ function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{co
  if(!strand())return null;
  if(m===3||m===0)for(const o of JS)if(!o.own&&hypot(P.x-o.x,P.z-o.z)<4.2)return{t:'jetski',k:o.i,f:()=>act('sjk',o.i)};if(m!==0&&m!==1)return null;const d=(x,z)=>hypot(P.x-x,P.z-z);
  if(d(PASO.position.x,PASO.position.z)<2.6)return{t:'reden',f:()=>{P.yaw=atan2(PASO.position.x-P.x,PASO.position.z-P.z);pasRede()}};
- {const c=lebCtx(d);if(c)return c}
+ {const c=imCtx(d)||lebCtx(d);if(c||WT.on)return c}
  if((S.ka|0)>=9&&d(...FEUER)<3.2&&FEST.t<now)return{t:'feuer',h:.9,f:()=>act('sfe')};
  if(P.bd&&d(...SURF)<7||!P.bd&&d(SURF[0]-4.7,SURF[1])<2.6)return{t:'brett',k:P.bd,f:()=>{if(P.bd){P.bd=0;SFX.stone()}else{P.bd=1+floor(Math.random()*3);P.rol=0;SFX.up();if(!S.s.brett)toast('Trag es ins Wasser.');inc('brett')}}};
  if(d(ROLB[0],ROLB[1]-3.9)<3.2)return{t:'rolli',f:()=>{P.rol=1;P.bd=0;P.mode=30;P.pitch=0;SFX.up();inc('sroll');if(S.s.sroll<2)gain(10)}};

@@ -55,6 +55,9 @@ function rigP(o,dt,w={}){const r=o.r,p=r.p;o.ph+=o.sp*dt*2.9/(o.sc||1);const s=s
  if(w.polo){a0=a1=-1.45;b.rotation.z=.14*sin(n*5.5);b.position.y+=abs(sin(n*5.5))*.1}else b.rotation.z=0;if(w.tanz){a0=-1.4+1.3*sin(n*7);a1=-1.4-1.3*sin(n*7);b.rotation.z=.25*sin(n*7);b.position.y=abs(sin(n*7))*.25}
  if(w.hd){b.rotation.x=PI;b.position.y=1.45}if(w.kick||w.hd){l0=.9*sin(n*13+i);l1=-l0;b.rotation.z=.1*sin(n*9)}if(w.wurf){a1=-1.5;z1=-1.2+2*w.wurf}
  if(w.sk!==undefined){b.rotation.z=w.sk*.12;l0=w.sk*.6;l1=-l0}
+ // Auf einem Stuhl: Oberschenkel nach vorn, Unterschenkel hängen vom Knie
+ const st_=w.sit===2&&r.h&&r.h.l1;if(st_){b.position.y+=.28+(w.uh||0);b.rotation.x=0;l0=-1.28;l1=-1.24;if(!r.k){r.k=[2,3].map(j=>{const m=mesh(r.h.l2);m.position.y=-.34;p[j].add(m);return m})}}
+ if(r.k){const q=!!st_;if(r.kn!==q){r.kn=q;for(const j of[2,3])p[j].geometry=q?r.h.l1:r.h.l;r.k.forEach(m=>m.visible=q)}if(q)r.k.forEach((m,j)=>m.rotation.x=1.26+.1*sin(n*1.3+i+j*2))}
  p[0].rotation.set(a0,0,z0);p[1].rotation.set(a1,0,z1);p[2].rotation.x=l0;p[3].rotation.x=l1;
  const bl=o.bl>now;if(bl&&!o.bm){o.bm=mesh(TUG[(o.bc||1)-1]);o.bm.scale.set(.75,1.6,.42);r.b.add(o.bm)}if(o.bm){o.bm.visible=bl;if(bl){o.bm.geometry=TUG[(o.bc||1)-1];o.bm.position.set(0,1.62,.24);o.bm.rotation.set(PI/2+.1*sin(n*6),0,.1*sin(n*4))}}}
 
@@ -181,7 +184,7 @@ function poloTick(dt){const t=ck(),n=floor(t/170)%9973,an=t%170<48&&HAIA.t<now&&
 function poloGeh(o,dt){let x,z,R=1.25;if(!o.pi){const q=PO.by===NET.me?P:PO.by&&remotes.get(PO.by);if(q&&q.z>195){x=q.x;z=q.z;R=1.6}else{const s=PO.t*2.7,n=PO.n%2?-1:1;x=n*(-58+s*.85);z=257+7*sin(s*.14);R=0}}else{let a=PO.m[o.pi-1];for(let i=o.pi-1;i>0&&(a.fl>now||a.kl);i--)a=PO.m[i-1];x=a.x;z=a.z}const d=hypot(x-o.x,z-o.z);if(d>R)geh(o,x,z,min(d>6?6.5:9,2.7+(d-R)*3),dt);else o.yaw+=adiff(atan2(x-o.x,z-o.z),o.yaw)*dt*6;if(HS(o.x,o.z)<-.4)o.im=1}
 
 function slapLeb(hit){if(hit(BE.x,BE.z,3.1)||P.tu&&hit(BE.x,BE.z,4.6)){SFX.slap();act('sbk');return true}if(GB.st<2&&hypot(GB.x-P.x,GB.z-P.z)<GB.r+2.4){SFX.slap();act('skg',r2(GB.x),r2(GB.z),r2(sin(P.yaw)*5),r2(cos(P.yaw)*5));fahnd(1,15);return true}if(KU.an&&!KU.by&&hypot(KU.x-P.x,KU.z-P.z)<6){SFX.slap();SFX.klick();sag_(KU,'Kitzelt.',4.5);gain(3);return true}return false}
-function lebTick(dt){blaTick();tuecher();kurTick();berTick(dt);kurtTick(dt);kugelTick(dt);poloTick(dt);if(P.tl&&P.z<180)P.tl=null;if(now>thT){thT=now+.09;for(const q of TH_)if(hypot(q[0]-cam.position.x,q[1]-cam.position.z)<60){const a=now*3+q[0],r=1.2+2.2*Math.random();puff(q[0]+cos(a)*r,max(HS(...q),0)+Math.random()*6,q[1]+sin(a)*r,1,.3,4,-1.5,1.4)}}}
+function lebTick(dt){imTick(dt);blaTick();tuecher();kurTick();berTick(dt);kurtTick(dt);kugelTick(dt);poloTick(dt);if(P.tl&&P.z<180)P.tl=null;if(now>thT){thT=now+.09;for(const q of TH_)if(hypot(q[0]-cam.position.x,q[1]-cam.position.z)<60){const a=now*3+q[0],r=1.2+2.2*Math.random();puff(q[0]+cos(a)*r,max(HS(...q),0)+Math.random()*6,q[1]+sin(a)*r,1,.3,4,-1.5,1.4)}}}
 const ev10=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d]=e,my=by===NET.me,B=()=>BP[num(a,0,BP.length-1,-1)|0];
  if(k==='srk'&&my&&(b===5||b===4)){KET.by=a;KET.me=1}
  if(k==='svk'){const o=VO[num(a,0,1,-1)|0];if(o){o.fl=now+2.8;sfxAt('slap',o.x,o.z);sfxAt('aww',o.x,o.z);sag_(o,pick(['Schiri!','Das war Netz!','Rote Karte!']));puff(o.x,o.y+1,o.z,16,4,3);if(my){gain(7);inc('shau');fahnd()}}}

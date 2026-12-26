@@ -34,6 +34,12 @@ function aCollide(o,r,walk){
     o.x+=nx*p;o.y+=ny*p;o.z+=nz*p;const v=o.vx*nx+(walk?0:o.vy*ny)+o.vz*nz;if(v<0){o.vx-=nx*v;o.vz-=nz*v;if(!walk)o.vy-=ny*v}hit=b}
   return hit;
 }
+// Wandwache nach jeder Bewegung: in kleinen Schritten vom alten zum neuen Ort, damit niemand durch dünne Wände rutscht
+function wandWache(o,x,y,z,dt){const m=o.mode;if(m>4||m===3||o.ab||!solidZ(o))return;const dx=o.x-x,dz=o.z-z,d=hypot(dx,dz);if(d<1e-4||d>4)return;
+  if(m===1||m===2){const v=hypot(o.vx,o.vz),q={x,y,z,vx:o.vx,vy:0,vz:o.vz},n=Math.ceil(d/.16);let h=null;for(let i=1;i<=n;i++){q.x+=(h?q.vx*dt:dx)/n;q.z+=(h?q.vz*dt:dz)/n;q.y=lerp(y,o.y,i/n);h=aCollide(q,.42,1)||h}
+    if(h){o.x=q.x;o.z=q.z;const w=v-hypot(q.vx,q.vz),k=m===2?.45:.2;o.vx=q.vx+(q.vx-o.vx)*k;o.vz=q.vz+(q.vz-o.vz)*k;if(w>3.5){shake=max(shake,min(.3,w*.02));SFX.dumpf();puff(o.x,o.y+.5,o.z,8,2,2)}}}
+  if(!aIn(x,y+.55,z,0)){const ex=o.x-x,ey=o.y-y,ez=o.z-z,n=Math.ceil(hypot(ex,ez)/.08);for(let i=1;i<=n;i++)if(aIn(x+ex*i/n,y+ey*i/n+.55,z+ez*i/n,0)){o.x=x+ex*(i-1)/n;o.z=z+ez*(i-1)/n;o.vx*=-.25;o.vz*=-.25;break}}
+}
 const aIn=(x,y,z,m)=>{for(const b of aNear(x,z)){if(b.off||b.th||y>b.y1+m||y<b.y0-m)continue;const dx=x-b.x,dz=z-b.z;if(b.t===1){if(dx*dx+dz*dz<(b.r+m)**2)return b;continue}const lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c;if(abs(lx)<b.hx+m&&abs(lz)<b.hz+m&&y<sTop(b,lz)+m)return b}return null};
 const aLos=(a,b)=>{const d=hypot(b.x-a.x,b.y-a.y,b.z-a.z),n=max(1,Math.ceil(d/.7));for(let i=1;i<n;i++)if(aIn(lerp(a.x,b.x,i/n),lerp(a.y,b.y,i/n)+1,lerp(a.z,b.z,i/n),0))return false;return true};
 function aCam(a,p){const un=inU(a.x,a.y,a.z);if(!un&&!inA(a.x,a.z)&&!inG(a.x,a.z)&&!inL(a.x,a.z))return;const n=18;for(let i=1;i<=n;i++){const k=i/n,x=lerp(a.x,p.x,k),y=lerp(a.y,p.y,k),z=lerp(a.z,p.z,k);if(aIn(x,y,z,.28)||y<(un?UY:H(x,z))+.3){const q=max(.16,k-.08);p.set(lerp(a.x,p.x,q),lerp(a.y,p.y,q)+(1-q)*.45,lerp(a.z,p.z,q));return}}}

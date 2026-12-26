@@ -67,3 +67,11 @@ let hinT=0;function steuerTick(dt){
   padTick(dt);if(gefangen()&&anyDlg())lass();
   if(play&&MAUS&&!hinT)hinT=now+3.5;if(hinT>0&&now>hinT){hinT=-1;if(!gefangen()&&gerA!=='pad'&&!anyDlg())toast('Klick ins Spiel, um mit der Maus zu schauen')}
 }
+
+// ───────── Zurück: Seitentasten der Maus, Wischen und die Zurück-Taste schliessen das Spiel nicht ─────────
+const ZUR=KOLONIE;let zurAn=false;
+for(const t of['pointerdown','pointerup','mousedown','mouseup','auxclick'])addEventListener(t,e=>{if(e.button===3||e.button===4)e.preventDefault()},{capture:true,passive:false});
+function zurSchutz(){if(zurAn)return;zurAn=true;try{history.pushState({kk:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(!zurAn)return;zurAn=false;if(!play){history.back();return}save();zurSchutz();if(performance.now()-menuT>400&&!anyDlg())menuAuf();toast('Zum Verlassen: Menü, dann «Zur Raumwahl».')});
+// Letzte Sicherung, falls der Browser trotzdem gehen will: Er fragt nach
+addEventListener('beforeunload',e=>{if(play&&!ZUR.weg){save();e.preventDefault();e.returnValue=''}});
