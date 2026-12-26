@@ -64,6 +64,14 @@ Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in
 - **Bilder statt Polygone** (`quelle/bunt.js`): Alle Wandbilder, Plakate, Wimpel, Beete und Bodenmarkierungen liegen in einem Atlas, der beim Start gemalt wird. Neues Bild: Feld mit `F('name', breite, höhe, malen)` anlegen, dann mit `bWand`, `bBoden`, `bKreuz` oder `bSchnur` platzieren. Ziegel, Mauersockel und Dielen entstehen im Shader `HAUM` (`quelle/j.js`).
 - **Ferne Leute, Bäume und Mais** werden beim Start in Texturen gebacken und ab 28 beziehungsweise rund 45 Metern als Bild gezeichnet.
 
+## Räume
+
+Jedes Stockwerk in Klapswil und auf der Klapsalp ist eingerichtet, verteilt auf `quelle/raum_*.js`: `turm1` und `turm2` (Klapstower), `block` (Block B), `laden`, `amt`, `werk` und `wohn` (Wohnhäuser nach neun Bewohner-Themen, fünf Villen).
+
+- **Gerüst** (`quelle/raum.js`): `raum(haus, stock, y=>{…})` baut Möbel samt Kollision, `raumDing` setzt bewegliche Teile, `raumLeben` bewegt sie nur in der Nähe. Ein Stockwerk wird nur gezeichnet, wenn die Kamera auf ähnlicher Höhe ist.
+- **Bilder**: Poster, Teppiche, Schilder und Regalinhalte liegen pro Datei in einem `bildAtlas`. Auf Handys hat er die halbe Auflösung.
+- **Rahmen**: rund 6000 Dreiecke pro Stockwerk, in Wohnhäusern 2500. Gänge mindestens 1.2 breit, Tür, Treppe und Lift frei.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.

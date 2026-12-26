@@ -22,7 +22,7 @@ sch('gold',1024,160,'#1c1a17','#d9a326',[['DER GOLDENE KOCH',86,'#ffd23d'],['Die
 sch('send',300,110,'#b8322f','#22222a',[['AUF SENDUNG',42,'#fff']]);sch('klat',512,110,'#f3ece0','#8a2f4a',[['BITTE KLATSCHEN',52,'#8a2f4a']]);
 sch('regel',256,320,'#f3ece0','#7d6233',[['REGELN',42,'#7d6233'],['1. Flossen waschen',24,'#222'],['2. Jury nicht klapsen',24,'#222'],['3. Salz ist kein',24,'#222'],['Konfetti',24,'#222']]);
 sch('sieger',256,320,'#2f5fa8','#d9a326',[['SIEGER',44,'#ffd23d'],['Vorjahr:',24,'#fff'],['ein Toast',32,'#fff'],['(leicht verbrannt)',22,'#fff']]);
-A.feld('emblem',384,384,x=>{kr(x,'#d9a326',192,192,190);kr(x,'#1c1a17',192,192,174);kr(x,'#d9a326',192,192,120);kr(x,'#fbf5ea',192,192,110);kr(x,'#fff',192,152,52,40);for(const s of[-1,1])kr(x,'#fff',192+s*40,164,32);re(x,'#fff',150,170,84,62);x.strokeStyle='#8a2f4a';x.lineWidth=5;x.strokeRect(150,212,84,20);tx(x,'★ GOLD ★',192,262,28,'#7d6233');tx(x,'DER GOLDENE KOCH',192,42,27,'#ffd23d')});
+A.feld('emblem',384,384,x=>{kr(x,'#d9a326',192,192,190);kr(x,'#1c1a17',192,192,174);kr(x,'#d9a326',192,192,120);kr(x,'#b8322f',192,192,110);kr(x,'#fff',192,152,52,40);for(const s of[-1,1])kr(x,'#fff',192+s*40,164,32);re(x,'#fff',150,170,84,62);x.strokeStyle='#8a2f4a';x.lineWidth=5;x.strokeRect(150,212,84,20);tx(x,'★ GOLD ★',192,262,28,'#ffd23d');tx(x,'DER GOLDENE KOCH',192,42,27,'#ffd23d')});
 // Haustiere
 sch('praxis',720,130,'#2f8f7a','#fff6ea',[['TIERARZT & TIERHOTEL',56,'#fff'],['Dr. Schnäbeli',30,'#ffe9b0']]);
 sch('warte',400,130,'#fff6ea','#2f8f7a',[['WARTEZIMMER',48,'#2f8f7a'],['Bitte nicht bellen.',28,'#3a2418']]);
