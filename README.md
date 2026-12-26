@@ -37,6 +37,10 @@ Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: 
 
 Im Labor der Forschungsstation steht auf der Gefriertruhe die **Znünibox**: acht Fächer für Essen, auch ohne Rucksack. Sind die Flossen voll, wandern Fische von selbst hinein. Wer sie hat, wird langsamer hungrig.
 
+## Hunger
+
+Unter 30 Prozent erscheint eine Gedankenblase (`quelle/hunger.js`). Je länger der Hunger dauert, desto grösser wird sie und desto grösser die Portion: vom Fisch über Geiss und Mensch bis zum Orka und zum Planeten. Neue Einträge kommen in `HUI`, gezeichnet wird das echte 3D-Modell. Mitspieler sehen die Blase auch.
+
 ## Klapsalp
 
 Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil an), Zug, Mechaniken und Geschichte in `quelle/alp.js`. Der Zug fährt nach der gemeinsamen Uhr und steht deshalb bei allen am selben Ort.

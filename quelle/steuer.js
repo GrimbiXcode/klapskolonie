@@ -33,6 +33,8 @@ function geraet(g){if(g===gerA)return;gerA=g;document.body.classList.toggle('pad
 const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen, rechts Rucksack.`}
   return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, T Rucksack, Esc Menü.'};
 $('stg').textContent=stText();
+// Nur auf dem Handy: Hinweis auf den Computer, mit der Adresse dieses Servers
+if(touch&&min(screen.width,screen.height)<600&&location.host){const b=document.createElement('b');b.textContent=location.host;$('pc').append('Für den vollen Klapsspass: Spiel am Computer unter ',b);$('pc').hidden=false}
 const rennTaste=()=>{if(!$('race').hidden&&!$('rbt').hidden)$('rbt').click()};
 addEventListener('gamepadconnected',e=>{PAD.da=true;PAD.typ=padArt(e.gamepad.id);if(play)toast('Controller erkannt');else status()});
 addEventListener('gamepaddisconnected',()=>{PAD.da=[...navigator.getGamepads()].some(Boolean);PAD.x=PAD.y=0;PAD.alt=[];PAD.i=-1;if(play)for(const k of['jump','dive','act'])release(k);if(!PAD.da)geraet('tast');if(play){toast('Controller getrennt');if(!PAD.da&&!anyDlg())menuAuf()}else status()});
