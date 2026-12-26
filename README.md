@@ -71,6 +71,7 @@ Jedes Stockwerk in Klapswil und auf der Klapsalp ist eingerichtet, verteilt auf 
 - **Gerüst** (`quelle/raum.js`): `raum(haus, stock, y=>{…})` baut Möbel samt Kollision, `raumDing` setzt bewegliche Teile, `raumLeben` bewegt sie nur in der Nähe. Ein Stockwerk wird nur gezeichnet, wenn die Kamera auf ähnlicher Höhe ist.
 - **Bilder**: Poster, Teppiche, Schilder und Regalinhalte liegen pro Datei in einem `bildAtlas`. Auf Handys hat er die halbe Auflösung.
 - **Rahmen**: rund 6000 Dreiecke pro Stockwerk, in Wohnhäusern 2500. Gänge mindestens 1.2 breit, Tür, Treppe und Lift frei.
+- **Ausserhalb der Stadt** (`quelle/ort_*.js`: Fabrik, Turm und Lager, Station, Skiberg, Bunker): gleich, aber mit `ORT.fabrik`, `ORT.kevin` usw. statt eines Hauses und der Fussbodenhöhe in Metern statt des Stockwerks. Aktionen setzt dort `ortDing`. In Fabrik und Station werden Möbel zu Kästen in `FB`, damit Helfer und Forscher ihnen ausweichen.
 
 ## Grafik
 
