@@ -49,4 +49,4 @@ function HB(x,z){const u=clamp((x-BX0)/BGS,0,BN-.001),v=clamp((z-BZ0)/BGS,0,BN-.
 const HBg=(x,z)=>{const g=gutAt(x,z);return g?max(HB(x,z),g[0]):HB(x,z)};
 const glG=(x,z,y)=>max(HBg(x,z),aFloor(x,z,y));
 const gradG=(x,z,y)=>{const g=HBg(x,z),f=aFloor(x,z,y);if(f>g+.03)return aSlope(x,z,y,f);return[(HBg(x+.5,z)-HBg(x-.5,z)),(HBg(x,z+.5)-HBg(x,z-.5))]};
-const solidZ=o=>o.z<-165||o.x>165||o.z>165||inU(o.x,o.y,o.z);
+const solidZ=o=>o.z<-165||o.x>165||o.z>165||inU(o.x,o.y,o.z)||inV(o.x,o.y,o.z);

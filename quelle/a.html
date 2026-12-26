@@ -107,6 +107,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #xi{display:block;height:100%;margin:0 auto;width:0;transition:width .2s;background:repeating-linear-gradient(115deg,#ff4a4f 0 9px,#fff 9px 18px)}
 #xb.pk{height:6px}#xb.pk #xi{background:#fff}#xb.fr #xi{background:#7fe4ff}#xb.voll #xi{animation:lo .5s infinite alternate}
 #top{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(420px,calc(100% - 196px));display:grid;gap:4px;justify-items:center;text-align:center;filter:var(--sh)}
+#cihud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;font:800 16px Nunito,sans-serif;color:#fff}#cihud[hidden]{display:none}#cist{display:flex;gap:3px}#cist svg{width:24px;height:24px;fill:rgba(20,12,40,.45);stroke:#fff;stroke-width:1.5}#cist svg.an{fill:#ff3d9a}#cist svg.bl{animation:cibl .5s steps(2) infinite}@keyframes cibl{50%{fill:rgba(20,12,40,.45)}}#cimi{flex-basis:100%}
 #race{font-weight:800;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
 #race button{font-size:14px;padding:0 14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--beak);text-decoration-thickness:2px}
 #toasts{display:grid;gap:2px;justify-items:center}
@@ -147,6 +148,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
  #pad{width:auto;height:auto;display:flex;flex-direction:row-reverse;gap:10px;align-items:end;padding:26px 0 0 26px;pointer-events:auto}
  #pad button,#pad #bs{position:relative;inset:auto;width:40px;height:40px}#pad svg,#bs svg{width:20px;height:20px}
  #act{left:50%;right:auto;margin-left:-24px;bottom:22px}}
+@media (hover:hover) and (pointer:fine) and (max-width:560px){#act{bottom:112px}}
 </style>
 <div id="hud" hidden>
   <div id="wet"></div><div id="danger"></div>
@@ -192,6 +194,8 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #tree section:nth-child(9){grid-column:1/-1;grid-row:1;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(9) h3{display:none}#tree section:nth-child(9) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(9) .nd{flex:1;min-width:0}
 #tree section:nth-child(10){grid-column:1/-1;grid-row:2;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(10) h3{display:none}#tree section:nth-child(10) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(10) .nd{flex:1;min-width:0}
 #tree section:nth-child(11){grid-column:1/-1;grid-row:3;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(11) h3{display:none}#tree section:nth-child(11) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(11) .nd{flex:1;min-width:0}
+#tree section:nth-child(12){grid-column:1/-1;grid-row:4;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(12) h3{display:none}#tree section:nth-child(12) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(12) .nd{flex:1;min-width:0}
+#tree section:nth-child(13){grid-column:1/-1;grid-row:5;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(13) h3{display:none}#tree section:nth-child(13) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(13) .nd{flex:1;min-width:0}
 #tree section{display:grid;justify-items:center;align-content:start}
 @media (max-width:600px){#tree h3{font-size:12px!important}}
 #tree h3{margin:0 0 10px;font:800 14px Nunito,sans-serif;color:color-mix(in srgb,var(--df) 80%,transparent)}

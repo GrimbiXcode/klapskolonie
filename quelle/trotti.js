@@ -4,14 +4,14 @@ Object.assign(SFX,{
  talarm:()=>{for(let i=0;i<7;i++)tone(i%2?880:1180,i%2?880:1180,.13,.09,'square',i*.16,.004)},
  trjing:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,f,.13,.09,'triangle',i*.09,.004))}});
 SPRU.e=['Platz da!','Ist eh ein Veloweg!','Ich darf das!','Helm? Zerstört die Frisur.','Sorry! Nicht sorry!','Ich hab gleich eine Sitzung!','Bremsen kostet extra!'];
-const TRH_=.24,TROG=(()=>{const N='#7dff3a',D='#22222a';return merge([[RBX(.3,.08,1.15),D,M4(0,.19,-.05)],[RBX(.26,.02,.95),N,M4(0,.235,-.08)],...[-.62,.62].map(z=>[new T.TorusGeometry(.12,.045,8,18),'#15151c',M4(0,.16,z,0,PI/2)]),...[-.62,.62].map(z=>[cyl(.07,.07,.07,12),'#c7cedd',M4(0,.16,z,0,0,PI/2)]),[RBX(.17,.04,.34),N,M4(0,.33,-.6,.15)],[cyl(.04,.045,1.02,10),N,M4(0,.7,.51,-.14)],[cyl(.024,.024,.66,8),D,M4(0,1.2,.44,0,0,PI/2)],...[-1,1].map(s=>[cyl(.034,.034,.15,8),N,M4(s*.29,1.2,.44,0,0,PI/2)]),[RBX(.17,.12,.05),'#fff',M4(0,1.13,.51,-.14)],[sph(8,6),hdr(4,3.8,2.5),M4(0,1.03,.56,0,0,0,.055)],[sph(8,6),hdr(4,.3,.2),M4(0,.3,-.76,0,0,0,.04)]])})();SHARED.add(TROG);
+const TRH_=.24,ETRG=(()=>{const N='#7dff3a',D='#22222a';return merge([[RBX(.3,.08,1.15),D,M4(0,.19,-.05)],[RBX(.26,.02,.95),N,M4(0,.235,-.08)],...[-.62,.62].map(z=>[new T.TorusGeometry(.12,.045,8,18),'#15151c',M4(0,.16,z,0,PI/2)]),...[-.62,.62].map(z=>[cyl(.07,.07,.07,12),'#c7cedd',M4(0,.16,z,0,0,PI/2)]),[RBX(.17,.04,.34),N,M4(0,.33,-.6,.15)],[cyl(.04,.045,1.02,10),N,M4(0,.7,.51,-.14)],[cyl(.024,.024,.66,8),D,M4(0,1.2,.44,0,0,PI/2)],...[-1,1].map(s=>[cyl(.034,.034,.15,8),N,M4(s*.29,1.2,.44,0,0,PI/2)]),[RBX(.17,.12,.05),'#fff',M4(0,1.13,.51,-.14)],[sph(8,6),hdr(4,3.8,2.5),M4(0,1.03,.56,0,0,0,.055)],[sph(8,6),hdr(4,.3,.2),M4(0,.3,-.76,0,0,0,.04)]])})();SHARED.add(ETRG);
 // Abgabezone beim Bahnhof. Nur hier endet eine Fahrt freiwillig
 const TZO=[79,552.5,3.2],trZone=(x,z)=>abs(x-TZO[0])<TZO[2]&&abs(z-TZO[1])<2.2;
 bau(()=>{kFrame(TZO[0],LY,TZO[1],0);kBox(0,.03,0,6.4,.05,4.4,'#7dff3a',0);kBox(0,.05,0,6,.05,4,'#3a4260',0);for(const s of[-1,1])kBox(s*3,0,-2.3,.14,2.6,.14,'#22222a',2)},HFM,LAG);
 {const t=textP('TROTTI-ABGABE',6.2,.9,'#7dff3a','#22222a',.7);t.position.set(TZO[0],LY+2.3,TZO[1]-2.2);LAG.add(t);const u=textP('Alle anderen Orte kosten extra.',6.2,.45,'#22222a','#fff',.66);u.position.set(TZO[0],LY+1.62,TZO[1]-2.2);LAG.add(u)}
 // Abgestellt, wo sie am meisten stören: vor Türen und mitten auf dem Weg
 const TROT=(()=>{const tuer=(k,a=0)=>{const h=hTyp(k);return[...hsW(h,a,h.t/2+1.5),h.w+1.2]};
- return[tuer('polizei'),tuer('baeck',.5),tuer('coiff',-.4),tuer('museum'),tuer('rathaus',.6),tuer('post'),tuer('hotel',-.5),tuer('kino'),tuer('markt',.4),tuer('fondue'),[-2.4,547,.4],[-1.3,548.2,1.9],[.2,547.4,-.7],[2.2,518,2.6],[-2.3,652,.9],[2.6,690,-1.2],[-88,703,.5],[-87,704.5,2.2]].map(([x,z,yaw],i)=>{const g=mesh(TROG,HFM);LAF.add(g);return{i,g,x,z,y:HS(x,z),yaw,x0:x,z0:z,yaw0:yaw,x1:x,z1:z,um:0,ud:1,al:0,ah:0,by:null,jg:null,jt:0,kl:0,sa:i*1.7,cd:0,ko:0}})})();
+ return[tuer('polizei'),tuer('baeck',.5),tuer('coiff',-.4),tuer('museum'),tuer('rathaus',.6),tuer('post'),tuer('hotel',-.5),tuer('kino'),tuer('markt',.4),tuer('fondue'),[-2.4,547,.4],[-1.3,548.2,1.9],[.2,547.4,-.7],[2.2,518,2.6],[-2.3,652,.9],[2.6,690,-1.2],[-88,703,.5],[-87,704.5,2.2]].map(([x,z,yaw],i)=>{const g=mesh(ETRG,HFM);LAF.add(g);return{i,g,x,z,y:HS(x,z),yaw,x0:x,z0:z,yaw0:yaw,x1:x,z1:z,um:0,ud:1,al:0,ah:0,by:null,jg:null,jt:0,kl:0,sa:i*1.7,cd:0,ko:0}})})();
 const TSPR=['Miet mich!','Nur 1 Fisch zum Entsperren!','Dein Fahrstil vermisst dich!','Heute 3 % Rabatt!','Ich steh hier richtig.','Hast du unsere App schon?','Du bist seit 0 Minuten nicht gefahren!'],
  TNAG=['Fahrt nicht beendet!','Bitte bewerte deine Fahrt!','Die Uhr läuft weiter!','Bitte Foto vom Trotti machen!','Du hast mich FALSCH parkiert!','Komm zurück! Ich hab noch 4 % Akku!'],
  TNER=['Bitte setz einen Helm auf. Auch als Pinguin.','Neue AGB. Durch Weiterfahren stimmst du zu.','Gefällt dir die Fahrt? 1 bis 5 Fische!','Tarif geändert: ab jetzt doppelt.','Dein Abo «Trotti Plus» verlängert sich.','In 80 Metern: nichts.'];
@@ -23,7 +23,7 @@ function trotSlap(hit){let b=null,bd=9;for(const t of TROT)if(!t.by&&!(t.um>now)
 // Mieten: erst durch die App quälen
 const TAPP=['Trotti entsperren','AGB annehmen (84 Seiten)','Cookies? Alle!','Newsletter abonnieren','Endlich losfahren'];
 function trotCtx(d){for(const t of TROT)if(!t.by&&!(t.um>now)&&t.jg!==NET.me&&abs(t.y-P.y)<1.5&&d(t.x,t.z)<1.9){const A=P.tapp&&P.tapp.i===t.i&&now-P.tapp.t<12?P.tapp:{i:t.i,n:0,t:now};return{t:'trot',k:t.i*10+A.n,l:TAPP[A.n],f:()=>{A.n++;A.t=now;P.tapp=A;SFX.piep();if(A.n<TAPP.length)return;P.tapp=null;act('ltn',t.i);
-  P.mode=52;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}}}return null}
+  P.mode=58;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}}}return null}
 // Fahren am Boden, für Trotti und ausgebüxtes Putschauto. Gibt 'wand', 'nass' oder '' zurück
 function fahrFrei(dt,mv,wx,wz,o){let was='';
  if(mv){const d=adiff(atan2(wx,wz),P.yaw);P.yaw+=clamp(d,-o.lenk*dt,o.lenk*dt);P.fv=lerp(P.fv,o.vmax*mv*max(.25,cos(d)),1-exp(-dt*o.zug))}else P.fv*=exp(-dt*1.3);
@@ -57,9 +57,9 @@ function autoFrei(dt,mv,wx,wz){const w=fahrFrei(dt,mv,wx,wz,{lenk:2.9,vmax:18,zu
  if(now>P.fn){P.fn=now+25;sag_(LEU_S.find(o=>o.a==='auto'),'Mein Auto!')}
  if(w==='nass'||I.jp){P.frei=0;puff(P.x,P.y,P.z,16,3,3);const v=P.fv;toAir(v>9?1.2:0);P.vx=sin(P.yaw)*v*.7;P.vz=cos(P.yaw)*v*.7;P.vy=7;P.safe=now+1.5;if(w==='nass')toast('Putschautos schwimmen nicht.')}}
 // Klaps-Taste am Lenker
-function fahrHupe(){const m=P.mode;if(m!==52&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===52){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
+function fahrHupe(){const m=P.mode;if(m!==58&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===58){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
 // ── Raser: fünf Leute, die auf dem Trottoir nicht bremsen ──
-const RASER=[0,1,3,9,7].map((weg,n)=>{const o=neuL('e',0,0,LY,0,{weg,v:6.2+n*.35,eig:raserEig}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z);o.tg=mesh(TROG,HFM);LAF.add(o.tg);o.kt=0;o.nt=0;return o});
+const RASER=[0,1,3,9,7].map((weg,n)=>{const o=neuL('e',0,0,LY,0,{weg,v:6.2+n*.35,eig:raserEig}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z);o.tg=mesh(ETRG,HFM);LAF.add(o.tg);o.kt=0;o.nt=0;return o});
 function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2,vor=dx*s+dz*c;
  if(d0>45||SPRG.n){o.x=x;o.z=z}if(nah&&vor>0&&P.mode<5&&!q.p&&hypot(P.x-x,P.z-z)<6){x=lerp(x,P.x,.75);z=lerp(z,P.z,.75)} // zieht dir absichtlich vor die Füsse
  if(hypot(x-o.x,z-o.z)>.25)geh(o,x,z,min(13,o.v*.95+d0*.7),dt);const v=o.sp;o.sp=0;o.y=lerp(o.y,HS(o.x,o.z)+.24,min(1,dt*12));
@@ -78,13 +78,13 @@ function trotEv(e,by){const[k,a,b,c,d,f]=e;if(typeof k!=='string'||!/^(lt[nupemk
  else{const x=num(a,-183,183),z=num(b,345,860);sfxAt('bumm',x,z,110);sfxAt('dumpf',x,z,80);puff(x,LY+.8,z,50,6,6);const o=LEU_S.find(o=>o.a==='auto');if(o){o.re=now;o.rn=now+3;sag_(o,'Der haut ab! Mit unserem Auto!')}}
  return true}
 let trSend=0;
-function trotTick(dt){const cx=cam.position.x,cz=cam.position.z;if(P.tro&&P.mode!==52)trotAb(0);if(P.frei&&P.mode!==38)P.frei=0;
+function trotTick(dt){const cx=cam.position.x,cz=cam.position.z;if(P.tro&&P.mode!==58)trotAb(0);if(P.frei&&P.mode!==38)P.frei=0;
  for(const o of RASER){o.tg.visible=o.r.g.visible&&!(o.fl>now&&o.fk===2);if(!o.tg.visible)continue;if(o.fl>now){if(!o.lg){o.lg=1;o.tg.position.set(o.fx,HS(o.fx,o.fz)+.12,o.fz);o.tg.rotation.set(0,o.yaw,1.45)}}else{o.lg=0;o.tg.position.set(o.x,o.y-.24,o.z);o.tg.rotation.set(0,o.yaw,0)}}
  for(const t of TROT){
-  if(t.by){const r=t.by===NET.me?P:remotes.get(t.by);if((!r||r.mode!==52)&&now-t.bt>4){t.by=null;t.x=t.x1=t.x0;t.z=t.z1=t.z0;t.yaw=t.yaw0;t.y=HS(t.x,t.z)}t.g.visible=false;continue}
+  if(t.by){const r=t.by===NET.me?P:remotes.get(t.by);if((!r||r.mode!==58)&&now-t.bt>4){t.by=null;t.x=t.x1=t.x0;t.z=t.z1=t.z0;t.yaw=t.yaw0;t.y=HS(t.x,t.z)}t.g.visible=false;continue}
   const D=hypot(t.x-cx,t.z-cz);t.g.visible=D<110;const dx=P.x-t.x,dz=P.z-t.z,d=hypot(dx,dz),liegt=t.um>now;
   if(t.jg){if(t.jg===NET.me){ // läuft dem letzten Mieter nach und will bewertet werden
-    if(!play||now>t.jt||d>70||P.z<LZW||P.mode===52){act('lte',t.i);if(play&&now>t.jt)toast('Das Trotti gibt auf. Ein Stern.')}
+    if(!play||now>t.jt||d>70||P.z<LZW||P.mode===58){act('lte',t.i);if(play&&now>t.jt)toast('Das Trotti gibt auf. Ein Stern.')}
     else{const o={x:t.x,z:t.z,y:t.y+.1,vx:0,vz:0};if(d>1.1){const v=min(5.6,1.5+d)*dt;o.x+=dx/d*v;o.z+=dz/d*v;aCollide(o,.4,1);t.x=o.x;t.z=o.z;t.yaw+=adiff(atan2(dx,dz),t.yaw)*min(1,dt*7)}
      if(d<1.35&&now>t.hk&&P.mode<2&&!(P.safe>now)){t.hk=now+7;hitMe(dx/(d||1),dz/(d||1),5,'Trotti in den Hacken')}
      if(now>trSend){trSend=now+.7;act('ltm',t.i,r2(t.x),r2(t.z))}
