@@ -58,21 +58,36 @@ const textP=(t,w,h,bg,fg,f=.6)=>{const k=document.createElement('canvas');k.widt
 
 // ── Gondelbahn ──
 const STN_=[[36,-28],[160,-25],[256,10]],GP=[];
-{const add=(a,b,h,py)=>GP.push({a,b,y:bY(a,b)+h,py});
- const seg=(A,B,fr)=>{for(const f of fr)add(lerp(A[0],B[0],f),lerp(A[1],B[1],f),10.5,1)};add(...STN_[0],4.6,0);seg(STN_[0],STN_[1],[.16,.42,.68,.9]);add(...STN_[1],4.6,0);seg(STN_[1],STN_[2],[.2,.5,.8]);add(...STN_[2],4.6,0);
- let l=0;GP.forEach((p,i)=>{if(i){const q=GP[i-1];l+=hypot(p.a-q.a,p.b-q.b,p.y-q.y)}p.l=l})}
-const GL=GP.at(-1).l,GDK=[0,GP.find(p=>!p.py&&p.l>0).l,GL],SAG=(k,L)=>-min(3.2,L*L*.0011)*4*k*(1-k);
-function gLine(l,s){let i=0;while(i<GP.length-2&&l>GP[i+1].l)i++;const p=GP[i],q=GP[i+1],L=q.l-p.l,k=clamp((l-p.l)/L,0,1),dx=q.a-p.a,dz=q.b-p.b,d=hypot(dx,dz),e=2.3*min(1,.0001+min(l,GL-l)/3.5);return[BGX+lerp(p.a,q.a,k)+dz/d*s*e,lerp(p.y,q.y,k)+SAG(k,L),BGZ+lerp(p.b,q.b,k)-dx/d*s*e,atan2(dx,dz)]}
-const GT=[];{let u=0;while(u<2*GL){const l=u<GL?u:2*GL-u,m=min(...GDK.map(d=>abs(d-l)));GT.push(u);u+=.1*lerp(1,8.2,sst(2.2,9,m))}}
-const GNC=12,GTT=GT.length*.1;const gCab=i=>{const f=((ck()/GTT+i/GNC)%1)*GT.length,k=f|0,u=lerp(GT[k],GT[k+1]??2*GL,f-k),up=u<GL,l=up?u:2*GL-u,q=gLine(l,up?1:-1),dk=GDK.findIndex(d=>abs(d-l)<2.4);return{x:q[0],y:q[1],z:q[2],yaw:up?q[3]:q[3]+PI,dk,up,l}};
+// Richtung jeder Station (Tal und Mitte bergwärts, Gipfel weiter in Fahrtrichtung). Seilhöhe SEH: Der Kabinenboden liegt knapp über dem Einsteigepodest
+const STW=[0,1,1].map(i=>atan2(STN_[i+1][0]-STN_[i][0],STN_[i+1][1]-STN_[i][1])),SEH=4,GRU=2.3;
+{const add=(a,b,y,e)=>GP.push({a,b,y,...e}),st=(n,k)=>{const[a,b]=STN_[n],y=bY(a,b)+SEH;for(const e of k)add(a+sin(STW[n])*e*6.4,b+cos(STW[n])*e*6.4,y+abs(e)*.35,e?{}:{st:1})}; // unter dem Dach fährt die Gondel gerade und flach
+ const seg=(A,B,fr)=>{for(const[f,h]of fr){const a=lerp(A[0],B[0],f),b=lerp(A[1],B[1],f);add(a,b,bY(a,b)+h,{py:h})}};st(0,[0,1]);seg(STN_[0],STN_[1],[[.17,8.6],[.42,10.5],[.68,10.5],[.87,9]]);st(1,[-1,0,1]);seg(STN_[1],STN_[2],[[.21,9],[.5,10.5],[.79,10.5]]);st(2,[-1,0]);
+ let l=0;GP.forEach((p,i)=>{if(i){const q=GP[i-1];l+=hypot(p.a-q.a,p.b-q.b,p.y-q.y);q.w=atan2(p.a-q.a,p.b-q.b)}p.l=l})}
+const GL=GP.at(-1).l,GDK=GP.filter(p=>p.st).map(p=>p.l),SAG=(k,L)=>-min(3.2,L*L*.0011)*4*k*(1-k);
+// Punkt auf dem Seil. An Knicken dreht die Richtung weich, sonst springt die Gondel zur Seite
+function gLine(l,s){let i=0;while(i<GP.length-2&&l>GP[i+1].l)i++;const p=GP[i],q=GP[i+1],L=q.l-p.l,k=clamp((l-p.l)/L,0,1),d0=l-p.l,d1=q.l-l;let w=p.w;
+  if(i&&d0<3)w+=adiff(GP[i-1].w,p.w)*.5*(1-d0/3);if(i<GP.length-2&&d1<3)w+=adiff(q.w,p.w)*.5*(1-d1/3);
+  return[BGX+lerp(p.a,q.a,k)+cos(w)*s*GRU,lerp(p.y,q.y,k)+SAG(k,L),BGZ+lerp(p.b,q.b,k)-sin(w)*s*GRU,w]}
+// Umlauf: bergauf, oben ums Rad, bergab, unten ums Rad
+const GWE=PI*GRU,GUM=2*(GL+GWE),gWeg=u=>{if(u<GL)return[u,1];if(u<GL+GWE)return[GL,0,(u-GL)/GRU,2];if(u<2*GL+GWE)return[2*GL+GWE-u,-1];return[0,0,(u-2*GL-GWE)/GRU,0]};
+const GT=[];{let u=0;while(u<GUM){const l=gWeg(u)[0],m=min(...GDK.map(d=>abs(d-l)));GT.push(u);u+=.1*lerp(1,8.2,sst(2.2,9,m))}}
+const GNC=12,GTT=GT.length*.1;const gCab=i=>{const f=((ck()/GTT+i/GNC)%1)*GT.length,k=f|0,[l,r,a,n]=gWeg(lerp(GT[k],GT[k+1]??GUM,f-k)),dk=GDK.findIndex(d=>abs(d-l)<2.4);
+  if(r){const q=gLine(l,r);return{x:q[0],y:q[1],z:q[2],yaw:r>0?q[3]:q[3]+PI,dk,l}}
+  const[A,B]=STN_[n],w=STW[n]+(n?0:PI)-a;return{x:BGX+A+cos(w)*GRU,y:bY(A,B)+SEH,z:BGZ+B-sin(w)*GRU,yaw:w,dk,l}};
+// Wo man in der Kabine steht: bis zu drei Plätze
+const gSitz=(c,n)=>{const a=n*2.1,ox=cos(a)*.45,oz=sin(a)*.7;return[c.x+cos(c.yaw)*ox+sin(c.yaw)*oz,c.y-2.97,c.z-sin(c.yaw)*ox+cos(c.yaw)*oz]};
 bau(()=>{ // Stationen, Stützen, Seile
-  STN_.forEach(([a,b],n)=>{const nx=GP[n===0?1:n===1?5:GP.length-2],w=n===2?atan2(a-nx.a,b-nx.b):atan2(nx.a-a,nx.b-b);BF_(a,b,w-PI/2);const c=['#2f7bff','#e2523f',GEL][n];
+  STN_.forEach(([a,b],n)=>{const w=STW[n];BF_(a,b,w-PI/2);const c=['#2f7bff','#e2523f',GEL][n];
     kBox(0,-1,0,9.4,1.12,8.6,'#b9c0d2',1);if(!kS){for(const x of[-4,4])for(const z of[-3.9,3.9])kBox(x,.1,z,.45,6,.45,DKL,1);for(const s of[-1,1])kBox(0,.1,s*4.1,5,2.6,.25,c,1);
-    kBox(0,6,0,11,.4,10,DKL,0);kBox(0,6.4,0,11.4,.5,10.4,'#f4f6ff',0);kBox(0,5.2,0,8,.6,.8,'#8f99b3',0);kP('tor 28 .070',M4(0,5.1,0,0,0,0,2.3),'#8f99b3');kP('tor 28 .050',M4(0,5.1,0,0,0,0,1.2),c);kBox(0,6.9,0,3,1.4,3,c,0);kBox(0,8.3,0,3.3,.3,3.3,'#f4f6ff',0)}else for(const e of[-1,1])kBox(0,.121,e*3.3,9,.02,.18,GEL,0)});
-  GP.forEach((p,i)=>{if(!p.py)return;const q=GP[i+1],w=atan2(q.a-p.a,q.b-p.b);BF_(p.a,p.b,w);kCyl(0,-1.5,0,.55,12.3,'#8f99b3',12,.6,1);kBox(0,10.4,0,6.4,.35,.5,DKL,0);for(const s of[-1,1]){kBox(s*2.3,10.12,0,.16,.3,2.5,ROT,0);for(let i=0;i<5;i++)kP('cyl 14 1',M4(s*2.3-.13,10.5,-1+i*.5,0,0,-PI/2,.17,.26,.17),'#c7cedd');kBox(s*2.55,9.6,0,.5,.06,2.4,DKL,0)}for(let i=0;i<14;i++)kBox(0,1+i*.62,.56-i*.013,.42,.05,.05,ROT,0)});
-  kFrame(0,0,0,0);for(const s of[-1,1]){let o=null;for(let l=3.5;l<=GL-3.5;l+=2.6){const q=gLine(l,s);if(o){const dx=q[0]-o[0],dy=q[1]-o[1],dz=q[2]-o[2],d=hypot(dx,dy,dz);kP('box',M4(o[0],o[1],o[2],0,0,0).multiply(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new V3(0,1,0),new V3(dx/d,dy/d,dz/d)))).multiply(M4(0,0,0,0,0,0,.07,d+.05,.07)),'#2a3047',0)}o=q}}
+    kBox(0,6,0,11,.4,10,DKL,0);kBox(0,6.4,0,11.4,.5,10.4,'#f4f6ff',0);kBox(0,5.2,0,8,.6,.8,'#8f99b3',0);kP('tor 28 .070',M4(0,5.1,0,0,0,0,2.3),'#8f99b3');kP('tor 28 .050',M4(0,5.1,0,0,0,0,1.2),c);kBox(0,6.9,0,3,1.4,3,c,0);kBox(0,8.3,0,3.3,.3,3.3,'#f4f6ff',0)}else for(const e of[-1,1])kBox(0,.121,e*3.3,9,.02,.18,GEL,0);
+    // Einsteigepodest zwischen den Fahrspuren, mit Stufen von der Seite, wo keine Gondel wendet
+    {const h=.83,ri=n===0?[1]:n===1?[-1,1]:[-1],L=n===1?4.2:2.1;kBox(n===1?0:ri[0]*1.05,.12,0,L,h-.06,2,c,1);if(n!==1)kCyl(0,.12,0,1,h-.06,c,22,1,1);kBox(n===1?0:ri[0]*1.05,.12+h-.06,0,L+.04,.06,2.06,'#e9edf5',1);if(n!==1)kCyl(0,.12+h-.06,0,1.03,.06,'#e9edf5',22,1,1);
+     for(const e of[-1,1])kBox(n===1?0:ri[0]*1.05,.12+h,e*.96,L,.02,.1,GEL,0);
+     for(const r of ri)for(let i=0;i<3;i++){const H_=h*(3-i)/4;kBox(r*(2.1+.23+i*.46),.12,0,.46,H_,1.7,'#c7cedd',1);kBox(r*(2.1+.42+i*.46),.12+H_,0,.08,.015,1.7,GEL,0)}}});
+  GP.forEach((p,i)=>{if(!p.py)return;BF_(p.a,p.b,p.w);kCyl(0,-1.5,0,.55,p.py+1.8,'#8f99b3',12,.6,1);const py=p.py-.1;kBox(0,py,0,6.4,.35,.5,DKL,0);for(const s of[-1,1]){kBox(s*2.3,py-.28,0,.16,.3,2.5,ROT,0);for(let i=0;i<5;i++)kP('cyl 14 1',M4(s*2.3-.13,py+.1,-1+i*.5,0,0,-PI/2,.17,.26,.17),'#c7cedd');kBox(s*2.55,py-.8,0,.5,.06,2.4,DKL,0)}for(let i=0;1+i*.62<py-.6;i++)kBox(0,1+i*.62,.56-i*.013,.42,.05,.05,ROT,0)});
+  kFrame(0,0,0,0);for(const s of[-1,1]){let o=null;for(let l=0;l<=GL;l+=GL/round(GL/2.2)-1e-6){const q=gLine(l,s);if(o){const dx=q[0]-o[0],dy=q[1]-o[1],dz=q[2]-o[2],d=hypot(dx,dy,dz);kP('box',M4(o[0],o[1],o[2],0,0,0).multiply(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new V3(0,1,0),new V3(dx/d,dy/d,dz/d)))).multiply(M4(0,0,0,0,0,0,.07,d+.05,.07)),'#2a3047',0)}o=q}}
 });
-STN_.forEach(([a,b],n)=>{const nx=GP[n===0?1:n===1?5:GP.length-2],w=n===2?atan2(a-nx.a,b-nx.b):atan2(nx.a-a,nx.b-b),m=mesh(STATG(['#2f7bff','#e2523f',GEL][n]),SHINY);m.position.set(BGX+a,bY(a,b),BGZ+b);m.rotation.y=w-PI/2;BGG.add(m)});
+STN_.forEach(([a,b],n)=>{const w=STW[n],m=mesh(STATG(['#2f7bff','#e2523f',GEL][n]),SHINY);m.position.set(BGX+a,bY(a,b),BGZ+b);m.rotation.y=w-PI/2;BGG.add(m)});
 const CABG=KABG;
 const cabs=Array.from({length:GNC},(_,i)=>{const o=mesh(CABG(['#e2523f','#2f7bff','#ffb81c','#19a974'][i%4]),SHINY);const gl_=new T.Mesh(KABS(),new T.MeshStandardMaterial({color:'#bfe9ff',transparent:true,opacity:.16,roughness:.05,depthWrite:false}));o.add(gl_);BGG.add(o);return o});
 

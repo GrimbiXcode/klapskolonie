@@ -79,7 +79,7 @@ function leuTick_S(dt){const t=ck(),cx=cam.position.x,cz=cam.position.z,cy=cam.p
   else if(o.eig&&(w=o.eig(o,dt)));
   else if(w={},o.jg){const q=o.jg===NET.me?P:remotes.get(o.jg);if(!q||now>o.jt||abs(q.y-o.y)>3.200||q.z<LZW)o.jg=null;else{w.up=1;const hx=ind&&HAUS[o.h],dr=hx&&(abs(q.x-hx.x)>hx.X+1||abs(q.z-hx.z)>hx.Z+1);if(dr){o.jg=null;sag_(o,pick(['Und komm ja nicht wieder!','Ich hab dein Gesicht gesehen! Schwarz-weiss!']))}else if(geh(o,q.x,q.z,o.k==='p'?4.700:3.700,dt)<1.050&&q===P&&P.mode<2&&!(P.safe>now)){const s=sin(o.yaw),c=cos(o.yaw);o.jg=null;if(o.k==='p')haft();else hitMe(s,c,6,o.bud===undefined?pick(['Hausfriedensbruch','Raus hier','Hopp, an die Luft']):pick(['Marktrecht','Ladendiebstahl','Standgericht']))}}}
   else if(o.a==='auto'){const c=autoAt(o.n,t);o.x=c.x;o.z=c.z;o.yaw=c.yaw;o.y=LY+.42;w.sit=1;if(o.re<now&&o.rn>now)w.up=1}
-  else if(o.weg!==undefined){const q=zielS(o,t),d=hypot(q.x-o.x,q.z-o.z);if(d>45||SPRG.n){o.x=q.x;o.z=q.z}if(o.re<now&&o.rn>now&&o.rx){o.yaw+=adiff(atan2(o.rx.x-o.x,o.rx.z-o.z),o.yaw)*dt*8;w[o.i%3?'lach':'foto']=1}else{if(d>.15)geh(o,q.x,q.z,d>2?o.v*1.900:o.v*1.060,dt);if(q.p&&d<1){const a=wRnd(o.i+q.n*.7);if(o.k==='k')w.hop=abs(sin(now*7))*.35;else w[a<.25?'foto':a<.45?'ess':a<.65?'wink':a<.8?'turn':'zeig']=1;if(a>.9)o.yaw+=dt}}o.y=lerp(o.y,HS(o.x,o.z)+.06,min(1,dt*9))}
+  else if(o.weg!==undefined){const q=zielS(o,t),d=hypot(q.x-o.x,q.z-o.z);if(d>45||SPRG.n){o.x=q.x;o.z=q.z}if(o.re<now&&o.rn>now&&o.rx){o.yaw+=adiff(atan2(o.rx.x-o.x,o.rx.z-o.z),o.yaw)*dt*8;w[o.i%3?'lach':'foto']=1}else{if(d>.13)geh(o,q.x,q.z,d>2?o.v*1.900:min(o.v*1.35,d*4),dt);if(q.p&&d<1){const a=wRnd(o.i+q.n*.7);if(o.k==='k')w.hop=abs(sin(now*7))*.35;else w[a<.25?'foto':a<.45?'ess':a<.65?'wink':a<.8?'turn':'zeig']=1;if(a>.9)o.yaw+=dt}}o.y=lerp(o.y,HS(o.x,o.z)+.06,min(1,dt*9))}
   else{const d=hypot(o.x-o.hx,o.z-o.hz);if(d>.2)geh(o,o.hx,o.hz,2.200,dt);else{o.x=o.hx;o.z=o.hz;o.y=o.hy_;const nahe=HIN(o)&&P.mode<5&&!['sitz','koche','druck','jury'].includes(o.a),y=nahe&&hypot(o.x-P.x,o.z-P.z)<4?atan2(P.x-o.x,P.z-o.z):o.w0;o.yaw+=adiff(y,o.yaw)*min(1,dt*5);const a=o.a;
    if(a==='sitz'||a==='jury'||a==='jass'){w.sit=2;if(KO_S.jub>now){w.up=1;w.hop=abs(sin(now*9+o.i))*.25}else if(a==='jury'&&KO_S.jub+20>now)w.ess=1;else if(a==='jass'&&sin(now+o.i*2)>.8)w.wink=1}else if(a==='koche'||a==='trage')w.cr=1;else if(a==='coach'){w[floor(now/4)%2?'zeig':'buch']=1}else if(a==='druck')w.buch=1;else if(a==='turn')w.turn=1;else if(a==='lese'||a==='tele')w.buch=1;else if(a==='tanz')w.tanz=1;else if(a==='hantel'){w.up=1;w.hop=0}else if(a==='lehr')w.zeig=1;else if(a==='essen')w.ess=1;else if(a==='markt'&&sin(now*.6+o.i*2)>.3)w.wink=1;if(o.tz>now)w={tanz:1}}
    if(KO_S.jub>now&&o.k==='c'){w={up:1,hop:abs(sin(now*8+o.i))*.4}}}
@@ -87,6 +87,8 @@ function leuTick_S(dt){const t=ck(),cx=cam.position.x,cz=cam.position.z,cy=cam.p
   // Ansprechen
   if(HIN(o)&&!(o.fl>now)&&play){const d=hypot(o.x-P.x,o.z-P.z);if(S.wear===10&&d<3.800+rk('mant')&&!'cjp'.includes(o.k)){if(now>o.gr){o.gr=now+50;sag_(o,pick(GRUE));o.wi=now+2;inc('lgrue');gain(4+rk('mant')*3);SFX.hm();if(lkOn('lgrue'))toast(laN()+' von 5',1)}}else if(d<5.500&&now>(o.sa||0)&&now>LGE.t){LGE.t=now+3.500;o.sa=now+22+Math.random()*12;sag_(o,pick(SPRU[o.k]||SPRU.w))}}
   if(o.wi>now)w={wink:1,sit:w.sit};
+  // Tempo der Haltung geglättet: sonst zucken die Beine, wenn jemand sein Ziel einholt
+  o.sg=lerp(o.sg??o.sp,o.sp,min(1,dt*7));o.sp=o.sg;
   if(vis){if(fernL(o,D2,dt,w))o.r.g.visible=false;else rigP(o,dt,w)}}
  fernZu();
  // Polizei

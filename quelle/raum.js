@@ -4,13 +4,13 @@ const RAUMG=[],RAUML=[];
 // fb: feste Körper als Kästen der Insel (Fabrik, Station), sonst wie in der Stadt. hoch: Stockwerke einzeln ausblenden
 const ORT=(()=>{const o=(ort,x,y,z,w,g,r,e)=>({ort,x,y,z,w,c:cos(w),s:sin(w),g,r,st:1,m:FAB,...e}),A={fabrik:o('fabrik',FC[0],FY,FC[1],0,factoryG,58,{fb:1,hoch:1}),station:o('station',RS[0],FY,RS[1],0,resG,48,{fb:1}),
   kevin:o('kevin',BGX+RA,RY,BGZ+RB,0,BGF,60),bunker:o('bunker',UX,UY,UZ,0,UG,75)};
- STN_.forEach(([a,b],n)=>{const nx=GP[n===0?1:n===1?5:GP.length-2],w=n===2?atan2(a-nx.a,b-nx.b):atan2(nx.a-a,nx.b-b);A['bahn'+n]=o('bahn'+n,BGX+a,bY(a,b),BGZ+b,w-PI/2,BGF,60)});return A})();
+ STN_.forEach(([a,b],n)=>{const w=STW[n];A['bahn'+n]=o('bahn'+n,BGX+a,bY(a,b),BGZ+b,w-PI/2,BGF,60)});return A})();
 const oY=(h,f)=>h.ort?f:mY(f),oGr=h=>h.g||HI[h.i],ortNah=h=>{const c=cam.position;return h.ort==='bunker'?inU(c.x,c.y,c.z):c.y>-12&&hypot(c.x-h.x,c.z-h.z)<h.r};
 // Auf der Insel zählen Kästen (FB) statt der Körper aus addS
 const ortAb=h=>{if(!h.fb)return()=>{};const alt=addS;addS=o=>{const a=o.t===1?o.r:abs(o.hx*o.c)+abs(o.hz*o.s),b=o.t===1?o.r:abs(o.hx*o.s)+abs(o.hz*o.c);FB.push({x0:o.x-a,x1:o.x+a,z0:o.z-b,z1:o.z+b,y0:o.y0,y1:o.y1,w:0,p:-1});return o};return()=>{addS=alt}};
 // ortDing(ort, 'art', x, z, f): wie dg, für Orte. Handler in DTU, Beschriftung in LBT
 const ODING=[],ortDing=(h,k,x,z,f=0,o={})=>{if(kS)return;const[X,Z]=hsW(h,x,z);ODING.push({h,k,x:X,z:Z,y:h.y+f+.05,t:0,...o})};
-{const alt=context;context=()=>{if(P.mode<2&&!P.ab&&!(race&&race.on)&&!P.dr){let b=null,m=1.35;for(const q of ODING){const e=hypot(q.x-P.x,q.z-P.z);if(e<m&&abs(q.y-P.y)<1){m=e;b=q}}if(b)return{t:b.k,k:'o'+ODING.indexOf(b),h:b.halt||0,f:()=>DTU[b.k](b)}}return alt()}}
+{const alt=context;context=()=>{if(P.mode<2&&!P.ab&&!(race&&race.on)&&!P.dr){let b=null,m=1.35;for(const q of ODING){if(q.weg&&q.weg())continue;const e=hypot(q.x-P.x,q.z-P.z);if(e<m&&abs(q.y-P.y)<1){m=e;b=q}}if(b)return{t:b.k,k:'o'+ODING.indexOf(b),h:b.halt||0,f:()=>DTU[b.k](b)}}return alt()}}
 // raum(haus, stockwerk, y=>{ kBox(x,y+…,z,…) … }): lokale Koordinaten, Tür bei +z. y ist der Fussboden. Läuft zweimal (Kollision, Bild), Kisten ohne Fasen: spart mehr als die Hälfte
 const raum=(h,f,fn)=>{const g=new T.Group(),ab=ortAb(h);oGr(h).add(g);const kR=kRnd;kRnd=0;bau(()=>{kFrame(h.x,h.y,h.z,h.w);fn(oY(h,f))},h.m||HFM,g);kRnd=kR;ab();g.traverse(o=>{if(o.isMesh)o.castShadow=false});RAUMG.push({g,h,f});return g};
 // raumDing(haus, stockwerk, mesh, x, y, z, ry): einzelnes, bewegliches Teil. y ab Fussboden

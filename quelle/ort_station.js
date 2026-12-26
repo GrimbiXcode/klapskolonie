@@ -140,6 +140,11 @@ raumDing(h,0,flamme,-10,gy(-10,12)+.12,12);raumLeben(h,0,()=>{flamme.scale.set(1
 
 // ───────── Aktionen ─────────
 ortDing(h,'osta_mikro',7.4,-4.6);ortDing(h,'osta_bett',10.9,3.85);ortDing(h,'osta_guck',-13.1,-7.4,gy(-13.1,-7.4));ortDing(h,'osta_feuer',-9,12,gy(-9,12));
+// Znünibox auf der Gefriertruhe
+const zbox=mesh(merge([[RBX(.62,.3,.44),'#e8364f',M4(0,.15,0)],[RBX(.66,.1,.48),'#fff6ea',M4(0,.34,0)],[RBX(.14,.12,.05),'#ffd23d',M4(0,.28,.24)],[LIMB([[-.16,.39,0],[-.13,.52,0],[.13,.52,0],[.16,.39,0]],[.03,.03],6),'#2a3355']]),SHINY);
+raumDing(h,0,zbox,11.6,.98,-5.9,-PI/2);raumLeben(h,0,()=>{zbox.visible=!S.zb;zbox.position.y=h.y+oY(h,0)+.98+abs(sin(now*3))*.06});
+ortDing(h,'osta_box',10.75,-5.8,0,{weg:()=>S.zb});LBT.osta_box='Znünibox mitnehmen';
+DTU.osta_box=()=>{if(S.zb)return;S.zb=1;S.zn=['fi','fi','e2'];SFX.up();gain(40);dirty=true;toast('Znünibox gefunden!',1);rede('Znünibox',['Auf dem Deckel steht: «Gehört Dr. Vera. FINGER WEG!» Du hast keine Finger.','Acht Fächer für Essen. Fische packst du ein, sobald deine Flossen voll sind. Und du wirst langsamer hungrig.'])};
 const cd=(d,s)=>{if(now<(d.cd||0))return 0;d.cd=now+s;return 1};
 Object.assign(LBT,{osta_mikro:'Ins Mikroskop schauen',osta_bett:'Kurz hinlegen',osta_guck:'Am Schneehaufen klopfen',osta_feuer:'Am Feuer wärmen'});
 Object.assign(DTU,{

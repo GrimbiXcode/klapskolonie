@@ -21,9 +21,22 @@ function trotSlap(hit){let b=null,bd=9;for(const t of TROT)if(!t.by&&!(t.um>now)
  SFX.slap();if(b.jg===NET.me&&++b.kl<3){toast(b.kl+' von 3');trAlarm(b);return true}
  if(b.jg===NET.me){act('lte',b.i);toast('Fahrt beendet. 4 Fische 90.',1);gain(20);inc('ltaus')}act('ltu',b.i,r2(sin(P.yaw)),r2(cos(P.yaw)));inc('ltkip');gain(3);fahnd(1,6);return true}
 // Mieten: erst durch die App quälen
-const TAPP=['Trotti entsperren','AGB annehmen (84 Seiten)','Cookies? Alle!','Newsletter abonnieren','Endlich losfahren'];
-function trotCtx(d){for(const t of TROT)if(!t.by&&!(t.um>now)&&t.jg!==NET.me&&abs(t.y-P.y)<1.5&&d(t.x,t.z)<1.9){const A=P.tapp&&P.tapp.i===t.i&&now-P.tapp.t<12?P.tapp:{i:t.i,n:0,t:now};return{t:'trot',k:t.i*10+A.n,l:TAPP[A.n],f:()=>{A.n++;A.t=now;P.tapp=A;SFX.piep();if(A.n<TAPP.length)return;P.tapp=null;act('ltn',t.i);
-  P.mode=70;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}}}return null}
+const TAPP=['Trotti entsperren (gratis*)','AGB gelesen (84 Seiten)','AGB zu den AGB gelesen','Alle 312 Cookies annehmen','Standort teilen, auch im Schlaf','Newsletter, zweimal täglich','Trotti Plus gratis testen, danach nicht mehr','Ich bin kein Roboter'],TROB=['Ich bin kein Roboter','Sicher kein Roboter?','Und auch kein Pinguin?','Na gut. Kein Roboter'];
+let trA=null;
+function trotCtx(d){for(const t of TROT)if(!t.by&&!(t.um>now)&&t.jg!==NET.me&&abs(t.y-P.y)<1.5&&d(t.x,t.z)<1.9)return{t:'trot',k:t.i*10,l:'Trotti mieten',f:()=>trotApp(t)};return null}
+function trotApp(t){trA={t,an:TAPP.map(()=>0),rob:0,agb:0,nl:0};open_('trapp');trotZeig('Nur noch acht kleine Schritte!');SFX.piep()}
+function trotZeig(m){const A=trA,n=A.an.filter(Boolean).length;if(m)setT('trm',m);
+ $('trl').innerHTML=TAPP.map((s,i)=>`<button data-i="${i}" role="switch" aria-checked="${!!A.an[i]}"><span>${i===7?TROB[A.rob]:s}</span><i></i></button>`).join('');$('trgo').disabled=n<TAPP.length;setT('trgo',n<TAPP.length?`Noch ${TAPP.length-n} von ${TAPP.length}`:'Endlich losfahren')}
+$('trl').addEventListener('click',e=>{const b=e.target.closest('button'),A=trA;if(!b||!A)return;const i=+b.dataset.i;let m='';SFX.piep();
+ if(i===7&&!A.an[7]){if(++A.rob>2){A.rob=3;A.an[7]=1;m='Verdächtig. Aber gut.'}else m='Bitte nochmals bestätigen.'}
+ else if(A.an[i]){m=pick(['Abwählen ist leider nicht möglich.','Diese Einstellung ist zu deinem Besten.','Netter Versuch.'])}
+ else{A.an[i]=1;m=['Entsperrt. Fast.','Das ging schnell. 84 Seiten!','Es gibt auch AGB zu diesen AGB.','Danke! Sie schmecken nach nichts.','Du bist hier. Wir wissen es.','Willkommen bei der Trotti-Post!','Kündbar per Fax.'][i];
+  if(i===3&&!A.agb){A.agb=1;A.an[1]=0;m='Die AGB wurden soeben geändert. Bitte neu lesen.'}
+  if(i===6&&!A.nl){A.nl=1;A.an[5]=0;m='Newsletter abgelaufen. Bitte erneuern.'}}
+ trotZeig(m);$('trl').children[i].focus({preventScroll:true})});
+$('trno').onclick=()=>{SFX.no();trotZeig(pick(['Ablehnen ist in deinem Land nicht verfügbar.','Fehler 404: Nein nicht gefunden.','Alles abgelehnt! Nur ein Spass.']))};
+$('trgo').onclick=()=>{const t=trA&&trA.t;if(!t||trA.an.some(v=>!v))return;trA=null;dlgZu();if(t.by||t.um>now||P.mode>1||hypot(t.x-P.x,t.z-P.z)>4){toast('Das Trotti ist schon weg. Danke für deine Daten!');SFX.no();return}trotLos(t)};
+function trotLos(t){act('ltn',t.i);P.mode=70;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}
 // Fahren am Boden, für Trotti und ausgebüxtes Putschauto. Gibt 'wand', 'nass' oder '' zurück
 function fahrFrei(dt,mv,wx,wz,o){let was='';
  if(mv){const d=adiff(atan2(wx,wz),P.yaw);P.yaw+=clamp(d,-o.lenk*dt,o.lenk*dt);P.fv=lerp(P.fv,o.vmax*mv*max(.25,cos(d)),1-exp(-dt*o.zug))}else P.fv*=exp(-dt*1.3);

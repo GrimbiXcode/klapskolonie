@@ -35,6 +35,8 @@ Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustast
 
 Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.
 
+Im Labor der Forschungsstation steht auf der Gefriertruhe die **Znünibox**: acht Fächer für Essen, auch ohne Rucksack. Sind die Flossen voll, wandern Fische von selbst hinein. Wer sie hat, wird langsamer hungrig.
+
 ## Klapsalp
 
 Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil an), Zug, Mechaniken und Geschichte in `quelle/alp.js`. Der Zug fährt nach der gemeinsamen Uhr und steht deshalb bei allen am selben Ort.

@@ -44,18 +44,22 @@ function collect(){
   }else if(ITM.some((it,i)=>i<PEB&&!it.t&&hypot(it.x-P.x,it.z-P.z)<.9)&&now>(P.fullT||0)){P.fullT=now+9;SFX.no()}
   if(S.fi<capFi())for(let i=PEB;i<PEB+BFI;i++){const it=ITM[i];if(!it.t&&hypot(it.x-P.x,it.z-P.z)<1.1){act('take',i);S.fi++;pulse('hf');gain(8);SFX.fish();break}}
 }
-function eat(){if(P.mode===52){rSender();return}if(strEat()||bergEat())return;if(S.fi<1){SFX.no();return}S.fi--;S.en=min(100,S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
+function eat(){if(P.mode===52){rSender();return}if(strEat()||bergEat())return;if(S.fi<1){if(!zbEss())SFX.no();return}S.fi--;S.en=min(100,S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
 
 // ───────── Fische (lokal, jeder sieht seine eigenen) ─────────
 const SCH=16,FPS=7,fish=[],fishM=only1(IM(FISHG,SCH*FPS,SHINY)),sch=[];fishM.castShadow=false;
 for(let i=0;i<SCH;i++){sch.push({a:i/SCH*TAU,o:9+(i*3%4)*7,s:(i%2?1:-1)*(.012+.006*(i%3))});for(let j=0;j<FPS;j++){fish.push({s:i,j,x:0,y:-50,z:0,vx:0,vy:0,vz:0,t:0,n:1});fishM.setColorAt(i*FPS+j,col(['#ffb35c','#bfe9ff','#ff8d8d','#d9f27a'][i%4]))}}
+// Wie weit draussen ein Schwarm auf diesem Winkel genug Wasser hat: nächste Stelle, die rundum tief ist
+const FQN=240,fqT=new Map(),fqTief=(x,z)=>{for(const[a,b]of[[0,0],[4,0],[-4,0],[0,4],[0,-4]])if(H(x+a,z+b)>-1.7)return false;return true};
+function fqR(o,n){const k=o*1000+n;let q=fqT.get(k);if(q===undefined){const a=n/FQN*TAU,q0=coast(a)+o;q=q0;for(let i=0;i<34;i++){const r=q0+(i%2?-1:1)*((i+1)>>1)*2.5;if(r>coast(a)+3&&fqTief(cos(a)*r,sin(a)*r)){q=r;break}}fqT.set(k,q)}return q}
+const fischR=(a,o)=>{const u=((a/TAU%1)+1)%1*FQN,n=floor(u);return lerp(fqR(o,n%FQN),fqR(o,(n+1)%FQN),u-n)};
 function fishTick(dt){
   const sb_=P.mode===10&&P.dr&&P.dr.sub,E=sb_?P.dr:P,near=P.mode===3||P.mode===6||sb_,rc_=P.mode===6?2.7:sb_?1.8:1.15,cty=E.z<-190;if(cty!==fishTick.c){fishTick.c=cty;fish.forEach(f=>f.n=1)}
   fish.forEach((f,i)=>{
-    const s=sch[f.s],a=s.a+now*s.s,q=coast(a)+s.o,h=H(cos(a)*q,sin(a)*q),r=1.2+f.j*.22;
+    const s=sch[f.s],a=s.a+now*s.s,q=cty?0:fischR(a,s.o),h=H(cos(a)*q,sin(a)*q),r=1.2+f.j*.22;
     let tx=cos(a)*q+cos(now*.7+f.j*.9)*r*1.6,tz=sin(a)*q+sin(now*.7+f.j*.9)*r*1.6,ty=clamp(-2.4-f.s%4*1.5+sin(now+f.j)*.5,h+.7,-.5);if(cty){const R=[57,80,104,122][f.s%4],b=s.a+now*s.s*1.6;tx=AX+cos(b)*R+cos(now*.7+f.j*.9)*r*1.6;tz=AZ+sin(b)*R+sin(now*.7+f.j*.9)*r*1.6;ty=ABY+3+f.s*7%13+sin(now+f.j)*.6}
     if(f.t>now){hideI(fishM,i);return}
-    if(f.n){f.n=0;f.x=tx;f.y=ty;f.z=tz}
+    if(f.n){f.n=0;f.x=tx;f.y=ty;f.z=tz;f.vx=f.vy=f.vz=0}if(H(f.x,f.z)>-.75){f.n=1;hideI(fishM,i);return} // nie über Land
     const dx=f.x-E.x,dy=f.y-(E.y+.45),dz=f.z-E.z,d=hypot(dx,dy,dz);let k=1.6;
     let ax=(tx-f.x)*k,ay=(ty-f.y)*k,az=(tz-f.z)*k;
     if(near&&d<4){const e=(4-d)*9/(d||1);ax+=dx*e;ay+=dy*e*.6;az+=dz*e}
@@ -185,6 +189,8 @@ function syncRemotes(dt){
     const k=1-exp(-dt*11);if(hypot(x-r.x,z-r.z)>20){r.x=x;r.y=y;r.z=z}
     r.x=lerp(r.x,x,k);r.y=lerp(r.y,y,k);r.z=lerp(r.z,z,k);r.yaw+=adiff(yw,r.yaw)*k;r.ab=ab?1:0;r.cy=num(a[15],-9,9);{const h_=q.presence.hl;r.hl=Array.isArray(h_)?[num(h_[0],-1,1),num(h_[1],-1,1)]:null}r.pitch+=adiff(num(a[4],-99,99),r.pitch)*min(1,k*1.5);r.roll+=adiff(num(a[5],-99,99),r.roll)*k;r.mode=num(a[6],0,MMAX)|0;r.kd=num(m[11],0,3)|0;r.gk=num(m[12],0,3)|0;r.es=num(m[13],0,5)|0;r.ek=num(m[14],0,7)|0;r.slb=num(m[15],0,999);r.pbi=(num(m[16],0,3)|0)-1;r.sp=num(a[7],0,40);r.safe=a[9]>0;r.fr=a[9]===2;r.pk=a[12]===1;if(a[13]===1)r.o.u.wig=now+.2;r.lvl=num(m[3],1,999)|0;r.fam=num(m[4],0,999)|0;r.pr=num(m[7],0,3)|0;r.sl_=num(m[8],0,2)|0;r.au=m[9]===1;{const q_=q.presence.dr;r.dr=Array.isArray(q_)?[num(q_[0],-160,160),num(q_[1],-5,60),num(q_[2],-160,160),num(q_[3],-9,9)]:null}
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
+    // In der Gondel zählt Kabine und Platz: Die eigene Position käme immer etwas zu spät und schwebte hinter der Kabine her
+    r.gc=-1;if(r.mode===18&&Number.isInteger(m[16])&&m[16]>99&&m[16]<100+GNC*10){r.gc=floor((m[16]-100)/10);r.gsl=m[16]%10;[r.x,r.y,r.z]=gSitz(gCab(r.gc),r.gsl)}
     r.o.position.set(r.x,r.y,r.z);r.o.rotation.y=r.yaw;posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);

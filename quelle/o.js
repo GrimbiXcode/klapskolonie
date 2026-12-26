@@ -197,7 +197,7 @@ function bergModes(dt,wx,wz,mv,wy){const m=P.mode;if(m>25){heliModes(dt,wx,wz,mv
   if(m===19||m===21){skiTick(dt,wx,wz,mv,wy);return}
   if(m===20){pbTick(dt,wx,wz,mv,wy);return}
   if(m===24){const o=PB[P.pb];if(!o||!o.own&&!o.pat){P.mode=0;P.y=gl(P.x,P.z,P.y+1);return}[P.x,P.y,P.z]=seatPB(o,P.pbs||1);P.yaw=o.yaw;P.sp=0;P.vx=P.vz=0;if(I.jp){P.vy=5.5;P.mode=4;toAir(0);P.vx=sin(o.yaw)*o.v-cos(o.yaw)*4;P.vz=cos(o.yaw)*o.v+sin(o.yaw)*4;P.safe=now+1}return}
-  if(m===18){const c=gCab(P.gc);const a=(P.gsl||0)*2.1,ox=cos(a)*.45,oz=sin(a)*.7;P.x=c.x+cos(c.yaw)*ox+sin(c.yaw)*oz;P.z=c.z-sin(c.yaw)*ox+cos(c.yaw)*oz;P.y=c.y-2.97;P.sp=0;P.vx=P.vz=P.vy=0;if(mv)P.yaw+=adiff(wy,P.yaw)*min(1,dt*6);P.gh=max(P.gh||0,P.y);
+  if(m===18){const c=gCab(P.gc);[P.x,P.y,P.z]=gSitz(c,P.gsl||0);P.yaw+=adiff(c.yaw,P.gyw??c.yaw);P.gyw=c.yaw;P.sp=0;P.vx=P.vz=P.vy=0;if(mv)P.yaw+=adiff(wy,P.yaw)*min(1,dt*6);P.gh=max(P.gh||0,P.y);
     if(I.jp){const s=sin(c.yaw),k=cos(c.yaw);P.x+=k*1.9;P.z-=s*1.9;P.vx=k*3+s*5;P.vz=-s*3+k*5;P.vy=4;P.mode=4;if(S.gk&&S.gk<3)P.kd=S.gk;toAir(P.kd?0:.6);if(P.y-gl(P.x,P.z,P.y)>4){P.launch=true;inc('gsprung')}}return}
   if(m===22){buried(dt);return}
   if(m===23){const[x,z]=rw(8.55,4.6);P.x=x;P.z=z;P.y=RY+.08;P.yaw=PI/2;P.sp=0;P.vx=P.vz=0;return}
@@ -210,11 +210,11 @@ function slapBerg(){if(!inG(P.x,P.z))return false;const fx=sin(P.yaw),fz=cos(P.y
   return slapPi(hit,fx,fz)}
 function bergEat(){if(!P.es.length)return false;const k=P.es.pop();S.en=min(100,S.en+FEN[k]);SFX.eat();inc('schmaus');gain(3);puff(P.x,P.y+1,P.z,6,1.5,2);if(k===0||k===6)P.kof=max(P.kof||0,now+9);dirty=true;return true}
 function bergCtx(){if(!inG(P.x,P.z))return null;const m=P.mode;
-  if(m===18){const c=gCab(P.gc);return c.dk>=0?{t:'aus',f:()=>{const d=STN_[c.dk],a=atan2(BGX+d[0]-P.x,BGZ+d[1]-P.z);P.x+=sin(a)*1.7;P.z+=cos(a)*1.7;P.mode=0;P.y=gl(P.x,P.z,P.y+1);SFX.gate();if(c.dk===2)inc('gipfel')}}:null}
+  if(m===18){const c=gCab(P.gc);return c.dk>=0?{t:'aus',f:()=>{const d=STN_[c.dk],a=atan2(BGX+d[0]-P.x,BGZ+d[1]-P.z);P.x=BGX+d[0]-sin(a)*.6;P.z=BGZ+d[1]-cos(a)*.6;P.mode=0;P.y=gl(P.x,P.z,P.y+1);SFX.gate();if(c.dk===2)inc('gipfel')}}:null}
   if(m===20)return pbCtx()||{t:'aus',f:()=>leavePB()};if(m===24)return{t:'aus',f:()=>{const o=PB[P.pb];P.x-=cos(o.yaw)*2;P.z+=sin(o.yaw)*2;P.mode=0;P.y=gl(P.x,P.z,P.y);P.safe=now+1.5}};
   if(m===19||m===21){if(P.rl)return null;if(P.tow==null)for(const o of PB)if(abs(o.v)>1.5&&hypot(P.x-o.x+sin(o.yaw)*4,P.z-o.z+cos(o.yaw)*4)<4.5)return{t:'seil',f:()=>{P.tow=o.i;SFX.gate();inc('schlepp')}};return P.sp<3.2?{t:'abziehen',f:offG}:null}
   if(m!==0&&m!==1)return null;{const c=piCtx();if(c)return c}
-  for(let i=0;i<GNC;i++){const c=gCab(i);if(c.dk>=0&&hypot(P.x-c.x,P.z-c.z)<2.7&&abs(P.y-c.y+3)<1.6)return{t:'gondel',k:i,f:()=>{P.mode=18;P.gc=i;P.gsl=[...remotes.values()].filter(r=>r.mode===18&&hypot(r.x-c.x,r.z-c.z)<2).length;P.vx=P.vz=0;SFX.gate();SFX.glocke();inc('gondel')}}}
+  for(let i=0;i<GNC;i++){const c=gCab(i);if(c.dk>=0&&hypot(P.x-c.x,P.z-c.z)<2.7&&abs(P.y-c.y+3)<1.6)return{t:'gondel',k:i,f:()=>{P.mode=18;P.gc=i;P.gyw=c.yaw;{const v=[...remotes.values()].filter(r=>r.mode===18&&r.gc===i).map(r=>r.gsl);P.gsl=0;while(v.includes(P.gsl)&&P.gsl<9)P.gsl++}P.vx=P.vz=0;SFX.gate();SFX.glocke();inc('gondel')}}}
   for(const o of PB){const d=hypot(P.x-o.x,P.z-o.z);if(d<4.2){if(!o.own)return{t:'pbkap',k:o.i,h:o.pat?.5:0,f:()=>act('pbk',o.i)};if(o.own!==NET.me)return{t:'mit',k:o.i,f:()=>{P.mode=24;P.pb=o.i;P.pbs=1+(Math.random()*2|0);SFX.gate()}}}}
   if(P.es.length<tabC()){let b=null,bd=1.7;for(const f of FOO){if(f.t>now)continue;const d=hypot(P.x-f.x,P.z-f.z);if(d<bd&&abs(P.y-RY)<1.4){bd=d;b=f}}if(b)return{t:'mampf',k:FOO.indexOf(b),f:()=>act('klau',FOO.indexOf(b))}}
   for(const r of RCK)if(hypot(P.x-r.x,P.z-r.z)<2.3)return{t:'leih',k:r.x|0,f:()=>{if(S.gk===r.k){S.gk=0;SFX.stone()}else{S.gk=r.k;SFX.up()}dirty=true}};

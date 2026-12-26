@@ -125,7 +125,7 @@ const haenger=y=>{for(const s of[-1,1]){tafel(2.2,s*4.65,y+1.55,.8,3.4,DK,y+.9);
   kBox(-1.65,g+2.3,z,3.6,.6,.06,HD,0);
   kBox(1,g,z,.9,.55,.6,HO,2);for(let i=0;i<3;i++){kBox(.72+i*.28,g+.55,z,.18,.32,.3,['#d8322f',DK,'#19a0d8'][i],0);kBox(.72+i*.28,g+.55,z+.2,.18,.14,.2,['#d8322f',DK,'#19a0d8'][i],0)}}
  // Warteschlange an der Wand
- for(let i=0;i<5;i++){const x=-2.4+i*1.2;kCyl(x,y,3.3,.16,.05,DK,9,1,0);kCyl(x,y,3.3,.04,.95,MT,7,1,0);kP('oct',M4(x,y+.98,3.3,0,0,0,.07),GD);if(i<4)kBox(x+.6,y+.8,3.3,1.18,.06,.04,'#d8322f',0)}
+ for(let i=0;i<5;i++){const x=-2.4+i*1.2;kCyl(x,y,3.7,.16,.05,DK,9,1,0);kCyl(x,y,3.7,.04,.95,MT,7,1,0);kP('oct',M4(x,y+.98,3.7,0,0,0,.07),GD);if(i<4)kBox(x+.6,y+.8,3.7,1.18,.06,.04,'#d8322f',0)}
  bank(0,-3.7,y,'#2f7bff');
  tafel(0,-4.33,y+.96,1.54,2.9);tafel(-1.9,4.33,y+1.07,1.13,1);tafel(.8,4.33,y+1.62,.52,3);
 });
@@ -133,7 +133,7 @@ const haenger=y=>{for(const s of[-1,1]){tafel(2.2,s*4.65,y+1.55,.8,3.4,DK,y+.9);
  A.bild(h,F_,'plan',0,1.85,-4.29,0,2.9,1.54);A.bild(h,F_,'preise',-1.9,1.75,4.29,PI,1,1.13);A.bild(h,F_,'anst',.8,2,4.29,PI,3,.52);
  {const z=-5.2,g=min(gr(h,-3,z),gr(h,-1,z))-.05;A.bild(h,F_,'kasse',-2,g+2.7,-5.78,PI,1.7,.45);A.bild(h,F_,'zu',-2.35,g+.7,-5.71,PI,.85,.36);A.bild(h,F_,'preise',-1.5,g+.62,-5.71,PI,.8,.9)}
  A.bild(h,F_,'verleih',-1.65,gr(h,-3,5.35)-.05+2.6,5.4,0,2.6,.55);
- for(const x of[-2.6,2.6])A.boden(h,F_,'pfeil',x,0,x>0?PI:0,.8,.8,.04);
+ for(const x of[-4.1,4.1])A.boden(h,F_,'pfeil',x,0,x>0?PI:0,.8,.8,.04);
 }
 
 // Mitte: Rettung, Pistenregeln, Fundsachen
@@ -158,7 +158,7 @@ let fund=0;
  A.bild(h,F_,'regeln',-.9,1.65,-4.29,0,1.45,1.62);A.bild(h,F_,'lawine',1.2,1.7,-4.29,0,.95,.86);A.bild(h,F_,'rett',0,2,4.29,PI,3.4,.73);
  {const g=gr(h,-1,-5.45)-.02;A.bild(h,F_,'kreuz',-1.2,g+.43,-5.84,PI,.28,.28);A.bild(h,F_,'lawine',3,g+1.65,-5.49,PI,.92,.84);A.bild(h,F_,'lawine',3,g+1.65,-5.41,0,.92,.84)}
  {const g=gr(h,0,5.3)-.03;for(const[z,r]of[[5.33,0],[5.27,PI]])A.bild(h,F_,'fund',0,g+2.57,z,r,1.7,.49)}
- A.boden(h,F_,'kreuz',0,0,0,.9,.9,.04);
+ A.boden(h,F_,'kreuz',0,0,0,.9,.9,.85);
 }
 ortDing(ORT.bahn1,'obr_fund',0,5.9,F_);
 

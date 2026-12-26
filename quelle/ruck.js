@@ -194,19 +194,27 @@ function ruckTick(dt){
  const gls=S.ru.find(q=>q[0][0]==='g'&&q[0]!=='gs'&&q[0]!=='gi');if(gls&&!rk('kuehl')){if(!ruG)ruG=now+75;else if(now>ruG){ruG=0;const k=gls[0];ruTake(k,1);ruPut('gs',1);SFX.blub();toast('Im Rucksack schwimmt es.');inc('rschmelz')}}else ruG=0;
  if(ruCnt('kr')){if(!ruKrT)ruKrT=now+40;else if(now>ruKrT){ruKrT=now+40;const q=S.ru.find(q=>q[0]==='fi'||q[0][0]==='e');if(q){ruTake(q[0],1);SFX.eat();toast('Aus dem Rucksack: Mampf.')}else{SFX.klick();if(Math.random()<.3)ruZwick()}}}else ruKrT=0;
  if(rk('kuehl')&&S.en<12&&(S.fi|0)>0&&P.mode<5&&P.mode!==2)eat();
- ruKnopf();if(!$('ruckd').hidden)ruZeig()}
+ zbTick();ruKnopf();if(!$('ruckd').hidden)ruZeig()}
+
+// ───────── Znünibox: liegt in der Forschungsstation. Hält Essen frisch, und der Hunger kommt langsamer ─────────
+const ZBN=8,zbRein=k=>{if(!S.zb||S.zn.length>=ZBN)return false;S.zn.push(k);dirty=true;return true};
+function zbEss(i=S.zn.length-1){const k=S.zn[i];if(!k)return false;if(S.en>97){toast('Du bist satt. Deckel zu.');return true}S.zn.splice(i,1);S.en=min(100,S.en+(k==='fi'?35:FEN[+k[1]]));inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true;return true}
+function zbFuell(){let n=0;while(P.es.length&&zbRein('e'+P.es[P.es.length-1])){P.es.pop();n++}while(S.fi>0&&zbRein('fi')){S.fi--;n++}if(n)SFX.plopp();else SFX.no()}
+// Sind die Flossen voll, wandert ein Fisch in die Box. So ist wieder Platz für den nächsten
+let zbT=0;function zbTick(){if(!play||!S.zb||now<zbT||S.fi<capFi()||S.zn.length>=ZBN)return;zbT=now+.8;S.fi--;zbRein('fi');SFX.plopp();if(now>(P.zbT||0)){P.zbT=now+60;toast('Ab in die Znünibox. '+S.zn.length+' von '+ZBN)}}
+const zbHtml=()=>S.zb?`<h3>Znünibox · ${S.zn.length} von ${ZBN}</h3><div class="rg">${S.zn.map((k,i)=>`<button class="rf" data-z="${i}" aria-label="${k==='fi'?'Fisch':FON[+k[1]]} essen">${ruSvg(k)}<b>${k==='fi'?'Fisch':FON[+k[1]]}</b></button>`).join('')}${'<div class="rf leer"></div>'.repeat(ZBN-S.zn.length)}</div><p>Antippen zum Essen. Mit der Box wirst du langsamer hungrig.</p>${(S.fi>0||P.es.length)&&S.zn.length<ZBN?'<div class="row"><button data-a="zin">Essen einpacken</button></div>':''}`:'';
 
 // ───────── Fenster ─────────
 let ruSel=null,ruHtml='';const ruSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${RU[k].g}"/></svg>`;
-function ruKnopf(){const b=$('brk'),r=rk('ruck');b.hidden=!r&&!S.hd;setT('rkn',r?S.ru.length+'/'+ruN():'');b.classList.toggle('voll',!!r&&S.ru.length>=ruN());b.classList.toggle('pl',now-ruPl<.5)}
+function ruKnopf(){const b=$('brk'),r=rk('ruck');b.hidden=!r&&!S.hd&&!S.zb;setT('rkn',r?S.ru.length+'/'+ruN():S.zb?S.zn.length+'/'+ZBN:'');b.classList.toggle('voll',!!r&&S.ru.length>=ruN());b.classList.toggle('pl',now-ruPl<.5)}
 function ruZeig(){const n=ruN(),kb=ruKoerper(),z=(q,i,w)=>`<button class="rf" data-${w}="${i}" aria-pressed="${ruSel===w+i}">${ruSvg(q[0])}<b lang="de">${RU[q[0]].n}</b>${q[1]>1?`<i>${q[1]}</i>`:''}</button>`;
  if(ruSel&&!(ruSel[0]==='k'?kb[ruSel.slice(1)]:S.ru[ruSel.slice(1)]))ruSel=null;
  const wahl=ruSel&&ruSel[0]==='r'?S.ru[ruSel.slice(1)]:null,kw=ruSel&&ruSel[0]==='k'?kb[ruSel.slice(1)]:null,k=wahl?wahl[0]:kw?kw[0]:'';
- const h=(n?`<div class="rg">${S.ru.map((q,i)=>z(q,i,'r')).join('')}${'<div class="rf leer"></div>'.repeat(max(0,n-S.ru.length))}</div>`:'<p>Noch kein Rucksack. Du lernst ihn im Skilltree.</p>')+(kb.length?`<h3>Am Körper</h3><div class="rg">${kb.map((q,i)=>z([q[0],1],i,'k')).join('')}</div>`:'')+`<div id="rdet">${k?`<p><b>${RU[k].n}</b> ${RU[k].t}</p><div class="row">${wahl?(ruVerb(k)?`<button class="go" data-a="raus">${ruVerb(k)}</button>`:'')+'<button data-a="weg">Hinlegen</button>':(n?'<button class="go" data-a="rein">Einpacken</button>':'')+(k[0]==='h'?'<button data-a="ab">Hinlegen</button>':'')}</div>`:'<p>'+(S.ru.length||kb.length?'Tippe etwas an.':n?'Leer. Steine, Fische und Muscheln packt er von selbst ein.':'')+'</p>'}</div>`+(rk('kipp')&&S.ru.length>2?'<div class="row rk"><button data-a="kipp">Alles auskippen</button></div>':'');
- setT('rkt',n?S.ru.length+' von '+n:'');if(h===ruHtml)return;ruHtml=h;const f=document.activeElement?.closest?.('#rkb button'),fs=f&&(f.dataset.r!==undefined?`[data-r="${f.dataset.r}"]`:f.dataset.k!==undefined?`[data-k="${f.dataset.k}"]`:f.dataset.a?`[data-a="${f.dataset.a}"]`:'');$('rkb').innerHTML=h;if(fs)$('rkb').querySelector(fs)?.focus({preventScroll:true})}
-function ruAuf(){if(!rk('ruck')&&!S.hd)return;ruSel=null;ruHtml='';open_('ruckd');ruZeig()}
+ const h=(n?`<div class="rg">${S.ru.map((q,i)=>z(q,i,'r')).join('')}${'<div class="rf leer"></div>'.repeat(max(0,n-S.ru.length))}</div>`:'<p>Noch kein Rucksack. Du lernst ihn im Skilltree.</p>')+zbHtml()+(kb.length?`<h3>Am Körper</h3><div class="rg">${kb.map((q,i)=>z([q[0],1],i,'k')).join('')}</div>`:'')+`<div id="rdet">${k?`<p><b>${RU[k].n}</b> ${RU[k].t}</p><div class="row">${wahl?(ruVerb(k)?`<button class="go" data-a="raus">${ruVerb(k)}</button>`:'')+'<button data-a="weg">Hinlegen</button>':(n?'<button class="go" data-a="rein">Einpacken</button>':'')+(k[0]==='h'?'<button data-a="ab">Hinlegen</button>':'')}</div>`:'<p>'+(S.ru.length||kb.length?'Tippe etwas an.':n?'Leer. Steine, Fische und Muscheln packt er von selbst ein.':'')+'</p>'}</div>`+(rk('kipp')&&S.ru.length>2?'<div class="row rk"><button data-a="kipp">Alles auskippen</button></div>':'');
+ setT('rkt',n?S.ru.length+' von '+n:'');if(h===ruHtml)return;ruHtml=h;const f=document.activeElement?.closest?.('#rkb button'),fs=f&&(f.dataset.r!==undefined?`[data-r="${f.dataset.r}"]`:f.dataset.k!==undefined?`[data-k="${f.dataset.k}"]`:f.dataset.z!==undefined?`[data-z="${f.dataset.z}"]`:f.dataset.a?`[data-a="${f.dataset.a}"]`:'');$('rkb').innerHTML=h;if(fs)$('rkb').querySelector(fs)?.focus({preventScroll:true})}
+function ruAuf(){if(!rk('ruck')&&!S.hd&&!S.zb)return;ruSel=null;ruHtml='';open_('ruckd');ruZeig()}
 $('brk').onclick=e=>{e.currentTarget.blur();ruAuf()};
-$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.a){const i=+(ruSel||'').slice(1),zu=dlgZu;
+$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.z!==undefined)zbEss(+d.z);else if(d.a==='zin')zbFuell();else if(d.a){const i=+(ruSel||'').slice(1),zu=dlgZu;
   if(d.a==='raus'){const k=S.ru[i]?.[0]||'';if(ruRaus(i)){ruSel=null;if('bhkrst'.includes(k[0])&&k!=='gs')zu()}}
   else if(d.a==='weg'){const q=S.ru[i];if(q){S.ru.splice(i,1);ruWirf([q.slice()]);SFX.stone();dirty=true}ruSel=null}
   else if(d.a==='rein'){const q=ruKoerper()[i];if(q&&ruRein(q))ruSel=null}

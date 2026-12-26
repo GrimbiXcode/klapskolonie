@@ -291,8 +291,8 @@ const sv=new V3();
 function drawFrame(){
   cam.updateMatrixWorld();scene.updateMatrixWorld();scene.matrixWorldAutoUpdate=false;const ref=rRT&&cam.position.y>0,spar=Q<2||feinK<1,ger=!(bildN++&1),spieg=ref&&(!spar||ger||!watU.ur.value);schlank(spieg);watU.ur.value=ref?1:0;
   ren.setRenderTarget(RT);ren.clear();
-  if(spieg)mirror(); // knapp: Spiegelung und Schatten abwechselnd, je jedes zweite Bild
-  ren.setRenderTarget(RT);if(STY)cam.layers.disable(2);ren.shadowMap.autoUpdate=!spar||!ger||!sun.shadow.map;ren.render(scene,cam);ren.shadowMap.autoUpdate=true;cam.layers.enable(2);
+  if(spieg)mirror(); // knapp: Spiegelung nur jedes zweite Bild. Der Schatten braucht jedes, sonst flackert alles, was sich bewegt
+  ren.setRenderTarget(RT);if(STY)cam.layers.disable(2);ren.render(scene,cam);cam.layers.enable(2);
   mDown.uniforms.a.value=RT.texture;mDown.uniforms.s.value.set(1/RT.width,1/RT.height);mDown.uniforms.th.value=1.05;pass(mDown,BL[0]);mDown.uniforms.th.value=0;
   for(let i=1;i<5;i++){mDown.uniforms.a.value=BL[i-1].texture;mDown.uniforms.s.value.set(1/BL[i-1].width,1/BL[i-1].height);pass(mDown,BL[i])}
   let ra=0;if(Q){sv.copy(cam.position).addScaledVector(wetK>.5?SUND:SUNV,400).project(cam);const f=cam.getWorldDirection(new V3()).dot(wetK>.5?SUND:SUNV);ra=sst(.15,.7,f)*sst(1.7,1,max(abs(sv.x),abs(sv.y)))*(wetK>.5?.2:.085);if(ra>.004){mRay.uniforms.a.value=BL[1].texture;mRay.uniforms.c.value.set(sv.x*.5+.5,sv.y*.5+.5);pass(mRay,GR)}}
