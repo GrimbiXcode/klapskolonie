@@ -61,6 +61,8 @@ Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die St
 - **Entenjet:** Modus 55, fliegt durch alle Gebiete. Modus 54 ist der Greifarm.
 - **Fähigkeiten:** Ast «Helden». `ziele()` liefert die klapsbaren Leute aller Gebiete, damit Deckelwurf, Klapswut, Heldenlandung und Team überall wirken.
 - **Abgleich:** Präsenzfeld `av` mit Zustand (halb, gross, Blitz), Endgegner und Kontrolleuren.
+- **Zweite Staffel** (`quelle/staffel.js`): Kapitel 10 bis 16, Ereignisse 6 bis 8 (Krake, Doppelgänger, Sicherheitsübung), Maschinenraum mit Hamsterrad (Modus 56), Dosenanzug (Modus 57), Fernklaps (`vfk`), Heldenkreis (`vkr`) und Finale mit alten Bekannten (`vpor`, Endgegner 3).
+- **Oberflächen:** `vtMat()` in `traeger.js` malt Platten, Nieten, Riffelblech, Pfützen, Kacheln, Gitterrost, Holz und abgeblätterte Farbe im Shader; `VMAT` folgt dem Weltort, `VMOV` dem Bauteil. Plakate und Tafeln stehen im gemalten Atlas `MALT`, die bewegten Bildschirme in `SCHI`.
 
 ## Pistenleben, Show und Strandküche
 
