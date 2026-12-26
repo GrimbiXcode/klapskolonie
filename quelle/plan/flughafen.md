@@ -6,7 +6,9 @@ Stand: Etappe 1 ist gebaut (Version 1.12.0). Etappe 2 mit Japan ist der nächste
 
 ## Idee
 
-Der Flughafen gehört «Klaps Air». Die Fluglinie wird von Pinguinen betrieben, also von Vögeln, die nicht fliegen können. Ihr Werbespruch: «Wir können es auch nicht.»
+Der Flughafen gehört «Klaps Air». Ihr Werbespruch: «Wir können es auch nicht.»
+
+**Hier arbeiten und reisen Menschen.** Pinguine kommen nur vereinzelt und gezielt vor. Am Flughafen sind es zwei: Kapitänin Moni Sinkflug, ein Vogel, der nicht fliegen kann und niemandem davon erzählt, und ein getarnter Reisender mit Schnauz. Das gilt auch für alle Weltteile.
 
 Er muss zwei Dinge leisten:
 
@@ -149,7 +151,7 @@ Offen, sobald Klapswil offen ist (`S.s.auf`), wie die Grube.
 ### Durchsagen
 
 - «Der Flug nach Zürich fällt aus. Zürich wurde nicht gefunden.»
-- «Herr Müller, bitte zum Schalter. Alle Herren Müller. Auch die Pinguine.»
+- «Herr Müller, bitte zum Schalter. Alle Herren Müller. Auch der mit dem Schnabel.»
 - «Lassen Sie Ihr Gepäck nicht unbeaufsichtigt. Es läuft sonst weg.»
 - «Verspätung wegen Pünktlichkeit eines anderen Fluges.»
 
@@ -168,7 +170,7 @@ Der Fernflug spielt in einer Kabine über den Wolken. Alle Passagiere sitzen zus
 
 - **Turbulenz:** Schwerkraft weg, dann wieder da. Alles, was lose ist, fliegt.
 - **Servierwagen:** Bauchschlitten im Mittelgang.
-- **Armlehnenkrieg:** Zwei Pinguine, eine Lehne, viele Klapse.
+- **Armlehnenkrieg:** Du, ein Sitznachbar, eine Lehne, viele Klapse.
 - **Schlafen:** Aktion halten überspringt den Rest, sobald das Ziel geladen ist.
 
 ## Pass
@@ -177,9 +179,9 @@ Jeder Weltteil gibt einen Stempel für die Ankunft und weitere für Entdeckungen
 
 ## Ziele
 
-Jedes Ziel braucht eine Mechanik, die es sonst nirgends gibt, und einen Grund, warum dort Pinguine leben. Die Witze gehen auf Kosten der Pinguine, der Reisenden und der Bürokratie, nicht auf Kosten der Leute dort.
+Jedes Ziel braucht eine Mechanik, die es sonst nirgends gibt, und einen einzelnen, gezielten Auftritt von Pinguinen. Alle anderen Figuren sind Menschen. Die Witze gehen auf Kosten der Reisenden und der Bürokratie, nicht auf Kosten der Leute dort.
 
-| Ziel | Warum Pinguine | Eigene Mechanik | Weitere Ideen |
+| Ziel | Der Pinguin-Auftritt | Eigene Mechanik | Weitere Ideen |
 |---|---|---|---|
 | **Japan** | Im Onsen in den Bergen ist es heiss. Sie halten es für einen Defekt und bleiben, bis jemand kommt | **Riesenpinguin:** Im Kostüm wächst man auf 30 m und stapft durch eine Modellstadt aus Karton | Schnellzug, der auf die Sekunde fährt und Zuspätkommende per Druckluft nachschickt. Kapselhotel. Automaten, die alles verkaufen, auch andere Automaten |
 | **Australien** | Zwergpinguine wohnen wirklich dort und kommen jeden Abend in einer Parade aus dem Meer | **Kopfüber:** In manchen Gegenden zeigt die Schwerkraft nach oben | Reisen im Känguru-Beutel. Emus, die einen Krieg gewonnen haben und das gern erzählen. Bumerang-Klaps, der zurückkommt |

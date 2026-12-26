@@ -72,10 +72,11 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 @media (max-height:560px){#start{align-items:safe center}#vb0{right:auto;left:10px}}
 @media (max-height:460px){#card{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}#card>*{grid-column:1/-1}#card label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start #nm{grid-column:1}#start #art{grid-column:2;margin:0 -8px 0 0}#art b{font-size:14px}#start #cols{margin:6px 0 6px -9px}#rl{max-height:78px;margin-bottom:8px}#card .go{min-height:48px}}
 @media (max-height:560px){#tr #vb1{display:none!important}}
+#koi{margin:8px 0 0;font-size:14px;text-align:center}.ko{display:flex;align-items:center;justify-content:center;gap:4px 10px;font-size:14px}.ko[hidden]{display:none}.ko span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kos{margin-top:4px;gap:4px 16px}.kos button{flex:none;font-size:15px;color:#fff;background:none;text-shadow:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}#menu .ko{justify-content:space-between;margin-bottom:10px}#pln{font:800 15px Nunito,sans-serif;color:var(--ac)}#pll{list-style:none;margin:0;padding:0}#pll li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent)}#pll i{flex:none;width:20px;height:20px;margin-right:4px;border-radius:50%;border:2px solid var(--df)}#pll div{flex:1}#pll b,#pll div span{display:block}#pll b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pll div span{font-size:14px;opacity:.85}#pll button{flex:none;padding:10px 12px}#pll button:not(.go){border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#plinf{min-height:1.4em}#plneu{width:100%}
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.9.0</p><p id="pc" hidden></p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.12.0</p><p id="pc" hidden></p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -86,6 +87,8 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
     <div id="rl" role="group" aria-label="Räume"></div>
     <button class="go" id="play" disabled>Eis wird gefroren …</button>
     <p id="net0"></p>
+    <p id="koi" role="status" hidden></p>
+    <div class="ko kos"><button id="plb">Spielstände</button><div id="ko0" class="ko" hidden><span id="ko0t" hidden></span><button id="ko0b"></button></div></div>
   </div>
 </section>
 
@@ -278,7 +281,15 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <h3>Steuerung</h3><p id="stg"></p>
   <div id="album" hidden></div>
   <h3>Spielstand</h3>
-  <div class="row"><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
+  <div id="ko1" class="ko row" hidden><span id="ko1t" hidden></span><button id="ko1b"></button><button id="kdel" hidden>Konto löschen</button></div>
+  <p id="kdelx" hidden>Konto und Spielstände auf dem Server werden gelöscht. In diesem Browser bleiben deine Pinguine erhalten. Nochmals tippen zum Bestätigen.</p>
+  <div class="row"><button id="plb2">Spielstände</button><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
+</div></div>
+<div class="dlg" id="plaetze" hidden><div>
+  <header><h2>Spielstände</h2><span class="big" id="pln"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <ul id="pll"></ul>
+  <p id="plinf" role="status"></p>
+  <button class="go" id="plneu">Neuer Spielstand</button>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>
 <script>
@@ -293,6 +304,7 @@ const selbst=()=>Object.freeze({peer:ich,by:null,isMe:true,sameTab:true,kind:'vi
 const sofort=!!linkW&&LS('kk-los')==='1';LS('kk-los',null);
 const K=window.KOLONIE={einladung:linkW,zuletzt:LS('kk-welt')||'',sofort,
   raeume:()=>fetch('/raeume',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
+  konto:()=>fetch('/konto',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
   los(w){los=true;frisch=w==='neu'?'1':w==='privat'?w:'';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu', 'privat' oder '' für automatisch
   welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=K.weg=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
 function melde(){if(pq)return;pq=true;queueMicrotask(()=>{pq=false;foto=Object.freeze([selbst(),...(an?leute.values():[])]);for(const f of hoerP)try{f({peers:foto,joined:[],left:[],updated:[]})}catch(e){}})}
@@ -414,7 +426,15 @@ const BR=['Eis','Wasser','Familie','Forschung','Tiefe'];
 
 // ───────── Spielstand ─────────
 const fresh=()=>({v:1,name:'',color:COLS[floor(Math.random()*COLS.length)],xp:0,lvl:1,pts:0,sk:{},st:0,fi:0,gi:0,en:85,nest:null,slides:[],s:{},best:0,fam:0,q:0,art:0,gk:0,ru:[],zb:0,zn:[],hd:0,fu:0,spu:[0,0,0,0,0]});
-const KEY='klapskolonie1';let S=fresh();
+// Bis zu 10 Plätze im Browser. Die Liste hält je Platz seine Kennung und unter welchem Schlüssel der Stand liegt. KEY gehört zum gewählten Platz
+const PLK='klapskolonie-plaetze',PLA='klapskolonie-aktiv',PLM='klapskolonie-merk-',PLMAX=10;let PL=[];
+const pNeuId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+const pLies=()=>{try{const l=JSON.parse(localStorage.getItem(PLK));if(Array.isArray(l))PL=l.filter(p=>p&&/^[a-z0-9]{1,40}$/.test(p.id)&&typeof p.k==='string')}catch(e){}return PL.slice()};
+if(!pLies().length){ // vor 1.11 gab es nur einen Stand; war er im Konto, heisst er dort «alt»
+  let m=null;try{m=localStorage.getItem('klapskolonie-konto')}catch(e){}PL=[{id:m?'alt':pNeuId(),k:'klapskolonie1'}];
+  try{localStorage.setItem(PLK,JSON.stringify(PL));if(m){localStorage.setItem(PLM+'alt',m);localStorage.removeItem('klapskolonie-konto')}}catch(e){}}
+let pAkt=PL[0];try{const a=localStorage.getItem(PLA);pAkt=PL.find(p=>p.id===a)||pAkt}catch(e){}
+let KEY=pAkt.k,S=fresh();
 function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.zb=S.zb?1:0;S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,25)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
@@ -7745,13 +7765,19 @@ flSch('Treppe. Der Lift gehört den Möwen.',4,.5,-296.4,FLY+3,802.6,PI/2,'#fff6
 // ───────── Figuren: Reisende, Beat, Zumstein, Moni, Möwen ─────────
 const flPin=(j,m,ex=[])=>merge([[LOFT([[0,.62,.58,0],[.12,.92,.86,0],[.5,.9,.84,0],[.86,.62,.6,0],[1.12,.56,.54,0],[1.32,.2,.2,0]],16).rotateX(-PI/2),p=>p.z>.13&&p.y<.86?'#fff':m],...[-1,1].flatMap(s=>[[sph(8,6),'#ff9a1a',M4(s*.16,.04,.16,0,0,0,.13,.05,.2)],[sph(10,6),m,M4(s*.46,.56,0,0,0,s*.3,.07,.3,.15)],[sph(8,6),'#fff',M4(s*.12,1.06,.21,0,0,0,.075)],[sph(6,5),'#10131f',M4(s*.115,1.065,.275,0,0,0,.036)]]),[new T.ConeGeometry(.07,.22,8),'#ff9a1a',M4(0,.97,.36,PI/2)],...(j?[[cyl(.33,.41,.16,18),j,M4(0,.82,0)]]:[]),...ex]);
 const FKOF=c=>merge([[RBX(.62,.5,.24),c,M4(0,.33,0)],[RBX(.26,.06,.06),'#30364d',M4(0,.63,0)],[RBX(.1,.52,.26),'#fff6ea',M4(-.18,.33,0)],[RBX(.1,.52,.26),'#fff6ea',M4(.18,.33,0)],...[-1,1].map(s=>[cyl(.06,.06,.06,8),'#1a1d2e',M4(s*.22,.06,0,PI/2)])]),FKOC=['#d8322f','#1f8fd6','#ffb81c','#22a86b','#a045e0'],FKOG=FKOC.map(FKOF);
-const FREI=[],FREG=[['#e8364f','#262a44'],['#ffc22e','#3a2f4a'],['#19b3b0','#1d2a3a']].map(([j,m],i)=>flPin(j,m,[[RBX(.5,.4,.22),FKOC[i],M4(.62,.24,-.05)],[RBX(.04,.4,.04),'#8f95a8',M4(.62,.6,-.05)],...(i===1?[[cyl(.34,.34,.03,16),'#efcf8d',M4(0,1.3,0)],[cyl(.2,.22,.16,14),'#efcf8d',M4(0,1.38,0)]]:i===2?[-1,1].map(s=>[sph(8,6),'#14101c',M4(s*.12,1.07,.27,0,0,0,.09,.06,.03)]):[])])),FREM=FREG.map(g=>{const o=new T.InstancedMesh(g,HFM,9);o.frustumCulled=false;FLk.add(o);return o});
-{const r=rng(77);for(let i=0;i<27;i++){const u=i%3===0?0:1;FREI.push({i,v:i%3,u,x:u?-9+r()*17:-7+r()*14,z:u?-28+r()*88:-16+r()*34,f:r()*9,fl:-99,X:0,y:-99,Z:0,yaw:0,dx:0,dz:0});const o=FREI[i];if(!u&&o.x>1.500)o.x=10-r()*2;if(u&&o.x>2&&o.x<8&&o.z<11)o.x=-3-r()*4}}
-const FSPR=['Mein Koffer ist schon in Tokio. Ich nicht.','Ist das die Schlange? Oder stehen alle nur so?','Ich fliege nie. Ich warte nur gern.','Man hat mir den Fisch abgenommen. Er war mein Beistand.','Gate geändert. Schon wieder. Ich wohne jetzt hier.','Ich habe Fensterplatz. Aussen.'],FSPK=['Sicherheitskontrolle?!','Mein Anschluss!','Das steht nicht im Kleingedruckten!','Ich will mein Geld zurück! Beide Stäbli!'];
+const FREI=[];
+// Menschen als Einzelteile (Rumpf, zwei Arme, zwei Beine), damit alle Reisenden in wenigen Zeichenaufrufen laufen. Nur einer ist ein Pinguin, und der gibt es nicht zu
+const FREG=[1,4,7,10,12].map((q,i)=>{const h=leutG(q);return{b:joinG([[h.b,null],[merge([[RBX(.5,.62,.26),FKOC[i],M4(.56,.42,-.22)],[RBX(.03,.62,.03),'#8f95a8',M4(.56,1,-.3)],[RBX(.26,.04,.04),'#30364d',M4(.56,1.310,-.3)],...[-1,1].map(s=>[cyl(.06,.06,.05,8),'#1a1d2e',M4(.56+s*.19,.06,-.22,0,0,PI/2)])]),null]]),a:h.a,l:h.l}}),
+ FPIG=flPin('#c9b8a0','#1b2140',[[cyl(.42,.42,.03,20),'#3a2a24',M4(0,1.300,0)],[cyl(.22,.24,.2,18),'#3a2a24',M4(0,1.400,0)],...[-1,1].flatMap(s=>[[sph(8,6),'#14101c',M4(s*.12,1.070,.27,0,0,0,.09,.06,.03)],[LIMB([[0,.9,.44],[s*.12,.88,.42],[s*.2,.93,.36]],[.05,.04,.015],6),'#6b3f22']]),[RBX(.5,.4,.22),'#8a5a30',M4(.62,.24,-.05)]]),
+ flInst=(g,n)=>{const o=new T.InstancedMesh(g,HFM,n);o.frustumCulled=false;FLk.add(o);return o},FREM=[...FREG.map(g=>[flInst(g.b,6),flInst(g.a,12),flInst(g.l,12)]),[flInst(FPIG,1)]],FTARN=13;
+{const r=rng(77);for(let i=0;i<27;i++){const u=i%3===0?0:1;FREI.push({i,v:i===FTARN?5:(i>FTARN?i-1:i)%5,u,x:u?-9+r()*17:-7+r()*14,z:u?-28+r()*88:-16+r()*34,f:r()*9,fl:-99,X:0,y:-99,Z:0,yaw:0,dx:0,dz:0});const o=FREI[i];if(!u&&o.x>1.500)o.x=10-r()*2;if(u&&o.x>2&&o.x<8&&o.z<11)o.x=-3-r()*4}}
+const FSPT=['Guten Tag. Ich bin ein normaler Mensch.','Ich reise geschäftlich. Mit Fisch. Äh, mit Fleiss.','Psst! Nicht vor den Menschen!'],FSPR=['Mein Koffer ist schon in Tokio. Ich nicht.','Ist das die Schlange? Oder stehen alle nur so?','Ich fliege nie. Ich warte nur gern.','Man hat mir den Nagelklipser abgenommen. Er war mein Beistand.','Gate geändert. Schon wieder. Ich wohne jetzt hier.','Ich habe Fensterplatz. Aussen.'],FSPK=['Sicherheitskontrolle?!','Mein Anschluss!','Das steht nicht im Kleingedruckten!','Ich will mein Geld zurück! Beide Stäbli!'];
 const FHUT=['#1d2a52','#ffc22e'],flMue=c=>[[cyl(.3,.26,.1,18),c,M4(0,1.28,0)],[LOFT([[-.32,.4,.05,0],[0,.72,.12,.02],[.32,.4,.06,.06]],14),c,M4(0,1.38,0)],[cyl(.31,.31,.03,18),'#ffc22e',M4(0,1.25,0)],[sph(10,6),'#10141f',M4(0,1.22,.25,0,0,0,.22,.03,.14)]];
 const flLeut=(g,x,y,z,yaw,s=1.3)=>{const m=mesh(g,SHINY);m.position.set(x,y,z);m.rotation.y=yaw;m.scale.setScalar(s);FLk.add(m);return{x,y,z,yaw,m}};
-const BEAT=flLeut(flPin('#d8322f','#1b2140',[[RBX(.12,.3,.05),'#d8322f',M4(0,.66,.43)],...flMue('#1d2a52'),[RBX(.24,.1,.03),'#fff',M4(.2,.7,.4)]]),FTMX+10.6,FLY+FU,FTZ-20,-PI/2),
- ZUMS=flLeut(flPin(null,'#3b4a2f',[...flMue('#3b4a2f'),[RBX(.42,.08,.08),'#5a3a1c',M4(0,.9,.36)],[RBX(.2,.2,.03),'#ffc22e',M4(.18,.66,.42)]]),FTMX+6.6,FLY+FU,FTZ-33.5,0),
+// Angestellte: Menschen mit den Gelenken der Städter (rigB, rigP)
+const flMens=(C,B,K,i,x,y,z,yaw,ex)=>{const h=HBAS(C,B,K,HAUT[i],HAAR[i],{lang:0}),r=rigB({b:merge([...h.b,...h.f,...h.h,...ex]),a:h.arm,l:h.leg});FLk.add(r.g);return{x,y,z,yaw,r,m:r.g,i,ph:0,sp:0,sc:1}},flHut=c=>[[cyl(.34,.27,.13,22),c,M4(0,2.090,0)],[cyl(.265,.27,.1,22),'#ffc22e',M4(0,1.990,0)],[sph(14,6),'#0a0d1c',M4(0,1.970,.23,.25,0,0,.2,.025,.12)]],flBart=c=>[-1,1].map(s=>[LIMB([[0,1.725,.262],[s*.06,1.715,.262],[s*.13,1.750,.225]],[.028,.024,.008],6),c]);
+const BEAT=flMens('#1d2a52','#30364d','#d8322f',0,FTMX+10.6,FLY+FU,FTZ-20,-PI/2,[...flHut('#1d2a52'),[RBX(.24,.09,.03),'#fff',M4(.14,1.200,.275,-.1)],[RBX(.09,.26,.03),'#d8322f',M4(0,1.200,.280,-.1)]]),
+ ZUMS=flMens('#4a5a38','#2f3a26','#c9b8a0',4,FTMX+6.6,FLY+FU,FTZ-33.5,0,[...flHut('#3b4a2f'),...flBart(HAAR[4]),[sph(8,6),hdr(1.600,1.200,.3),M4(.13,1.200,.270,0,0,0,.05)]]),
  FMOG=merge([[LOFT([[-.5,.06,.05,.04],[-.2,.52,.46,0],[.2,.56,.6,.06],[.5,.36,.4,.42],[.62,.3,.32,.62]],16),p=>p.z<-.3?'#8d98ad':'#fff',M4(0,.62,0,-.25)],[sph(14,10),'#fff',M4(0,1.22,.34,0,0,0,.24)],[new T.ConeGeometry(.07,.36,8),'#ffb02a',M4(0,1.18,.66,PI/2)],...[-1,1].flatMap(s=>[[sph(8,6),'#10131f',M4(s*.13,1.28,.52,0,0,0,.045)],[RBX(.14,.03,.05),'#3a3f55',M4(s*.13,1.35,.53,0,0,s*-.4)],[cyl(.03,.03,.4,6),'#ffb02a',M4(s*.12,.2,.05)],[sph(12,6),'#9fb0c8',M4(s*.34,.72,-.1,0,0,0,.07,.24,.5)]])]);
 const FMO=[[-3.4,3],[0,5],[3.4,3]].map(([x,z],i)=>{const q=flLeut(FMOG,-300+x,FLY+20.95,806+z,PI,.85);return{...q,i,fl:-99}}),FFMO=flLeut(merge([[FMOG,'#fff',M4()]].map(q=>[q[0],p=>p.y>1.0?'#fff':p.z<-.3?'#8d98ad':'#f4f6fb',q[2]]).concat([[cyl(.2,.24,.12,14),'#1d2a52',M4(0,1.46,.3)],[cyl(.25,.25,.03,14),'#ffc22e',M4(0,1.41,.3)],[new T.TorusGeometry(.26,.03,6,18,PI),'#30364d',M4(0,1.26,.34)],[RBX(.1,.16,.1),'#30364d',M4(.27,1.2,.34)]])),-305.4,FLY+20,811,2.300,1.500);
 bau(()=>{ // Einrichtung des Towers: Funkgeräte, Pommes
@@ -7777,7 +7803,7 @@ const FJ1=flJet('KLAPS AIR'),FJ2=flJet('KA 2: bald',.8);
 scene.add(FJ1);                                                            // auch weit weg vom Flughafen zu sehen
 // t0: Beginn des Boardings nach der gemeinsamen Uhr, für alle gleich. 0: steht am Gate
 const FLU={t0:0,o:flAt(-1,{}),u:-1,dr:0},flPh=()=>{const e=FLU.t0?ck()-FLU.t0:-1;return e<0?'gate':e<FLB?'board':e<FLB+FLT.T?'flug':'gate'},FMAT=new T.Matrix4(),flWelt=(x,z)=>new V3(x,FDK,z).applyMatrix4(FMAT);
-const FMONI=['Meine Damen und Herren, hier spricht Ihre Kapitänin, Moni Sinkflug. Bitte anschnallen. Gurte haben wir keine.','Wir haben die Reisehöhe erreicht. Ich bin selber überrascht.','Rechts sehen Sie den Skiberg. Er kommt näher.','Links die Grube Goldbraun. Bitte nicht hinunterspucken.','Klapswil von oben. Man sieht, wer die Dachrinne nicht geputzt hat.','Die Klapsalp. Wer aussteigen will, kann das jetzt tun. Oder jederzeit.','Wir beginnen mit dem Landeanflug. Das haben wir geübt. Einmal.'],FMOT=[2,34,64,84,97,113,136];
+const FMONI=['Meine Damen und Herren, hier spricht Ihre Kapitänin, Moni Sinkflug. Bitte anschnallen. Gurte haben wir keine.','Wir haben die Reisehöhe erreicht. Ich bin selber überrascht. Und nein, ich bin kein Pinguin. Das ist die Uniform.','Rechts sehen Sie den Skiberg. Er kommt näher.','Links die Grube Goldbraun. Bitte nicht hinunterspucken.','Klapswil von oben. Man sieht, wer die Dachrinne nicht geputzt hat.','Die Klapsalp. Wer aussteigen will, kann das jetzt tun. Oder jederzeit.','Wir beginnen mit dem Landeanflug. Das haben wir geübt. Einmal.'],FMOT=[2,34,64,84,97,113,136];
 function flSetz(u){const o=flAt(u,FLU.o),e=APE.k===3&&u<0&&flPh()==='gate'?ck()*.9:0;FJ1.position.set(o.x+sin(e)*4*(e?1:0),o.y,o.z+(e?cos(e)*4-4:0));FJ1.rotation.set(-(o.pi||0),o.yaw+e,o.ro||0);FJ1.updateMatrixWorld(true);FMAT.copy(FJ1.matrixWorld);return o}
 function flEin(){const b=flPh();if(b==='gate'){if((S.fk|0)<4){SFX.no();toast(S.fk===3?'Keine Starterlaubnis. Der Tower stellt sich taub.':'Ohne Bordkarte kein Flug. Rede mit Beat Boarding.');return}act('fhbo',r2(ck()))}P.mode=62;P.fx=rnd(-.4,.4);P.fz=rnd(-6,3);P.vx=P.vz=P.vy=P.pitch=P.roll=0;P.ride=null;P.fhu=0;P.fhy=undefined;SFX.gate();toast('Willkommen an Bord. Das Dach fehlt. Das ist Business.',1)}
 function flRaus(st){const o=FLU.o,l=o.g===1&&P.y>gl(P.x,P.z,P.y)+6;P.mode=0;toAir(l?1:0);P.vx=sin(o.yaw)*(o.v||0)*.55;P.vz=cos(o.yaw)*(o.v||0)*.55;P.vy=6;P.y+=.6;P.safe=now+1.2;if(st){P.vx+=st[0]*9;P.vz+=st[1]*9}if(l){P.bat=1;SFX.whoosh();if(!S.s.fhsprung)toast('Sprungtaste halten: Das Badetuch bremst.');inc('fhsprung')}else P.bat=0}
@@ -7842,7 +7868,7 @@ function flStopp(){const o=FK2;P.mode=0;act('fhkf');o.own=null;const d=hypot(o.x
 
 // ───────── Ereignisse, Durchsagen: aus der gemeinsamen Uhr ─────────
 const APV=[{n:'Gate-Wechsel',d:40},{n:'Koffer Nummer 13',d:45},{n:'Notlandung',d:50},{n:'Möwenalarm',d:40},{n:'Schaumteppich',d:60}],apEv=(c=ck())=>{const n=floor((c+40)/150),t=c+40-n*150-60,a=(n*2+floor(n/5))%5;return{a,n,t,k:t>=0&&t<APV[a].d?a:-1}};
-let APE=apEv(),apL=-1;const FDUR=['Der Flug nach Zürich fällt aus. Zürich wurde nicht gefunden.','Herr Müller, bitte zum Schalter. Alle Herren Müller. Auch die Pinguine.','Lassen Sie Ihr Gepäck nicht unbeaufsichtigt. Es läuft sonst weg.','Verspätung wegen Pünktlichkeit eines anderen Fluges.','Das Kind, das seine Eltern verloren hat, möchte sie noch nicht zurück.','Rauchen ist verboten. Fliegen eigentlich auch.'];let fduT=0;
+let APE=apEv(),apL=-1;const FDUR=['Der Flug nach Zürich fällt aus. Zürich wurde nicht gefunden.','Herr Müller, bitte zum Schalter. Alle Herren Müller. Auch der mit dem Schnabel.','Lassen Sie Ihr Gepäck nicht unbeaufsichtigt. Es läuft sonst weg.','Verspätung wegen Pünktlichkeit eines anderen Fluges.','Das Kind, das seine Eltern verloren hat, möchte sie noch nicht zurück.','Rauchen ist verboten. Fliegen eigentlich auch.'];let fduT=0;
 const F13={h:0,n:-1,x:0,y:-99,z:0,yaw:0,fl:-9},F13M=mesh(merge([[FKOF('#22a86b'),p=>abs(p.x)<.13&&abs(p.x)>.02?'#fff6ea':'#d6197a',M4(0,.2,0,0,0,0,1.6)],...[-1,1].flatMap(s=>[[sph(8,6),'#fff',M4(s*.2,.95,.24,0,0,0,.13)],[sph(6,5),'#10131f',M4(s*.19,.95,.36,0,0,0,.06)],[cyl(.05,.05,.3,6),'#30364d',M4(s*.25,.15,0)],[sph(8,6),'#30364d',M4(s*.25,.05,.08,0,0,0,.12,.06,.18)]])]),SHINY);FLk.add(F13M);
 const FSAN=(()=>{const g=new T.Group();g.add(mesh(merge([[LOFT([[-2,1.300,.3,.7,3],[-1.8,1.900,1.300,.8,3],[.2,1.900,.9,.75,3],[1.500,1.700,1.100,.85,2.6],[1.900,.8,.6,1.1,2]],18),'#c4283c'],...[-1,1].flatMap(s=>[[LIMB([[s*.8,.06,-1.900],[s*.8,.06,1.500],[s*.8,.4,2.300],[s*.8,.9,2.1]],[.07,.07,.06,.05],8),'#ffc22e'],[RBX(.1,.5,.1),'#ffc22e',M4(s*.8,.3,-1)],[RBX(.1,.5,.1),'#ffc22e',M4(s*.8,.3,.8)]]),[sph(14,10),'#8a5a30',M4(0,1.6,-1.2,0,0,0,.95,.9,.7)],[sph(14,10),'#d8322f',M4(0,1.7,.1,0,0,0,.55,.65,.5)],[sph(12,9),'#ffd2b0',M4(0,2.45,.12,0,0,0,.32)],[sph(12,9),'#fff',M4(0,2.250,.28,0,0,0,.34,.32,.24)],[new T.ConeGeometry(.32,.7,12),'#d8322f',M4(0,2.95,.05,-.3)],[cyl(.34,.34,.12,14),'#fff',M4(0,2.65,.08)]]),SHINY));FLk.add(g);return g})();
 const FSCH=(()=>{const g=new T.PlaneGeometry(28,286,14,90).rotateX(-PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,.14+.1*sin(p.getX(i)*1.700)*sin(p.getZ(i)*.9)+(abs(p.getX(i))>13?-.2:0));g.computeVertexNormals();const o=new T.Mesh(g,new T.MeshStandardMaterial({color:'#f4fbff',roughness:.35,emissive:'#8fb0c0',emissiveIntensity:.25}));o.position.set(-464,FLY,698.500);o.receiveShadow=true;FLk.add(o);return o})();
@@ -7857,16 +7883,17 @@ function flEreig(dt){const e=APE=apEv();FSCH.visible=e.k===4;FSCH.scale.y=e.k===
   if(da&&t>11&&t<20&&aufPi(P)&&P.mode<5&&!(P.safe>now)&&abs(P.x+464)<2.6&&abs(P.z-z)<4){hitMe(0,-1,17,'Santa');P.vy=9;inc('fhsanta');toast('Du bist jetzt Teil der Landung.',1)}if(t>21&&!P.fsn){P.fsn=1;if(da&&hypot(P.x+464,P.z-612)<50)sag_({x:-464,y:FLY,z:612},pick(['Ho ho HOPPLA! War das die Einfahrt?','Zwischenlandung. Rudolf muss mal.']),3.600)}}else P.fsn=0;
  // Schaum: hinlegen und los
  if(e.k===4&&da&&e.t>2&&aufPi(P)&&(P.mode===0||P.mode===1)){if(P.mode===0){P.mode=1;P.vz=max(P.vz,4)}P.vz=min(25,P.vz+dt*13);P.vx*=exp(-dt*.8);if(Math.random()<dt*30)puff(P.x,P.y+.2,P.z,2,2,2);if(P.z>838&&!P.fsc){P.fsc=1;inc('fhschaum');gain(15);P.vy=8;P.y+=.2;toAir(1.300);toast('Pistenende! Jetzt schwimmen.',1)}}else if(e.k!==4||P.z<700)P.fsc=0}
-function flLeute(dt){const c=ck(),e=APE,m=new T.Matrix4(),L=[0,0,0];let red=null;for(const o of FREI){let x=o.x+sin(c*.13+o.f)*1.800,z=o.z+cos(c*.11+o.f*2)*2,yw=atan2(cos(c*.13+o.f)*1.800*.13,-sin(c*.11+o.f*2)*2*.11),sp=.4;const y0=FLY+(o.u?FU:.06);
+function flLeute(dt){const c=ck(),e=APE,m=new T.Matrix4(),L=[0,0,0,0,0,0];let red=null;const flNah=(o,f,sp,y0,yw)=>{if(!play||f<4)return;const d=hypot(P.x-o.X,P.z-o.Z);if(abs(P.y-y0)<1.300){if(sp>3&&d<1.100&&P.mode<2){hitMe(0,yw?-1:1,11,'Reisende');inc('fhrempl')}else if(sp<1&&d<4.500&&!red)red=o}};
+ for(const o of FREI){let x=o.x+sin(c*.13+o.f)*1.800,z=o.z+cos(c*.11+o.f*2)*2,yw=atan2(cos(c*.13+o.f)*1.800*.13,-sin(c*.11+o.f*2)*2*.11),sp=.4;const y0=FLY+(o.u?FU:.06);
   if(e.k===0&&o.u){const v=i=>[(o.i%7-3)*.62-4,-40+sin(i+o.f)*3],t=e.t-1-o.i*.12,A=v(1),z3=40+sin(o.f)*4,k=t<4?-1:t<17?(t-4)/13:t<21?1:t<34?1-(t-21)/13:0;sp=k>0&&k<1?3.500:1;if(t<4){const q=clamp(t/4,0,1);x=lerp(x,A[0],q);z=lerp(z,-26,q);yw=PI}else{x=A[0]+sin(c*2+o.f)*.3;z=lerp(-26,z3,clamp(k,0,1));yw=t<19?0:PI}if(e.t>37){const q=(e.t-37)/3;x=lerp(x,o.x,q);z=lerp(z,o.z,q)}}
   const f=now-o.fl;let y=y0,rx=0;if(f<3){const k=min(1,f/.9);x+=o.dx*5*sin(f/3*PI);z+=o.dz*5*sin(f/3*PI);y+=4*k*(1-k)*2;rx=k<1?-k*TAU:f<2.400?-PI/2:0}
-  o.X=FTMX+clamp(x,-11,11);o.y=y;o.Z=FTZ+z;o.yaw=yw;FREM[o.v].setMatrixAt(L[o.v]++,M4(o.X,y+(rx?.4:0)+abs(sin(c*4*sp+o.f))*.09*min(1.500,sp),o.Z,rx,yw,sin(c*4*sp+o.f)*.09,1.15));
-  if(!play||f<4)continue;const d=hypot(P.x-o.X,P.z-o.Z);if(abs(P.y-y0)<1.300){if(sp>3&&d<1.100&&P.mode<2){hitMe(0,yw?-1:1,11,'Reisende');inc('fhrempl')}else if(sp<1&&d<4.500&&!red)red=o}}
- for(const o of FREM)o.instanceMatrix.needsUpdate=true;if(red&&now>(P.fhT||0)&&!SPR.l.length&&P.mode<2){P.fhT=now+10+Math.random()*9;sag_({x:red.X,get y(){return red.y},z:red.Z},pick(FSPR),2.200)}}
+  o.X=FTMX+clamp(x,-11,11);o.y=y;o.Z=FTZ+z;o.yaw=yw;{const q=FREM[o.v],n=L[o.v]++,k=min(1,sp/2.200+.1),si=sin(c*3.200*sp+o.f),w=M4(o.X,y+(rx?.35:0),o.Z,0,yw,0).multiply(M4(0,abs(si)*.07*k,0,rx+(rx?0:k*.1),0,0,o.v===5?1.250:.94+o.i%4*.03));if(o.v===5){q[0].setMatrixAt(n,w.multiply(M4(0,0,0,0,0,si*.09)));flNah(o,f,sp,y0,yw);continue}q[0].setMatrixAt(n,w);for(const[g,a]of[[0,1],[1,-1]]){const z=f<3?2.600:a>0?.13:-.13;q[1].setMatrixAt(n*2+g,m.copy(w).multiply(M4(a*.3,1.370,0,-a*si*.8*k-.05,0,f<3?a*z:z)));q[2].setMatrixAt(n*2+g,m.copy(w).multiply(M4(a*.125,.68,0,a*si*.8*k)))}}
+  flNah(o,f,sp,y0,yw)}
+ for(const q of FREM)for(const o of q)o.instanceMatrix.needsUpdate=true;if(red&&now>(P.fhT||0)&&!SPR.l.length&&P.mode<2){P.fhT=now+10+Math.random()*9;sag_({x:red.X,get y(){return red.y},z:red.Z},pick(red.v===5?FSPT:FSPR))}}
 function flTiere(dt){const c=ck();for(const o of FMO){const f=now-o.fl;if(f<26){const k=f<20?min(1,f/3):max(0,(26-f)/6),a=o.i*2+f*.7;o.m.position.set(lerp(o.x,-300+cos(a)*17,k),o.y+k*7+sin(f*2)*.6,lerp(o.z,806+sin(a)*17,k));o.m.rotation.y=k>.9?-a:o.yaw+f*3}else{o.m.position.set(o.x,o.y+abs(sin(c*2.200+o.i))*.05,o.z);o.m.rotation.y=o.yaw+sin(c*.8+o.i)*.5}}
- FFMO.m.position.y=FFMO.y+abs(sin(c*1.500))*.05;BEAT.m.position.y=BEAT.y+abs(sin(c*1.300))*.04;BEAT.m.rotation.z=sin(c*.7)*.04;
+ FFMO.m.position.y=FFMO.y+abs(sin(c*1.500))*.05;{const d=hypot(P.x-BEAT.x,P.z-BEAT.z);BEAT.yaw+=adiff(d<7?atan2(P.x-BEAT.x,P.z-BEAT.z):-PI/2,BEAT.yaw)*min(1,dt*4);rigP(BEAT,dt,{})}
  // Zumstein verfolgt, wer durchrutscht
- {let X=ZUMS.x,Z=ZUMS.z,w=0;if(P.fzo>now&&P.mode<3&&obF()&&P.y>FLY+3&&hypot(P.x-FTMX,P.z-FTZ)<70){const q=ZUMS.m.position,d=hypot(P.x-q.x,P.z-q.z)||1,v=min(d,dt*5.600);X=q.x+(P.x-q.x)/d*v;Z=q.z+(P.z-q.z)/d*v;w=atan2(P.x-q.x,P.z-q.z);if(d<1.300){P.fzo=0;hitMe(sin(w),cos(w),10,'Zöllner Zumstein');inc('fhzum');toast('Haben Sie etwas zu verzollen? Jetzt schon.',1)}}else{const q=ZUMS.m.position,d=hypot(X-q.x,Z-q.z);if(d>.1){const v=min(d,dt*4);w=atan2(X-q.x,Z-q.z);X=q.x+(X-q.x)/d*v;Z=q.z+(Z-q.z)/d*v}}ZUMS.m.position.set(X,ZUMS.y+abs(sin(now*8))*(w?.1:0),Z);ZUMS.m.rotation.y=w}}
+ {let X=ZUMS.hx??=ZUMS.x,Z=ZUMS.hz??=ZUMS.z,w=0;if(P.fzo>now&&P.mode<3&&obF()&&P.y>FLY+3&&hypot(P.x-FTMX,P.z-FTZ)<70){const q=ZUMS,d=hypot(P.x-q.x,P.z-q.z)||1,v=min(d,dt*5.600);X=q.x+(P.x-q.x)/d*v;Z=q.z+(P.z-q.z)/d*v;w=atan2(P.x-q.x,P.z-q.z);if(d<1.300){P.fzo=0;hitMe(sin(w),cos(w),10,'Zöllner Zumstein');inc('fhzum');toast('Haben Sie etwas zu verzollen? Jetzt schon.',1)}}else{const q=ZUMS,d=hypot(X-q.x,Z-q.z);if(d>.1){const v=min(d,dt*4);w=atan2(X-q.x,Z-q.z);X=q.x+(X-q.x)/d*v;Z=q.z+(Z-q.z)/d*v}}{const d=hypot(X-ZUMS.x,Z-ZUMS.z);ZUMS.sp=d/max(dt,.004);ZUMS.x=X;ZUMS.z=Z;ZUMS.yaw=w||0;rigP(ZUMS,dt,{})}}}
 // Sicherheitskontrolle: Es piepst immer
 function flKontr(){if(P.mode>1||abs(P.y-FLY-FU)>1.500||abs(P.x-FTMX)>6){P.fko=0;return}const s=sign(P.z-FTZ+32);if(P.fko&&s&&s!==P.fko&&abs(P.z-FTZ+32)<3){SFX.piepst();inc('fhpiep');P.fko=s;if(s<0){if(P.mode===1){P.fzo=now+14;toast('Halt! Auf dem Bauch ist Kontrolle verboten!',1);sag_(ZUMS,'STEHENBLEIBEN! Bitte!',2.300)}else{const n=S.fi|0;if(n&&!rk('handg')&&Math.random()<.5){S.fi=n-1;dirty=true;SFX.eat();toast('Ein Fisch kam nicht aus dem Röntgen zurück. Zumstein kaut.')}else toast(pick(['Es piepst. Es piepst immer.','Der Schnabel ist über 100 Milliliter. Durchgewinkt.','Bitte die Flossen ausziehen. Ah. Angewachsen.']))}}}else if(s)P.fko=s}
 
@@ -7879,7 +7906,7 @@ function slapFl(){if(!obF()||P.mode>1)return false;
  for(const o of FMO)if(now-o.fl>26&&vNah(o,2.800,2.600)){act('fhmo',o.i);inc('fhmoe');gain(8);kette('Möwe');if(S.fk===3)toast(flNN()+' von 3',1);return true}
  if(vNah(FFMO,2.500)){SFX.slap();SFX.moewe();P.safe=0;hitMe(sin(P.yaw+PI),cos(P.yaw+PI),13,'Frau Möwe');inc('fhfrau');return true}
  if(vNah(BEAT,2.300)){SFX.slap();sag_(BEAT,pick(['Das melde ich dem Schalter. Der bin ich.','Tätlicher Angriff auf Bodenpersonal! Und Sitzpersonal!','Danke, der Nächste.']),2.300);return true}
- if(hypot(ZUMS.m.position.x-P.x,ZUMS.m.position.z-P.z)<2.300&&abs(P.y-ZUMS.y)<2){SFX.slap();P.fzo=now+14;sag_(ZUMS,'Das ist zollpflichtig!',2.300);return true}
+ if(hypot(ZUMS.x-P.x,ZUMS.z-P.z)<2.300&&abs(P.y-ZUMS.y)<2){SFX.slap();P.fzo=now+14;sag_(ZUMS,'Das ist zollpflichtig!',2.300);return true}
  if(APE.k===1&&F13.h<3&&vNah(F13,2.900)){act('fhk13',APE.n);return true}
  for(const o of FREI)if(now-o.fl>3&&vNah({x:o.X,y:o.y,z:o.Z},2.500)){const dx=o.X-P.x,dz=o.Z-P.z,d=hypot(dx,dz)||1;act('fhre',o.i,r2(dx/d),r2(dz/d));inc('fhreis');gain(4);kette('Reisender');return true}
  for(let i=0;i<2;i++)if(flD(...FHEB[i])<2.200){flWeich(i);return true}
@@ -8657,7 +8684,7 @@ function flRaumCtx(o){if(flD(FTMX+8,FTZ-53,o)<2.400)return P.fhd>now?null:{t:'fh
  if(flD(FFUN[0]-1,FFUN[1])<2.600)return P.fhf>now?null:{t:'fhfund',f:()=>{P.fhf=now+30;const i=floor(Math.random()*4);if(i===1){S.fi=min(capFi(),(S.fi|0)+1);dirty=true}SFX.gate();inc('fhfund');gain(5);toast(FFUND[i])}};
  if(flD(-352,572)<2.900)return P.fhs>now?null:{t:'fhschr',f:()=>{P.fhs=now+20;SFX.klick();inc('fhschr');gain(5);toast(pick(['Eine Schraube bleibt übrig. Das tut sie immer.','Die Schraube passt nirgends. Oder überall.','Du legst sie zurück. Sicher ist sicher.']))}};
  if(flD(...FZOL)<3)return P.fhz>now?null:{t:'fhzoll',f:()=>{P.fhz=now+25;SFX.stempel?SFX.stempel():SFX.klick();inc('fhzoll');gain(4);toast(pick(['Nichts zu verzollen? Das macht zwei Formulare.','Du verzollst dich selbst. Einfuhr eines Pinguins: bewilligt.','Zumstein ist oben. Bitte warten Sie seit gestern.']))}};
- if(flD(FMIK[0]-(-2),FMIK[1],o)<2)return P.fhm>now?null:{t:'fhsitz',f:()=>{P.fhm=now+15;SFX.gong();setTimeout(()=>SFX.oerk(),900);inc('fhdurch');gain(5);toast('«ÖRK.» Alle im Terminal nicken betroffen.')}};
+ if(flD(FMIK[0]-(-2),FMIK[1],o)<2)return P.fhm>now?null:{t:'fhsitz',f:()=>{P.fhm=now+15;SFX.gong();setTimeout(()=>SFX.oerk(),900);inc('fhdurch');gain(5);toast('«ÖRK.» Das ganze Terminal sucht den Pinguin.')}};
  return undefined}
 const flZahl=n=>{const c=CY();if(c.g<n){SFX.no();toast('Dafür fehlen dir Stäbli. '+n+' brauchst du.');return false}c.g-=n;dirty=true;SFX.kasse();return true};
 function flRaumTick(){flAnz()}
@@ -11852,7 +11879,7 @@ const MAUS=!touch&&!!$('c').requestPointerLock,gefangen=()=>MAUS&&document.point
 function fang(){if(!MAUS||gefangen()||anyDlg())return;try{$('c').requestPointerLock()?.catch?.(()=>{})}catch(e){}}
 function lass(){if(gefangen()){frei=true;document.exitPointerLock()}}
 function menuAuf(){menuT=performance.now();$('bme').onclick()}
-function dlgZu(){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);document.activeElement?.blur?.();fang()}
+function dlgZu(){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);document.activeElement?.blur?.();if(play)fang()}
 document.addEventListener('pointerlockchange',()=>{
   if(gefangen()){frei=false;document.activeElement?.blur?.();return}
   release('act');const selbst=frei;frei=false;if(!selbst&&play&&!anyDlg())menuAuf(); // Esc gibt die Maus frei und öffnet das Menü
@@ -12056,7 +12083,7 @@ const boden=(x,y,z)=>{const g=gl(x,z,y+.4);return Number.isFinite(g)&&abs(g-y)<.
 function ortTick(){
   if(now<ortT||hatT>0)return;ortT=now+1;
   if(!P.ab&&!P.ride&&!ORTM.has(P.mode)&&[P.x,P.y,P.z,P.yaw].every(Number.isFinite)&&boden(P.x,P.y,P.z)!==null)S.ort=[r2(P.x),r2(P.y),r2(P.z),r2(P.yaw%TAU)];
-  if(now>ortS){ortS=now+3;S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  if(now>ortS){ortS=now+3;S.at=Date.now();const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}}
 }
 function heim(){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1);P.vx=P.vy=P.vz=0}else beach()}
 // Stürzt es am selben Ort gleich wieder ab, geht es beim nächsten Mal beim Nest weiter
@@ -12069,6 +12096,146 @@ function ortZurueck(){
 // Merken, ob das Spiel ordentlich beendet wurde (siehe ABSTURZ in c.js)
 const lauf=()=>LSS('kk-lauf',play&&!document.hidden?'1':null);
 document.addEventListener('visibilitychange',lauf);addEventListener('pagehide',()=>{LSS('kk-lauf',null);LSS('kk-versuch',null)});
+// ───────── Konto: freiwillige Anmeldung mit Discord, die Spielstände liegen dann auch auf dem Server ─────────
+// Zu jedem Platz (siehe b.js) gehört ein Merker, sobald er mit einem Konto abgeglichen ist: id = Konto, r = zuletzt bestätigte Fassung
+// auf dem Server, p = gesendete, noch nicht bestätigte (Seite ging zu), d = 1: hier weitergespielt, 2: alles gesendet, aber unbestätigt.
+// kStd ist der Merker des gewählten Platzes, kJ sein zuletzt in den Browser geschriebener Text
+let kStd=null,kJ=null,kIch=null,kAn=false,kOffen=false,kWeg=null;const kNurHier=new Set(); // kein Platz im Konto oder Streit: bleibt bis zum Neuladen nur im Browser
+const kLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const kJson=k=>{try{return JSON.parse(kLS(k))}catch(e){return null}};
+const mLies=id=>{const m=kJson(PLM+id);return m&&typeof m.id==='string'&&Array.isArray(m.p)?m:null},mSchreib=(id,m)=>kLS(PLM+id,m&&JSON.stringify(m));
+const kMerk=()=>mSchreib(pAkt.id,kStd),mNeu=(d=1)=>({id:kIch.id,r:'',p:[],d});
+kStd=mLies(pAkt.id);kJ=kLS(KEY);
+const kSag=t=>{if(play)toast(t);else{setT('koi',t);$('koi').hidden=!t}};
+const leerS=s=>!s||!s.xp&&!(s.lvl>1)&&!s.nest;
+// save() meldet jeden Stand, den es in den Browser schreibt
+function kontoMerk(j){if(j===kJ)return;kJ=j;if(kStd&&kStd.d!==1){kStd.d=1;kMerk()}}
+async function kSchick(id,m,j,signal){
+  const neu=pNeuId(),alt=[m.r,...m.p];m.p=[...m.p,neu].slice(-40);m.d=2;mSchreib(id,m);
+  const body=`{"id":${JSON.stringify(m.id)},"platz":"${id}","alt":${JSON.stringify(alt)},"neu":"${neu}","stand":${j}}`;
+  const r=await fetch('/konto/stand',{method:'PUT',headers:{'content-type':'application/json'},body,signal,keepalive:body.length<3e4});
+  return{neu,status:r.status,voll:r.status===409&&(await r.json()).voll};
+}
+async function kontoSend(eilig){
+  if(!kAn||!kStd.d||!kJ||kWeg&&(!eilig||kWeg.j===kJ))return;
+  kWeg?.ab.abort();const w=kWeg={j:kJ,ab:new AbortController()},m=kStd,id=pAkt.id;
+  try{const r=await kSchick(id,m,w.j,w.ab.signal);if(kWeg!==w||m!==kStd)return;
+    if(r.status===200){m.r=r.neu;m.p=[];if(kJ===w.j)m.d=0;kMerk()}
+    else if(r.voll){kAn=false;kNurHier.add(id);kSag('In deinem Konto liegen schon '+PLMAX+' Spielstände. Dieser bleibt nur in diesem Browser.')}
+    else if(r.status===409){kAn=false;kNurHier.add(id);kSag('Dieser Spielstand wird gerade auf einem anderen Gerät gespielt. Hier speichert nur noch der Browser.')}
+    else if(r.status===401){kAn=false;kIch=null;kSag('Deine Anmeldung ist abgelaufen. Melde dich neu an, um im Konto zu speichern.')}
+  }catch(e){}finally{if(kWeg===w)kWeg=null;kontoZeig()}
+}
+// Die anderen Plätze, falls dort noch etwas nicht angekommen ist
+let kRestT=false;
+async function kontoRest(){
+  if(!kIch||kRestT)return;kRestT=true;
+  try{for(const p of pLies()){const m=mLies(p.id),j=kLS(p.k);if(p.id===pAkt.id||!m||m.id!==kIch?.id||!m.d||!j||kNurHier.has(p.id))continue;
+    const r=await kSchick(p.id,m,j);if(p.id===pAkt.id)break;
+    if(r.status===200){m.r=r.neu;m.p=[];m.d=0;mSchreib(p.id,m)}else if(r.status===409)kNurHier.add(p.id);else break}}catch(e){}
+  kRestT=false;plZeig();
+}
+// ───────── Plätze ─────────
+function pListe(f){const l=pLies();f(l);PL=l;kLS(PLK,JSON.stringify(l))}
+function pWeg(p){pListe(l=>{const i=l.findIndex(q=>q.id===p.id);if(i>=0)l.splice(i,1)});kLS(p.k,null);mSchreib(p.id,null)}
+function pDazu(id,s,m){const p={id,k:'klapskolonie1-'+id};if(s)kLS(p.k,JSON.stringify(s));if(m)mSchreib(id,m);pListe(l=>l.push(p));return p}
+const pStand=p=>p.id===pAkt.id&&play?S:kJson(p.k),pZeit=p=>+pStand(p)?.at||0;
+const pJuengster=()=>pLies().filter(p=>kLS(p.k)).sort((a,b)=>pZeit(b)-pZeit(a))[0];
+function pWahl(p){ // nur auf dem Startbildschirm; im Spiel wird dafür neu geladen
+  kWeg?.ab.abort();kWeg=null;pAkt=p;KEY=p.k;kLS(PLA,p.id);kJ=kLS(KEY);S=fresh();if(kJ)adopt(kJson(KEY));kStd=mLies(p.id);
+  if(kIch&&!kStd){kStd=mNeu(kJ?1:0);kMerk()}kAn=!!kIch&&kStd.id===kIch.id&&!kNurHier.has(p.id);
+}
+function kontoTitel(){$('nm').value=S.name;drawCols();if(!$('play').disabled)setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');kontoZeig();plZeig()}
+// Führt die Plätze im Browser und im Konto zusammen. Es geht nichts verloren: Wurde derselbe Stand an zwei Orten weitergespielt, bleiben beide
+function abgleich(k){
+  kIch={id:k.id,name:k.name};const srv=new Map(k.staende.map(e=>[e.id,e])),weg=new Set(k.geloescht);
+  if(play){ // die Antwort kam spät
+    const e=srv.get(pAkt.id),m=kStd;
+    if(!m){kStd=mNeu();kMerk();kAn=true}else if(m.id===k.id&&(e?e.rev===m.r||m.p.includes(e.rev):!m.r))kAn=true;
+    else kSag('Dieser Spielstand wird beim nächsten Neuladen mit dem Konto abgeglichen.');return}
+  let doppelt=false,wahl=null;const war=pAkt.id,fremd=[];
+  for(const p of pLies()){
+    const s=kJson(p.k);let m=mLies(p.id);const mein=m&&m.id===k.id,e=mein&&srv.get(p.id),da=m&&(!m.d||mein&&m.d===2&&k.zuletzt[p.id]===m.p.at(-1)); // da: alles von hier ist auf dem Server
+    const neuerPlatz=()=>{const q=pDazu(pNeuId(),s,mNeu());pWeg(p);if(p.id===war)wahl=q};
+    if(!s&&(e||!mein||p.id!==war)||!mein&&leerS(s)&&srv.size){pWeg(p);continue}
+    if(!m&&srv.has(p.id)){neuerPlatz();continue}
+    if(m&&!mein){if(da)pWeg(p);else neuerPlatz();continue}   // gehört einem anderen Konto und liegt dort
+    if(e){
+      if(e.rev===m.r||m.p.includes(e.rev)){if(e.rev!==m.r){if(da)m.d=0;m.p=m.p.slice(m.p.indexOf(e.rev)+1);m.r=e.rev;mSchreib(p.id,m)}srv.delete(p.id)}
+      else if(da){kLS(p.k,JSON.stringify(e.stand));mSchreib(p.id,{...mNeu(0),r:e.rev});srv.delete(p.id)}
+      else{doppelt=true;neuerPlatz();continue}
+    }else if(m&&da&&weg.has(p.id)){pWeg(p);continue}          // auf einem anderen Gerät gelöscht
+    else mSchreib(p.id,m&&!m.r&&!weg.has(p.id)?{...m,d:1}:mNeu());
+    if(p.id===war)wahl=p;
+  }
+  for(const e of srv.values())fremd.push(pDazu(e.id,e.stand,{...mNeu(0),r:e.rev}));
+  pWahl(wahl||pJuengster()||pDazu(pNeuId()));
+  if(doppelt)kSag('Ein Spielstand wurde auf zwei Geräten verschieden weitergespielt. Du findest jetzt beide unter «Spielstände».');
+  else if(wahl&&fremd.length)kSag(fremd.length>1?'In deinem Konto liegen '+fremd.length+' weitere Pinguine. Du findest sie unter «Spielstände».':'In deinem Konto liegt noch ein Pinguin. Du findest ihn unter «Spielstände».');
+  if(!$('play').disabled)kontoTitel();
+}
+function kontoZeig(){
+  for(const i of['ko0','ko1']){$(i).hidden=!kOffen;setT(i+'t',!kIch?'':(i==='ko0'?'':kAn?'Gespeichert im Konto von ':'Angemeldet als ')+kIch.name);$(i+'t').hidden=!kIch;setT(i+'b',kIch?'Abmelden':'Mit Discord anmelden')}
+  $('kdel').hidden=!kIch;if(!kIch)$('kdelx').hidden=true;
+}
+async function kontoKnopf(){
+  if(play)save();
+  if(!kIch){const K=KO_(),w=play&&!solo&&K.welt||K.einladung;ZUR.weg=1;location.href='/konto/an'+(w?'?w='+w:'');return}
+  await kontoSend(true);await kontoRest();try{const r=await fetch('/konto/ab',{method:'POST'});if(!r.ok)throw 0}catch(e){kSag('Abmelden hat nicht geklappt. Versuch es nochmals.');return}
+  kIch=null;kAn=false;kNurHier.clear();kSag('');kontoZeig();plZeig();
+}
+$('ko0b').onclick=$('ko1b').onclick=kontoKnopf;
+$('kdel').onclick=async()=>{
+  if($('kdelx').hidden){$('kdelx').hidden=false;return}
+  const b=$('kdel');b.disabled=true;
+  try{const r=await fetch('/konto',{method:'DELETE'});if(!r.ok&&r.status!==401)throw 0;
+    if(r.status===401)kSag('Deine Anmeldung ist abgelaufen. Melde dich neu an, um das Konto zu löschen.');
+    else{for(const p of pLies())if(mLies(p.id)?.id===kIch.id)mSchreib(p.id,null);kStd=null;kSag('Dein Konto ist gelöscht.')}
+    kWeg?.ab.abort();kIch=null;kAn=false;kNurHier.clear();
+  }catch(e){kSag('Löschen hat nicht geklappt. Versuch es nochmals.')}
+  b.disabled=false;$('kdelx').hidden=true;kontoZeig();
+};
+// ───────── Fenster «Spielstände» ─────────
+let plFrag='';
+function plZeig(t){
+  if($('plaetze').hidden)return;if(t!==undefined)setT('plinf',t);
+  const l=pLies().filter(p=>p.id===pAkt.id||kLS(p.k)).sort((a,b)=>(b.id===pAkt.id)-(a.id===pAkt.id)||pZeit(b)-pZeit(a)),el=(n,x,c)=>{const e=document.createElement(n);if(x)e.textContent=x;if(c)e.className=c;return e};
+  setT('pln',l.length+' von '+PLMAX);$('plneu').disabled=l.length>=PLMAX||!play&&leerS(S)&&!kJ;
+  const f=document.activeElement?.dataset;
+  $('pll').replaceChildren(...l.map(p=>{
+    const s=p.id===pAkt.id?S:pStand(p),da=p.id===pAkt.id,li=el('li'),a=el('i'),b=el('div'),z=+s?.at,n=s?.name||'Neuer Pinguin';a.style.background=s&&COLS.includes(s.color)?s.color:'';
+    b.append(el('b',n),el('span',['Stufe '+(s?.lvl|0||1),da?play?'wird gerade gespielt':'ausgewählt':z?'zuletzt '+new Date(z).toLocaleDateString('de-CH'):'',kIch&&kNurHier.has(p.id)?'nur in diesem Browser':''].filter(Boolean).join(' · ')));li.append(a,b);
+    if(!da){const w=el('button','Laden');w.dataset.w=p.id;w.setAttribute('aria-label',n+' laden');li.append(w)}
+    if(!(da&&(play||!kJ))){const x=el('button',plFrag===p.id?'Wirklich?':'Löschen');x.dataset.x_=p.id;x.setAttribute('aria-label',n+(plFrag===p.id?' wirklich löschen':' löschen'));if(plFrag===p.id)x.className='go';li.append(x)}
+    return li}));
+  if(f)for(const k of['w','x_'])if(f[k])[...$('pll').querySelectorAll('button')].find(b=>b.dataset[k]===f[k])?.focus();
+}
+const plAuf=()=>{plFrag='';open_('plaetze');plZeig('')};
+$('plb').onclick=$('plb2').onclick=plAuf;
+function plNimm(p){
+  if(play){save();kLS(PLA,p.id);ZUR.weg=1;location.reload();return}
+  pWahl(p);kSag('');$('plaetze').hidden=true;kontoTitel();kontoRest();
+}
+$('plneu').onclick=()=>{if(pLies().filter(p=>kLS(p.k)).length<PLMAX)plNimm(pDazu(pNeuId(),null,kIch&&mNeu(0)))};
+$('pll').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.dataset.w||b.dataset.x_,p=pLies().find(q=>q.id===id);if(!p){plZeig();return}
+  if(b.dataset.w){plNimm(p);return}
+  if(plFrag!==id){plFrag=id;plZeig(kIch?'Der Pinguin wird hier und in deinem Konto gelöscht, für alle Geräte.':'Der Pinguin wird in diesem Browser gelöscht.');return}
+  plFrag='';b.disabled=true;const m=mLies(id);
+  if(id===pAkt.id){kWeg?.ab.abort();kAn=false}
+  if(kIch&&m?.id===kIch.id&&(m.r||m.p.length))try{const r=await fetch('/konto/stand?platz='+id,{method:'DELETE'});if(!r.ok)throw 0}catch(x){if(id===pAkt.id)kAn=!kNurHier.has(id);plZeig('Löschen hat nicht geklappt. Versuch es nochmals.');return}
+  pWeg(p);kNurHier.clear();if(id===pAkt.id){pWahl(pJuengster()||pDazu(pNeuId()));kontoTitel()}
+  plZeig('Gelöscht.');if(!play)kAn=!!kIch&&kStd?.id===kIch.id;kontoRest();
+};
+let kSpaet=false;
+async function kontoLies(p){try{const k=await p;kSpaet=false;kOffen=k.an;if(k.id){abgleich(k);kontoRest()}}catch(e){kSpaet=true;if(e instanceof TypeError&&!/fetch|load|network/i.test(e.message))console.error(e)}kontoZeig()}
+// Vor dem Titelbild, damit gleich der richtige Pinguin dasteht. Ein stummer Server hält das Spiel nicht auf
+async function kontoStart(){
+  const K=KO_();if(!K?.konto)return;
+  const q=new URLSearchParams(location.search).get('konto');if(q){history.replaceState(null,'',location.pathname);kSag(q==='nein'?'Anmeldung abgebrochen.':'Die Anmeldung hat nicht geklappt. Versuch es nochmals.')}
+  await kontoLies(Promise.race([K.konto(),new Promise((_,f)=>setTimeout(f,4000))]));
+  setInterval(()=>{if(kSpaet)kontoLies(K.konto());else{kontoSend();if(!play)kontoRest()}},20000);
+}
 await LADE.schritt(87,'Karte wird gezeichnet …');
 // ───────── Bewegung ─────────
 const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
@@ -12332,7 +12499,7 @@ function open_(i){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);$(
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=dlgZu);
 let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).some(canL)}return hkV};
 $('bsk').onclick=openSkills;
-$('bme').onclick=()=>{open_('menu');$('rsx').hidden=true;drawMenu()};
+$('bme').onclick=()=>{open_('menu');$('rsx').hidden=$('kdelx').hidden=true;drawMenu()};
 function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei;$('nver').hidden=!K.neu}
   drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inFl(P.x,P.z)||P.mode===62){const[a,b]=flText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
   const l=[{name:S.name+' (du)',lvl:S.lvl,fam:S.fam},...remotes.values()].sort((a,b)=>b.fam-a.fam||b.lvl-a.lvl);
@@ -12370,8 +12537,8 @@ $('rst').onclick=()=>{if($('rsx').hidden){$('rsx').hidden=false;return}const n=S
 
 // ───────── Speichern ─────────
 let store=null,busy=false;
-function save(){dirty=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
-addEventListener('pagehide',()=>play&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)save()});
+function save(){dirty=false;const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
+addEventListener('pagehide',()=>{if(play)save();kontoSend(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(play)save();kontoSend(true)}});
 
 // ───────── Schlüpfen und Start ─────────
 const shell=mesh(EGGG,SHINY);shell.visible=false;scene.add(shell);let hatT=0;const hat0=()=>hatT;
@@ -12479,6 +12646,7 @@ async function connect(){
 function start(d){
   if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
 }
+await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({P,S_:()=>S,grSch:step,grBild:()=>{drawFrame();afterDraw()},grBlick:(y,p)=>{camYaw=y;if(p!==undefined)camPit=p;camInit=false},grKam:cam,grHim:himTick,landC:()=>landCtx(),aNear,kurve_:()=>P.le?adiff(sAt(P.le,P.ls+3)[3],sAt(P.le,P.ls)[3])/3:0,inS,inN,nWas,nWh,NW,NRM,NPU,NMO,NLA,NGAT,NHE,NKR,NPI,DIRM,mZ_:()=>mZiel(),GNUL,GROH,gVor,sFrei,inS_:inO,SRB,DRAP,geiS,sPack,SPFb:()=>SPF.map(o=>o.bis||0),remotes_:()=>remotes,NET_:NET,sBod,sDek,SEDt,SPF,SWE,SSTR,SLU,sKafig:SKAF,sSepp:SEPU,SKARI,SDOR,sOrt,gps:()=>({x:P.x-SX,z:P.z-SZ}),S_BA:SBA,GFZ,GBD,GUHR,GKIS,GBU,GNUL,GKAN,GML_:GML,GML,SPO,EVG,grEv,HAN:GFZ[0],RMP,rmpAt,bdAt,BDL,MKA,mGo,mN,mF_,SEPP,grCtx,slapGr,HGr,gFl,gruR,inGr,gPol,BRK,kipAt,hanAt,setCk:v=>{ckO=v-now},get now(){return now},FERN,finLos,LUE,KRA_,ROBO,ALLI,FIN,RADL,P_ORT,fernZ,vCtx2,ANZP,VE,VL,VBO,KONL,VZI,KEK,VHD,VKA,QUI,TEA,TE_,RIV,FIRE,VPAD,GRP,GRG,VG,WOLK,VX,VY,VZ,inV,vCtx,vStart,ziele,deckel,vGo,vF,vN,bossLos,bossHit,evS:(...a)=>act(...a),ck:()=>ck(),cuhr:()=>cU,cuVer:d=>{cU+=d},copSicht:()=>COPV.filter(v=>v.g.visible).length,bossSicht:()=>BOSG.visible,CN,CW,CAR,COPS,BOS,CKA,CY,CTA,ZAH,WERK,DONP,SKA,FLIPO,PEDK,BALF,WURF_,PRZ,PRY,SK,CRE,RAD,cStart,donRede,cityCtx,stern_,erwischt,SPRu:SPR,weiter_:()=>weiter(),get cm(){return CM},doSlap,WT,WUF,MELpi,LEU,SKF_:SKF,PB_:PB,pbCtx,pbWurf,zoneAn,HBg,BGX_:BGX,BGZ_:BGZ,kochen,ev:(e,b)=>onEvent(e,b),get uhr(){return now},imEss,GST,KOK,PIK,PALM,GRIL,WETT,imCtx,strCtx,GRpi,schritt,SCHR,FINA,KIN,FILM,shWeiter,shStart,get miT(){return miT},get spT(){return spT},MIs,KB_,mY,imK,shSlap,kinoSlap,shRing,imKi,I,EV,KUGN,GR,Y2,GPL,ZON,evAn,evOrt,pbLeu,pHau,leer_,reak,get gp(){return gp},HINT_:0,ava:()=>avatar,UG,cam,ZGL:ZGC,UL,KLO,SMU,KOH,UKA,uGo,uN,uF_,uC,uZiel,uCtx,slapU,U_,UX,UZ,UY,UH,UGL,uGl,ULU,uLuck,NUL,KUGL,UAKT,UKNO,UKAM,ZGC,SMO,HAUF,PROP,UBAU,breakProp,inU,uJagd,uSchreib,smParry,uHaft,FC,uMap,slapAlp,GEI,MUR_A,ZUEG,SW,GEIER,RIE,AKA,GROS,alGo,alN,alF,alZiel,zugAt,HAl,ALZ,GFELS,HORST,FSEE,RING,RIES,RODX,ECHOP,MURB,alpCtx,alpMap,LOKF,GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},get FLU(){return FLU},get APE(){return APE},flEin,flGo,flPh,FLT,bandAuf,FKGP,FMO,FFMO,BEAT,FK2,FREI,F13,FWE,flCtx,HFl,inFl,LTP:()=>[FLt,FLk],ck,freeze(){requestAnimationFrame=()=>0}}));
 </script>

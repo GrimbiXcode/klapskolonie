@@ -39,7 +39,7 @@ function flRaumCtx(o){if(flD(FTMX+8,FTZ-53,o)<2.400)return P.fhd>now?null:{t:'fh
  if(flD(FFUN[0]-1,FFUN[1])<2.600)return P.fhf>now?null:{t:'fhfund',f:()=>{P.fhf=now+30;const i=floor(Math.random()*4);if(i===1){S.fi=min(capFi(),(S.fi|0)+1);dirty=true}SFX.gate();inc('fhfund');gain(5);toast(FFUND[i])}};
  if(flD(-352,572)<2.900)return P.fhs>now?null:{t:'fhschr',f:()=>{P.fhs=now+20;SFX.klick();inc('fhschr');gain(5);toast(pick(['Eine Schraube bleibt übrig. Das tut sie immer.','Die Schraube passt nirgends. Oder überall.','Du legst sie zurück. Sicher ist sicher.']))}};
  if(flD(...FZOL)<3)return P.fhz>now?null:{t:'fhzoll',f:()=>{P.fhz=now+25;SFX.stempel?SFX.stempel():SFX.klick();inc('fhzoll');gain(4);toast(pick(['Nichts zu verzollen? Das macht zwei Formulare.','Du verzollst dich selbst. Einfuhr eines Pinguins: bewilligt.','Zumstein ist oben. Bitte warten Sie seit gestern.']))}};
- if(flD(FMIK[0]-(-2),FMIK[1],o)<2)return P.fhm>now?null:{t:'fhsitz',f:()=>{P.fhm=now+15;SFX.gong();setTimeout(()=>SFX.oerk(),900);inc('fhdurch');gain(5);toast('«ÖRK.» Alle im Terminal nicken betroffen.')}};
+ if(flD(FMIK[0]-(-2),FMIK[1],o)<2)return P.fhm>now?null:{t:'fhsitz',f:()=>{P.fhm=now+15;SFX.gong();setTimeout(()=>SFX.oerk(),900);inc('fhdurch');gain(5);toast('«ÖRK.» Das ganze Terminal sucht den Pinguin.')}};
  return undefined}
 const flZahl=n=>{const c=CY();if(c.g<n){SFX.no();toast('Dafür fehlen dir Stäbli. '+n+' brauchst du.');return false}c.g-=n;dirty=true;SFX.kasse();return true};
 function flRaumTick(){flAnz()}

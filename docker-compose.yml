@@ -8,3 +8,20 @@ services:
       WELT_MAX: ${WELT_MAX:-12}
       WELT_AUTO: ${WELT_AUTO:-8}
       SERVER_MAX: ${SERVER_MAX:-100}
+      # Anmeldung mit Discord, siehe README. Ohne die Discord-Werte bleibt sie aus
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
+      OEFFENTLICHE_URL: ${OEFFENTLICHE_URL:-}
+      DATABASE_URL: postgres://klapskolonie:${POSTGRES_PASSWORD:-klapskolonie}@db:5432/klapskolonie
+  # Nur im internen Netz erreichbar. Eigenes POSTGRES_PASSWORD vor dem ersten Start setzen, nur Buchstaben und Ziffern
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: klapskolonie
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-klapskolonie}
+      POSTGRES_DB: klapskolonie
+    volumes:
+      - spielstaende:/var/lib/postgresql/data
+volumes:
+  spielstaende:

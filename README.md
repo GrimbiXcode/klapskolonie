@@ -1,6 +1,6 @@
 # Klapskolonie auf dem eigenen Server
 
-Ein Container liefert das Spiel aus und verbindet die Spieler. Er braucht keine Datenbank und keinen dauerhaften Speicher. Spielstände liegen im Browser der Spieler.
+Ein Container liefert das Spiel aus und verbindet die Spieler. Spielstände liegen im Browser der Spieler. Wer mag, meldet sich mit Discord an und hat seinen Spielstand auf jedem Gerät. Dafür braucht es eine Postgres-Datenbank. Ohne sie läuft das Spiel genauso, nur ohne Anmeldung.
 
 ## In Coolify einrichten
 
@@ -22,6 +22,29 @@ Auf dem Startbildschirm wählt man, wo man spielt:
 Verbunden wird erst beim Losspielen. Über **Zur Raumwahl** im Menü kommt man zurück. 
 
 **Private Räume** stehen nicht in der Liste (`/raeume`), und niemand wird ihnen zugeteilt. Hinein kommt nur, wer den Link hat (Menü, **Freunde holen**). Er endet mit einem zufälligen Schlüssel, etwa `/w/flinker-kiesel-x7k2m9qa4b`. Wer ihn kennt, kann ihn weitergeben. Alle anderen aktiven Räume sind für jeden sichtbar.
+
+## Spielstände
+
+Unter **Spielstände** (Startbildschirm und Menü) legt man bis zu 10 Pinguine an, wechselt zwischen ihnen und löscht sie. Das geht auch ohne Anmeldung, dann liegen sie nur im Browser. **Neu schlüpfen** und **Einsetzen** betreffen immer den gewählten Spielstand.
+
+## Anmeldung mit Discord
+
+Freiwillig. Sie erscheint auf dem Startbildschirm und im Menü bei **Spielstand**, sobald diese drei Variablen gesetzt sind:
+
+| Name | Wert |
+|---|---|
+| `DATABASE_URL` | `postgres://benutzer:passwort@host:5432/datenbank` |
+| `DISCORD_CLIENT_ID` | Client ID der Discord-Anwendung |
+| `DISCORD_CLIENT_SECRET` | Client Secret der Discord-Anwendung |
+
+1. Lege im [Discord Developer Portal](https://discord.com/developers/applications) eine Anwendung an. Unter **OAuth2** stehen Client ID und Client Secret.
+2. Trage dort bei **Redirects** `https://deine-domain/konto/zurueck` ein, zum Ausprobieren auch `http://localhost:3000/konto/zurueck`.
+3. Lege in Coolify eine Postgres-Datenbank an und nimm ihre interne URL als `DATABASE_URL`. Mit `docker-compose.yml` ist die Datenbank schon dabei.
+4. Setze die Variablen und starte neu. Die Tabellen entstehen von selbst. `/health` zeigt bei `konten`, ob alles steht: `bereit`, `keine Datenbank` oder `aus`.
+
+Meldet Discord eine ungültige Weiterleitung, erkennt der Server die eigene Adresse falsch. Setze dann `OEFFENTLICHE_URL` auf `https://deine-domain`.
+
+Gespeichert werden Discord-ID, Anzeigename und Spielstände, sonst nichts. Eine Anmeldung gilt 180 Tage. Im Menü bei **Spielstand** löscht **Konto löschen** alles davon auf dem Server. Fotos und Einstellungen bleiben im Browser. Beim Anmelden kommen die Spielstände aus Browser und Konto zusammen. Wurde einer auf zwei Geräten verschieden weitergespielt, bleiben beide. Fällt die Datenbank aus, geht das Spiel weiter und holt das Speichern nach.
 
 ## Vollbild
 
@@ -128,7 +151,7 @@ Jedes Stockwerk in Klapswil und auf der Klapsalp ist eingerichtet, verteilt auf 
 
 ## Einstellungen
 
-Alle sind optionale Umgebungsvariablen.
+Alle sind optionale Umgebungsvariablen. Die für die Anmeldung stehen oben.
 
 | Name | Standard | Wirkung |
 |---|---|---|
@@ -154,6 +177,7 @@ Alle sind optionale Umgebungsvariablen.
 npm install
 npm start                  # http://localhost:3000
 npm test                   # Regeln der Welten
+DATABASE_URL=… npm run test:konto   # Anmeldung und Spielstände, braucht eine leere Testdatenbank
 npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```

@@ -1,6 +1,6 @@
 {
   "name": "klapskolonie",
-  "version": "1.8.0",
+  "version": "1.12.0",
   "private": true,
   "type": "module",
   "main": "server.js",
@@ -10,11 +10,13 @@
   "scripts": {
     "start": "node server.js",
     "test": "node test/regeln.js",
+    "test:konto": "node test/konto.js",
     "last": "node test/last.js",
     "bauen": "node quelle/bauen.mjs",
     "version": "node quelle/bauen.mjs"
   },
   "dependencies": {
+    "pg": "^8.23.1",
     "ws": "^8.18.0"
   }
 }
