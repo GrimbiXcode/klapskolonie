@@ -1,7 +1,7 @@
 // ═════════ Oberer Stollen: Grundriss, Boden, Decke, Lorennetz (reine Daten) ═════════
 // Lokale Koordinaten um [SX,SZ], Boden SY. Liegt tief unter dem Kessel, damit nichts vom Tagebau hineinragt
 const SX=370,SZ=700,SY=-60,SHW=74,SHD=62;
-const inS=(x,y,z)=>y<-40&&y>-75&&abs(x-SX)<SHW&&abs(z-SZ)<SHD;
+const inO=(x,y,z)=>y<-40&&y>-75&&abs(x-SX)<SHW&&abs(z-SZ)<SHD;
 // ── Gleise: Kanten [x,z] zwischen den Weichen, Einbahn. A Bahnhof, B Ostkurve, C Kristallkammer, D Südkurve, F Schanze ──
 const SEDt=(()=>{const M=[-50,-4],W=[51,-12],V=[6,47],n={
  A:[M,[-50,-20],[-41,-32],[-22,-37],[0,-38],[22,-36],[42,-27],W],B:[W,[55,6],[51,24],[39,38],[22,45],V],C:[W,[48,0],[36,6],[18,7],[0,6],[-20,5],[-38,6],[-47,3],M],
@@ -21,6 +21,6 @@ const SNX=SHW*2,SNZ=SHD*2,SDF=new Float32Array((SNX+1)*(SNZ+1)),SFH=new Float32A
   SFH[n]=SY+5.200*sst(.9,-.7,d)+(d>1?.12*sin(x*1.300)*sin(z*1.100):0)-1.500*sst(7,2.500,hypot(x+30.500,z-22.200)); // Graben unter der Lücke
   SDH[n]=SY+5.200+2.600*sst(-.7,3,d)+3.600*sst(4,9,d)+(d>0?.35*sin(x*.8+2)*sin(z*.9):0)}}
 const sGit=(A,x,z)=>{const u=clamp(x-SX+SHW,0,SNX-.001),v=clamp(z-SZ+SHD,0,SNZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(SNX+1)+i,a=A[k],b=A[k+1],c=A[k+SNX+1],e=A[k+SNX+2];return f+g<1?a+(b-a)*f+(c-a)*g:e+(c-e)*(1-f)+(b-e)*(1-g)};
-const sBod=(x,z)=>sGit(SFH,x,z),sDek=(x,z)=>sGit(SDH,x,z),sFrei=(x,z)=>sGit(SDF,x,z);
+const sBodO=(x,z)=>sGit(SFH,x,z),sDekO=(x,z)=>sGit(SDH,x,z),sFreiO=(x,z)=>sGit(SDF,x,z);
 const sFlt=(x,z,y)=>max(sBod(x,z),aFloor(x,z,y));
 const sGrad=(x,z,y)=>{const f=aFloor(x,z,y);return f>sBod(x,z)+.03?aSlope(x,z,y,f):[(sBod(x+.4,z)-sBod(x-.4,z))/.8,(sBod(x,z+.4)-sBod(x,z-.4))/.8]};

@@ -30,7 +30,7 @@ function sicher(f){try{f();return true}catch(e){const t=performance.now();if(t-f
  c.addEventListener('webglcontextrestored',()=>{clearTimeout(uhr);GZEIT.clear();bilder=0;resize()})}
 
 // ───────── Weiter, wo man aufgehört hat ─────────
-const ORTM=new Set([4,5,6,48,49,50]);                                   // in der Luft, auf der Rutsche, in Haft: letzter fester Boden gilt
+const ORTM=new Set([4,5,6,48,49,50,61]);                                   // in der Luft, auf der Rutsche, in Haft, beim Tauchen im Stollen: letzter fester Boden gilt
 let ortT=0,ortS=0;
 const boden=(x,y,z)=>{const g=gl(x,z,y+.4);return Number.isFinite(g)&&abs(g-y)<.7?g:null};
 function ortTick(){
