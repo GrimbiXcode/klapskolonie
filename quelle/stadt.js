@@ -160,7 +160,7 @@ function landModes(dt,wx,wz,mv){const m=P.mode;
  else if(m===36)radRoll(dt,mv,wx,wz);else if(m===38)autoTick_(dt,mv,wx,wz);
  else if(m===37){const[x,y]=rrP(P.go);P.x=x;P.y=y-1.150;P.z=RRD[1];P.sp=0;P.roll=sin(now*1.500)*.05;if(mv)P.yaw+=adiff(atan2(wx,wz),P.yaw)*dt*5;if(I.jp){P.y+=1.500;P.z-=2.200;P.vz=-7;P.vx=0;toAir(y>LY+20?1.300:0);P.vy=7;P.safe=now+1;inc('lriese');if(y>LY+26)toast('Vom Riesenrad gesprungen',1)}}
  else if(m===39){P.sp=0;P.x=KAN_[0]+sin(2.460)*1.800;P.z=KAN_[1]+cos(2.460)*1.800;P.y=LY+2.700;P.yaw=2.460;P.pitch=.7;if(Math.random()<dt*30)puff(KAN_[0]-sin(2.460)*1.400,LY+1.200,KAN_[1]-cos(2.460)*1.400,1,.6,1.500);if(now>ZUND.t){act('lsb_');toAir(1);P.vy=27;P.vx=sin(2.460)*33;P.vz=cos(2.460)*33;P.launch=true;P.safe=now+4;shake=.7;inc('lkan');gain(12)}}
- else if(m===51)kugMode(dt);else if(m>47)uModes(dt,wx,wz,mv);else if(m>42)alpModes(dt,wx,wz,mv);
+ else if(m===52)cFahr(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===53)pedTick(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===51)kugMode(dt);else if(m>47)uModes(dt,wx,wz,mv);else if(m>42)alpModes(dt,wx,wz,mv);
  else P.mode=0}
 
 // ───────── Häuser: alles, was man anstellen kann ─────────
@@ -231,7 +231,7 @@ function landCtx(){const m=P.mode;{const u=uCtx();if(u!==undefined)return u;cons
  if(d(RRD[0],RRD[1])<6){let b=0,y=1e9;for(let i=0;i<12;i++){const q=rrP(i);if(q[1]<y){y=q[1];b=i}}return{t:'riese',f:()=>{P.mode=37;P.go=b;P.vx=P.vz=0;P.roll=P.pitch=0;SFX.pling()}}}
  if(d(...KAN_)<3.400)return{t:'kan',f:()=>{P.mode=39;ZUND.t=now+1.600;P.vx=P.vz=0;camYaw=2.460;SFX.trommel()}};
  return null}
-const landD=()=>({43:16,44:9.500,45:10.500,46:13,47:20,41:14,42:10,35:13,36:11.500,37:15,38:10.500,39:12})[P.mode]||7;
+const landD=()=>({43:16,44:9.500,45:10.500,46:13,47:20,41:14,42:10,35:13,36:11.500,37:15,38:10.500,39:12,52:11.500+min(4,P.sp*.22),53:11})[P.mode]||7;
 
 // ───────── Ereignisse für alle ─────────
 const ev11=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d]=e,my=by===NET.me,L=()=>LEU_S[num(a,0,LEU_S.length-1,-1)|0];

@@ -189,7 +189,7 @@ function strSlap(){if(!strand()&&P.mode<28)return false;const m=P.mode,vor=(x,z,
  if(m===30){if(P.slapCd<=0){P.slapCd=.5;avatar&&(avatar.u.slap=.3);SFX.swing();P.slapAt=now+.08}return true}
  return false}
 const vbZiel=()=>{const w=cos(camYaw)*I.y+sin(camYaw)*I.x;return clamp(w,-1,1)};
-function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),hit=(x,z,R,y)=>{const dx=x-P.x,dz=z-P.z,d=hypot(dx,dz);return d<R&&abs((y??P.y)-P.y)<2.2&&(d<.8||(dx*fx+dz*fz)/d>.2)};
+function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),hit=(x,z,R,y)=>{const dx=x-P.x,dz=z-P.z,d=hypot(dx,dz);return d<R&&abs((y??P.y)-P.y)<2.2&&(d<.8||(dx*fx+dz*fz)/d>.2)};if(slapCity(hit))return true;
  if(moA.m&&moA.t>now&&hypot(moA.m.x-P.x,moA.m.z-P.z)<4.5){moA.w=1;moA.t=now;SFX.slap();SFX.moewe();puff(moA.m.x,moA.m.y,moA.m.z,12,3,2);inc('mowkl');gain(10);return true}
  for(const o of GD)if(o.st!==2&&hit(o.x,o.z,P.tu?4.4:2.3)){act('sgk',o.i);fahnd(1,16);return true}
  for(let i=0;i<TAF.length;i++)if(hit(TAF[i].x,TAF[i].z,2.4)){const t=TAF[i];SFX.slap();SFX.dumpf();t.f=now;if((S.ka|0)===7&&!(S.tf>>i&1)){if(HAIA.t>now){S.tf|=1<<i;inc('staf');t.um=1;gain(30);puff(t.x,t.y+1,t.z,20,3,4);toast(kaN()+' von 3',1);dirty=true;fahnd(1,8)}else toast('Moni schaut zu. Erst wenn alle wegrennen.')}return true}
@@ -203,7 +203,7 @@ function slapStr(){if(!strand())return false;const fx=sin(P.yaw),fz=cos(P.yaw),h
  for(const k of KRB)if(k.t<now&&hit(k.x,k.z,1.9)){k.t=now+3;SFX.slap();SFX.klick();gain(3);inc('skrebs');return true}
  return false}
 const PALB={n:0};
-function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{const c=landCtx();if(c!==undefined)return c}if(m===34)return{t:'absteigen',f:()=>kurtAb()};
+function strCtx(){const m=P.mode;if(SPR.l.length)return{t:'weiter',f:weiter};{const c=cityCtx();if(c)return c}{const c=landCtx();if(c!==undefined)return c}if(m===34)return{t:'absteigen',f:()=>kurtAb()};
  if(m===29||m===32)return{t:'vonbord',f:vonBord};if(m===28)return P.sw?null:HS(P.x,P.z)>-1.6||rk('fed')?{t:'brettweg',h:.6,f:()=>{P.bd=0;P.mode=3;if(HS(P.x,P.z)>-1.6)strUfer();SFX.gate()}}:null;if(m===30)return{t:'schuhe',h:.5,f:()=>{if(rk('ruck'))ruPut('ro',1);P.rol=0;P.mode=0;P.roll=P.pitch=0;SFX.gate()}};if(m>27)return null;
  if(!P.ab&&(m===0||m===1||m===3))for(let i=flaOk()?0:1;i<2;i++){const o=FLAO[i].position;if(hypot(P.x-o.x,P.z-o.z)<3.4&&P.y>-1.5)return{t:'flamingo',k:i,f:()=>{P.x=o.x;P.z=o.z+(i?-3:3);P.mode=32;P.y=0;P.yaw=i?PI:0;camYaw=P.yaw;P.pv=0;P.jv=0;P.vx=P.vz=0;P.rol=P.bd=0;SFX.quietsch();inc('sflam')}}}
  if(!strand())return null;

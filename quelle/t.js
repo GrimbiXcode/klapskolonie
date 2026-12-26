@@ -31,7 +31,7 @@ const sS=(o,g=STF)=>{g.add(o);return o},setz=(g,x,z,w=0,y=null,s=1,m=FAB)=>{cons
 // ── Brandungswellen ──
 const WVM=[0,1].map(()=>{const nx=118,ns=26,P_=[],I_=[];for(let j=0;j<=ns;j++)for(let i=0;i<=nx;i++)P_.push(-146+i*2.48,-11+16*(j/ns),0);for(let j=0;j<ns;j++)for(let i=0;i<nx;i++){const k=j*(nx+1)+i;I_.push(k,k+nx+1,k+1,k+1,k+nx+1,k+nx+2)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setIndex(I_);
-  const u={t:U.t,a:{value:0},n:{value:0},k0:{value:0},x0:{value:0},cp:{value:cam.position},ff:watU.ff,q:U.q};
+  const u={t:U.t,a:{value:0},n:{value:0},k0:{value:0},x0:{value:0},cp:{value:cam.position},ff:watU.ff,q:U.q,nt:U.nt};
   const m=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,uniforms:u,vertexShader:`varying vec3 w,nn;varying vec4 v;uniform float a,n,k0,x0;
    float E(){return smoothstep(0.,3.4,a)*smoothstep(${WVD.toFixed(2)},${(WVD-2.4).toFixed(2)},a);}
    float Hh(float x){return E()*(.3+.7*smoothstep(22.,48.,x)*smoothstep(146.,130.,x))*k0*(.82+.18*sin(x*.07+n));}
@@ -39,11 +39,11 @@ const WVM=[0,1].map(()=>{const nx=118,ns=26,P_=[],I_=[];for(let j=0;j<=ns;j++)fo
    void main(){float x=position.x,s=position.y,h=Hh(x),d=abs(x-x0)-max(0.,(a-4.2)*4.6),f=F(s);float li=smoothstep(7.,0.,d)*step(.0,d)*step(4.2,a);float br=smoothstep(.6,-1.2,d)*step(4.2,a);
     float y=h*f*(1.-.38*br);float lean=(li*1.5+.35)*h*pow(f,3.)*.62;vec3 p=vec3(x,y-.05-.10*smoothstep(3.,5.,abs(s+3.)-3.),${WVZ.toFixed(1)}+a*${WVC.toFixed(2)}+s+lean);
     float e=.15;float dy=(h*F(s+e)-h*F(s-e))/(2.*e);nn=normalize(vec3(0.,1.,-dy));w=p;v=vec4(h,f,br,li);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-   fragmentShader:`varying vec3 w,nn;varying vec4 v;uniform float t,a,q;uniform vec3 cp;uniform vec2 ff;${SKYG}${NOI}
-   void main(){vec3 V=cp-w;float D=length(V);V/=D;float y=w.y+.05;vec2 r=vec2(vn(w.xz*1.3+t*.4),vn(w.zx*1.7-t*.5))-.5;vec3 N=normalize(nn+vec3(r.x,0.,r.y)*.5);if(!gl_FrontFacing)N=N;
+   fragmentShader:`varying vec3 w,nn;varying vec4 v;uniform float t,a,q,nt;uniform vec3 cp;uniform vec2 ff;${SKYG}${NOI}
+   void main(){nt_=nt;vec3 V=cp-w;float D=length(V);V/=D;float y=w.y+.05;vec2 r=vec2(vn(w.xz*1.3+t*.4),vn(w.zx*1.7-t*.5))-.5;vec3 N=normalize(nn+vec3(r.x,0.,r.y)*.5);if(!gl_FrontFacing)N=N;
     float F=.03+.8*pow(1.-max(abs(dot(N,V)),0.),4.);vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 sk=skyBase(R)+skyGlow(R);
     vec3 b=mix(vec3(.02,.30,.38),vec3(.10,.78,.70),smoothstep(.1,1.9,y));b+=vec3(.35,.45,.25)*pow(max(dot(-V,${v3s(SUND)}),0.),3.)*smoothstep(.3,1.6,y);
-    vec3 c=mix(b,sk,F);c+=vec3(1.,.55,.25)*pow(max(dot(R,${v3s(SUNV)}),0.),90.)*3.;
+    b*=1.-.65*nt;vec3 c=mix(b,sk,F);c+=vec3(1.,.55,.25)*pow(max(dot(R,${v3s(SUNV)}),0.),90.)*3.;
     float n1=fbm(vec2(w.x*.9,w.z*1.4-t*2.4)),n2=fbm(vec2(w.x*2.6+t*.3,w.y*3.-t*3.));
     float fo=v.z*smoothstep(.25,.55,n1+v.y*.45)+v.w*smoothstep(.72,.95,v.y+n2*.18)+smoothstep(.93,1.,v.y+n1*.05)*smoothstep(.5,1.2,v.x)*.7;fo+=smoothstep(9.8,13.,a)*smoothstep(.35,.6,n1)*v.y;fo=clamp(fo,0.,1.);
     c=mix(c,vec3(.96,.93,.94)*(.72+.4*n2),fo);float al=smoothstep(.02,.32,y)*mix(.82,.98,fo);
@@ -169,7 +169,7 @@ const KRBG=merge([[sph(20,12),'#e8482f',M4(0,.13,0,0,0,0,.24,.11,.17)],...[-1,1]
   [LOFT([[0,.075,.46,0,2.2],[.2,.062,.34,-.05,2.2],[.42,.045,.2,-.13,2.2],[.6,.02,.05,-.2,2]],14),B,M4(0,.80,-.40,PI,0,0)],[LOFT([[0,.12,.14,0],[.24,.05,.34,.0],[.4,.02,.52,.02]],12),B,M4(0,.14,-.36,PI-.2,0,0)]]);
  WEAR[9]=merge([[LOFT([[-.52,.34,.02,0],[-.3,.9,.03,.03],[.1,1.0,.03,.04],[.5,.42,.02,0]],24),'#efcf8d',M4(0,1.28,-.02,-.1)],[new T.SphereGeometry(.27,24,12,0,TAU,0,PI/2),'#efcf8d',M4(0,1.27,-.03,-.1,0,0,1,.95,1)],[cyl(.275,.28,.06,24),'#e8364f',M4(0,1.31,-.03,-.1)],...[-1,1].map(s=>[sph(14,10),'#14101c',M4(s*.125,1.135,.235,0,s*.35,0,.095,.075,.035)]),[cyl(.012,.012,.12,6),'#14101c',M4(0,1.15,.265,0,0,PI/2)]]);
  SHARED.add(WEAR[8]);SHARED.add(WEAR[9])}
-const WMAX=21,MMAX=51;
+const WMAX=22,MMAX=53;
 // Jetski, Flamingo, Rollschuhe
 const JETG=c=>merge([[LOFT([[-1.35,.8,.34,.22,3.4],[-.9,1.02,.46,.24,3.4],[.1,1.02,.5,.26,3.2],[.9,.74,.44,.34,2.6],[1.45,.2,.2,.5,2]],24),p=>p.y<.18?'#f4f6ff':c],[LOFT([[-1.15,.4,.2,.62,3],[-.5,.42,.3,.64,3],[.2,.34,.26,.62,3]],16),'#232b47'],[LOFT([[.1,.5,.3,.62,3],[.5,.56,.5,.7,3],[1.0,.3,.26,.6,2.4]],16),p=>p.y>.8?'#f4f6ff':c],[cyl(.028,.028,.86,8),'#232b47',M4(0,1.08,.3,0,0,PI/2)],[LIMB([[0,.7,.6],[0,.95,.42],[0,1.08,.3]],[.07,.05,.045],8),'#232b47'],[LOFT([[0,.46,.04,0],[.26,.3,.02,.1]],12),'#a6dcff',M4(0,.98,.62,-.75)],[RBX(.5,.16,.3),'#232b47',M4(0,.14,-1.4)]]);
 const JSG=['#e8364f','#ffb81c','#19b3b0'].map(JETG);JSG.forEach(g=>SHARED.add(g));
