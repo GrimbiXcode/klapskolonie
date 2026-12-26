@@ -47,6 +47,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 <style>
 #start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:max(24px,5vh) 20px 20px;pointer-events:none}
 #start>*{pointer-events:auto}
+#ver{margin:6px 0 0;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(30,14,60,.8)}@media (min-aspect-ratio:11/10),(max-height:560px){#ver{text-align:left}}
 #start h1{font-size:clamp(46px,13vw,104px);text-align:center;color:#fff;text-shadow:0 2px 28px rgba(60,16,80,.55),0 1px 3px rgba(30,14,60,.5)}
 #card{width:min(340px,100%);margin:0 auto;color:#fff;text-shadow:0 1px 4px rgba(20,16,60,.7)}
 #card label{display:block;font-weight:800;margin-bottom:2px}
@@ -73,7 +74,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version {{VERSION}}</p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -186,25 +187,25 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 .dlg header{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dlg h2{font-size:26px;flex:1}
 .dlg button{background:none;color:var(--df);border-radius:22px}.dlg .row button{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}.dlg button.go{background:var(--beak);color:#2a1100;border:0}
 .dlg .zu{width:44px;height:44px;padding:0;margin-right:-10px;display:grid;place-content:center}.zu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#spt{font:800 15px Nunito,sans-serif;color:var(--ac)}
-#apex{display:grid;justify-items:center;position:relative;margin-bottom:-4px;padding-bottom:24px}
-#wing{position:relative;z-index:1}#wing .nd svg{width:80px;height:80px;padding:18px;border:0;background:radial-gradient(var(--ds) 64%,transparent 65%),conic-gradient(var(--ac) var(--p),color-mix(in srgb,var(--df) 25%,transparent) 0);opacity:1!important}
-#apex::after{content:"";position:absolute;left:10%;right:10%;bottom:2px;height:20px;border:1.5px solid color-mix(in srgb,var(--df) 30%,transparent);border-bottom:0;border-radius:14px 14px 0 0}
-#tree{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-#tree section:nth-child(9){grid-column:1/-1;grid-row:1;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(9) h3{display:none}#tree section:nth-child(9) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(9) .nd{flex:1;min-width:0}
-#tree section:nth-child(10){grid-column:1/-1;grid-row:2;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(10) h3{display:none}#tree section:nth-child(10) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(10) .nd{flex:1;min-width:0}
-#tree section:nth-child(11){grid-column:1/-1;grid-row:3;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(11) h3{display:none}#tree section:nth-child(11) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(11) .nd{flex:1;min-width:0}
-#tree section:nth-child(12){grid-column:1/-1;grid-row:4;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(12) h3{display:none}#tree section:nth-child(12) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(12) .nd{flex:1;min-width:0}
-#tree section:nth-child(13){grid-column:1/-1;grid-row:5;display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid color-mix(in srgb,var(--df) 22%,transparent)}#tree section:nth-child(13) h3{display:none}#tree section:nth-child(13) .ln{width:12px;height:1.5px;margin:24px 0 0;flex:none}#tree section:nth-child(13) .nd{flex:1;min-width:0}
-#tree section{display:grid;justify-items:center;align-content:start}
-@media (max-width:600px){#tree h3{font-size:12px!important}}
-#tree h3{margin:0 0 10px;font:800 14px Nunito,sans-serif;color:color-mix(in srgb,var(--df) 80%,transparent)}
-.dlg .nd{width:100%;padding:0;display:grid;justify-items:center;gap:3px;font-size:clamp(11px,3vw,13px);line-height:1.15;min-height:0;hyphens:auto;border-radius:12px}
-.nd svg{width:48px;height:48px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--df) 55%,transparent);padding:11px;fill:none;stroke:var(--df);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nd.lock svg{opacity:.4}.nd.lock b,.nd.lock span{opacity:.7}.nd.has svg{background:var(--df);stroke:var(--ds)}.nd.can svg{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.nd[aria-pressed=true] svg{outline:2px solid var(--df);outline-offset:4px}
-#cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}.nd b{font-weight:800}.nd.fremd svg{border-style:dashed;opacity:.5}.nd.fremd b{opacity:.55}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
-.ln{width:1.5px;height:12px;background:color-mix(in srgb,var(--df) 35%,transparent);margin:4px 0}
-#det{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 0 4px;position:sticky;bottom:-22px;z-index:5;background:var(--ds);box-shadow:0 0 0 100vmax var(--ds);clip-path:inset(0 -100vmax -30px);border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent);font-size:17px}
+/* Skilltree als Sternenhimmel, siehe quelle/himmel.js */
+#skills{--df:#fff;--ds:#141233;--ac:#ffb052;padding:0;overflow:hidden;background:#0b0c27;-webkit-backdrop-filter:none;backdrop-filter:none;touch-action:none;cursor:grab}#skills *{touch-action:none}#skills>div{max-width:none;margin:0}
+#skills.zieht{cursor:grabbing}#hic{position:absolute;inset:0;width:100%;height:100%}#tree{position:absolute;inset:0;pointer-events:none}
+#tree section{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+#skills header{position:absolute;left:0;right:0;top:0;margin:0;padding:max(10px,env(safe-area-inset-top)) 18px 0;pointer-events:none}#skills header button{pointer-events:auto}
+#hin{text-shadow:0 2px 16px #0b0c27}#spt{font:800 16px Nunito,sans-serif;color:var(--ac);text-shadow:0 1px 8px #0b0c27}
+.dlg .nd{position:absolute;width:var(--s);height:var(--s);min-height:0;margin:calc(var(--s)/-2);padding:0;border-radius:50%;pointer-events:auto;display:block}
+.nd svg{display:block;width:100%;height:100%;padding:24%;border-radius:50%;fill:none;stroke:#cfd6ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;border:1.5px solid rgba(207,214,255,.5);background:rgba(20,20,60,.72)}
+.nd.lock svg{stroke:rgba(207,214,255,.62);border-color:rgba(207,214,255,.26)}.nd.fremd svg{border-style:dashed}
+.nd.has svg{background:radial-gradient(#fff 45%,#d3e2ff);stroke:#1c1b4a;border-color:#fff}.nd.can svg{border:2px solid var(--ac)}.nd.can:not(.has) svg{stroke:var(--ac)}
+.nd[aria-pressed=true]::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;-webkit-mask:conic-gradient(#000 0 12%,transparent 0 25%,#000 0 37%,transparent 0 50%,#000 0 62%,transparent 0 75%,#000 0 87%,transparent 0);mask:conic-gradient(#000 0 12%,transparent 0 25%,#000 0 37%,transparent 0 50%,#000 0 62%,transparent 0 75%,#000 0 87%,transparent 0);animation:hidreh 14s linear infinite}@keyframes hidreh{to{transform:rotate(1turn)}}
+.nd span{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);width:116px;font:800 13px/1.1 Nunito,sans-serif;color:#fff;text-align:center;hyphens:manual;text-shadow:0 0 5px #0b0c27,0 0 5px #0b0c27,0 1px 2px #0b0c27;pointer-events:none}.nd.lock span{color:#b9bfe6}.eng .nd span,#tree section[inert] .nd span{display:none}
+.dlg .hiw{position:absolute;top:44%;width:48px;height:64px;padding:0;display:grid;place-content:center}.hiw svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hil{left:4px}#hir{right:4px}
+#skills #det{position:absolute;left:50%;bottom:0;width:min(560px,100%);transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:0 20px max(16px,env(safe-area-inset-bottom))}
+#det p{margin:0}#dn{display:block;font:400 25px/1.1 "Lilita One",Nunito,sans-serif}#ds_{display:block;margin-top:3px;font-size:15px;color:#dfe3ff}#learn{min-width:112px;min-height:50px;font-size:18px}
+#hip{grid-column:1/-1;display:flex;justify-content:center}.dlg #hip button{width:24px;min-height:32px;height:32px;padding:0;display:grid;place-content:center}#hip button::after{content:"";width:7px;height:7px;border-radius:50%;background:#8f97cc}#hip button.can::after{background:var(--ac)}#hip button[aria-current=true]::after{width:12px;height:12px;background:#fff}#hip button.can[aria-current=true]::after{background:var(--ac)}
+#skills.schmal .hiw{top:auto;bottom:calc(126px + env(safe-area-inset-bottom))}.schmal .nd span{width:92px;font-size:12px}
+@media (max-height:480px){#hip{display:none!important}#skills #det{padding-bottom:10px}#dn{font-size:20px}#ds_{font-size:14px;margin:0}#learn{min-height:44px}.dlg .hiw{top:36%}}
+#cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
 #zeich>div{position:relative;width:min(560px,100%);margin:6vh auto 0}#zeich .zu{position:absolute;right:6px;top:6px;z-index:1;color:#26263a}#zbild{display:block;width:100%;height:auto;max-height:82vh;background:#fff8e6;border-radius:4px 14px 6px 18px;transform:rotate(-1.6deg);box-shadow:0 14px 40px rgba(0,0,0,.4);fill:none}
 #ruckd{left:auto;width:min(420px,100%)}#rkt{font:800 15px Nunito,sans-serif;color:var(--ac)}
 .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#ruckd h3{margin:18px 0 8px;font:800 15px Nunito,sans-serif;opacity:.8}
@@ -232,12 +233,14 @@ body[data-stil="2"] #map{border:3px solid #0b0b18}body[data-stil="2"] .dlg .row 
 body[data-stil="2"] #toasts div.t{color:#ffd93b;-webkit-text-stroke:5px #0b0b18;paint-order:stroke fill}
 body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)}
 </style>
-<div class="dlg" id="skills" hidden><div>
-  <header><h2>Skilltree</h2><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div id="apex"></div>
+<div class="dlg" id="skills" hidden>
+  <canvas id="hic" aria-hidden="true"></canvas>
   <div id="tree"></div>
-  <div id="det"><b id="dn"></b><button class="go" id="learn">Lernen</button></div>
-</div></div>
+  <header><h2 id="hin"></h2><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <button class="hiw" id="hil" aria-label="Voriges Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="hiw" id="hir" aria-label="Nächstes Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="det"><div id="hip"></div><p><b id="dn"></b><span id="ds_" aria-live="polite"></span></p><button class="go" id="learn">Lernen</button></div>
+</div>
 <div class="dlg" id="zeich" hidden><div role="img" aria-label="Kinderzeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes">
   <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <svg id="zbild" viewBox="0 0 360 260" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">

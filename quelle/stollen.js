@@ -5,7 +5,7 @@ Object.assign(SK,{
  sprengm:{b:13,n:'Spreng\u00admeister',m:2,r:'grubl',g:'M9 9h6v12H9zM12 9c0-4 3-3 3-6M17 2l1 2M19 5h2M9 13h6'},
  weich:{b:13,n:'Weichen\u00adklaps',m:2,r:'sprengm',g:'M8 21V3M8 14c0-5 8-4 8-11M13 5l3-2 2 3'},
  maulw:{b:13,n:'Maulwurfs\u00adgang',m:2,r:'spitz',g:'M3 13h18M6 13c0-8 12-8 12 0M9 17h.1M14 17h.1M11 20h.1M10 9h.1M14 9h.1'}});
-for(const[k,q]of[['grubl',()=>S.s.gkari],['sprengm',()=>S.s.gspreng],['weich',()=>S.s.gweich],['maulw',()=>S.s.smaul]]){SK[k].o='grube';SK[k].q=()=>q()||0}
+for(const[k,q]of[['grubl',()=>S.s.gkari],['sprengm',()=>S.s.gspreng],['weich',()=>S.s.gweich],['maulw',()=>S.s.gstreik]]){SK[k].o='grube';SK[k].q=()=>q()||0}
 Object.assign(LBT,{stor:'In den Stollen',slift:'In den Lift',sraus:'Hinaus ans Licht',slore:'In die Lore',skari:'Kari mitnehmen',skaf:'Kari in den Käfig setzen',sdyn:'Dynamit holen',slad:'Ladung setzen',shebel:'Weiche stellen',srut:'Rutsche zum Bahnhof',sdora:'Mit Dora reden',sdra:'Auf die Draisine',smit:'Aufspringen',sgei:'In die Lore ohne Fahrer',sznu:'Znüni essen',sgraus:'Durch den Lüftungsschacht'});
 Object.assign(SFX,{
  karip:()=>{for(let i=0;i<4;i++)tone(2300+i%2*600,2900-i%2*500,.09,.16,'sine',i*.11,.006)},

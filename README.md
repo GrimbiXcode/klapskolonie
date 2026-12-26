@@ -64,7 +64,7 @@ Offen nach dem Kapitel «Schicht im Kessel», durchs Haupttor oder mit dem Lift.
 Weichen (`gwe`) und Ladungen (`gbm`) gehen übers Netz. Gesprengte Wände stehen fünf Minuten offen. Schlagwetter und Einsturz folgen alle vier Minuten, die Geisterlore alle acht Minuten aus der gemeinsamen Uhr. Das Anwesenheitsfeld `gs` (`sPack`) trägt Weichen, offene Wände und Schutt, damit auch später Dazukommende den richtigen Stand sehen. Die Draisine ist ebenfalls Modus 59; Bits in `grBits()` unterscheiden Fahrer (32), Mitfahrer (64) und Geisterlore (128). Modus 60 ist der Maulwurfsgang. Stollen Null und das Abwasserrohr sind noch zu.
 
 ## Der Klapsträger
-Über dem Meer neben der Startinsel brummt eine Wolke. Ab Stufe 7 hängt daraus ein Greifarm bis ans Ufer. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
+Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 
 - **Geschichte:** neun Kapitel bei Käpt’n Klappe (`VKA`), Spielstand `S.vk`, `S.vb`, `S.vm`. Gegner ist Thunos aus Thun, der alles halbieren will.
 - **Ereignisse:** Der Gastgeber löst sie aus, sobald jemand an Bord ist (`vev`, 0 bis 5): Schieflage, Triebwerk aus, Halbtax-Kontrolle, Selbstzerstörung, Fischregen, Gewitter.
@@ -139,6 +139,20 @@ npm test                   # Regeln der Welten
 npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```
+
+## Skilltree
+
+Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, Pfeile, Mausrad oder A/D blättern, W/S wechselt den Stern. Am Controller blättern LB und RB. Solange er offen ist, wird die Spielwelt nicht gezeichnet.
+
+Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
+
+## Laden
+
+`vorbereiten()` in `quelle/schlank.js` übersetzt vor dem Startbild nur die Shader, die die Startkamera sieht. Die übrigen folgen danach mit `vorbereitenRest()` portionsweise im Hintergrund. Beim Messen bis zum Verschwinden des Ladeschirms warten, nicht nur bis der Startknopf frei ist.
+
+## Version
+
+Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md`.
 
 ## Grenzen
 
