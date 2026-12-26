@@ -52,6 +52,16 @@ Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die St
 - **Geschichte:** Don Pasquale vergibt neun Kapitel mit Lieferungen, Schutzgeld in Muscheln, Pedalo-Rennen und der Jagd auf Don Flamingo. Geschäfte verdienen nachts Stäbli.
 - **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler. Freie Wagen fahren nach der Uhr des Gastgebers (`presence.ci[5]`), die anderen Spieler gleichen ihre sanft an.
 
+
+## Der Klapsträger
+Über dem Meer neben der Startinsel brummt eine Wolke. Ab Stufe 7 hängt daraus ein Greifarm bis ans Ufer. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
+
+- **Geschichte:** neun Kapitel bei Käpt’n Klappe (`VKA`), Spielstand `S.vk`, `S.vb`, `S.vm`. Gegner ist Thunos aus Thun, der alles halbieren will.
+- **Ereignisse:** Der Gastgeber löst sie aus, sobald jemand an Bord ist (`vev`, 0 bis 5): Schieflage, Triebwerk aus, Halbtax-Kontrolle, Selbstzerstörung, Fischregen, Gewitter.
+- **Entenjet:** Modus 55, fliegt durch alle Gebiete. Modus 54 ist der Greifarm.
+- **Fähigkeiten:** Ast «Helden». `ziele()` liefert die klapsbaren Leute aller Gebiete, damit Deckelwurf, Klapswut, Heldenlandung und Team überall wirken.
+- **Abgleich:** Präsenzfeld `av` mit Zustand (halb, gross, Blitz), Endgegner und Kontrolleuren.
+
 ## Pistenleben, Show und Strandküche
 
 - **Leute auf der Piste** (`quelle/piste.js`): Ein Klaps löst eine von neun Reaktionen aus (Schneekugel, kopfüber im Schnee, Schneeballrache, Rakete …). Danach rennen alle an ihren Platz zurück.
