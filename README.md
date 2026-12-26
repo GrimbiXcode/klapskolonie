@@ -43,6 +43,15 @@ Gelände und Orte stehen in `quelle/alpr.js` (schliesst bei z = 880 an Klapswil 
 
 Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in `quelle/bunkr.js`, Bau, Leute, Mechaniken und Geschichte in `quelle/bunker.js`. Er liegt genau unter der Fabrik auf y = −46; `inU(x, y, z)` schaltet dort Boden, Wasser, Kamera und Licht um. Agenten und Ersatz-Santas laufen nach der gemeinsamen Uhr, ein Verfolger wird von der verfolgten Person übertragen. Der Eingang wird im Spiel bewusst nicht angekündigt.
 
+## Klaps City
+
+Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die Strandgeschichte beendet hat, schaltet damit für den ganzen Raum die Nacht ein und wieder aus. Vorher flackert es nur. Ist 90 Sekunden niemand am Strand, wird es von selbst Tag. Der Code steht in `quelle/city.js`.
+
+- **Wagen:** Tretauto, Glacewagen, Rasenmäher und Golfwagen lassen sich kapern. Klaps löst die Wagenwaffe aus, Fressen schaltet das Radio um, Springen lässt den Wagen hüpfen, Bauch driftet.
+- **Seesterne:** Unfug bringt bis zu fünf. Die Kurverwaltung kommt mit Trottinett, Golfwagen und zuletzt mit dem Schwanenboot. Abstand, Wasser oder der Torbogen «Lack & Klaps» helfen.
+- **Geschichte:** Don Pasquale vergibt neun Kapitel mit Lieferungen, Schutzgeld in Muscheln, Pedalo-Rennen und der Jagd auf Don Flamingo. Geschäfte verdienen nachts Stäbli.
+- **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler.
+
 ## Pistenleben, Show und Strandküche
 
 - **Leute auf der Piste** (`quelle/piste.js`): Ein Klaps löst eine von neun Reaktionen aus (Schneekugel, kopfüber im Schnee, Schneeballrache, Rakete …). Danach rennen alle an ihren Platz zurück.
