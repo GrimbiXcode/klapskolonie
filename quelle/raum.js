@@ -1,7 +1,7 @@
 // ═════════ Räume ausschmücken: Gerüst für die raum_*.js. Jedes Stockwerk ist ein eigenes Netz und verschwindet, wenn niemand in der Nähe ist ═════════
 const RAUMG=[],RAUML=[];
-// raum(haus, stockwerk, y=>{ kBox(x,y+…,z,…) … }): lokale Koordinaten, Tür bei +z. y ist der Fussboden. Läuft zweimal (Kollision, Bild)
-const raum=(h,f,fn)=>{const g=new T.Group();HI[h.i].add(g);bau(()=>{kFrame(h.x,h.y,h.z,h.w);fn(mY(f))},HFM,g);g.traverse(o=>{if(o.isMesh)o.castShadow=false});RAUMG.push({g,h,f});return g};
+// raum(haus, stockwerk, y=>{ kBox(x,y+…,z,…) … }): lokale Koordinaten, Tür bei +z. y ist der Fussboden. Läuft zweimal (Kollision, Bild), Kisten ohne Fasen: spart mehr als die Hälfte
+const raum=(h,f,fn)=>{const g=new T.Group();HI[h.i].add(g);const kR=kRnd;kRnd=0;bau(()=>{kFrame(h.x,h.y,h.z,h.w);fn(mY(f))},HFM,g);kRnd=kR;g.traverse(o=>{if(o.isMesh)o.castShadow=false});RAUMG.push({g,h,f});return g};
 // raumDing(haus, stockwerk, mesh, x, y, z, ry): einzelnes, bewegliches Teil. y ab Fussboden
 const raumDing=(h,f,o,x,y,z,ry=0)=>{const r=RAUMG.find(r=>r.h===h&&r.f===f),[X,Z]=hsW(h,x,z);o.position.set(X,h.y+mY(f)+y,Z);o.rotation.y=h.w+ry;o.castShadow=false;r.g.add(o);return o};
 // raumLeben(haus, stockwerk, dt=>{…}): läuft nur, solange die Kamera in der Nähe dieses Stockwerks ist
