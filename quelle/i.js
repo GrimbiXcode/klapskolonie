@@ -24,13 +24,15 @@ const HAUS=[
  [-120,1001,2,11,9,1,'alp','Hütte'],[-34,936,0,16,11,1,'alp','Alpbeizli zum Klaps'],[-72,962,1,12,10,1,'alp','Käsekeller']                     // Klapsalp, Höhe siehe alpr.js
 ].map(([x,z,q,w,d,st,k,n],i)=>({i,x,z,w:[0,PI/2,PI,-PI/2][q],q,b:w,t:d,st,k,n:n||'',X:q%2?d/2:w/2,Z:q%2?w/2:d/2,c:cos([0,PI/2,PI,-PI/2][q]),s:sin([0,PI/2,PI,-PI/2][q])}));
 const hsW=(h,x,z)=>[h.x+x*h.c+z*h.s,h.z-x*h.s+z*h.c],hsL=(h,x,z)=>[(x-h.x)*h.c-(z-h.z)*h.s,(x-h.x)*h.s+(z-h.z)*h.c];
+// Zufahrt zur Grube: durch die Lücke neben dem Käseregal den Hang hinauf
+const grSZ=x=>x<176?687:x<206?lerp(687,694,(x-176)/30):lerp(694,700,clamp((x-206)/46,0,1)),grSY=x=>lerp(27,39,clamp((x-170)/76,0,1));
 const landR=(x,z)=>{ // ohne Hausplätze
  const st=sst(486,502,z),ax=abs(x),rd=lrD(x,z),ro=z<505?sst(5,17,rd):1;
  let h=10.200+1.800*sst(380,480,z);h+=(1-st)*ro*(2.600*sin(x*.041+1)*cos(z*.047)+1.400*sin(x*.09-z*.071)+3*sst(90,150,ax));
  h+=9*sst(78,112,-x)*sst(500,520,z)*sst(640,618,z);                                             // Sonnenhalde
  h+=15*sst(84,158,x)*sst(645,662,z)*sst(800,770,z);                                             // Käsegasse am Hang
  const rim=max(sst(166,204,ax+4*sin(z*.05)),sst(815,848,z));h+=rim*(24+7*sin(x*.07+z*.05)+4*sin(z*.13-x*.03));
- return lerp(h,-22,sst(214,238,ax))};
+ h=lerp(h,-22,sst(214,238,ax));if(x>150&&z>670&&z<715)h=lerp(h,grSY(x),sst(8,4.500,abs(z-grSZ(x)))*sst(156,166,x)*sst(262,252,x));return h};
 for(const h of HAUS)h.y=landR(h.x,h.z);
 function rawW(x,z){let h=landR(x,z);if(z>400)for(const q of HAUS){const d=hypot(max(0,abs(x-q.x)-q.X),max(0,abs(z-q.z)-q.Z));if(d<7)h=lerp(h,q.y,sst(7,2.600,d))}return z<376?lerp(rawL(x,z),h,sst(LZW,376,z)):h}
 const HWG=new Float32Array((LNX+1)*(LNW+1));for(let j=0;j<=LNW;j++)for(let i=0;i<=LNX;i++)HWG[j*(LNX+1)+i]=rawW(LX0+i*LGS,LZW+j*LGS);

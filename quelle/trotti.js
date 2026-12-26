@@ -23,7 +23,7 @@ function trotSlap(hit){let b=null,bd=9;for(const t of TROT)if(!t.by&&!(t.um>now)
 // Mieten: erst durch die App quälen
 const TAPP=['Trotti entsperren','AGB annehmen (84 Seiten)','Cookies? Alle!','Newsletter abonnieren','Endlich losfahren'];
 function trotCtx(d){for(const t of TROT)if(!t.by&&!(t.um>now)&&t.jg!==NET.me&&abs(t.y-P.y)<1.5&&d(t.x,t.z)<1.9){const A=P.tapp&&P.tapp.i===t.i&&now-P.tapp.t<12?P.tapp:{i:t.i,n:0,t:now};return{t:'trot',k:t.i*10+A.n,l:TAPP[A.n],f:()=>{A.n++;A.t=now;P.tapp=A;SFX.piep();if(A.n<TAPP.length)return;P.tapp=null;act('ltn',t.i);
-  P.mode=58;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}}}return null}
+  P.mode=70;P.fv=P.fy=P.bvx_=P.bvz_=0;P.x=t.x;P.z=t.z;P.yaw=t.yaw;P.y=t.y+TRH_;P.roll=P.pitch=0;P.tro={i:t.i,akku:1,n:now+7,lang:0,p:0,q:0,x0:P.x,z0:P.z};SFX.trjing();inc('ltrot');toast('F klingelt. Abgeben beim Bahnhof. Nur dort.')}}}return null}
 // Fahren am Boden, für Trotti und ausgebüxtes Putschauto. Gibt 'wand', 'nass' oder '' zurück
 function fahrFrei(dt,mv,wx,wz,o){let was='';
  if(mv){const d=adiff(atan2(wx,wz),P.yaw);P.yaw+=clamp(d,-o.lenk*dt,o.lenk*dt);P.fv=lerp(P.fv,o.vmax*mv*max(.25,cos(d)),1-exp(-dt*o.zug))}else P.fv*=exp(-dt*1.3);
@@ -57,7 +57,7 @@ function autoFrei(dt,mv,wx,wz){const w=fahrFrei(dt,mv,wx,wz,{lenk:2.9,vmax:18,zu
  if(now>P.fn){P.fn=now+25;sag_(LEU_S.find(o=>o.a==='auto'),'Mein Auto!')}
  if(w==='nass'||I.jp){P.frei=0;puff(P.x,P.y,P.z,16,3,3);const v=P.fv;toAir(v>9?1.2:0);P.vx=sin(P.yaw)*v*.7;P.vz=cos(P.yaw)*v*.7;P.vy=7;P.safe=now+1.5;if(w==='nass')toast('Putschautos schwimmen nicht.')}}
 // Klaps-Taste am Lenker
-function fahrHupe(){const m=P.mode;if(m!==58&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===58){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
+function fahrHupe(){const m=P.mode;if(m!==70&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===70){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
 // ── Raser: fünf Leute, die auf dem Trottoir nicht bremsen ──
 const RASER=[0,1,3,9,7].map((weg,n)=>{const o=neuL('e',0,0,LY,0,{weg,v:6.2+n*.35,eig:raserEig}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z);o.tg=mesh(ETRG,HFM);LAF.add(o.tg);o.kt=0;o.nt=0;return o});
 function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2,vor=dx*s+dz*c;
@@ -78,13 +78,13 @@ function trotEv(e,by){const[k,a,b,c,d,f]=e;if(typeof k!=='string'||!/^(lt[nupemk
  else{const x=num(a,-183,183),z=num(b,345,860);sfxAt('bumm',x,z,110);sfxAt('dumpf',x,z,80);puff(x,LY+.8,z,50,6,6);const o=LEU_S.find(o=>o.a==='auto');if(o){o.re=now;o.rn=now+3;sag_(o,'Der haut ab! Mit unserem Auto!')}}
  return true}
 let trSend=0;
-function trotTick(dt){const cx=cam.position.x,cz=cam.position.z;if(P.tro&&P.mode!==58)trotAb(0);if(P.frei&&P.mode!==38)P.frei=0;
+function trotTick(dt){const cx=cam.position.x,cz=cam.position.z;if(P.tro&&P.mode!==70)trotAb(0);if(P.frei&&P.mode!==38)P.frei=0;
  for(const o of RASER){o.tg.visible=o.r.g.visible&&!(o.fl>now&&o.fk===2);if(!o.tg.visible)continue;if(o.fl>now){if(!o.lg){o.lg=1;o.tg.position.set(o.fx,HS(o.fx,o.fz)+.12,o.fz);o.tg.rotation.set(0,o.yaw,1.45)}}else{o.lg=0;o.tg.position.set(o.x,o.y-.24,o.z);o.tg.rotation.set(0,o.yaw,0)}}
  for(const t of TROT){
-  if(t.by){const r=t.by===NET.me?P:remotes.get(t.by);if((!r||r.mode!==58)&&now-t.bt>4){t.by=null;t.x=t.x1=t.x0;t.z=t.z1=t.z0;t.yaw=t.yaw0;t.y=HS(t.x,t.z)}t.g.visible=false;continue}
+  if(t.by){const r=t.by===NET.me?P:remotes.get(t.by);if((!r||r.mode!==70)&&now-t.bt>4){t.by=null;t.x=t.x1=t.x0;t.z=t.z1=t.z0;t.yaw=t.yaw0;t.y=HS(t.x,t.z)}t.g.visible=false;continue}
   const D=hypot(t.x-cx,t.z-cz);t.g.visible=D<110;const dx=P.x-t.x,dz=P.z-t.z,d=hypot(dx,dz),liegt=t.um>now;
   if(t.jg){if(t.jg===NET.me){ // läuft dem letzten Mieter nach und will bewertet werden
-    if(!play||now>t.jt||d>70||P.z<LZW||P.mode===58){act('lte',t.i);if(play&&now>t.jt)toast('Das Trotti gibt auf. Ein Stern.')}
+    if(!play||now>t.jt||d>70||P.z<LZW||P.mode===70){act('lte',t.i);if(play&&now>t.jt)toast('Das Trotti gibt auf. Ein Stern.')}
     else{const o={x:t.x,z:t.z,y:t.y+.1,vx:0,vz:0};if(d>1.1){const v=min(5.6,1.5+d)*dt;o.x+=dx/d*v;o.z+=dz/d*v;aCollide(o,.4,1);t.x=o.x;t.z=o.z;t.yaw+=adiff(atan2(dx,dz),t.yaw)*min(1,dt*7)}
      if(d<1.35&&now>t.hk&&P.mode<2&&!(P.safe>now)){t.hk=now+7;hitMe(dx/(d||1),dz/(d||1),5,'Trotti in den Hacken')}
      if(now>trSend){trSend=now+.7;act('ltm',t.i,r2(t.x),r2(t.z))}

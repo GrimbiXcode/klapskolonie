@@ -162,7 +162,7 @@ function landModes(dt,wx,wz,mv){const m=P.mode;
  else if(m===36)radRoll(dt,mv,wx,wz);else if(m===38)autoTick_(dt,mv,wx,wz);
  else if(m===37){const[x,y]=rrF(P.go);P.x=x;P.y=y;P.z=RRD[1];P.sp=0;if(mv)P.yaw+=adiff(atan2(wx,wz),P.yaw)*dt*5;if(I.jp){P.y+=1;P.z-=3;P.vz=-7;P.vx=0;toAir(y>LY+20?1.300:0);P.vy=feRad()?15:7;P.safe=now+1;inc('lriese');if(y>LY+26)toast('Vom Riesenrad gesprungen',1)}}
  else if(m===39){P.sp=0;P.x=KAN_[0]+sin(2.460)*1.800;P.z=KAN_[1]+cos(2.460)*1.800;P.y=LY+2.700;P.yaw=2.460;P.pitch=.7;if(Math.random()<dt*30)puff(KAN_[0]-sin(2.460)*1.400,LY+1.200,KAN_[1]-cos(2.460)*1.400,1,.6,1.500);if(now>ZUND.t){act('lsb_');toAir(1);P.vy=27;P.vx=sin(2.460)*33;P.vz=cos(2.460)*33;P.launch=true;P.safe=now+4;shake=.7;inc('lkan');gain(12)}}
- else if(m===58)trotRide(dt,mv,wx,wz);else if(m>53)vModes(dt,mv);else if(m===52)cFahr(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===53)pedTick(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===51)kugMode(dt);else if(m>47)uModes(dt,wx,wz,mv);else if(m>42)alpModes(dt,wx,wz,mv);
+ else if(m===70)trotRide(dt,mv,wx,wz);else if(m>53)vModes(dt,mv);else if(m===52)cFahr(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===53)pedTick(dt,wx,wz,mv,mv?atan2(wx,wz):P.yaw);else if(m===51)kugMode(dt);else if(m>47)uModes(dt,wx,wz,mv);else if(m>42)alpModes(dt,wx,wz,mv);
  else P.mode=0}
 
 // ───────── Häuser: alles, was man anstellen kann ─────────
@@ -222,7 +222,7 @@ function slapLand(){if(P.z<LZW-26)return false;const fx=sin(P.yaw),fz=cos(P.yaw)
 const zelle=()=>{const h=hTyp('polizei'),[x,z]=hsL(h,P.x,P.z);return x>1.100&&x<h.b/2&&z<-.5&&z>-h.t/2};
 
 // ───────── Taste E ─────────
-function landCtx(){const m=P.mode;{const v=vCtx();if(v!==undefined)return v;const u=uCtx();if(u!==undefined)return u;const a=alpCtx();if(a!==undefined)return a}if(m===35||m===36||m===37||m===38||m===58)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;if(m===30&&P.z>LZW)return undefined;
+function landCtx(){const m=P.mode;{const v=vCtx();if(v!==undefined)return v;const g=grCtx();if(g!==undefined)return g;const u=uCtx();if(u!==undefined)return u;const a=alpCtx();if(a!==undefined)return a}if(m===35||m===36||m===37||m===38||m===70)return{t:'absp',f:()=>{I.jp=1;landModes(.001,0,0,0);I.jp=0}};if(m>34)return null;if(m===30&&P.z>LZW)return undefined;
  const d=(x,z)=>hypot(P.x-x,P.z-z);if(P.z>322&&!offen()&&d(STR,326)<4)return{t:'schr',f:()=>act('lsa')};
  if(P.z<LZW)return undefined;if(m!==0&&m!==1)return null;
  for(const p of PIN)if(d(p.x,p.z)<2.400&&abs(p.y-P.y)<2)return{t:'rede_',k:p.i,f:()=>pinRede(p)};
@@ -234,7 +234,7 @@ function landCtx(){const m=P.mode;{const v=vCtx();if(v!==undefined)return v;cons
  if(d(RRD[0],RRD[1])<6){let b=0,y=1e9;for(let i=0;i<12;i++){const q=rrP(i);if(q[1]<y){y=q[1];b=i}}return{t:'riese',f:()=>{P.mode=37;P.go=b;P.vx=P.vz=0;P.roll=P.pitch=0;SFX.pling()}}}
  if(d(...KAN_)<3.400)return{t:'kan',f:()=>{P.mode=39;ZUND.t=now+1.600;P.vx=P.vz=0;camYaw=2.460;SFX.trommel()}};
  return null}
-const landD=()=>({43:16,44:9.500,45:10.500,46:13,47:20,41:14,42:10,35:13,36:11.500,37:15,38:10.500,39:12,56:9.500,58:9,57:8.500+min(4,P.sp*.15),54:12,55:12+min(5,P.sp*.15),52:11.500+min(4,P.sp*.22),53:11})[P.mode]||7;
+const landD=()=>({43:16,44:9.500,45:10.500,46:13,47:20,41:14,42:10,35:13,36:11.500,37:15,38:10.500,39:12,56:9.500,70:9,57:8.500+min(4,P.sp*.15),54:12,55:12+min(5,P.sp*.15),52:11.500+min(4,P.sp*.22),53:11})[P.mode]||7;
 
 // ───────── Ereignisse für alle ─────────
 const ev11=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d]=e,my=by===NET.me,L=()=>LEU_S[num(a,0,LEU_S.length-1,-1)|0];
@@ -256,7 +256,7 @@ const ev11=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d]=e,my=by===NET.me,L=()=>LEU_
 // ───────── Karte, Takt ─────────
 function landMap(){const k=document.createElement('canvas');k.width=k.height=208;const x=k.getContext('2d'),d=x.createImageData(208,208);for(let j=0;j<208;j++)for(let i=0;i<208;i++){const X=(i/208-.5)*510,Z=590+(j/208-.5)*510,h=Z<=165?-20:HS(X,Z),st=aufStr(X,Z)||Z<=LZW&&Z>288&&abs(X-STR)<4.500,c=h<-6?[18,64,107]:h<-.1?[80,180,190]:st?[232,222,208]:Z<306?[240,205,140]:h>22?[150,140,130]:X>62&&X<156&&Z>402&&Z<478?[214,180,84]:Z>505&&Z<630&&abs(X)<64?[196,178,160]:[132,172,86];d.data.set([...c,255],(j*208+i)*4)}x.putImageData(d,0,0);for(const h of HAUS){x.fillStyle=h.lift?'#3a4a78':h.n?'#b8322f':'#c9785a';x.fillRect(((h.x-h.X)/510+.5)*208,((h.z-h.Z-590)/510+.5)*208,h.X*2/510*208,h.Z*2/510*208)}return k}
 Object.assign(P,{zw:0,ur:0,ze:0,wa:0,rt:0});let bzA=-1,WAGT=0;
-function landPose(o,m,s){const u=o.u,an=(k,g,f)=>{if(g&&!u[k]){u[k]=mesh(g,HFM);o.add(u[k])}if(u[k]){u[k].visible=!!g;g&&f(u[k])}};an('kra',m===36&&RADG,e=>{const q=1/s;e.scale.setScalar(q);e.position.set(0,-.95*q,0);u.krr=(u.krr||0)+(o===avatar?P.sp:6)*.016;e.rotation.set(o===avatar?P.rt:u.krr,0,0)});an('kau',m===38&&AUTL[5],e=>{e.scale.setScalar(1/s);e.position.set(0,-.38/s,0)});an('tro',m===58&&ETRG,e=>{e.scale.setScalar(1/s);e.position.set(0,-TRH_/s,0)});if(m===52)u.L.rotation.x=u.R.rotation.x=-1.1}
+function landPose(o,m,s){const u=o.u,an=(k,g,f)=>{if(g&&!u[k]){u[k]=mesh(g,HFM);o.add(u[k])}if(u[k]){u[k].visible=!!g;g&&f(u[k])}};an('kra',m===36&&RADG,e=>{const q=1/s;e.scale.setScalar(q);e.position.set(0,-.95*q,0);u.krr=(u.krr||0)+(o===avatar?P.sp:6)*.016;e.rotation.set(o===avatar?P.rt:u.krr,0,0)});an('kau',m===38&&AUTL[5],e=>{e.scale.setScalar(1/s);e.position.set(0,-.38/s,0)});an('tro',m===70&&ETRG,e=>{e.scale.setScalar(1/s);e.position.set(0,-TRH_/s,0)});if(m===52)u.L.rotation.x=u.R.rotation.x=-1.1}
 function landTick(dt){const cx=cam.position.x,cz=cam.position.z,cy=cam.position.y,fern=cz>170&&cy>-9,nah=cz>300&&cy>-9;LAG.visible=fern;LAF.visible=nah;if(cz>470)STF.visible=false;schrTick();alpFern(cz,cy);
  if(avatar)landPose(avatar,play?P.mode:0,scl());for(const r of remotes.values())if(r.o){const v=[...peersL()].find(p=>p.peer===r.id);r.lz=v?num(v.presence.lz,0,12)|0:0;landPose(r.o,r.mode,SCALE[r.o.u.st]);if(r.mode===37){let b=null,d=9;for(let i=0;i<12;i++){const q=rrF(i),e=hypot(q[0]-r.x,q[1]-r.y);if(e<d){d=e;b=q}}if(b)r.o.position.set(b[0],b[1],RRD[1])}}
  if(!nah)return;HI.forEach((g,i)=>{const h=HAUS[i];g.visible=hypot(max(0,abs(cx-h.x)-h.X),max(0,abs(cz-h.z)-h.Z))<(h.lift?26:30)});
