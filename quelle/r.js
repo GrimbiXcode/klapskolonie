@@ -14,10 +14,10 @@ function rawL(x,z){
   h=lerp(h,-22,sst(196,236,ax));return lerp(h,-22,sst(180,165,z));
 }
 const HLG=new Float32Array((LNX+1)*(LNZ+1));for(let j=0;j<=LNZ;j++)for(let i=0;i<=LNX;i++)HLG[j*(LNX+1)+i]=rawL(LX0+i*LGS,LZ0+j*LGS);
-function HS(x,z){if(z>ALZ)return HAl(x,z);if(z>LZW)return HW(x,z);const u=clamp((x-LX0)/LGS,0,LNX-.001),v=clamp((z-LZ0)/LGS,0,LNZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(LNX+1)+i,A=HLG[k],B=HLG[k+1],C=HLG[k+LNX+1],E=HLG[k+LNX+2];return f+g<1?A+(B-A)*f+(C-A)*g:E+(C-E)*(1-f)+(B-E)*(1-g)}
-const glS=(x,z,y)=>max(HS(x,z),aFloor(x,z,y)),gradS=(x,z,y)=>{const f=aFloor(x,z,y);return f>HS(x,z)+.03?aSlope(x,z,y,f):grad(x,z)};
+function HS(x,z){if(inGr(x,z))return HGr(x,z);if(z>ALZ)return HAl(x,z);if(z>LZW)return HW(x,z);const u=clamp((x-LX0)/LGS,0,LNX-.001),v=clamp((z-LZ0)/LGS,0,LNZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*(LNX+1)+i,A=HLG[k],B=HLG[k+1],C=HLG[k+LNX+1],E=HLG[k+LNX+2];return f+g<1?A+(B-A)*f+(C-A)*g:E+(C-E)*(1-f)+(B-E)*(1-g)}
+const glS=(x,z,y)=>inGr(x,z)?max(HGr(x,z),aFloor(x,z,y),gFl(x,z,y)):max(HS(x,z),aFloor(x,z,y)),gradS=(x,z,y)=>{const f=aFloor(x,z,y);if(inGr(x,z)&&gFl(x,z,y)>max(f,HGr(x,z))+.05)return[0,0];return f>HS(x,z)+.03?aSlope(x,z,y,f):grad(x,z)};
 // Weltrand am Strand: Meerenge zur Heimat, Kaps, Strassensperre
-const inLW=(x,z)=>z>165&&abs(x)<XR(z)&&z<LZE||abs(x)<110&&z>60&&z<=165;
+const inLW=(x,z)=>z>165&&abs(x)<XR(z)&&z<LZE||abs(x)<110&&z>60&&z<=165||z>520&&inGrW(x,z);
 // Orte
 const PASQ=[-127,257],VBX=-62,VBZ=255,STEG=[-98,206],TURM=[0,245],GELA=[-24,297],ROLB=[-72,297],SURF=[98,264],FUND=[118,296],FLOS=[16,203],KIND=[58,243],FEUER=[-112,262],FLAM=[[-6,70],[-34,226]];
 const VERB=[[-40,267],[13,240],[86,270]];                             // Tafeln «Pinguine verboten»

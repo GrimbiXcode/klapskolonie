@@ -1,6 +1,6 @@
 # Grube Goldbraun, Etappe 1: der Tagebau
 
-Stand: Entwurf, noch nichts davon ist im Spiel. Der Dungeon ist offen. Etappe 1 legt dafür nur ein zugenageltes Tor an, das klopft.
+Stand: Etappe 1 ist im Spiel (`quelle/gruber.js`, `quelle/grube.js`). Der Dungeon ist offen. Etappe 1 legt dafür nur ein zugenageltes Tor an, das klopft.
 
 ![Karte](grube.png)
 
@@ -127,9 +127,9 @@ Grubenlicht, Sprengmeister, Weichenklaps und Maulwurfsgang folgen mit den Stolle
 | `i.js`: `landR` | Einschnitt für die Strasse |
 | `traeger.js`, `staffel.js`, `v.js` | Entenjet, Dosenanzug und Helikopter werden bei x > 165 auf z ≤ 215 bzw. 219 begrenzt |
 | `e.js`: `drawMap` | eigener Kartenausschnitt |
-| `server.js`: `nahDran` | eigenes Feld für die Grube |
+| `server.js`: `nahDran` | nicht nötig: Kruste und Brocken reisen im bestehenden Feld `al` mit |
 
-**Abgleich:** Hannes, Kipper und Band laufen nach der gemeinsamen Uhr `ck()`, wie der Zug. Abgebaute Stellen, Brocken auf dem Band und Ereignisse kommen vom Gastgeber. Damit ist Hannes viel einfacher als zuerst befürchtet. Für das Stehen auf ihm ist der Boden des Schiffs (`shipFloor`) das Vorbild.
+**Abgleich:** Hannes, Kipper und Band laufen nach der gemeinsamen Uhr `ck()`, wie der Zug. Auch die Ereignisse folgen aus der Uhr, ein Gastgeber ist nicht nötig. Abgebaute Stellen und Brocken auf dem Band werden als einzelne Meldungen verschickt; wer später dazukommt, sieht eine abgebaute Stelle bis zu 90 Sekunden zu früh wieder. Damit ist Hannes viel einfacher als zuerst befürchtet. Für das Stehen auf ihm ist der Boden des Schiffs (`shipFloor`) das Vorbild.
 
 **Spielstand:** `S.mk` Kapitel, `S.mb` Zählerstand bei Kapitelbeginn. Beide Namen sind frei.
 

@@ -124,7 +124,7 @@ function jetRaus(k){P.mode=4;P.vx=sin(P.yaw)*P.jv*.6;P.vz=cos(P.yaw)*P.jv*.6;P.v
 function jetTickpi(dt,mv){P.jv=lerp(P.jv,I.y>.2?34:I.y<-.2?10:20,1-exp(-dt*1.100));P.yaw-=I.x*dt*1.700;P.roll=lerp(P.roll,I.x*.75,dt*4);const w=I.jump?13:I.dive?-15:0;P.vy=lerp(P.vy,w,1-exp(-dt*2.600));P.pitch=lerp(P.pitch,P.vy*.035,dt*5);const v=P.jv,x=P.x+sin(P.yaw)*v*dt,z=P.z+cos(P.yaw)*v*dt,y=P.y+P.vy*dt,o={x,y:y+.3,z,vx:0,vy:0,vz:0};let hit=gl(x,z,P.y+1)>y+.5;if(!hit&&solidZ(o)&&aCollide(o,1.300)&&hypot(o.x-x,o.z-z)>.02)hit=true;
  if(!hit&&y<FY+14&&x<165&&z>-165&&z<165){const a=o.x,b=o.z;collide(o,1.300,1);hit=hypot(o.x-a,o.z-b)>.02}
  if(hit){if(now>(P.jc||0)){P.jc=now+.7;P.jh--;shake=.4;SFX.ente();SFX.crash();puff(P.x,P.y+1,P.z,24,5,5);P.yaw+=PI;camYaw+=PI;P.vy=8;P.jv=12;if(P.jh<=0){jetRaus(1);toast('Quietsch. Totalschaden.');inc('vcrash');return}}}
- else{P.x=clamp(x,-205,560);P.z=clamp(z,-555,P.x>165?215:LZE-3);P.y=clamp(y,max(gl(P.x,P.z,y+.5),0)+.35,172)}
+ else{P.x=clamp(x,-205,560);P.z=clamp(z,-555,LZE-3);P.y=clamp(y,max(gl(P.x,P.z,y+.5),0)+.35,172)}
  P.vx=sin(P.yaw)*v;P.vz=cos(P.yaw)*v;P.sp=v;P.slapCd=max(P.slapCd,-1);if(Math.random()<dt*30)puff(P.x-sin(P.yaw)*1.600,P.y+.6,P.z-cos(P.yaw)*1.600,1,.6,.4,0,.7);
  for(const r of RIV)if(r.w<now&&hypot(r.x-P.x,r.y-P.y-.8,r.z-P.z)<4.600){r.w=now+14;inc('vring');gain(9);SFX.pling();SFX.ente();confetti(r.x,r.y,r.z,12,4);toast(vK_('vring')?'Ring '+vN()+' von '+vC().n:'Durch den Ring!')}}
 const RIV=Array.from({length:8},(_,i)=>{const a=i/8*TAU,m=mesh(new T.TorusGeometry(4.200,.28,8,34),new T.MeshBasicMaterial({color:'#ffb81c'}),false),x=VX+cos(a)*72,z=VZ+sin(a)*88,y=VY+6+sin(a*3)*17;m.position.set(x,y,z);m.rotation.y=-a;m.visible=false;scene.add(m);return{m,x,y,z,w:-1}});
@@ -137,6 +137,7 @@ function entTick(dt){for(const q of QUI){if(q.t<=0)continue;q.t-=dt;q.vy-=13*dt;
 function ziele(x,y,z,R,aus){const l=[],n=(o,hit,oy)=>{const d=hypot(o.x-x,o.z-z);if(d<R&&abs((oy??o.y)-y)<3.500&&o!==aus)l.push({o,x:o.x,y:oy??o.y,z:o.z,d,hit})},frei=o=>!(now-(o.fl||-99)<4||o.fl>now||o.k==='c'||o.kl);
  if(inV(x,y,z)){for(const o of VL)if(now-o.fl>5)n(o,(a,b)=>act('vsl',o.i,r2(a),r2(b)));for(const o of KONL)if(o.st===1)n(o,(a,b)=>act('vks',o.i,r2(a),r2(b)));for(const o of VZI)if(o.w<now)n(o,()=>act('vzi',o.i))}
  else if(inU(x,y,z)){for(const o of UL)if(frei(o))n(o,(a,b)=>act('usl',o.i,r2(a),r2(b)))}
+ else if(inGr(x,z)){for(const o of GML)if(frei(o)&&!o.weg)n(o,(a,b)=>act('gml',o.i,r2(a),r2(b)))}
  else if(z>LZW){for(const o of LEU_S)if(frei(o))n(o,(a,b)=>act('lsk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
  else if(inL(x,z)){for(const o of BP)if(frei(o))n(o,(a,b)=>act('srk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
  else if(inG(x,z)){for(const o of LEU)if(!(o.fl>now)&&leer_(o))n(o,(a,b)=>pHau(o,0,a,b));for(const o of SKF)if(o.x&&leer_(o))n(o,(a,b)=>pHau(o,1,a,b))}
@@ -318,7 +319,7 @@ function vCtx(){const m=P.mode;{const q=vCtx2();if(q!==undefined)return q}if(m==
  if((S.vk|0)>=8&&!VBO.k&&n([0,-17],3,0))return{t:'vthu',f:()=>bossLos(2)};
  if(n([12.500,17.500],2.600,-8))return now<(P.dow||0)?null:{t:'vdoe',f:()=>{P.dow=now+25;S.en=min(100,S.en+60);SFX.eat();inc('vdoe');gain(10);toast(pick(['Kebab. Mit allem. Auch mit Fisch.','Scharf! Sehr scharf!']));dirty=true}};
  return null}
-function vModes(dt,mv){if(P.mode===56){radTick(dt);return}if(P.mode===57){anzTick(dt,mv);return}if(P.mode===54)greifTick(dt);else jetTickpi(dt,mv)}
+function vModes(dt,mv){if(P.mode>57){grModes(dt);return}if(P.mode===56){radTick(dt);return}if(P.mode===57){anzTick(dt,mv);return}if(P.mode===54)greifTick(dt);else jetTickpi(dt,mv)}
 const ev20=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me;
  if(k==='vsl'){const o=VL[num(a,0,VL.length-1)|0];if(now-o.fl>5&&vFlug(o,num(b,-1,1),num(c,-1,1))&&my){inc('vbord');toast('Mann über Bord!',1)}}
  else if(k==='vks'){const o=KONL[num(a,0,6)|0];if(o.st!==1)return;o.st=2;o.fl=now;o.by=o.y;o.dx=num(b,-1,1);o.dz=num(c,-1,1);sfxAt('slap',o.x,o.z);sag_(o,pick(['Das kostet hundert Franken!','Mein Locher!','Ich will Ihren Namen!']));if(my){inc('vkon');gain(12);kette('Schwarzgefahren')}}

@@ -53,6 +53,11 @@ Am Strand steht ein Stromkasten mit der Aufschrift «Nicht klapsen». Wer die St
 - **Abgleich:** Ereignis `ci` für Nacht, Wagen und Treffer; `presence.ci` für Verfolger, Flamingo und geparkte Wagen. Verfolger rechnet jeweils der verfolgte Spieler. Freie Wagen fahren nach der Uhr des Gastgebers (`presence.ci[5]`), die anderen Spieler gleichen ihre sanft an.
 
 
+## Grube Goldbraun
+Der Panade-Tagebau östlich von Klapswil, offen zusammen mit Klapswil. Die Strasse beginnt im Käseviertel neben dem Käseregal. Lage, Gelände und Fahrzeugbahnen stehen in `quelle/gruber.js`, Bauten, Mechaniken, Ereignisse und Geschichte in `quelle/grube.js`, der Plan mit Karte in `quelle/plan/grube.md`. `inGr(x, z)` schaltet Boden, Karte und Taste E um. Der ganze Kessel liegt über y = 0, weil darunter überall Wasser gilt.
+
+Hannes (Schaufelradbagger), die beiden Muldenkipper, die Maulwürfe und die Ereignisse folgen allein aus der gemeinsamen Uhr: `gEv()` nennt das laufende Ereignis, `gArb()` ist die Arbeitszeit, die beim Klopfen stehen bleibt. Modus 58 ist die Fahrt auf dem Förderband oder ein Wurf in den Panadehaufen. Die Stollen sind noch zu.
+
 ## Der Klapsträger
 Über dem Meer neben der Startinsel brummt eine Wolke. Ab Stufe 7 hängt daraus ein Greifarm bis ans Ufer. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 
