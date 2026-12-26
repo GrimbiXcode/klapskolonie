@@ -63,6 +63,13 @@ Offen nach dem Kapitel «Schicht im Kessel», durchs Haupttor oder mit dem Lift.
 
 Weichen (`gwe`) und Ladungen (`gbm`) gehen übers Netz. Gesprengte Wände stehen fünf Minuten offen. Schlagwetter und Einsturz folgen alle vier Minuten, die Geisterlore alle acht Minuten aus der gemeinsamen Uhr. Das Anwesenheitsfeld `gs` (`sPack`) trägt Weichen, offene Wände und Schutt, damit auch später Dazukommende den richtigen Stand sehen. Die Draisine ist ebenfalls Modus 59; Bits in `grBits()` unterscheiden Fahrer (32), Mitfahrer (64) und Geisterlore (128). Modus 60 ist der Maulwurfsgang. Stollen Null und das Abwasserrohr sind noch zu.
 
+### Nasser Stollen und Knusperhöhle
+Offen nach «Dora zählt bis drei» mit dem Kapitel «Land unter», durchs Abwasserrohr am Grubenrand oder das Loch in der Goldkammer. `inN(x, y, z)` ist der zweite Raum im Süden; `inS` gilt für beide, `inO` nur für den oberen Stollen. Grundriss und Wasserstand stehen in `quelle/nassr.js`, alles andere in `quelle/nass.js`.
+
+Der Wasserstand hat drei Stufen (`NLV`) und wandert mit 0,45 m/s aus der gemeinsamen Uhr. Das Ereignis `nwa` stellt ihn um, das Feld `gs` trägt ihn für später Dazukommende. Geschwommen wird hier in Modus 61 (`nSwim`), weil das Schwimmen im Meer fest mit der Höhe 0 rechnet. Alle sechs Minuten spült eine Welle die nassen Gänge leer.
+
+Hannes’ Bauch (Kapitel «Hannes hat Hunger») liegt im selben Raum, ist aber nur über die Klappe auf dem Bagger erreichbar. Das Tor von Stollen Null bleibt zu, der Dungeon dahinter ist noch offen.
+
 ## Der Klapsträger
 Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 

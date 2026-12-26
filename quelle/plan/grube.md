@@ -158,4 +158,12 @@ Grubenlicht, Sprengmeister, Weichenklaps und Maulwurfsgang folgen mit den Stolle
 - **Draisine:** Springen pumpt, abwechselnd zu zweit geht es schneller.
 - **Maulwurfsgang:** Shift halten, überall.
 
-Als Nächstes Etappe 3: nasser Stollen und Knusperhöhle.
+## Etappe 3: Nasser Stollen und Knusperhöhle (gebaut)
+
+- **Wasserstand:** zwei Räder im Pumpwerk, drei Stufen, für alle gleich. Bei Hochwasser erreicht man die Simse, bei Ebbe geht das Tor im Osten auf.
+- **Tauchgänge** mit Luftblasen, Olga die Grubenolmin.
+- **Wassereinbruch:** alle sechs Minuten eine Welle, die alle ins Freie spült. Sicher ist man auf den Simsen und im Osten.
+- **Knusperhöhle:** Pilze zum Hüpfen, Bratölsee (paniert), Kristalle, Geysir zurück in den Kessel und etwas Grosses unter der Kruste.
+- **Kapitel:** Land unter, Weichenstellung, Hannes hat Hunger, Es klopft.
+
+Offen: Risse im Tor bei jedem Klopfen. Der Dungeon hinter Stollen Null wird zuerst besprochen.
