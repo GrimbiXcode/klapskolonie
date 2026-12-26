@@ -258,18 +258,7 @@ function readKeys(){if(stk)return;const k=(a,b)=>(keys[a]||keys[b])?1:0;I.x=k('K
 // ───────── Dialoge ─────────
 function open_(i){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);$(i).hidden=false;lass();I.jump=I.dive=I.act=0;for(const k in keys)keys[k]=0}
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=dlgZu);
-let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).some(canL)}return hkV};let sel='fuss';const canL=k=>S.pts>0&&kennt(k)&&rk(k)<SK[k].m&&(k==='flug'?allMax():!SK[k].r||rk(SK[k].r)>0);
-const node=(k,s)=>`<button class="nd" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.g}"/></svg><b lang="de">${s.n}</b><span></span></button>`;
-$('apex').innerHTML='<div id="wing">'+node('flug',SK.flug)+'</div>';
-$('tree').innerHTML=BR.map((b,i)=>`<section><h3>${b}</h3>${Object.entries(SK).filter(([,s])=>s.b===i).map(([k,s],j)=>(j?'<div class="ln"></div>':'')+node(k,s)).join('')}</section>`).join('');
-$('skills').addEventListener('click',e=>{const b=e.target.closest('.nd');if(b){sel=b.dataset.k;drawSkills()}});
-function drawSkills(){
-  setT('spt',S.pts+(S.pts===1?' Punkt':' Punkte'));
-  document.querySelectorAll('.nd').forEach(b=>{const k=b.dataset.k,s=SK[k],kn=kennt(k),lk=!kn||(k==='flug'?!allMax():s.r&&!rk(s.r));b.className='nd'+(rk(k)&&k!=='flug'?' has':'')+(canL(k)?' can':'')+(lk?' lock':'')+(kn?'':' fremd');b.querySelector('path').setAttribute('d',kn?s.g:ORTZ[s.o]);b.children[1].textContent=kn?s.n:'?';b.setAttribute('aria-pressed',k===sel);b.lastElementChild.textContent=k==='flug'||!kn?'':rk(k)+'/'+s.m});
-  $('wing').style.setProperty('--p',flyP()*100+'%');setT('dn',kennt(sel)?SK[sel].n:'?');$('learn').disabled=!canL(sel);
-}
-function openSkills(){open_('skills');drawSkills()}
-$('learn').onclick=()=>{if(canL(sel)){S.sk[sel]=rk(sel)+1;S.pts--;SFX.up();drawSkills();save()}};
+let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).some(canL)}return hkV};
 $('bsk').onclick=openSkills;
 $('bme').onclick=()=>{open_('menu');$('rsx').hidden=true;drawMenu()};
 function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei}
@@ -393,7 +382,7 @@ function step(dt){
 function frame(t){
   requestAnimationFrame(frame);let dt=(t-last)/1000||.016;if(dt>3){NET.joinT=Date.now()}last=t;
   feinTick(dt);steuerTick(min(dt,.1));
-  dt=min(dt,.1);const n=dt>.034?2:1;for(let i=0;i<n;i++)step(dt/n);drawFrame();afterDraw();
+  dt=min(dt,.1);const n=dt>.034?2:1;for(let i=0;i<n;i++)step(dt/n);if(!himTick(dt))drawFrame();afterDraw();
   if(bilder<3&&++bilder===3&&!gehtLos)window.LADE?.weg();
 }
 // ───────── Verbindung ─────────

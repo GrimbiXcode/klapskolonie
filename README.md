@@ -140,6 +140,12 @@ npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```
 
+## Skilltree
+
+Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, Pfeile, Mausrad oder A/D blättern, W/S wechselt den Stern. Am Controller blättern LB und RB. Solange er offen ist, wird die Spielwelt nicht gezeichnet.
+
+Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
+
 ## Version
 
 Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md`.

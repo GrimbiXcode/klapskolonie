@@ -57,6 +57,7 @@ function padTick(dt){
     PAD.x=PAD.y=0;if(!$('lade').hidden)return;const dx=b[15]||lx>.5?1:b[14]||lx<-.5?-1:0,dy=b[13]||ly>.5?1:b[12]||ly<-.5?-1:0,t=performance.now();
     if(dx||dy){if(t>PAD.nt){PAD.nt=t+(PAD.nt?160:380);padFokus(dy?0:dx,dy)}}else PAD.nt=0;
     if(neu[0]){const a=document.activeElement,c=anyDlg()||$('start');if(a&&a.tagName==='BUTTON'&&c.contains(a))a.click();else if(!anyDlg())$('play').click();else padFokus(0,1)}
+    if((neu[4]||neu[5])&&!$('skills').hidden)hiGeh(neu[5]?1:-1);
     if(neu[9]&&!play)$('play').click();else if((neu[1]||neu[9]||neu[8])&&anyDlg())dlgZu();return}
   PAD.x=lx;PAD.y=-ly;
   if(rx||ry){camYaw-=rx*abs(rx)**.5*2.9*blick*dt;camPit=clamp(camPit+ry*abs(ry)**.5*1.9*blick*dt,-.25,1.2);dragT=now}
