@@ -121,7 +121,8 @@ function innenH(h){kFrame(h.x,h.y,h.z,h.w);const W=h.b/2,D_=h.t/2,[lx,lz]=h.lift
   dg(h,'blub',-9.1,-2,5);
   M_.sofa(h,1,3,6,PI,'#d98a1a');M_.kuehl(h,2,-D_+.7,6);M_.klo(h,W-1.200,D_-1,6,PI);M_.bett(h,5,4,6,'#22a86b');
   {const y=mY(7);for(const s of[-1,1]){kBox(-4+s*4,y,1,.3,.55,8,'#fff',2);kBox(-4,y,1+s*4,8,.55,.3,'#fff',2)}kBox(-4,y,1,7.700,.38,7.700,'#4ac8e8',0);if(!kS){const[X,Z]=kW(-4,1);PLB.push({x:X,z:Z,y:fr.y+y,r:3.700})}kBox(-4,y+1.100,D_+.4,1.300,.12,4.600,'#fff',1);pra(-4,y+1.260,D_+1.700,1.300,2,12.500);for(const x of[3,5.500])kBox(x,y+.3,3,.8,.12,2,'#ffb81c',2)}}
- else{M_.theke(h,-4,-2,3);M_.pflanze(h,-9,5);M_.klo(h,W-1.200,D_-1,0,PI);for(let f=1;f<h.st;f++){M_.kuehl(h,-9,-D_+.7,f);M_.herd(h,-6.800,-D_+.65,f);M_.sofa(h,-2,2,f,PI,LFAR[f]);M_.tv(h,-2,-3,f);M_.bett(h,-9,3.500,f,LFAR[f]);if(f%2)M_.wanne(h,6.500,3.500,f);else M_.klav(h,5,-D_+.7,f);M_.klo(h,W-1.200,D_-1,f,PI);M_.schrank(h,3,D_-.6,f,PI);M_.tisch(h,2.500,-1,f)}for(let a=0;a<4;a++){kCyl(-6+a*2,mY(h.st),0,.6,.7,'#8a5a30',10,1,0);kP('sph 9 7',M4(-6+a*2,mY(h.st)+1,0,0,0,0,.6,.5,.6),'#5aa84a')}}
+ else{M_.theke(h,-7.500,-3,3);M_.pflanze(h,-11,6.800);M_.klo(h,W-1.200,D_-1,0,PI);                                  // Block B: Möbel je Stockwerk, der Rest steht in raum_block.js
+  for(let f=1;f<h.st;f++){const[sz,tx,tz]=[[1.600,3,-1],[1.600,3.300,-.8],[1.800,3.500,-.6],[2,3,-1]][f-1];M_.kuehl(h,-11.300,-7.050,f,PI/2);M_.herd(h,-8.360,-D_+.65,f,1.400);M_.sofa(h,-2,sz,f,PI,LFAR[f]);M_.tv(h,-2,-2.400,f);M_.bett(h,-9,2.900,f,LFAR[f]);if(f%2)M_.wanne(h,11.050,4.200,f);else M_.klav(h,5,-D_+.7,f);M_.klo(h,W-1.200,D_-1,f,PI);M_.schrank(h,-11.400,3.710,f,PI/2);if(f!==2&&f!==3)M_.tisch(h,tx,tz,f)}}
 }
 const PLB=[];                                                          // Planschbecken: Mitte, Höhe, Halbmesser
 function koch3(h){const y=mY(KOF),D_=h.t/2; // Wettkampfküche im vierten Stock
