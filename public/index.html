@@ -72,10 +72,11 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 @media (max-height:560px){#start{align-items:safe center}#vb0{right:auto;left:10px}}
 @media (max-height:460px){#card{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px}#card>*{grid-column:1/-1}#card label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#start #nm{grid-column:1}#start #art{grid-column:2;margin:0 -8px 0 0}#art b{font-size:14px}#start #cols{margin:6px 0 6px -9px}#rl{max-height:78px;margin-bottom:8px}#card .go{min-height:48px}}
 @media (max-height:560px){#tr #vb1{display:none!important}}
+#koi{margin:8px 0 0;font-size:14px;text-align:center}.ko{display:flex;align-items:center;justify-content:center;gap:4px 10px;font-size:14px}.ko[hidden]{display:none}.ko span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ko0{margin-top:4px}#ko0 button{flex:none;font-size:15px;color:#fff;background:none;text-shadow:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}#menu .ko{justify-content:space-between;margin-bottom:10px}#kwahl .row{display:grid;gap:10px}#kwahl .row button{display:grid;gap:5px;text-align:left;padding:14px 18px}#kwahl .row span{font-weight:600;opacity:.85}
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.8.0</p><p id="pc" hidden></p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.9.0</p><p id="pc" hidden></p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -86,6 +87,8 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
     <div id="rl" role="group" aria-label="Räume"></div>
     <button class="go" id="play" disabled>Eis wird gefroren …</button>
     <p id="net0"></p>
+    <p id="koi" role="status" hidden></p>
+    <div id="ko0" class="ko" hidden><span id="ko0t" hidden></span><button id="ko0b"></button></div>
   </div>
 </section>
 
@@ -278,7 +281,13 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <h3>Steuerung</h3><p id="stg"></p>
   <div id="album" hidden></div>
   <h3>Spielstand</h3>
+  <div id="ko1" class="ko row" hidden><span id="ko1t" hidden></span><button id="ko1b"></button></div>
   <div class="row"><button id="mitn">Mitnehmen</button><button id="eins">Einsetzen</button><button id="rst">Neu schlüpfen</button></div><div id="cbox" hidden><textarea id="code" rows="4" aria-label="Spielstand als Text" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="cinf"></p><button class="go" id="cok" hidden>Übernehmen</button></div><p id="rsx" hidden>Alles geht verloren. Nochmals tippen zum Bestätigen.</p>
+</div></div>
+<div class="dlg" id="kwahl" hidden><div>
+  <header><h2>Welcher Pinguin?</h2></header>
+  <p>Hier und in deinem Konto liegen verschiedene Spielstände. Welchen willst du behalten? Der andere wird ersetzt.</p>
+  <div class="row"><button id="kwb"><b>Aus dem Konto</b><span id="kwk"></span></button><button id="kwa"><b>Von diesem Gerät</b><span id="kwg"></span></button></div>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>
 <script>
@@ -293,6 +302,7 @@ const selbst=()=>Object.freeze({peer:ich,by:null,isMe:true,sameTab:true,kind:'vi
 const sofort=!!linkW&&LS('kk-los')==='1';LS('kk-los',null);
 const K=window.KOLONIE={einladung:linkW,zuletzt:LS('kk-welt')||'',sofort,
   raeume:()=>fetch('/raeume',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
+  konto:()=>fetch('/konto',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
   los(w){los=true;frisch=w==='neu'?'1':w==='privat'?w:'';welt=frisch?'':w;if(linkW&&w!==linkW)history.replaceState(null,'','/');auf()}, // Name, 'neu', 'privat' oder '' für automatisch
   welt:'',will:'',frei:'',grund:'',max:0,link:()=>location.origin+'/w/'+K.welt,geh(w){zu=still=K.weg=true;LS('kk-welt',w);LS('kk-los','1');location.href='/w/'+w}};
 function melde(){if(pq)return;pq=true;queueMicrotask(()=>{pq=false;foto=Object.freeze([selbst(),...(an?leute.values():[])]);for(const f of hoerP)try{f({peers:foto,joined:[],left:[],updated:[]})}catch(e){}})}
@@ -11624,7 +11634,7 @@ const boden=(x,y,z)=>{const g=gl(x,z,y+.4);return Number.isFinite(g)&&abs(g-y)<.
 function ortTick(){
   if(now<ortT||hatT>0)return;ortT=now+1;
   if(!P.ab&&!P.ride&&!ORTM.has(P.mode)&&[P.x,P.y,P.z,P.yaw].every(Number.isFinite)&&boden(P.x,P.y,P.z)!==null)S.ort=[r2(P.x),r2(P.y),r2(P.z),r2(P.yaw%TAU)];
-  if(now>ortS){ortS=now+3;S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  if(now>ortS){ortS=now+3;S.at=Date.now();const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}}
 }
 function heim(){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1);P.vx=P.vy=P.vz=0}else beach()}
 // Stürzt es am selben Ort gleich wieder ab, geht es beim nächsten Mal beim Nest weiter
@@ -11637,6 +11647,63 @@ function ortZurueck(){
 // Merken, ob das Spiel ordentlich beendet wurde (siehe ABSTURZ in c.js)
 const lauf=()=>LSS('kk-lauf',play&&!document.hidden?'1':null);
 document.addEventListener('visibilitychange',lauf);addEventListener('pagehide',()=>{LSS('kk-lauf',null);LSS('kk-versuch',null)});
+// ───────── Konto: freiwillige Anmeldung mit Discord, der Spielstand liegt dann auch auf dem Server ─────────
+// kStd merkt sich, zu welchem Konto der Stand in diesem Browser gehört: r = zuletzt bestätigte Fassung auf dem Server,
+// p = gesendete, noch nicht bestätigte Fassungen (Seite ging zu), d = 1: hier weitergespielt, 2: alles gesendet, aber unbestätigt
+const kStdK='klapskolonie-konto';let kStd=null,kJ=null,kIch=null,kAn=false,kOffen=false,kFrage=null,kWeg=null;
+try{const m=JSON.parse(localStorage.getItem(kStdK));if(m&&typeof m.id==='string'&&Array.isArray(m.p))kStd=m;kJ=localStorage.getItem(KEY)}catch(e){}
+const kMerk=()=>{try{localStorage.setItem(kStdK,JSON.stringify(kStd))}catch(e){}};
+const kSag=t=>{if(play)toast(t);else{setT('koi',t);$('koi').hidden=!t}};
+// save() meldet jeden Stand, den es in den Browser schreibt
+function kontoMerk(j){if(j===kJ)return;kJ=j;if(kStd&&kStd.d!==1){kStd.d=1;kMerk()}}
+async function kontoSend(eilig){
+  if(!kAn||!kStd.d||!kJ||kWeg&&(!eilig||kWeg.j===kJ))return;
+  kWeg?.ab.abort();const w=kWeg={j:kJ,ab:new AbortController()};
+  const neu=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join(''),alt=[kStd.r,...kStd.p];kStd.p=[...kStd.p,neu].slice(-40);kStd.d=2;kMerk();
+  const body=`{"id":${JSON.stringify(kStd.id)},"alt":${JSON.stringify(alt)},"neu":"${neu}","stand":${kJ}}`;
+  try{const r=await fetch('/konto/stand',{method:'PUT',headers:{'content-type':'application/json'},body,signal:w.ab.signal,keepalive:body.length<3e4});
+    if(kWeg!==w)return;
+    if(r.ok){kStd.r=neu;kStd.p=[];if(kJ===w.j)kStd.d=0;kMerk()}
+    else if(r.status===409){kAn=false;kSag('Dein Konto wird gerade auf einem anderen Gerät bespielt. Hier speichert nur noch der Browser.')}
+    else if(r.status===401){kAn=false;kIch=null;kSag('Deine Anmeldung ist abgelaufen. Melde dich neu an, um im Konto zu speichern.')}
+  }catch(e){}finally{if(kWeg===w)kWeg=null;kontoZeig()}
+}
+function kontoNimm(s,rev){ // Stand aus dem Konto übernehmen
+  if(!adopt(s))return false;kStd={id:kIch.id,r:rev,p:[],d:0};kJ=JSON.stringify(S);try{localStorage.setItem(KEY,kJ)}catch(e){}kMerk();return true;
+}
+function kontoTitel(){$('nm').value=S.name;drawCols();if(!$('play').disabled)setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen')}
+// Welcher Stand gilt? Gefragt wird nur, wenn sonst Fortschritt verloren ginge
+function abgleich(k){
+  kIch={id:k.id,name:k.name};const c=k.stand,mein=kStd&&kStd.id===k.id,leer=!S.xp&&S.lvl<=1&&!S.nest,da=!!kStd&&(!kStd.d||mein&&kStd.d===2&&k.zuletzt===kStd.p.at(-1)),entbehr=leer&&!(mein&&kStd.d)||da; // da: alles von hier ist auf dem Server angekommen
+  if(c&&mein&&(k.rev===kStd.r||kStd.p.includes(k.rev))&&!(leer&&entbehr)){if(k.rev!==kStd.r){if(da)kStd.d=0;kStd.p=kStd.p.slice(kStd.p.indexOf(k.rev)+1);kStd.r=k.rev;kMerk()}kAn=true}
+  else if(play){if(!c&&!kStd){kStd={id:k.id,r:k.rev,p:[],d:1};kMerk();kAn=true}else kSag('Im Konto liegt ein anderer Spielstand. Du kannst nach dem Neuladen wählen.')}
+  else if(c){if(entbehr)kAn=kontoNimm(c,k.rev);else kFrage=k}
+  else{if(kStd&&!mein&&entbehr)S=fresh();kStd={id:k.id,r:k.rev,p:[],d:1};kJ=JSON.stringify(S);if(!S.xp&&S.lvl<=1&&!S.nest)kStd.d=0;try{localStorage.setItem(KEY,kJ)}catch(e){}kMerk();kAn=true}
+  if(kFrage)kontoFrag();
+}
+const kZeile=s=>(s.name||'Ohne Namen')+', Stufe '+(s.lvl|0);
+function kontoFrag(){setT('kwg',kZeile(S));setT('kwk',kZeile(kFrage.stand));open_('kwahl')}
+$('kwa').onclick=()=>{kStd={id:kFrage.id,r:kFrage.rev,p:[],d:1};kJ=JSON.stringify(S);kMerk();kFrage=null;kAn=true;$('kwahl').hidden=true;kontoZeig();kontoSend()};
+$('kwb').onclick=()=>{const k=kFrage;kAn=kontoNimm(k.stand,k.rev);kFrage=null;$('kwahl').hidden=true;kontoTitel();kontoZeig()};
+function kontoZeig(){
+  for(const i of['ko0','ko1']){$(i).hidden=!kOffen;setT(i+'t',!kIch?'':(kAn?'Gespeichert im Konto von ':'Angemeldet als ')+kIch.name);$(i+'t').hidden=!kIch;setT(i+'b',kIch?'Abmelden':'Mit Discord anmelden')}
+}
+async function kontoKnopf(){
+  if(play)save();
+  if(!kIch){const K=KO_(),w=play&&!solo&&K.welt||K.einladung;ZUR.weg=1;location.href='/konto/an'+(w?'?w='+w:'');return}
+  await kontoSend(true);try{const r=await fetch('/konto/ab',{method:'POST'});if(!r.ok)throw 0}catch(e){kSag('Abmelden hat nicht geklappt. Versuch es nochmals.');return}
+  kIch=null;kAn=false;kFrage=null;$('kwahl').hidden=true;kSag('');kontoZeig();
+}
+$('ko0b').onclick=$('ko1b').onclick=kontoKnopf;
+let kSpaet=false;
+async function kontoLies(p){try{const k=await p;kSpaet=false;kOffen=k.an;if(k.id)abgleich(k)}catch(e){kSpaet=true}kontoZeig()}
+// Vor dem Titelbild, damit gleich der richtige Pinguin dasteht. Ein stummer Server hält das Spiel nicht auf
+async function kontoStart(){
+  const K=KO_();if(!K?.konto)return;
+  const q=new URLSearchParams(location.search).get('konto');if(q){history.replaceState(null,'',location.pathname);kSag(q==='nein'?'Anmeldung abgebrochen.':'Die Anmeldung hat nicht geklappt. Versuch es nochmals.')}
+  await kontoLies(Promise.race([K.konto(),new Promise((_,f)=>setTimeout(f,4000))]));
+  setInterval(()=>{if(kSpaet)kontoLies(K.konto());else kontoSend()},20000);
+}
 await LADE.schritt(87,'Karte wird gezeichnet …');
 // ───────── Bewegung ─────────
 const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
@@ -11938,8 +12005,8 @@ $('rst').onclick=()=>{if($('rsx').hidden){$('rsx').hidden=false;return}const n=S
 
 // ───────── Speichern ─────────
 let store=null,busy=false;
-function save(){dirty=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
-addEventListener('pagehide',()=>play&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)save()});
+function save(){dirty=false;const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}if(store&&!busy){busy=true;S.at=Date.now();store.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>busy=false)}}
+addEventListener('pagehide',()=>{if(play)save();kontoSend(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(play)save();kontoSend(true)}});
 
 // ───────── Schlüpfen und Start ─────────
 const shell=mesh(EGGG,SHINY);shell.visible=false;scene.add(shell);let hatT=0;const hat0=()=>hatT;
@@ -11991,7 +12058,7 @@ function begin(quiet){
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;
-async function losGehts(){if(play||gehtLos||$('play').disabled)return;gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
+async function losGehts(){if(play||gehtLos||$('play').disabled)return;if(kFrage){kontoFrag();return}gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
 $('play').onclick=losGehts;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')losGehts()});
 
 // ───────── Hauptschleife ─────────
@@ -12045,8 +12112,9 @@ async function connect(){
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
+  if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort&&!kFrage)begin(true);else roomTick();
 }
+await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({P,S_:()=>S,grSch:step,grBild:()=>{drawFrame();afterDraw()},grBlick:(y,p)=>{camYaw=y;if(p!==undefined)camPit=p;camInit=false},grKam:cam,grHim:himTick,landC:()=>landCtx(),aNear,kurve_:()=>P.le?adiff(sAt(P.le,P.ls+3)[3],sAt(P.le,P.ls)[3])/3:0,inS,inN,nWas,nWh,NW,NRM,NPU,NMO,NLA,NGAT,NHE,NKR,NPI,DIRM,mZ_:()=>mZiel(),GNUL,GROH,gVor,sFrei,inS_:inO,SRB,DRAP,geiS,sPack,SPFb:()=>SPF.map(o=>o.bis||0),remotes_:()=>remotes,NET_:NET,sBod,sDek,SEDt,SPF,SWE,SSTR,SLU,sKafig:SKAF,sSepp:SEPU,SKARI,SDOR,sOrt,gps:()=>({x:P.x-SX,z:P.z-SZ}),S_BA:SBA,GFZ,GBD,GUHR,GKIS,GBU,GNUL,GKAN,GML_:GML,GML,SPO,EVG,grEv,HAN:GFZ[0],RMP,rmpAt,bdAt,BDL,MKA,mGo,mN,mF_,SEPP,grCtx,slapGr,HGr,gFl,gruR,inGr,gPol,BRK,kipAt,hanAt,setCk:v=>{ckO=v-now},get now(){return now},FERN,finLos,LUE,KRA_,ROBO,ALLI,FIN,RADL,P_ORT,fernZ,vCtx2,ANZP,VE,VL,VBO,KONL,VZI,KEK,VHD,VKA,QUI,TEA,TE_,RIV,FIRE,VPAD,GRP,GRG,VG,WOLK,VX,VY,VZ,inV,vCtx,vStart,ziele,deckel,vGo,vF,vN,bossLos,bossHit,evS:(...a)=>act(...a),ck:()=>ck(),cuhr:()=>cU,cuVer:d=>{cU+=d},copSicht:()=>COPV.filter(v=>v.g.visible).length,bossSicht:()=>BOSG.visible,CN,CW,CAR,COPS,BOS,CKA,CY,CTA,ZAH,WERK,DONP,SKA,FLIPO,PEDK,BALF,WURF_,PRZ,PRY,SK,CRE,RAD,cStart,donRede,cityCtx,stern_,erwischt,SPRu:SPR,weiter_:()=>weiter(),get cm(){return CM},doSlap,WT,WUF,MELpi,LEU,SKF_:SKF,PB_:PB,pbCtx,pbWurf,zoneAn,HBg,BGX_:BGX,BGZ_:BGZ,kochen,ev:(e,b)=>onEvent(e,b),get uhr(){return now},imEss,GST,KOK,PIK,PALM,GRIL,WETT,imCtx,strCtx,GRpi,schritt,SCHR,FINA,KIN,FILM,shWeiter,shStart,get miT(){return miT},get spT(){return spT},MIs,KB_,mY,imK,shSlap,kinoSlap,shRing,imKi,I,EV,KUGN,GR,Y2,GPL,ZON,evAn,evOrt,pbLeu,pHau,leer_,reak,get gp(){return gp},HINT_:0,ava:()=>avatar,UG,cam,ZGL:ZGC,UL,KLO,SMU,KOH,UKA,uGo,uN,uF_,uC,uZiel,uCtx,slapU,U_,UX,UZ,UY,UH,UGL,uGl,ULU,uLuck,NUL,KUGL,UAKT,UKNO,UKAM,ZGC,SMO,HAUF,PROP,UBAU,breakProp,inU,uJagd,uSchreib,smParry,uHaft,FC,uMap,slapAlp,GEI,MUR_A,ZUEG,SW,GEIER,RIE,AKA,GROS,alGo,alN,alF,alZiel,zugAt,HAl,ALZ,GFELS,HORST,FSEE,RING,RIES,RODX,ECHOP,MURB,alpCtx,alpMap,LOKF,GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},freeze(){requestAnimationFrame=()=>0}}));
 </script>
