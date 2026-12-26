@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node test/regeln.js",
+    "pruefen": "node test/namen.mjs",
+    "bild": "node test/spiel.mjs",
     "test:konto": "node test/konto.js",
     "last": "node test/last.js",
     "bauen": "node quelle/bauen.mjs",

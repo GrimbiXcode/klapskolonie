@@ -174,6 +174,8 @@ npm start                  # http://localhost:3000
 npm test                   # Regeln der Welten
 DATABASE_URL=… npm run test:konto   # Anmeldung und Spielstände, braucht eine leere Testdatenbank
 npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
+npm run pruefen            # doppelte Namen und Syntax im gebauten Spiel
+npm run bild -- 6 560      # Bild aus dem laufenden Spiel (braucht Playwright)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```
 
@@ -199,7 +201,7 @@ Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Fig
 
 ## Version
 
-Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md`.
+Der Startbildschirm zeigt die Version aus `package.json`. Angehoben wird sie mit `npm version minor --no-git-tag-version` (Neues) oder `patch` (Korrekturen), das Spiel wird dabei gleich neu gebaut. Die Regeln für Agents stehen in `AGENTS.md` und `agents/`.
 
 ## Grenzen
 

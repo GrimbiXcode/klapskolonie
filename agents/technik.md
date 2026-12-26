@@ -1,0 +1,84 @@
+# Technik: Aufbau, Einhängestellen, Fallen
+
+Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur Namen. Vor dem Übernehmen kurz mit `grep` prüfen.
+
+## Aufbau
+
+- `quelle/bauen.mjs` hängt alle Dateien der Liste `spiel` **in dieser Reihenfolge** zu einem einzigen Modul zusammen. `e.js` bleibt zuletzt.
+- **Ein gemeinsamer Namensraum.** Ein doppelter Name, und das Spiel startet nicht. Schlüssel in `SFX`, `LBT`, `SK`, `DTU` und `WEAR` überschreiben sich dagegen **lautlos**. Darum eigenes Präfix pro Gebiet (Grube `g…`, Klapsträger `v…`), auch für Zähler in `S.s` und Netz-Ereignisse. `npm run pruefen` findet beides, ausser Zähler und Ereignisse: diese mit `grep` suchen.
+- Der Code ist dicht, mit sehr langen Zeilen und kurzen deutschen Namen. Den Stil beibehalten. Kommentare auf Deutsch, dort wo etwas nicht offensichtlich ist.
+- Lesen mit `sed -n … | cut -c1-900`. Ändern mit einem Python-Skript und `assert s.count(alt) == 1` vor jedem Ersetzen.
+- Mathematik ist ohne `Math.` verfügbar (`sin`, `hypot`, `clamp`, `lerp`, `sst`). Ausnahmen wie `Math.atan` und `Math.random` ausschreiben.
+
+## Wichtigste Bausteine
+
+| Name | Zweck |
+|---|---|
+| `P`, `S`, `S.s`, `I` | Spieler, Spielstand, Zähler im Spielstand, Eingabe |
+| `inc(k)`, `gain(n)`, `geld(n)`, `S.pts` | Zähler, Erfahrung, Stäbli, Fähigkeitspunkte |
+| `toast(t, gross)`, `rede(name, sätze, danach)`, `sag_(figur, text)`, `kette(name)` | Meldung, Dialog, Sprechblase, Serie |
+| `sfx`, `sfxAt(k, x, z)`, `SFX`, `tone`, `hiss`, `vox` | Töne. Alle werden erzeugt, es gibt keine Tondateien |
+| `kFrame`, `kBox`, `kCyl`, `kP`, `bau(fn, material, gruppe)` | Bauten samt Kollision |
+| `puff`, `confetti`, `shake`, `fade(fn)` | Effekte |
+| `ck()`, `now` | gemeinsame Uhr aller Spieler, eigene Spielzeit |
+| `act(k, …)`, `onEvent` | Ereignis an alle, Empfang |
+| `num(v, min, max, ersatz)` | jeden fremden oder gespeicherten Wert begrenzen |
+| `rk(k)` | gelernte Stufe einer Fähigkeit |
+| `P.mode` | 0 Gehen, 1 Bauch, 2 geklapst, 3 Schwimmen, 4 Luft, 5 Rutsche, darüber Fahrzeuge und Sonderzustände |
+
+## Einhängestellen für ein neues Gebiet
+
+Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit Bauten, Figuren, Mechaniken, Ereignissen und Geschichte. Vorbild ist `gruber.js` und `grube.js`. Alle Fundstellen der Vorbilder zeigt `grep -nE '\b(inGr|grCtx|slapGr|grText|grubeTick)\b' quelle/*.js`, für Räume unter der Erde dasselbe mit `inS`.
+
+| Datei | Was |
+|---|---|
+| `bauen.mjs` | beide Dateien in `spiel`, Ladetext in `SCHRITT` |
+| `b.js` | Boden `H`, `gl`, `gradL`; neue Werte des Spielstands in `adopt()` begrenzen (Kapitel, `S.wear`) |
+| `r.js` | `HS`, `inLW` |
+| `u.js` | `inWorld`, `bound`, bei Räumen auch `dry`, `aCam`. Sonst schiebt die Grenze Spieler hinaus |
+| `i.js`, `j.js` | `landR` für Einschnitte (beide Seiten begrenzen), Landnetz und Bäume aussparen |
+| `d.js` | Grenzen in `syncRemotes`. Sonst kleben Mitspieler am Rand der alten Welt |
+| `traeger.js`, `staffel.js`, `v.js` | Entenjet, Dosenanzug und Heli haben eigene Grenzen; dazu `ziele()`, `WOHER`, Modus-Verteiler |
+| `stadt.js` | `landCtx` (Taste E), Modus-Verteiler, Kameraabstand `landD` |
+| `e.js` | Klapskette in `doSlap`, Karte in `drawMap`, Aufgabentext, Takt in `step`, Anwesenheitsfeld, Entdeckungen `DISC` (neue **hinten** anhängen, die Nummern stehen im Spielstand), Testhaken |
+| `t.js` | `WMAX`, `MMAX` für neue Hüte und Modi |
+| `stabil.js` | `ORTM`: Modi, in denen der Ort nicht gespeichert wird |
+| `himmel.js` | `SBI`: Sternbild mit einem Platz pro Fähigkeit |
+| `server.js` | `nahDran` und `DROSSEL` für laufende Bewegungen; neue Servermodule im `Dockerfile` |
+
+Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git branch -r`). Zwei Sitzungen griffen schon zur selben Nummer.
+
+## Mehrspieler
+
+- **Alles Regelmässige allein aus `ck()` berechnen:** Fahrzeuge, Ereignisse, Rundgänge. Dann stimmt es bei allen ohne Netzverkehr und ohne Gastgeber.
+- Übers Netz geht nur, was jemand auslöst: `act('kürzel', …)`. Den Empfang mit `onEvent` verketten und alle Werte mit `num` begrenzen.
+- **Wer später kommt, muss den Stand sehen.** Dauerhaftes gehört ins Anwesenheitsfeld des Gebiets (`sPack()` als Vorbild).
+- **Der Server nimmt nur 24 Felder** pro Nachricht und Spieler und 6000 Zeichen, der Rest fällt still weg. Das Spiel kennt schon 26 Feldnamen. Bestehende Felder mitbenutzen oder die Grenze in `server.js` anheben.
+- Verfolger rechnet der verfolgte Spieler, frei laufende Gegner der Gastgeber (`NET.host`).
+- Mitfahrende übertragen Fahrzeug und Platz, nicht den Ort. Sonst fahren sie neben der Gondel her.
+- `Math.random` beim Aufbau ist verboten: Die Welt muss bei allen gleich sein. `rng(zahl)` nehmen. Die Reihenfolge in `DING` und `LEU_S` ist eine Netzkennung, darum nur hinten anhängen.
+
+## Boden, Wasser, Kollision
+
+- **Unter y = 0 gilt alles als Wasser.** Neue Gebiete ganz darüber legen oder als eigenen Raum mit Test wie `inS(x, y, z)`.
+- Schwimmen rechnet fest mit Höhe 0. Wasser auf anderer Höhe braucht einen eigenen Modus wie `nSwim`.
+- Bewegte Böden: Gefälle `[0, 0]` liefern, sonst rutscht man ab.
+- Schnelle Pinguine übersprangen dünne Wände (B: «durchglitchen»). `wandWache` tastet den Weg ab. Neue Wände mit Tempo prüfen.
+- Bänke, Pfosten und Dekor versperren gern Wege. Das zeigen nur Ablauftests.
+- Aktionen auf E dürfen sich nicht verdecken. Reihenfolge im `…Ctx` prüfen.
+
+## Tempo und Speicher (B: keine Ruckler, keine Abstürze)
+
+- Kleinteile in eine eigene Gruppe legen, die nur in der Nähe sichtbar ist. Gelände und weithin Sichtbares getrennt.
+- Geländenetze in Stücke teilen, Verstreutes mit `instF` in Felder gruppieren.
+- `kRnd = 0` für Kisten ohne Fasen: halbiert die Dreiecke. Winziges braucht winzige Geometrie.
+- Ein neues Gebiet darf nicht langsamer sein als Klapswil. Zeichenaufrufe, Dreiecke und Ladezeit vorher und nachher messen.
+- Weltteile (Japan und folgende) werden erst beim Hinfliegen geladen, nicht beim Start.
+- Vom Umbau auf WebGPU wurde abgeraten: rund 50 eigene Shader-Stellen.
+
+## Spielstand
+
+- **Nie Fortschritt verlieren.** Alte Stände müssen laden und am alten Ende der Geschichte weiterkommen. Bei neuen Kapiteln die Obergrenze in `adopt()` anheben.
+- Weichen zwei Stände voneinander ab, bleiben beide. Löschen braucht zwei Schritte.
+- Das Spiel lädt sich **nie** selbst neu. Ort und Fortschritt werden laufend gespeichert.
+- Anmeldung und Datenbank bleiben freiwillig: Ohne sie läuft alles.
