@@ -2,26 +2,18 @@
 // node quelle/plan/flughafen.mjs karte.svg
 import {readFileSync,writeFileSync} from 'node:fs';
 const l=n=>readFileSync(new URL('../'+n,import.meta.url),'utf8');
-// Echtes Gelände von Strand und Stadt, ohne Browser
-const {landR,HAUS,STRS,HS,atR,inV,clamp,lerp,sst}=new Function(`const TAU=Math.PI*2,{sin,cos,abs,min,max,hypot,atan2,PI,sqrt,exp,floor,round}=Math;const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};const wob=(x,z)=>sin(x*.21+z*.13)*.5+sin(x*.11-z*.27+2)*.5;const atR=(x,z)=>hypot(x-40,z+345);
-${l('traegr.js')}${l('r.js')}${l('i.js')}${l('alpr.js')}${l('gruber.js')}return{landR,HAUS,STRS,HS,atR,inV,clamp,lerp,sst}`)();
+// Echtes Gelände von Insel, Berg, Strand, Stadt und Flughafen, ohne Browser
+const {landR,HAUS,STRS,HS,HB,inV,FLT,flAt,FLB,FGR,FGV,clamp,lerp,sst,inFlW}=new Function(`const TAU=Math.PI*2,{sin,cos,abs,min,max,hypot,atan2,PI,sqrt,exp,floor,round}=Math;const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};const wob=(x,z)=>sin(x*.21+z*.13)*.5+sin(x*.11-z*.27+2)*.5;const atR=(x,z)=>hypot(x-40,z+345);
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+${['traegr','m','r','i','alpr','gruber','flugr'].map(n=>l(n+'.js')).join('')}return{landR,HAUS,STRS,HS,HB,inV,FLT,flAt,FLB,FGR,FGV,clamp,lerp,sst,inFlW}`)();
 const {abs,min,max,hypot,sin}=Math;
-// ── Lage. Alles auf Stadthöhe FY; der Damm fällt ringsum ins Meer ──
-const FX0=-552,FX1=-205,FZ0=525,FZ1=872.5,FY=12;                          // Bereich, Spiegelbild der Grube
-const DAM=[-500,-236,537,860];                                             // Damm: x0, x1, z0, z1
-const PIS={x:-464,z0:543,z1:853,b:15};                                     // Piste: Mitte, Länge, halbe Breite
-const ROL=[[-424,560,-424,836,5],[-464,560,-424,560,5],[-464,836,-424,836,5],[-424,700,-390,700,5]]; // Rollwege
-const ZUF=727,ZUB=6;                                                       // Zufahrt: verlängerte Strasse beim Chilbiplatz
-const BAU=[['Terminal',-292,700,24,130],['Finger A',-326,660,44,9],['Finger B',-326,700,44,9],['Finger C',-326,740,44,9],['Tower',-300,806,11,11],['Hangar',-352,574,46,34],['Fracht',-292,590,30,22],['Rega',-262,826,16,14]];
-const GAT=[['1',-362,660],['2',-362,700],['3',-362,740]];                   // Standplätze
-function flugR(x,z){
- const dx=max(DAM[0]-x,0,x-DAM[1]),dz=max(DAM[2]-z,0,z-DAM[3]),d=hypot(dx,dz)+1.5*sin(x*.13+z*.09);
- let h=lerp(FY,-22,sst(2,34,d));
- h=max(h,landR(x,z));
- if(x>-262)h=lerp(h,FY,sst(ZUB+5,ZUB,abs(z-ZUF)));                          // Einschnitt durch den Felskranz
- return h}
-const stadt=(x,z)=>x>-205&&x<-160&&abs(z-ZUF)<ZUB+5?lerp(landR(x,z),FY,sst(ZUB+5,ZUB,abs(z-ZUF))*sst(-160,-172,x)):landR(x,z);
-const G=2.5,HZ=(x,z)=>x<=FX1?flugR(x,z):stadt(x,z),at=(x,z)=>{const u=x/G,v=z/G,i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j,q=(a,b)=>HZ(a*G,b*G);return lerp(lerp(q(i,j),q(i+1,j),f),lerp(q(i,j+1),q(i+1,j+1),f),g)};
+// Lage wie in flugr.js, flug.js und raum_flug.js
+const FY=12,G=2.5,PIS={x:-464,z0:553,z1:844,b:15};
+const ROL=[[-424,566,-424,830,5],[-464,566,-424,566,5],[-464,830,-424,830,5],[-424,660,-390,660,5]];
+const ZUF=727,ZUB=6;
+const BAU=[['Terminal',-292,700,24,130],['Finger A',-326,660,44,9],['Finger B',-326,700,44,9],['Finger C',-326,740,44,9],['Tower',-300,806,14,14],['Hangar',-352,574,46,34],['Fracht',-292,590,30,22],['Rega',-262,826,16,14]];
+const GAT=[['1',-362,660],['2',-362,700],['3',-362,740]];
+const at=HS;
 // ── Prüfungen ──
 let gut=0,schlecht=0;const ok=(n,b,w='')=>{b?gut++:schlecht++;console.log(b?'  ok   ':'FEHLER ',n,w)};
 let st=0,qu=0,hang=0;for(let x=-172;x>-262;x-=2.5){st=max(st,abs(at(x-2.5,ZUF)-at(x,ZUF))/2.5);qu=max(qu,abs(at(x,ZUF+3)-at(x,ZUF-3))/6);hang=max(hang,at(x,ZUF+14)-FY,at(x,ZUF-14)-FY)}
@@ -32,8 +24,14 @@ for(const[n,x,z,b,t]of BAU){let a=99,c=-99;for(let i=-1;i<=1;i+=.5)for(let j=-1;
 for(let i=0;i<BAU.length;i++)for(let j=i+1;j<BAU.length;j++){const a=BAU[i],b=BAU[j];if(abs(a[1]-b[1])<(a[3]+b[3])/2-.01&&abs(a[2]-b[2])<(a[4]+b[4])/2-.01&&!(a[0]==='Terminal'&&b[0].startsWith('Finger')))ok(a[0]+' und '+b[0]+' getrennt',false)}
 for(const[n,x,z]of GAT)ok('Standplatz '+n+' frei vom Rollweg',x-13>-419+0&&!BAU.some(q=>q[0][0]!=='F'&&abs(x-q[1])<13+q[3]/2&&abs(z-q[2])<13+q[4]/2));
 ok('kein Haus an der Zufahrt',!HAUS.some(h=>h.x-h.X<-160&&abs(h.z-ZUF)<h.Z+ZUB+2));
-// Start nach Norden und Süden: Abstand zu allem, was in der Luft hängt oder hoch ist
-for(const s of[-1,1]){let frei=99;for(let d=0;d<700;d+=5){const x=PIS.x,z=(s<0?PIS.z0:PIS.z1)+s*d,y=FY+min(150,d*.35),b=z>165&&z<1300&&x>-240?HS(x,z):-22;frei=min(frei,y-max(b,0));if(inV(x,y,z))frei=-1}ok('Abflug '+(s<0?'Norden':'Süden')+' frei',frei>8,`mindestens ${frei.toFixed(0)} m Luft`)}
+// Rundflug: überall Luft unter den Rädern, nie durch den Klapsträger, keine Sprünge
+{let luft=99,wo='',vm=0,st=0,sp=0,ho=0,L=null;const o={};for(let u=.1;u<FLT.T;u+=.1){flAt(u,o);if(o.g===1&&o.y>40)for(const[a,b]of[[0,0],[13,0],[-13,0],[0,12]]){const x=o.x+a,z=o.z+b,h=x>165&&z<=220?HB(x,z):hypot(x,z)<150?14:z>165?HS(x,z):0;if(o.y-h<luft){luft=o.y-h;wo=`bei ${x|0}, ${z|0}`}}if(inV(o.x,o.y,o.z))luft=-1;if(L){const d=hypot(o.x-L.x,o.y-L.y,o.z-L.z);vm=max(vm,d*10);sp=max(sp,abs(o.yaw-L.yaw))}st=max(st,abs(o.pi));ho=max(ho,o.y);L={...o}}
+ok('Rundflug mit Bodenabstand',luft>12,`mindestens ${luft.toFixed(0)} m ${wo}, höchstens ${ho.toFixed(0)} m hoch`);ok('Rundflug fliegbar',vm<48&&st<.75&&sp<.25,`bis ${vm.toFixed(0)} m/s, Steigung ${(st*57.3).toFixed(0)} Grad, Drehung ${sp.toFixed(2)} pro 0.1 s`);
+if(process.env.PROFIL)for(const[i,q]of FLT.p.entries())if(q.g===1&&i%12===0)console.log(q.x|0,q.z|0,'y',q.y.toFixed(0),'boden',(q.x>165&&q.z<=220?HB(q.x,q.z):q.z>165?HS(q.x,q.z):0).toFixed(0),'steig',(q.n*57).toFixed(0));
+ok('Dauer',FLT.T>120&&FLT.T<190,`Start nach ${FLT.S.toFixed(0)} s, Luft ab ${FLT.A.toFixed(0)}, Landung ${FLT.L.toFixed(0)}, am Gate ${FLT.T.toFixed(0)} s`)}
+ok('Einstieg aus dem Meer',at(-520,700)>1&&at(-540,700)<0&&(at(-500,700)-at(-530,700))/30<.6,`${at(-520,700).toFixed(1)} m bei x −520`);
+let okw=true;for(let x=-160;x>-540;x-=2)if(!inFlW(x,727)&&x<-172)okw=false;ok('Zufahrt durchgehend begehbar',okw);
+ok('Gepäckband',FGR[0].L/FGV>18&&FGR[0].L/FGV<40,`${((FGR[0].L+FGR[1].L+FGR[3].L)/FGV).toFixed(0)} s bis zum Rollfeld`);
 console.log(gut,'in Ordnung,',schlecht,'Fehler');
 // ── Karte. x nach rechts, z nach unten ──
 const S=2.4,X0=-560,X1=-100,Z0=510,Z1=885,px=(x,z)=>[(x-X0)*S,(z-Z0)*S],W=(X1-X0)*S,HH=(Z1-Z0)*S;let s='';

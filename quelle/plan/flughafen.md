@@ -1,6 +1,6 @@
 # Flughafen Klapswil: das Tor zur Welt
 
-Stand: Entwurf, noch nichts gebaut. Offene Entscheidungen stehen am Schluss.
+Stand: Etappe 1 ist gebaut (Version 1.12.0). Etappe 2 mit Japan ist der nächste Schritt. Die Entscheidungen stehen am Schluss.
 
 ![Karte](flughafen.png)
 
@@ -37,7 +37,8 @@ Ein Damm im Meer westlich von Klapswil, gegenüber der Grube Goldbraun. Die Wert
 | Bereich | x −552 bis −205, z 525 bis 872, gleich gross wie die Grube |
 | Höhe | 12, wie die Stadt. Alles liegt über dem Meer |
 | Zufahrt | Verlängerung der Strasse beim Chilbiplatz (z 727), eben, durch einen Einschnitt im Felskranz mit bis zu 27 m hohen Wänden |
-| Piste | 310 m, genau in Nord-Süd-Richtung |
+| Damm | x −500 bis −236, z 545 bis 852, mit steiler Böschung. Im Westen führt eine Rampe aus dem Meer hinauf |
+| Piste | 291 m, genau in Nord-Süd-Richtung |
 | Terminal | 24 × 130 m, zwei Stockwerke, drei Finger mit je einem Standplatz |
 | Abflug | nach Norden und Süden über offenes Meer, beide Wege sind frei |
 
@@ -60,9 +61,9 @@ Den Flughafen sieht man erst, wenn man aus dem Einschnitt kommt. Das ist derselb
 
 ## Mechaniken
 
-**Gepäckanlage.** Man legt sich am Schalter aufs Band und wird Gepäck. Die Fahrt dauert rund 40 Sekunden: Klappe, Röntgen (man sieht sein Skelett und die gegessenen Fische), Weichen, Schleuder, Rutsche. Wer Weichen klapst, bestimmt den Ausgang: Gepäckausgabe, Rollfeld oder Fundbüro. Lehnen und Tempo kommen aus der Lore im Stollen.
+**Gepäckanlage.** Man legt sich am Schalter aufs Band und wird Gepäck. Bis zum Rollfeld dauert die Fahrt 34 Sekunden: Klappe, Röntgen (man sieht sein Skelett und die gegessenen Fische), Weichen, Schleuder, Rutsche. Wer Weichen klapst, bestimmt den Ausgang: Gepäckausgabe, Rollfeld oder Fundbüro. Die Weichen gelten für alle im Raum.
 
-**Sicherheitskontrolle.** Es piepst immer. Fische, Glace und Rucksackinhalt müssen in die Schale und kommen auf der anderen Seite heraus, manchmal in anderer Reihenfolge und angebissen. Durchrutschen auf dem Bauch geht auch, dann läuft Zöllner Zumstein hinterher.
+**Sicherheitskontrolle.** Es piepst immer. Manchmal kommt ein Fisch nicht aus dem Röntgen zurück. Durchrutschen auf dem Bauch geht auch, dann läuft Zöllner Zumstein hinterher.
 
 **Einweisen.** Mit zwei Kellen ein Flugzeug auf den Standplatz winken: links, rechts, Stopp. Es macht genau, was man winkt. Auch wenn dort ein Glacestand steht.
 
@@ -70,16 +71,16 @@ Den Flughafen sieht man erst, wenn man aus dem Einschnitt kommt. Das ist derselb
 
 **Triebwerk.** Wer hinter einem startenden Flugzeug steht, fliegt auch. Über den Rand des Damms ins Meer.
 
-**Rundflug.** Gate 1, rund 90 Sekunden über Klapsalp, Stadt, Strand, Skiberg und Insel. Das Flugzeug folgt der gemeinsamen Uhr, sobald es abgehoben hat, und ist für alle am selben Ort. Mitfahrende dürfen auf den Flügel und jederzeit abspringen. Einen Fallschirm gibt es, er ist ein Badetuch.
+**Rundflug.** Gate 1, rund 106 Sekunden in der Luft über Insel, Skiberg, Grube, Stadt und Klapsalp. Das Flugzeug folgt ab dem Boarding der gemeinsamen Uhr und ist für alle am selben Ort. Mitfahrende dürfen auf den Flügel und jederzeit abspringen. Einen Fallschirm gibt es, er ist ein Badetuch.
 
 ### So läuft jeder Flug
 
 | Phase | Dauer | Was passiert |
 |---|---|---|
 | Boarding | 20 s | Beginnt, wenn der Erste einsteigt. Alle im Raum lesen es auf der Anzeige und können dazukommen |
-| Rollen und Start | 25 s | Das Flugzeug fährt sichtbar über das Rollfeld |
-| Flug | Rundflug 90 s, Fernflug ab 45 s | Fernflug ab Etappe 2 in der Kabine |
-| Landung | 15 s | |
+| Rollen und Start | 31 s | Das Flugzeug fährt sichtbar über das Rollfeld |
+| Flug | Rundflug 106 s, Fernflug ab 45 s | Fernflug ab Etappe 2 in der Kabine |
+| Landung und Rückweg zum Gate | 35 s | |
 
 Niemand wartet auf einen Fahrplan. Fährt der Flug ohne einen los, startet der nächste nach der Rückkehr.
 
@@ -155,7 +156,7 @@ Offen, sobald Klapswil offen ist (`S.s.auf`), wie die Grube.
 ## Fähigkeiten
 
 - **Vielflieger** (3 Stufen): länger gleiten beim Abspringen, überall in der Welt.
-- **Handgepäck** (2 Stufen): schneller auf Bändern und Rutschen, dann überstehen Fische jeden Sturz.
+- **Handgepäck** (2 Stufen): schneller auf dem Gepäckband, und Zumstein lässt die Fische in Ruhe. Mit Stufe 2 verliert man bei einem Treffer keine Steine mehr.
 
 ---
 
@@ -253,8 +254,8 @@ Drei weitere Weltteile auf dieselbe Art würden Ladezeit und Speicher für alle 
 
 ---
 
-# Offene Entscheidungen
+# Entscheidungen
 
-1. **Erstes Ziel.** Vorschlag: Japan. Alternative: Dubai, dort liesse sich viel vom Skiberg wiederverwenden.
-2. **Wann der Flughafen öffnet.** Vorschlag: zusammen mit Klapswil. Alternative: erst nach der Geschichte der Stadt, als Belohnung.
-3. **Freischalten der Ziele.** Vorschlag: Nach dem Erstflug sind alle gebauten Ziele offen. Alternative: Jedes Ziel öffnet das nächste.
+1. **Erstes Ziel:** Japan.
+2. **Der Flughafen öffnet** zusammen mit Klapswil.
+3. **Freischalten:** Nach dem ersten Rundflug sind alle gebauten Ziele offen.
