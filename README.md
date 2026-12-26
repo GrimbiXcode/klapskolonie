@@ -52,6 +52,12 @@ Der versteckte Komplex unter Santas Fabrik. Lage, Boden und Lorengleis stehen in
 - **Essen am Strand** (`quelle/imbiss.js`): Grill, Pommes mit Möwen, Melonen, Kokosnüsse, Picknickkörbe, Wettessen.
 - **Zurück-Taste:** `quelle/steuer.js` legt beim Start einen Verlaufseintrag an. Zurück öffnet deshalb das Menü, statt die Seite zu verlassen.
 
+## E-Trottis, Putschautos und Chilbi
+
+- **E-Trottis** (`quelle/trotti.js`): 18 Stück stehen in Klapswil im Weg. Mieten geht erst nach vier Schritten in der App, abgeben nur in der Zone beim Bahnhof (`TZO`). Wer sonst wo absteigt, wird vom Trotti verfolgt, bis es drei Klapse bekommt oder nach 50 Sekunden aufgibt. Dazu fahren fünf Raser durch die Stadt.
+- **Putschauto auf der Flucht** (`bandeHau`): Dreimal mit Schwung dieselbe Stelle der Bande rammen, dann bricht das Auto aus und fährt überall.
+- **Chilbi-Ereignisse** (`quelle/chilbi.js`): alle 75 Sekunden nach der gemeinsamen Uhr eines von fünf: Säulirennen mit Wette, Ballonjagd, durchdrehendes Riesenrad, goldene Wurst, Feuerwerk. «Klaps den Lukas» steht immer.
+
 ## Grafik
 
 `quelle/schlank.js` zeichnet von verstreuten Objekten nur, was Kamera, Spiegelung oder Schatten sehen, übersetzt alle Shader beim Laden und senkt bei «Grafik: Auto» zuerst die Auflösung und erst dann die Effekte.

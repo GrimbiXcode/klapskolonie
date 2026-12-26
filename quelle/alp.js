@@ -80,7 +80,7 @@ Object.assign(SPRU,{a:['Grüezi! Hier oben sagt man Du. Und dann nichts mehr.','
 WEGE_S.push({...(p=>{const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return{p,s,l:s.at(-1)}})(AWEG.slice(0,8))});
 const aufA=o=>{o.y=lerp(o.y,HS(o.x,o.z)+(o.uf||.05),.2);return null};
 {const w=WEGE_S.length-1;for(let i=0;i<4;i++){const o=neuL(i===3?'k':'w',0,0,ALY,0,{weg:w,v:1.3+i*.2}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z)}
- for(let k=0;k<5;k++)for(const s of[-1,1]){const a=.5+k*.55,x=RING[0]+cos(a)*11.5-sin(a)*s,z=RING[1]+sin(a)*11.5+cos(a)*s;neuL((k+s)%3?'a':'k',x,z,RING[3]-.02,atan2(RING[0]-x,RING[1]-z),{a:'sitz',eig:o=>SW.jub>now?{sit:1,up:1,hop:abs(sin(now*9+o.i))*.25}:aufA(o),uf:.02})}
+ for(let k=0;k<5;k++)for(const s of[-1,1]){const a=.5+k*.55,x=RING[0]+cos(a)*11.5-sin(a)*s,z=RING[1]+sin(a)*11.5+cos(a)*s;neuL((k+s)%3?'a':'k',x,z,RING[3]-.02,atan2(RING[0]-x,RING[1]-z),{a:'sitz',uh:(k+s)%3?.16:.43,eig:o=>SW.jub>now?{sit:2,up:1,hop:abs(sin(now*9+o.i))*.25}:null})}
  neuL('a',-70,980,HS(-70,980),1,{a:'essen',eig:aufA})}
 const LOKF=neuL('r',134,524.6,LY+.6,PI,{a:'warten',g:4,eig:o=>{o.y=LY+.58;return zOk()?null:{lie:1,kopf:1}}});let lokN=0;
 const zOk=()=>!!S.s.zauf;
