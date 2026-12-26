@@ -351,7 +351,7 @@ function begin(quiet){
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;
-async function losGehts(){if(play||gehtLos||$('play').disabled)return;if(kFrage){kontoFrag();return}gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
+async function losGehts(){if(play||gehtLos||$('play').disabled)return;gehtLos=true;audioOn();fang();const L=window.LADE;if(L){L.zeig(35,'Ab aufs Eis …',0);await L.bild();L.zeig(95,'Ab aufs Eis …',5);await L.bild()}begin();gehtLos=false}
 $('play').onclick=losGehts;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')losGehts()});
 
 // ───────── Hauptschleife ─────────
@@ -405,7 +405,7 @@ async function connect(){
     store=d}}catch(e){}
 }
 function start(d){
-  if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort&&!kFrage)begin(true);else roomTick();
+  if(d?.s&&adopt(d.s));packen();$('nm').value=S.name;drawCols();$('play').disabled=false;setT('play',S.xp||S.lvl>1?'Weiterspielen':'Schlüpfen');window.LADE?.zeig(86,'Farben werden gemischt …');(window.LADE?.bild()||Promise.resolve()).then(()=>vorbereiten(k=>window.LADE?.zeig(86+k*10,'Farben werden gemischt …'))).then(()=>requestAnimationFrame(frame));connect();drawRooms();if(d?.on||KO_()?.sofort)begin(true);else roomTick();
 }
 await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);

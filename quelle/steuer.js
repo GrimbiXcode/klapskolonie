@@ -12,7 +12,7 @@ const MAUS=!touch&&!!$('c').requestPointerLock,gefangen=()=>MAUS&&document.point
 function fang(){if(!MAUS||gefangen()||anyDlg())return;try{$('c').requestPointerLock()?.catch?.(()=>{})}catch(e){}}
 function lass(){if(gefangen()){frei=true;document.exitPointerLock()}}
 function menuAuf(){menuT=performance.now();$('bme').onclick()}
-function dlgZu(){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);document.activeElement?.blur?.();fang()}
+function dlgZu(){document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);document.activeElement?.blur?.();if(play)fang()}
 document.addEventListener('pointerlockchange',()=>{
   if(gefangen()){frei=false;document.activeElement?.blur?.();return}
   release('act');const selbst=frei;frei=false;if(!selbst&&play&&!anyDlg())menuAuf(); // Esc gibt die Maus frei und öffnet das Menü

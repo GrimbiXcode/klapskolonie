@@ -5,7 +5,7 @@ import pg from 'pg';
 
 const E = process.env, DISCORD = (E.DISCORD_URL || 'https://discord.com').replace(/\/+$/, ''); // DISCORD_URL nur für die Tests
 const EIGEN = (E.OEFFENTLICHE_URL || '').trim().replace(/\/+$/, '');
-const TAGE = 180, MAX = 200_000;                                  // Gültigkeit der Anmeldung, Grösse eines Spielstands in Bytes
+const TAGE = 180, MAX = 200_000, PLAETZE = 10;                    // Gültigkeit der Anmeldung, Grösse eines Spielstands in Bytes, Spielstände pro Konto
 export const AN = !!(E.DATABASE_URL && E.DISCORD_CLIENT_ID && E.DISCORD_CLIENT_SECRET);
 const db = AN && new pg.Pool({ connectionString: E.DATABASE_URL, max: 5, connectionTimeoutMillis: 5000, query_timeout: 8000 });
 let da = false, zu = false, uhr = 0;
@@ -14,10 +14,23 @@ async function einrichten() {
   try {
     await db.query(`
       CREATE TABLE IF NOT EXISTS konto (
-        id text PRIMARY KEY, name text NOT NULL, stand json, rev text NOT NULL DEFAULT '',
-        erstellt timestamptz NOT NULL DEFAULT now(), gespeichert timestamptz);
+        id text PRIMARY KEY, name text NOT NULL, erstellt timestamptz NOT NULL DEFAULT now());
+      ALTER TABLE konto ADD COLUMN IF NOT EXISTS geloescht text[] NOT NULL DEFAULT '{}';
+      CREATE TABLE IF NOT EXISTS spielstand (
+        konto text NOT NULL REFERENCES konto(id) ON DELETE CASCADE, id text NOT NULL, stand json NOT NULL, rev text NOT NULL,
+        gespeichert timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (konto, id));
       CREATE TABLE IF NOT EXISTS sitzung (
-        hash text PRIMARY KEY, konto text NOT NULL REFERENCES konto(id) ON DELETE CASCADE, bis timestamptz NOT NULL, rev text NOT NULL DEFAULT '');`);
+        hash text PRIMARY KEY, konto text NOT NULL REFERENCES konto(id) ON DELETE CASCADE, bis timestamptz NOT NULL);
+      ALTER TABLE sitzung ADD COLUMN IF NOT EXISTS revs jsonb NOT NULL DEFAULT '{}';
+      -- Vor 1.11 lag der einzige Spielstand direkt beim Konto. Er zieht als «alt» um
+      DO $$ BEGIN
+        IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'konto' AND column_name = 'stand') THEN
+          INSERT INTO spielstand (konto, id, stand, rev, gespeichert) SELECT id, 'alt', stand, rev, coalesce(gespeichert, now()) FROM konto WHERE stand IS NOT NULL;
+          UPDATE sitzung SET revs = jsonb_build_object('alt', rev) WHERE rev <> '';
+          ALTER TABLE konto DROP COLUMN stand, DROP COLUMN rev, DROP COLUMN gespeichert;
+          ALTER TABLE sitzung DROP COLUMN rev;
+        END IF;
+      END $$;`);
     da = true; console.log('Konten: Datenbank bereit');
   } catch (e) { console.error('Konten: Datenbank nicht erreichbar, neuer Versuch in 5 s:', e.message || e.code); if (!zu) uhr = setTimeout(einrichten, 5000); }
 }
@@ -35,7 +48,21 @@ function basis(req, proxy) {
 }
 async function wer(req) {
   const t = keks(req, 'kk_konto'); if (!t) return null;
-  return (await db.query('SELECT k.id, k.name, s.rev, s.hash FROM sitzung s JOIN konto k ON k.id = s.konto WHERE s.hash = $1 AND s.bis > now()', [hash(t)])).rows[0] || null;
+  return (await db.query('SELECT k.id, k.name, k.geloescht, s.revs, s.hash FROM sitzung s JOIN konto k ON k.id = s.konto WHERE s.hash = $1 AND s.bis > now()', [hash(t)])).rows[0] || null;
+}
+const platzOk = id => typeof id === 'string' && /^[a-z0-9]{1,40}$/.test(id);
+// Das Konto ist dabei gesperrt, damit zwei Geräte zusammen nicht über die Grenze kommen
+async function neuerPlatz(konto, id, wert) {
+  const c = await db.connect();
+  try {
+    await c.query('BEGIN'); await c.query('SELECT 1 FROM konto WHERE id = $1 FOR UPDATE', [konto]);
+    const n = (await c.query('SELECT count(*)::int AS n FROM spielstand WHERE konto = $1', [konto])).rows[0].n; let gut = 0;
+    if (n < PLAETZE) {
+      gut = (await c.query('INSERT INTO spielstand (stand, rev, konto, id) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING', wert)).rowCount;
+      if (gut) await c.query('UPDATE konto SET geloescht = array_remove(geloescht, $2::text) WHERE id = $1', [konto, id]);
+    }
+    await c.query('COMMIT'); c.release(); return [gut, n >= PLAETZE];
+  } catch (e) { c.release(e); throw e; }
 }
 async function koerper(req) {
   if (Number(req.headers['content-length']) > MAX) return null;
@@ -65,8 +92,8 @@ export async function konto(weg, req, res, o) {
     if (!da) return json(503, {});
     if (was === 'GET /konto') {
       const k = await wer(req); if (!k) return json(200, { an: true });
-      const s = (await db.query('SELECT stand, rev FROM konto WHERE id = $1', [k.id])).rows[0];
-      return json(200, { an: true, id: k.id, name: k.name, rev: s.rev, zuletzt: k.rev, stand: s.stand });
+      const l = (await db.query('SELECT id, rev, stand FROM spielstand WHERE konto = $1 ORDER BY gespeichert DESC', [k.id])).rows;
+      return json(200, { an: true, id: k.id, name: k.name, staende: l, geloescht: k.geloescht, zuletzt: k.revs }); // zuletzt: was dieses Gerät je Spielstand zuletzt gespeichert hat
     }
     if (was === 'GET /konto/an') {
       const w = new URL(req.url, 'http://x').searchParams.get('w'), st = randomBytes(18).toString('base64url');
@@ -94,9 +121,17 @@ export async function konto(weg, req, res, o) {
       if (!s || s.v !== 1 || typeof s.name !== 'string' || !rev(m.neu) || !m.neu || !Array.isArray(m.alt) || m.alt.length > 50 || !m.alt.every(rev)) return json(400, {});
       // Nur wer den zuletzt gespeicherten Stand kennt, darf ihn ersetzen. Sonst hat inzwischen ein anderes Gerät gespeichert
       if (m.id !== k.id) return json(409, {});
-      const r = await db.query('UPDATE konto SET stand = $1, rev = $2, gespeichert = now() WHERE id = $3 AND rev = ANY($4::text[])', [JSON.stringify(s), m.neu, k.id, m.alt]);
-      if (r.rowCount) await db.query('UPDATE sitzung SET rev = $1 WHERE hash = $2', [m.neu, k.hash]); // was dieses Gerät zuletzt gespeichert hat
-      return json(r.rowCount ? 200 : 409, {});
+      const id = m.platz === undefined ? 'alt' : m.platz; if (!platzOk(id)) return json(400, {}); // Seiten von vor 1.11 kennen keine Plätze
+      const wert = [JSON.stringify(s), m.neu, k.id, id];
+      let gut = (await db.query('UPDATE spielstand SET stand = $1, rev = $2, gespeichert = now() WHERE konto = $3 AND id = $4 AND rev = ANY($5::text[])', [...wert, m.alt])).rowCount, voll = false;
+      if (!gut && m.alt.includes('')) [gut, voll] = await neuerPlatz(k.id, id, wert);
+      if (gut) await db.query('UPDATE sitzung SET revs = revs || jsonb_build_object($1::text, $2::text) WHERE hash = $3', [id, m.neu, k.hash]);
+      return json(gut ? 200 : 409, { voll });
+    }
+    if (was === 'DELETE /konto/stand') { // die Kennung bleibt vermerkt, damit andere Geräte ihn auch entfernen statt neu hochladen
+      const k = await wer(req), id = new URL(req.url, 'http://x').searchParams.get('platz'); if (!k) return json(401, {}); if (!platzOk(id)) return json(400, {});
+      await db.query('WITH w AS (DELETE FROM spielstand WHERE konto = $1 AND id = $2) UPDATE konto SET geloescht = (array_prepend($2::text, array_remove(geloescht, $2::text)))[1:200] WHERE id = $1', [k.id, id]);
+      return json(200, {});
     }
     if (was === 'POST /konto/ab') {
       await db.query('DELETE FROM sitzung WHERE hash = $1', [hash(keks(req, 'kk_konto'))]);

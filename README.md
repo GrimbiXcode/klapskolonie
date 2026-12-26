@@ -23,6 +23,10 @@ Verbunden wird erst beim Losspielen. Über **Zur Raumwahl** im Menü kommt man z
 
 **Private Räume** stehen nicht in der Liste (`/raeume`), und niemand wird ihnen zugeteilt. Hinein kommt nur, wer den Link hat (Menü, **Freunde holen**). Er endet mit einem zufälligen Schlüssel, etwa `/w/flinker-kiesel-x7k2m9qa4b`. Wer ihn kennt, kann ihn weitergeben. Alle anderen aktiven Räume sind für jeden sichtbar.
 
+## Spielstände
+
+Unter **Spielstände** (Startbildschirm und Menü) legt man bis zu 10 Pinguine an, wechselt zwischen ihnen und löscht sie. Das geht auch ohne Anmeldung, dann liegen sie nur im Browser. **Neu schlüpfen** und **Einsetzen** betreffen immer den gewählten Spielstand.
+
 ## Anmeldung mit Discord
 
 Freiwillig. Sie erscheint auf dem Startbildschirm und im Menü bei **Spielstand**, sobald diese drei Variablen gesetzt sind:
@@ -40,7 +44,7 @@ Freiwillig. Sie erscheint auf dem Startbildschirm und im Menü bei **Spielstand*
 
 Meldet Discord eine ungültige Weiterleitung, erkennt der Server die eigene Adresse falsch. Setze dann `OEFFENTLICHE_URL` auf `https://deine-domain`.
 
-Gespeichert werden Discord-ID, Anzeigename und Spielstand, sonst nichts. Eine Anmeldung gilt 180 Tage. Im Menü bei **Spielstand** löscht **Konto löschen** alles davon auf dem Server. Fotos und Einstellungen bleiben im Browser. Liegen im Browser und im Konto verschiedene Spielstände, fragt das Spiel, welcher gelten soll. Fällt die Datenbank aus, geht das Spiel weiter und holt das Speichern nach.
+Gespeichert werden Discord-ID, Anzeigename und Spielstände, sonst nichts. Eine Anmeldung gilt 180 Tage. Im Menü bei **Spielstand** löscht **Konto löschen** alles davon auf dem Server. Fotos und Einstellungen bleiben im Browser. Beim Anmelden kommen die Spielstände aus Browser und Konto zusammen. Wurde einer auf zwei Geräten verschieden weitergespielt, bleiben beide. Fällt die Datenbank aus, geht das Spiel weiter und holt das Speichern nach.
 
 ## Vollbild
 
