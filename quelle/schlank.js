@@ -43,13 +43,32 @@ function schlank(ref){
 }
 function schlankEnde(){for(let i=0;i<instZ.length;i+=4){const o=instZ[i];o.instanceMatrix=instZ[i+1];o.instanceColor=instZ[i+2];o.count=instZ[i+3]}instZ.length=0;for(const o of festZ)o.visible=true;festZ.length=0}
 
-// Alle Shader beim Laden übersetzen, nicht erst, wenn man ein Gebiet zum ersten Mal sieht
+// Shader übersetzen, bevor man sie zum ersten Mal sieht. Der Ladeschirm wartet nur auf die im Startbild,
+// die übrigen Gebiete folgen danach in kleinen Portionen im Hintergrund
+const shBau=l=>{const v=ren.getRenderTarget();ren.setRenderTarget(RT);try{ren.compile({traverse:f=>l.forEach(f),traverseVisible(){}},cam,scene)}finally{ren.setRenderTarget(v)}},
+ shFertig=()=>ren.info.programs.filter(p=>p.isReady());
+let shRest=[];
 async function vorbereiten(sag){
   try{
-    const zeit=ms=>new Promise(r=>setTimeout(r,ms));ren.setRenderTarget(RT);const p=ren.compileAsync(scene,cam);ren.setRenderTarget(null);await Promise.race([p,zeit(20000)]);
-    let t=performance.now();const l=[...ren.info.programs];for(let i=0;i<l.length;i++){l[i].getUniforms();if(performance.now()-t>60){sag(i/l.length);await (window.LADE?.bild()||zeit(0));t=performance.now()}}
+    step(1/60);cam.updateMatrixWorld();scene.updateMatrixWorld(); // setzt Kamera und Sichtbarkeit wie im ersten Bild
+    const F=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)),nah=new Map(),fern=new Map();
+    const geh=(o,da)=>{da=da&&o.visible;if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.material){const g=o.geometry.attributes,c=g.color;
+      for(const m of [o.material].flat()){const k=[m.uuid,!!o.isInstancedMesh,!!o.instanceColor,c?c.itemSize:0,!!g.uv,!!g.normal,!!g.tangent].join();if(nah.has(k))continue;if(da&&(!o.frustumCulled||F.intersectsObject(o))){nah.set(k,o);fern.delete(k)}else if(!fern.has(k))fern.set(k,o)}}
+      for(const q of o.children)geh(q,da)};geh(scene,true);shRest=[...fern.values()];
+    const bild=()=>window.LADE?.bild()||new Promise(r=>setTimeout(r,16)),L=[...nah.values()];let t=performance.now();const t0=t;
+    for(let i=0;i<L.length;i++){shBau([L[i]]);if(performance.now()-t>60){sag(.4*i/L.length);await bild();t=performance.now()}}
+    // Bildeffekte: Zwischenbilder und Ausgabe
+    for(const[m,r]of[[mDown,BL[0]],[mUp,BL[0]],[mRay,GR],...(STY&&RT2?[[mOut,RT2],[mSt,null]]:[[mOut,null]])]){FSQ.material=m;ren.setRenderTarget(r);ren.compile(fScene,fCam)}ren.setRenderTarget(null);
+    for(let n;performance.now()-t0<20000&&(n=shFertig().length)<ren.info.programs.length;){sag(.4+.6*n/ren.info.programs.length);await bild()}
+    for(const p of shFertig()){p.getUniforms();if(performance.now()-t>60){await bild();t=performance.now()}}
   }catch(e){console.warn(e)}
 }
+// Höchstens vier gleichzeitig, damit das Spiel daneben flüssig bleibt
+const shGut=new WeakSet();
+function vorbereitenRest(){const w=ms=>setTimeout(vorbereitenRest,ms);try{
+  const P_=ren.info.programs,t=performance.now();for(const p of P_)if(!shGut.has(p)&&p.isReady()){p.getUniforms();shGut.add(p);if(performance.now()-t>5)return w(16)}
+  if(P_.filter(p=>!shGut.has(p)).length>3)return w(50);
+  if(shRest.length){while(shRest.length&&performance.now()-t<5&&P_.filter(p=>!shGut.has(p)).length<4){const o=shRest.shift();if(o.parent)shBau([o])}return w(16)}if(P_.some(p=>!shGut.has(p)))w(100)}catch(e){console.warn(e)}}
 
 // Auflösung gleitend: Wird es knapp, zeichnet «Auto» zuerst mit weniger Bildpunkten, erst danach mit weniger Effekten
 let feinT=0,feinOk=0,feinMax=1;

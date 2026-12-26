@@ -62,12 +62,12 @@ function ruRaus(i){const q=S.ru[i];if(!q)return false;const k=q[0],a=k[0],n=+k[1
  if(k==='zw'){if(P.z<LZW)return nein('«Hier hat es keinen Rasen.» Er bleibt drin.');if((P.zw|0)>=zMax())return nein('Mehr Zwerge folgen dir nicht.');ruTake(k,1);P.zw=(P.zw|0)+1;SFX.plopp();toast('«Endlich Luft!»');return true}
  if(k==='kr'){ruTake(k,1);const o=ruNah(11);SFX.klick();if(o&&Math.random()<.85){ruHau(o,o.x-P.x,o.z-P.z,2);toast('Zwick!',1);inc('rkrebs')}else ruZwick();return true}
  return false}
-const ruRoll=()=>strand()||P.z>LZW;
+const ruRoll=()=>strand()||P.z>LZW&&!vBord();
 function ruZwick(){if(P.mode>1)return;SFX.klick();SFX.squawk();toast('Der Krebs hat dich erwischt.');P.vy=7;P.y+=.1;toAir(0);inc('rzwick')}
 let ruHT={};function ruHilf(){const h=S.hd;if(ruHT[h]||!h)return;ruHT[h]=1;toast(['','Stillstehen und graben.','Klaps schiesst die Saugglocke ab.','Im Fallen Springen halten.'][h])}
 
 // ───────── Leute in der Nähe, egal ob Strand oder Stadt ─────────
-const ruLeu=()=>P.z>LZW-30?[LEU_S,1]:strand()?[BP,0]:[[],0];
+const ruLeu=()=>vBord()?[[],0]:P.z>LZW-30?[LEU_S,1]:strand()?[BP,0]:[[],0];
 const ruFrei=o=>!(o.fl>now)&&o.k!=='c'&&!o.kl;
 function ruNah(R,x=P.x,z=P.z,y=P.y,H_=2.4){const[L]=ruLeu();let b=null,bd=R;for(const o of L){if(!ruFrei(o))continue;const d=hypot(o.x-x,o.z-z);if(d<bd&&abs(o.y-y)<H_){bd=d;b=o}}return b}
 function ruHau(o,dx,dz,k){const l=hypot(dx,dz)||1;act(ruLeu()[1]?'lsk':'srk',o.i,o.k==='k'?6:k,r2(dx/l),r2(dz/l))}
@@ -148,11 +148,11 @@ function ruCtx(){if(P.mode!==0&&P.mode!==1)return null;
 
 // ───────── Ereignisse ─────────
 const ev12=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me;
- if(k==='rla'||k==='rki'){if(!Array.isArray(d))return;const x=num(a,-300,570),y=num(b,-60,170),z=num(c,-560,850);ruLoot(by,x,y,z,d,num(f,0,1e6)|0,k==='rki'?3+num(g,1,2,1)*1.2:num(g,.5,4,1.6));
+ if(k==='rla'||k==='rki'){if(!Array.isArray(d))return;const x=num(a,-300,570),y=num(b,-60,300),z=num(c,-560,1300);ruLoot(by,x,y,z,d,num(f,0,1e6)|0,k==='rki'?3+num(g,1,2,1)*1.2:num(g,.5,4,1.6));
   if(k==='rki'){sfxAt('klatsch',x,z);sfxAt('teller',x,z);puff(x,y+.8,z,50,6,6);const D_=hypot(P.x-x,P.z-z);if(!my&&play&&D_<4+num(g,1,2,1)*1.6&&abs(P.y-y)<2)hitMe((P.x-x)/(D_||1),(P.z-z)/(D_||1),9,(remotes.get(by)?.name||'Jemand')+' hat ausgekippt')}}
  else if(k==='rln'){const q=LOOT.get(a);if(q){q.o.removeFromParent();LOOT.delete(a);puff(q.x,(q.y||q.y0)+.2,q.z,6,1.5,2)}}
  else if(k==='rgr'){const x=num(a,-300,570),z=num(b,-560,850);if(hypot(x-P.x,z-P.z)<60){puff(x,H(x,z)+.1,z,26,2.4,4);sfxAt('stone',x,z)}}
- else if(k==='rsg'){const x=num(a,-300,570),y=num(b,-60,170),z=num(c,-560,850);let q=SEIL.get(by);if(!q){q={o:mesh(SEIG,SEIM,false),p:mesh(WZG[2],SHINY,false)};q.o.frustumCulled=false;scene.add(q.o,q.p);SEIL.set(by,q)}Object.assign(q,{x,y,z,t:my&&P.mode===40?1.2:.5});sfxAt('klatsch',x,z);
+ else if(k==='rsg'){const x=num(a,-300,570),y=num(b,-60,300),z=num(c,-560,1300);let q=SEIL.get(by);if(!q){q={o:mesh(SEIG,SEIM,false),p:mesh(WZG[2],SHINY,false)};q.o.frustumCulled=false;scene.add(q.o,q.p);SEIL.set(by,q)}Object.assign(q,{x,y,z,t:my&&P.mode===40?1.2:.5});sfxAt('klatsch',x,z);
   if(d===NET.me&&!my)hitMe(num(f,-1,1),num(g,-1,1),9,(remotes.get(by)?.name||'Jemand')+' hat dich angesaugt')}
  else if(k==='rpl'){if(a!==NET.me||my)return;const n=remotes.get(by)?.name||'Jemand';if(ruCnt('zw')||ruCnt('kr')){act('rab',by,ruCnt('zw')?1:2);toast((ruCnt('zw')?'Dein Zwerg':'Dein Krebs')+' hat '+n+' erwischt!',1);gain(12);return}
   if(!S.ru.length)return;const q=pick(S.ru)[0];ruTake(q,1);act('rgb',by,q);toast(n+' klaut dir: '+RU[q].n);SFX.rip()}

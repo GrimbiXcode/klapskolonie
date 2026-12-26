@@ -231,7 +231,7 @@ function uCtx(){const m=P.mode;if(m===48)return{t:'uraus',f:()=>P.lx=1};if(m===4
 function uModes(dt,wx,wz,mv){const m=P.mode;if(m===48)lorTick(dt,mv);else if(m===49)zgTick(dt,wx,wz,mv);else{P.vx=P.vy=P.vz=P.sp=0;P.y=UY}}
 // Russwolke: der Klaps erwischt auch, wer danebensteht. Überall
 function russ(){const v=rk('russ');if(!v||P.mode>1||now<(P.ruW||0))return;const R=2.200+v*.8;let n=0;const x=P.x+sin(P.yaw),z=P.z+cos(P.yaw),hau=(L,ev)=>{for(const o of L){if(n>v)break;if(now-(o.fl||-99)<4||o.fl>now||o.k==='c'||o.kl||abs(o.y-P.y)>2)continue;const dx=o.x-x,dz=o.z-z,d=hypot(dx,dz)||1;if(d<R){n++;act(ev,o.i,...(ev==='usl'?[]:[o.k==='k'?6:5]),r2(dx/d),r2(dz/d))}}};
- if(inU(P.x,P.y,P.z))hau(UL,'usl');else if(P.z>LZW)hau(LEU_S,'lsk');else if(strand())hau(BP,'srk');if(n){P.ruW=now+1.500;inc('uruss');for(let i=0;i<12;i++)puff(x+cos(i)*R*.5,P.y+.6,z+sin(i)*R*.5,2,2,1.500);if(n>1)toast('Russwolke × '+n,1)}}
+ if(inU(P.x,P.y,P.z))hau(UL,'usl');else if(P.z>LZW&&!vBord())hau(LEU_S,'lsk');else if(strand())hau(BP,'srk');if(n){P.ruW=now+1.500;inc('uruss');for(let i=0;i<12;i++)puff(x+cos(i)*R*.5,P.y+.6,z+sin(i)*R*.5,2,2,1.500);if(n>1)toast('Russwolke × '+n,1)}}
 const ev15=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e,my=by===NET.me;
  if(k==='usl'){const o=UL[num(a,0,UL.length-1)|0];if(now-o.fl>3)uFlieg(o,num(b,-1,1),num(c,-1,1))}
  else if(k==='uks'){const o=KLO[num(a,0,KLO.length-1)|0];if(o.auf>now&&now-o.fl>3)uFlieg(o,num(b,-1,1),num(c,-1,1))}

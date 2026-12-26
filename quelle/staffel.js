@@ -96,7 +96,7 @@ function anzRein(k){P.mode=57;P.bo=k?35+rk('ruf')*20:100;P.vy=k?2:7;P.tu=0;P.kd=
 function anzRaus(leer){P.mode=4;P.pitch=P.roll=0;toAir(leer?1.300:0);P.safe=now+1.500;SFX.deckel();puff(P.x,P.y+.6,P.z,18,3,3);if(leer){SFX.furz();toast('Bohnen alle.',1)}}
 function anzTick(dt,mv){const f=I.jump?1.600:1;P.bo-=dt*1.300*f;const wx=sin(camYaw)*I.y-cos(camYaw)*I.x,wz=cos(camYaw)*I.y+sin(camYaw)*I.x,T_=19,k=1-exp(-dt*2.200);P.vx=lerp(P.vx,wx*T_,k);P.vz=lerp(P.vz,wz*T_,k);P.vy=lerp(P.vy,I.jump?12:I.dive?-13:sin(now*2.500)*.5,1-exp(-dt*3));P.sp=hypot(P.vx,P.vz);if(P.sp>1)P.yaw+=adiff(atan2(P.vx,P.vz),P.yaw)*min(1,dt*6);else P.yaw+=adiff(camYaw,P.yaw)*min(1,dt*3);
  const x=P.x+P.vx*dt,z=P.z+P.vz*dt,y=P.y+P.vy*dt,o={x,y,z,vx:P.vx,vy:0,vz:P.vz};if(solidZ(o))aCollide(o,.6);else if(y<FY+14&&abs(x)<165&&abs(z)<165)collide(o,.6,1);const g=max(gl(o.x,o.z,max(P.y,y)+.6),0);if(g>y+1.200){P.vx*=-.4;P.vz*=-.4}else{P.x=clamp(o.x,-205,560);P.z=clamp(o.z,-555,LZE-3)}
- P.y=min(y,175);if(P.y<g+.25){P.y=g+.25;P.vy=max(P.vy,0);if(I.dive&&g>.1&&P.sp<7&&now-P.az>1){P.mode=0;P.y=g;P.vx=P.vz=0;P.bo=0;SFX.deckel();SFX.dumpf();toast('Dose zu.');return}}
+ P.y=min(y,VY+55);if(P.y<g+.25){P.y=g+.25;P.vy=max(P.vy,0);if(I.dive&&g>.1&&P.sp<7&&now-P.az>1){P.mode=0;P.y=g;P.vx=P.vz=0;P.bo=0;SFX.deckel();SFX.dumpf();toast('Dose zu.');return}}
  P.fuz=(P.fuz||0)-dt*f*(mv||I.jump?1:.4);if(P.fuz<0){P.fuz=.5+Math.random()*.9;SFX.furz();puff(P.x-sin(P.yaw)*.5,P.y+.3,P.z-cos(P.yaw)*.5,5,1.500,-1,-1,1)}else if(Math.random()<dt*30)puff(P.x,P.y-.1,P.z,1,.6,-3,0,.5);
  if(P.bo<14&&now>(P.bw||0)){P.bw=now+3;toast('Bohnen: '+max(0,ceil_pi(P.bo))+' %')}if(P.bo<=0)anzRaus(1)}
 const ceil_pi=v=>-floor(-v),STRL=Array.from({length:5},()=>{const m=new T.Mesh(new T.CylinderGeometry(.07,.13,1,8).translate(0,.5,0).rotateX(PI/2),new T.MeshBasicMaterial({color:hdr(1.500,3.500,4.500)}));m.visible=false;scene.add(m);return{m,t:0}});let stri=0;
@@ -196,10 +196,10 @@ function vCtx2(){const m=P.mode;if(m===56)return P.rl9>0?null:{t:'vraus',f:radRa
  if((S.vk|0)===14&&!vF()&&!VBO.k&&n([0,24],7,0))return{t:'vfin',f:finLos};if((S.vk|0)>14&&!VBO.k&&n([0,24],2.500,0))return{t:'vfin',f:finLos};
  if(n([-6,-6],2.200,0)&&!(TE_.kr>now)&&VE.bis<now)return{t:'vkreis',f:()=>act('vkr',r2(P.x),r2(P.y),r2(P.z))};return undefined}
 const ev21=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me,da=inV(P.x,P.y,P.z);
- if(k==='vst')strZ([num(a,-220,575),num(b,-30,190),num(c,-570,1300)],[num(d,-250,600),num(f,-60,200),num(g,-600,1330)])
- else if(k==='vfk'){const q=FERN[feI=(feI+1)%3];Object.assign(q,{x:num(a,-220,575),y:num(b,-80,200),z:num(c,-570,1300),w:num(d,-9,9),t:now});sfxAt('portal',q.x,q.z,60);if(f===NET.me)setTimeout(()=>{hitMe(sin(q.w),cos(q.w),11,(remotes.get(by)?.name||'Jemand')+' von weit weg')},700)}
+ if(k==='vst')strZ([num(a,-220,575),num(b,-30,300),num(c,-570,1300)],[num(d,-250,600),num(f,-60,300),num(g,-600,1330)])
+ else if(k==='vfk'){const q=FERN[feI=(feI+1)%3];Object.assign(q,{x:num(a,-220,575),y:num(b,-80,300),z:num(c,-570,1300),w:num(d,-9,9),t:now});sfxAt('portal',q.x,q.z,60);if(f===NET.me)setTimeout(()=>{hitMe(sin(q.w),cos(q.w),11,(remotes.get(by)?.name||'Jemand')+' von weit weg')},700)}
  else if(k==='vkt'){const o=KRA_[num(a,0,5)|0];if(o.w||VE.art!==6)return;o.w=now;sfxAt('slap',VX+o.s*12,VZ+o.z,60);puff(VX+o.s*10,VY+1,VZ+o.z,40,6,5);if(da)toast('Arm weg! Noch '+KRA_.filter(o=>!o.w).length+'.');if(my){gain(10);kette('Tintenklaps')}}
- else if(k==='vkr')kreisLos(num(a,-120,0),num(b,90,170),num(c,10,150))
+ else if(k==='vkr')kreisLos(num(a,VX-60,VX+60),num(b,VY-30,VY+50),num(c,VZ-70,VZ+70))
  else if(k==='vpor')alliLos()
  else if(k==='vhop'){KIS.h=now;sfxAt('klatsch',KIS.x,KIS.z,90);if(!da)return;if(!a)SFX.furz();shake=.6;if(P.mode<2){P.vy=9;P.y+=.1;toAir(0)}for(const o of VL)if(now-o.fl>9)o.la=now+1.500;if(!my&&!a)toast('Jemand hat das Kissen geklapst.')}
  else if(k==='vrk'){const r=RADL[num(a,0,1)|0];if(now-r.h<4)return;r.h=now;sfxAt('slap',r.x,r.z);sag_(r,'Zu schnell! Zu schneeell!')}
