@@ -137,6 +137,7 @@ function entTick(dt){for(const q of QUI){if(q.t<=0)continue;q.t-=dt;q.vy-=13*dt;
 function ziele(x,y,z,R,aus){const l=[],n=(o,hit,oy)=>{const d=hypot(o.x-x,o.z-z);if(d<R&&abs((oy??o.y)-y)<3.500&&o!==aus)l.push({o,x:o.x,y:oy??o.y,z:o.z,d,hit})},frei=o=>!(now-(o.fl||-99)<4||o.fl>now||o.k==='c'||o.kl);
  if(inV(x,y,z)){for(const o of VL)if(now-o.fl>5)n(o,(a,b)=>act('vsl',o.i,r2(a),r2(b)));for(const o of KONL)if(o.st===1)n(o,(a,b)=>act('vks',o.i,r2(a),r2(b)));for(const o of VZI)if(o.w<now)n(o,()=>act('vzi',o.i))}
  else if(inU(x,y,z)){for(const o of UL)if(frei(o))n(o,(a,b)=>act('usl',o.i,r2(a),r2(b)))}
+ else if(inS(x,y,z)){}
  else if(inGr(x,z)){for(const o of GML)if(frei(o)&&!o.weg)n(o,(a,b)=>act('gml',o.i,r2(a),r2(b)))}
  else if(z>LZW){for(const o of LEU_S)if(frei(o))n(o,(a,b)=>act('lsk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
  else if(inL(x,z)){for(const o of BP)if(frei(o))n(o,(a,b)=>act('srk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
@@ -294,7 +295,7 @@ function teamTick(dt){const t=now-TE_.t;if(TE_.kr>now){kreisB(dt);return}if(t>10
 
 // ───────── Klapsen, Taste E, Ereignisse ─────────
 const vNah=(o,R,H_=2.600)=>{const dx=o.x-P.x,dz=o.z-P.z,d=hypot(dx,dz);return d<R&&abs(o.y-P.y)<H_&&(d<1||(dx*sin(P.yaw)+dz*cos(P.yaw))/d>.15)};
-function vSlap0(){if(P.mode===56)return true;if(P.mode===57){strahl();return true}if(P.mode!==55)return false;if(P.slapCd>0)return true;P.slapCd=.32;SFX.ente();const s=sin(P.yaw),c=cos(P.yaw),v=P.jv+13;act('ven',r2(P.x+s*2.400),r2(P.y+.4),r2(P.z+c*2.400),r2(s*v),r2(P.vy*.4-2),r2(c*v));return true}
+function vSlap0(){if(P.mode===59){sWeiche();return true}if(P.mode===56)return true;if(P.mode===57){strahl();return true}if(P.mode!==55)return false;if(P.slapCd>0)return true;P.slapCd=.32;SFX.ente();const s=sin(P.yaw),c=cos(P.yaw),v=P.jv+13;act('ven',r2(P.x+s*2.400),r2(P.y+.4),r2(P.z+c*2.400),r2(s*v),r2(P.vy*.4-2),r2(c*v));return true}
 function slapWut(){if(P.wut>now||P.tk>now){const n=welle(P.wut>now?5:4.200,8,P.tk>now?'Blitzklaps':'HAU DRAUF');if(P.tk>now){blitz(P.x+sin(P.yaw)*2,P.y,P.z+cos(P.yaw)*2)}if(n)return true}return false}
 function slapV(){
  if(inV(P.x,P.y,P.z)){if(bossHit()||slapV2())return true;const l=o=>{const x=o.x-P.x,z=o.z-P.z,d=hypot(x,z)||1;return[r2(x/d),r2(z/d)]};
@@ -319,7 +320,7 @@ function vCtx(){const m=P.mode;{const q=vCtx2();if(q!==undefined)return q}if(m==
  if((S.vk|0)>=8&&!VBO.k&&n([0,-17],3,0))return{t:'vthu',f:()=>bossLos(2)};
  if(n([12.500,17.500],2.600,-8))return now<(P.dow||0)?null:{t:'vdoe',f:()=>{P.dow=now+25;S.en=min(100,S.en+60);SFX.eat();inc('vdoe');gain(10);toast(pick(['Kebab. Mit allem. Auch mit Fisch.','Scharf! Sehr scharf!']));dirty=true}};
  return null}
-function vModes(dt,mv){if(P.mode>57){grModes(dt);return}if(P.mode===56){radTick(dt);return}if(P.mode===57){anzTick(dt,mv);return}if(P.mode===54)greifTick(dt);else jetTickpi(dt,mv)}
+function vModes(dt,mv){if(P.mode===59){sLore(dt,mv);return}if(P.mode>57){grModes(dt);return}if(P.mode===56){radTick(dt);return}if(P.mode===57){anzTick(dt,mv);return}if(P.mode===54)greifTick(dt);else jetTickpi(dt,mv)}
 const ev20=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me;
  if(k==='vsl'){const o=VL[num(a,0,VL.length-1)|0];if(now-o.fl>5&&vFlug(o,num(b,-1,1),num(c,-1,1))&&my){inc('vbord');toast('Mann über Bord!',1)}}
  else if(k==='vks'){const o=KONL[num(a,0,6)|0];if(o.st!==1)return;o.st=2;o.fl=now;o.by=o.y;o.dx=num(b,-1,1);o.dz=num(c,-1,1);sfxAt('slap',o.x,o.z);sag_(o,pick(['Das kostet hundert Franken!','Mein Locher!','Ich will Ihren Namen!']));if(my){inc('vkon');gain(12);kette('Schwarzgefahren')}}
