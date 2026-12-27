@@ -164,7 +164,7 @@ let kaT=0;
 {const z=ziele;ziele=(x,y,...r)=>{const l=z(x,y,...r);if(fernW(x))fernO(x)?.treffer?.(l,x,y,...r);return l}}
 function fernTick(dt){
  // Grösse: eigene und jene der Mitspieler
- const z=play&&P.klT>now?KLEIN:play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*(z<1?7:4)));if(z===1&&abs(P.gr-1)<.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar){const k=P.gr*(avatar.u.gs??=avatar.scale.x);P.pla>now?avatar.scale.set(k*1.5,k*.1,k*1.5):avatar.scale.setScalar(k)};
+ const z=play&&P.klT>now?KLEIN:play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*(z<1?7:4)));if(z===1&&abs(P.gr-1)<.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar){const k=P.gr*(avatar.u.gs??=avatar.scale.x);P.pla>now?avatar.scale.set(k*1.5,k*.1,k*1.5):P.auf>now?avatar.scale.set(k*1.9,k*1.5,k*1.9):avatar.scale.setScalar(k)};
  for(const r of remotes.values())if(r.o){r.gr=lerp(r.gr||1,r.grN||1,1-exp(-dt*4));r.o.scale.setScalar(r.gr*(r.o.u.gs??=r.o.scale.x))}
  if(play){
   for(const t of TRA){const f=t.v>1.500;if(f&&t.st_&&P.mode===0&&abs(P.y-LY)<2&&hypot(t.x-P.x,t.z-P.z)<11)verpasst();t.st_=!f}

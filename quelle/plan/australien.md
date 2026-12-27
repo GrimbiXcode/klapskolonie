@@ -106,3 +106,29 @@ Eigene Doppelseite, acht Stempel: Steg, Post, Oberdrunten, Pub, Strand, Schafsta
 - `test/welt.mjs reisen drunten` grün ist, kein Stück über 60 ms.
 - Die vollste Stelle unter Klapswil bleibt (664 Zeichenaufrufe, 2.7 Mio Dreiecke).
 - Handybilder hoch und quer ohne Überlauf sind, auch an der Decke.
+
+## Ausbau: die Riffbucht (gebaut, 1.16.0)
+
+Auftrag des Benutzers: «Man soll im meer auch jagen können oder gejagt werden.» Code: `quelle/welt/drunten/g_meer.js`, Boden in `a_land.js` (`QMB`, Mitte 152/229, Radius 76, Tiefe rund 14 m).
+
+**Grundidee:** Wer schuldet, wird gejagt. Zuerst schuldet die Insel dem Kredithai, dann stellt sich heraus, dass der Vertrag kopfüber unterschrieben wurde. Ab da schuldet er.
+
+| Beute | Verhalten | Preis |
+|---|---|---|
+| Büchsensardinen | langsam, füllen zuerst den Bauch | 1 |
+| Stiefel | läuft im Zickzack, zwei ergeben ein Paar (+3) | 1 |
+| Tintenfisch | tintet beim ersten Mal und ist weg | 2 |
+| Kugelfisch | schleudert einen hinaus, ausser man klapst | 3 |
+| Goldbarsch | schneller als man selbst, wird nach 4.5 s müde | 6 |
+
+**Herr Zins** (`QMZ`): Zustände `patr, warn, jagd, hol, biss, fest, mued, wart, flucht, ritt`. Er jagt ab Kapitel 11, sonst wenn man drei Stück im Netz hat, einen Kredit nimmt oder ihn klapst. Vor jedem Biss holt er 0.85 s aus, in der zweiten Hälfte dreht er nicht mehr mit. Drei Fehlbisse oder ein Fels: 6 bis 10 s wehrlos. Sicher ist man in den drei Telefonkabinen und an Land. Jeder hat seinen eigenen Herrn Zins, die andern sehen ihn und können ihn mit einem Klaps ablenken.
+
+**Im Hai:** Warteraum bei 620/0, Höhe 200. Hinaus über das Zäpfchen.
+
+**Kapitel:** 10 Frischer Fang (Nell Netz, 8 Tiere), 11 Die Mahnung (Frau Soll, 4 Bissen ausweichen), 12 Termin beim Chef (4 Akten im Hai), 13 Zahltag (Herrn Zins fünfmal klapsen), 14 Rettung zu Wasser (Kurt stellt ihn ein, darum jagt er weiter, jetzt als Retter). Lohn: Haimelone, 60 Stäbli, 2 Punkte.
+
+**Ereignisse:** 6 Hausbesuch (Herr Zins fährt auf dem Rollbrett über den Strand), 7 Büchsenwanderung (40 Sardinen ziehen durch die Bucht).
+
+**Fähigkeiten, überall:** Jagdrausch (nach jedem Fang schneller schwimmen), Kugelfisch (aufblasen statt einstecken, alle 35 / 18 s).
+
+Neue Figuren sind Menschen, dazu ein Hai. Kein Pinguin.

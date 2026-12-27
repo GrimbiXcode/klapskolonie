@@ -67,7 +67,7 @@ function fishTick(dt){
     const v=hypot(f.vx,f.vy,f.vz),m=4.6;if(v>m){f.vx*=m/v;f.vy*=m/v;f.vz*=m/v}
     f.x+=f.vx*dt;f.y=clamp(f.y+f.vy*dt,H(f.x,f.z)+.3,-.3);f.z+=f.vz*dt;
     if(near&&d<rc_){
-      if(S.fi<capFi()){f.t=now+14;f.n=1;S.fi++;inc('fish');gain(12);SFX.fish();puff(f.x,f.y,f.z,8,2,1,-3)}
+      if(S.fi<capFi()){f.t=now+14;f.n=1;S.fi++;inc('fish');gain(12);SFX.fish();jagdAn();puff(f.x,f.y,f.z,8,2,1,-3)}
       else if(now>(P.ffT||0)){P.ffT=now+8;SFX.no()}
     }
     D.position.set(f.x,f.y,f.z);D.rotation.set(0,atan2(f.vx,f.vz)+sin(now*14+i)*.22,0);D.scale.setScalar(1.35);D.updateMatrix();fishM.setMatrixAt(i,D.matrix);

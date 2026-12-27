@@ -6,7 +6,10 @@
  kopfu:{b,n:'Kopf\u00adüber',m:2,q:()=>S.s.drdecke||0,g:'M3 3h18M9 3v5M15 3v5M8 8h8v6H8zM12 14a3 3 0 1 0 .1 0M12 24v-2'},
  emuru:{b,n:'Emu-Ruf',m:2,q:()=>S.s.dremu||0,g:'M8 21v-6M13 21v-6M4 12c3-5 11-5 13-1 0 5-10 6-13 1zM16 11c2-3 0-6 2-8M18 3a1.500 1.500 0 1 0 .1 0M19 4l3 1'},
  wellr:{b,n:'Wellen\u00adreiter',m:2,q:()=>S.s.drsurf||0,g:'M2 18c5 0 5-3 8-3s4 3 7 3 3-1 5-2M3 12C6 4 14 3 18 8c-4-1-6 1-5 4M7 13l9-3'}});
- for(const k of['bumer','beute','kopfu','emuru','wellr'])SK[k].o='drunten'}
+ Object.assign(SK,{
+ jagdr:{b,n:'Jagd\u00adrausch',m:2,q:()=>S.s.drjagd||0,g:'M2 12c4-6 10-6 14 0-4 6-10 6-14 0zM16 12l6-5v10zM6 11h.1M10 9c1 2 1 4 0 6'},
+ kugel:{b,n:'Kugel\u00adfisch',m:2,q:()=>S.s.drkugel||0,g:'M12 5a7 7 0 1 0 .1 0M12 5V2M19 12h3M12 19v3M5 12H2M7 7L5 5M17 7l2-2M7 17l-2 2M17 17l2 2M10 11h.1M14 11h.1M11 14h2'}});
+ for(const k of['bumer','beute','kopfu','emuru','wellr','jagdr','kugel'])SK[k].o='drunten'}
 BR.push('Drunten');ORTZ.drunten='M12 3v14M7 12l5 5 5-5M4 21h16';
 Object.assign(SFX,{
  drbum:()=>{for(let i=0;i<9;i++)hiss(500+i%2*300,.06,.28,1.500,300,i*.085,.01)},
@@ -17,6 +20,11 @@ Object.assign(SFX,{
  drhops:()=>{tone(110,330,.16,.35,'sine',0,.005);hiss(240,.1,.5,1,90)},
  drgross:()=>{tone(130,620,.3,.4,'sine',0,.005);tone(260,1240,.22,.12,'triangle',.02,.005);hiss(260,.12,.6,1,90)},
  drschraub:()=>{tone(70,52,.9,.5,'sawtooth',0,.05);tone(420,360,.7,.12,'square',.05,.05);hiss(900,.8,.35,3,400,0,.05)},
+ drrech:()=>{tone(1900,1500,.03,.2,'square',0,.001);hiss(3600,.025,.2,3)},
+ drmahn:()=>{for(let i=0;i<5;i++)tone(1900,1500,.03,.18,'square',i*.06,.001);tone(2093,2093,.5,.2,'sine',.36,.002);hiss(2400,.2,.25,2,900,.34)},
+ drhai:()=>{vox([90,120,70],.6,.5,{fo:[[300,3,1],[700,5,.4]],rauh:20});hiss(300,.4,.4,.8,120)},
+ drnies:()=>{vox([160,240,300],.5,.4,{fo:[[700,3,1],[1200,5,.5]]});hiss(2600,.5,.9,.6,600,.5,.01);tone(420,90,.35,.5,'sawtooth',.5,.005)},
+ drauf:()=>{hiss(900,.35,.4,2,2600,0,.02);tone(140,420,.35,.35,'triangle',0,.02);tone(420,160,.3,.3,'sine',.4,.01)},
  drwelle:()=>{hiss(300,1.800,.8,.6,1100,0,.5);tone(60,44,1.400,.35,'sine',0,.3)}});
 SHARED.add(WEAR[28]=merge([ // Korkenhut
  [cyl(.6,.62,.04,26),'#b98a4e',M4(0,1.330,-.02)],[LOFT([[0,.62,.62,0],[.2,.56,.56,0],[.3,.36,.36,0]],20).rotateX(-PI/2),'#c99a5c',M4(0,1.340,-.02)],[cyl(.318,.318,.08,24),'#6b4630',M4(0,1.400,-.02)],
@@ -25,6 +33,10 @@ SHARED.add(WEAR[29]=merge([ // Kipphelm: gelb, mit Pfeilen in beide Richtungen u
  [new T.SphereGeometry(.4,26,14,0,TAU,0,PI*.5),p=>abs(p.x)<.05?'#1d2433':'#ffc22e',M4(0,1.220,-.02)],[cyl(.5,.5,.035,26),'#ffc22e',M4(0,1.225,.03)],[cyl(.1,.1,.12,12),'#8f99b3',M4(0,1.660,-.02)],
  [new T.SphereGeometry(.3,22,12,0,TAU,PI*.5,PI*.5),p=>abs(p.x)<.04?'#1d2433':'#d8322f',M4(0,2.020,-.02)],[cyl(.38,.38,.03,24),'#d8322f',M4(0,2.020,-.02)],
  ...[0,PI].flatMap(a=>[[RBX(.05,.16,.02),'#1d2433',M4(sin(a)*.4,1.350,-.02+cos(a)*.385,0,a)],[new T.ConeGeometry(.07,.09,3),'#1d2433',M4(sin(a)*.4,a?1.250:1.450,-.02+cos(a)*.385,a?PI:0,a)]])]));
+
+SHARED.add(WEAR[31]=merge([ // Haimelone: Melone mit Rückenflosse
+ [new T.SphereGeometry(.4,26,14,0,TAU,0,PI*.5),'#2a2f45',M4(0,1.240,-.02,0,0,0,1,.92,1)],[cyl(.41,.41,.08,28),'#d8322f',M4(0,1.280,-.02)],[LOFT([[0,.96,1.060,0],[.035,1.040,1.140,0],[.06,.9,1,0]],26).rotateX(-PI/2),'#2a2f45',M4(0,1.210,-.02)],
+ [EXT([[-.2,0],[.24,0],[-.16,.42]],.07,.02),'#7f93a8',M4(0,1.560,-.02,0,-PI/2)]]));
 
 // ───────── Kapitel. Das erste gibt Moni an Gate 2, wenn man zum ersten Mal Drunten wählt ─────────
 const DKA=[
@@ -37,14 +49,20 @@ const DKA=[
  {t:'Rettung an Land',n:3,k:'drsurf',w:'Kurt Welle',a:['Halt! Nicht bewegen! Sie stehen an Land, ich rette Sie!','Die Kleinen mit dem Schraubenschlüssel? Die kommen aus dem Meer. Da kann ich nicht hin. Da ist Wasser.','Bringen Sie mich hinaus. Ich schreie nur ein wenig.'],h:'Am Strand auf Brett, Grill oder Kurt steigen und drei Wellen bis zum Sand reiten.',f:'Kurt hat das Meer gesehen. In der Pinguinbucht steht jemand sehr Kleines.'},
  {t:'Die Kleinen',n:5,k:'drzwerg',w:'Ein Zwergpinguin',a:['Sechs.','Wir sind sechs. Hier ist einer.','Der Schlüssel ist schwer.'],h:'Fünf fehlen: einer im Beutel am Känguru-Bahnhof, einer im Pub, einer im Grill, einer unter einem Schaf, einer auf der Wolke über dem Himmelsloch.',f:'Alle sechs. Sie gehen zur Schraube auf dem Hügel.'},
  {t:'Linksgewinde',n:4,k:'drdreh',w:'Die Sechs',a:['Drehen.','Links.','Festhalten.'],h:'Auf dem Hügel im Nordosten die Stange am Schraubenkopf packen und im Kreis schieben.',f:'Die Insel ist angezogen. Gloria Lot steht ganz gerade im Amt.'},
- {t:'Alle andern',w:'Gloria Lot',a:['Mir ist nicht mehr schwindlig. Wieso ist mir nicht mehr schwindlig?','Zwergpinguine: «Drunten ist richtig. Schon immer.» «Alle andern hängen falsch.»','Hier fehlt übrigens eine Unterlagscheibe. Aus Gold. Die Rechnung ging nach Dubai.'],h:'Drunten hängt richtig. Dreh in der Post von Klapswil die Karte um.'}];
+ {t:'Alle andern',w:'Gloria Lot',a:['Mir ist nicht mehr schwindlig. Wieso ist mir nicht mehr schwindlig?','Zwergpinguine: «Drunten ist richtig. Schon immer.» «Alle andern hängen falsch.»','Hier fehlt übrigens eine Unterlagscheibe. Aus Gold. Die Rechnung ging nach Dubai.'],h:'Drunten hängt richtig. Und am Strand sucht Nell Netz jemanden, der tauchen kann.'},
+ {t:'Frischer Fang',n:8,k:'drjagd',w:'Nell Netz',a:['Sie sind nass. Gut. Dann kommt es nicht mehr darauf an.','Ich fische seit zwanzig Jahren von oben. Unten soll es Fische geben.','Holen Sie mir acht Stück. Egal was. Wenn es wegschwimmt, ist es frisch.'],h:'Vor dem Strand tauchen und acht Tiere fangen. Hinschwimmen, Klapsen gibt Schub. Stiefel zählen.',f:'Acht Stück! Unten am Riff sucht dich Frau Soll. Bei der Bank mit den Säulen.'},
+ {t:'Die Mahnung',n:4,k:'drbiss',w:'Frau Soll',a:['Willkommen bei Soll und Haben. Bitte nicht tropfen.','Diese Insel wurde auf Kredit montiert. 1932. Seither ist eine Rate offen.','Herr Zins kommt sie holen. Er ist ein Hai. Beruflich auch.','Wer hier schwimmt, haftet. Viel Glück.'],h:'Herr Zins jagt dich in der Bucht. Vier Bissen ausweichen: Reisst er das Maul auf, zur Seite. Telefonkabinen sind sicher.',f:'Viermal daneben! Zurück zu Frau Soll am Riff.'},
+ {t:'Termin beim Chef',n:4,k:'drakte',w:'Frau Soll',a:['Er hat danebengebissen? Das steht in keinem Formular.','Sie wollen den Vertrag sehen? Der liegt bei Herrn Zins.','Nein. Nicht bei ihm zu Hause. In ihm.'],h:'Lass dich von Herrn Zins verschlucken und öffne drinnen die vier Aktenschränke.',f:'Alle vier Akten. Hinaus geht es über das Zäpfchen. Danach zu Frau Soll.'},
+ {t:'Zahltag',n:5,k:'drzins',w:'Frau Soll',a:['Zeigen Sie her. Montagevertrag. Unterschrieben: unleserlich, sehr klein.','Moment. Der wurde auf Drunten unterschrieben. Kopfüber.','…','Dreht man ihn um, steht das Minus oben. Dann ist es ein Plus. Dann schulden wir IHNEN. Seit 1932. Mit Zins.','Herr Zins hat mitgehört. Er schwimmt schon.'],h:'Jetzt schuldet er dir. Jag Herrn Zins durch die Bucht und klaps ihn fünfmal.',f:'Fünf Raten eingetrieben! Kurt Welle am Strand hat alles gesehen. Von Land aus.'},
+ {t:'Rettung zu Wasser',w:'Kurt Welle',a:['Ich habe es gesehen! Ein Hai, der Leuten nachschwimmt und sie aus dem Wasser holt!','Das ist kein Kredithai. Das ist ein Rettungsschwimmer!','Er ist eingestellt. Ich rette an Land, er rettet im Wasser. Ob jemand will, hat uns noch nie interessiert.'],h:'Herr Zins rettet jetzt im Meer. Jeden. Auch dich.'}];
 const drK=()=>DKA[S.dk|0]||DKA[0],drN=()=>{const k=drK();return k.n?clamp((S.s[k.k]||0)-(S.db|0),0,k.n):0},drF=()=>!!drK().n&&drN()>=drK().n;
 const drText=()=>{const k=drK(),n=S.dk|0;return['Drunten'+(k.n?', Kapitel '+n:'')+': '+k.t,drF()?k.f:k.h+(k.n>1?' '+drN()+' von '+k.n+'.':'')]};
-function drGo(n){const lohn=[0,30,70,90,140,160,180,160,300][S.dk|0]||0;if(S.dk)gain(lohn);S.dk=n;const k=DKA[n];S.db=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.dk===n)toast(k.h)},1000);
+function drGo(n){const lohn=[0,30,70,90,140,160,180,160,300,0,120,160,180,300][S.dk|0]||0;if(S.dk)gain(lohn);S.dk=n;const k=DKA[n];S.db=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.dk===n)toast(k.h)},1000);
  if(n===5){geld(40);S.pts++;inc('drhalb');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(28);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Korkenhut',1),2300)}
- if(n===9){geld(60);S.pts+=2;inc('drende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(29);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und der Kipphelm',1),2300)}}
+ if(n===9){geld(60);S.pts+=2;inc('drende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(29);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und der Kipphelm',1),2300)}
+ if(n===14){geld(60);S.pts+=2;inc('drmende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(31);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Haimelone',1),2300)}}
 /** Wer Kapitel n vergibt, ruft dies im Gespräch auf: Ist n dran (das vorige fertig), erzählt er es und gibt true zurück */
-const drRede=n=>{if((S.dk|0)!==n-1||n>1&&!drF())return false;const k=DKA[n];SFX.blaett();rede(k.w,k.a,()=>{if((S.dk|0)===n-1)drGo(n)});return true};
+const drRede=n=>{if((S.dk|0)!==n-1||n>1&&n!==10&&!drF())return false;const k=DKA[n];SFX.blaett();rede(k.w,k.a,()=>{if((S.dk|0)===n-1)drGo(n)});return true};
 PAZ.drunten={f:'dt',n:'Drunten',o:['Steg','Post','Oberdrunten','Pub','Strand','Schafstation','Emu-Hauptquartier','Geheim'],c:['#d8642e','#d8322f','#8a5bc0','#b98a4e','#1f8fd6','#5a8f3a','#6b4630','#1fae9a'],lohn:'Drunten ganz gestempelt! Ein Fähigkeitspunkt.',
  z:['M20 44V24h24v20M14 44h36M26 24v-6h12v6','M16 22h32v22H16zM16 22l16 13 16-13','M14 16h36M22 16v12h20V16M28 28v6M36 28v6M32 40l-5-5h10z','M22 18h18v28H22zM40 24h7v14h-7M22 26h18M27 14c2-3 8-3 10 0','M12 42c8 0 8-5 14-5s7 5 13 5 7-3 13-4M16 32c4-14 20-16 28-6-7-1-10 2-9 7','M20 34a7 7 0 0 1 6-10 9 9 0 0 1 16 4 6 6 0 0 1 0 12H24a5 5 0 0 1-4-6zM26 40v8M38 40v8M44 28l5 2','M26 50V38M34 50V38M18 32c5-9 18-9 22-2 0 9-17 11-22 2zM39 30c3-5 0-11 3-15M42 15l6 2','M18 38a8 8 0 0 1 6-13 10 10 0 0 1 19 3 7 7 0 0 1 1 13H22a5 5 0 0 1-4-3zM32 46v8M28 50l4-4 4 4']};
 
@@ -97,10 +115,17 @@ const evDr=onEvent;onEvent=(e,by)=>{const k=e[0];
  else evDr(e,by)};
 {const f=fernTick;fernTick=dt=>{f(dt);buTick(dt);emuTick(dt);if(play){if(P.buL&&!fernW(P.x))P.buL=0;if(P.kzB>now&&!fernW(P.x))P.kz=now+.1}}}
 
+// ───────── Jagdrausch und Kugelfisch: gelten überall ─────────
+/** Nach jedem Fang im Wasser aufrufen, auch daheim */
+function jagdAn(){const n=rk('jagdr');if(n){if(!(P.jgT>now))SFX.up();P.jgT=now+3+n*2}}
+/** Aufblasen statt einstecken. true: der Angriff prallt ab */
+function kugelAuf(){const n=rk('kugel');if(!n||now<(P.kuC||0)||P.mode>4)return false;P.kuC=now+(n>1?18:35);P.auf=now+1.600;P.safe=now+2;SFX.drauf();SFX.boing();inc('drauf');puff(P.x,P.y+.6,P.z,24,4,4);if(P.mode!==3){toAir(0);P.vy=10;P.y+=.1}else P.vy=3;toast(pick(['Aufgeblasen. Prallt ab.','Rund ist auch eine Verteidigung.','Du bist jetzt ein Ball. Mit Meinung.']));return true}
+{const h=hitMe,c=chomped;hitMe=(...a)=>{if(P.safe>now||a[3]==='Dein Bumerang'||!kugelAuf())h(...a)};chomped=()=>{if(P.safe>now||friend()||!kugelAuf())c()}}
+
 // ───────── Die Karte in der Post: Nach der Geschichte lässt sie sich umdrehen. Dann steht Klapswil auf dem Kopf ─────────
 {const f=DTU['jkkarte'];DTU['jkkarte']=()=>{if(!S.s.drende){f();return}if(P.kzB>now)return;SFX.drkipp();inc('drkarte');P.kzB=now+9;KLKA.o.rotation.z=PI;toast('Die Karte bleibt. Dafür hängt jetzt Klapswil verkehrt.',1);setTimeout(()=>toast('Oder richtig. Je nachdem, wen man fragt.'),4e3)}}
 
 // ───────── Gate 2: Wohin? Alle gebauten Ziele sind nach dem Rundflug offen ─────────
 function feWahl(){wahl('Gate 2: Wohin?','Moni schaut auf. «Ich fliege beides. Eines davon kopfüber.»',[['Tokoro',()=>feEin(1,'tokoro')],['Drunten',()=>{if((S.dk|0)<1){rede('Kapitänin Moni',DKA[1].a,()=>{if((S.dk|0)<1)drGo(1);feEin(1,'drunten')});return}feEin(1,'drunten')}],['Hierbleiben',()=>{}]])}
-const DISC_D=['drbrief','drpost','drwurf','drfang','drselbst','drdecke','drhimmel','drtuer','drhops','drsatz','drbeut','dremu','drfahne','drsurf','drgrill','drkurt','drkegel','drzwerg','drpar','drdreh','drwurst','drding','drkopf','drflitz','drkarte','drende'].map(k=>()=>S.s[k]);
+const DISC_D=['drbrief','drpost','drwurf','drfang','drselbst','drdecke','drhimmel','drtuer','drhops','drsatz','drbeut','dremu','drfahne','drsurf','drgrill','drkurt','drkegel','drzwerg','drpar','drdreh','drwurst','drding','drkopf','drflitz','drkarte','drende','drjagd','drpaar','drgold','drbiss','drkabine','drbauch','drakte','drnies','drzins','drritt','drkredit','drlauf','drhaus','drauf','drmende'].map(k=>()=>S.s[k]);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({drGo,drK,drN,drF,DKA,drText,buWurf,buKl,BUFL,EMRL,feWahl,get kDr(){return kDr}}));

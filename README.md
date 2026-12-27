@@ -118,10 +118,11 @@ Plan und Karte: `quelle/plan/japan.md`. Code: `quelle/fern.js` (Flug, Pass, Kapi
 Der zweite Weltteil. Kapitänin Moni fragt an Gate 2, wohin es geht. Die Ansichtskarte in der Post von Klapswil hängt richtig, verkehrt hängt die Insel: In der Schlucht fällt man nach oben und läuft an der Decke weiter, durch das Dorf Oberdrunten. Wer dort über den Rand tritt, fällt in den Himmel und kommt am Strand wieder herunter.
 
 - **Mechaniken:** Kopfüber, Bumerang-Klaps (kommt zurück, oft an den eigenen Kopf), Känguru-Taxi, Emu-Reiten, Surfen auf Brett, Grill oder Kurt, eine Schraube, an der die ganze Insel hängt.
-- **Geschichte:** acht Kapitel vom unzustellbaren Brief bis zum Linksgewinde, acht Stempel auf der zweiten Doppelseite im Pass, sechs Ereignisse, fünf Fähigkeiten.
+- **Geschichte:** acht Kapitel vom unzustellbaren Brief bis zum Linksgewinde, acht Stempel auf der zweiten Doppelseite im Pass, acht Ereignisse, sieben Fähigkeiten.
+- **Riffbucht:** Vor dem Strand wird gejagt: Büchsensardinen, Stiefel, Tintenfische, Kugelfische und Goldbarsche. Und man wird gejagt: Herr Zins ist ein Kredithai. Wer dreimal ausweicht oder ihn in einen Felsen lockt, kann ihn klapsen oder reiten. Wer nicht ausweicht, sitzt in seinem Warteraum und muss sich hinausniesen lassen. Dazu fünf Kapitel (10 bis 14), der Hausbesuch am Strand und die Büchsenwanderung.
 - **Besetzung:** Menschen mit Helm. Einzige Pinguine sind die sechs Zwerge mit dem Schraubenschlüssel.
 
-Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel, Bumerang, Kopfstand, Fähigkeiten) und `quelle/welt/drunten/`.
+Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel, Bumerang, Kopfstand, Fähigkeiten) und `quelle/welt/drunten/`, die Riffbucht in `g_meer.js`.
 
 ## Der Klapsträger
 Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).

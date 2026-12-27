@@ -13,7 +13,7 @@ const qvBahn=(p,l=1.500)=>{const n=p.length,v=(q,i)=>{const a=q[max(0,i-1)],b=q[
  qvOrt=(B,s,ring,r=1.800)=>{const m=v=>ring?(v%B.L+B.L)%B.L:v,a=qvAuf(B,m(s-r)),b=qvAuf(B,m(s+r));return[(a[0]+b[0])/2,(a[1]+b[1])/2,atan2(b[0]-a[0],b[1]-a[1])]};
 const qvY=(x,z)=>gl(QX+x,z,qHoch(QX+x,z)+.8);
 /** Wie qEreig(k), aber bis n Sekunden nach dem Ende */
-const qvEr=(k,n)=>{const f=(a,t,i)=>a===k&&t>=0&&t<QEVN[k][0]+n?{t,d:QEVN[k][0],n:i}:null;if(qEvZ)return f(qEvZ[0],ck()-qEvZ[1],-1-round(qEvZ[1]));const c=ck(),i=floor(c/120);return f(QEVF[i%6],c-i*120,i)};
+const qvEr=(k,n)=>{const f=(a,t,i)=>a===k&&t>=0&&t<QEVN[k][0]+n?{t,d:QEVN[k][0],n:i}:null;if(qEvZ)return f(qEvZ[0],ck()-qEvZ[1],-1-round(qEvZ[1]));const c=ck(),i=floor(c/120);return f(QEVF[i%QEVF.length],c-i*120,i)};
 const QVNETZ=r=>{const a=qNetz(r,QVN);return Array.isArray(a)?a:null};
 const QVN=QNETZ.push(()=>{const m=P.mode===88&&P.qk?1:P.mode===89&&P.qe?2:0,w=P.qvW>now?1:0,f=P.qvF|0;return m||w||f?[m,m===1?P.qk.i:m===2?P.qe.i:0,f,w]:0})-1;
 // Welche Tiere gerade geritten werden, für alle gleich

@@ -4,7 +4,9 @@ const QX=6750,QEB=5,QTA=30,QSR=18,QGR=6,QSCH=[110,-120],QSTR=[112,150],QTAF={x:-
 // Deckel über der Schlucht: Unterseite QDE.y0 ist der Boden von Oberdrunten
 const QDE={x0:-120,x1:-10,z:-60,hb:26,y0:24,y1:30,lx:-65,lz:-60,lr:7},QKIP=[[-104,-60],[-84,-52],[-46,-68],[-26,-60]];
 const qRand=(x,z)=>1-hypot(x/212,z/206)+sin(atan2(z,x)*4+1)*.025;
-const qHoch=(X,z)=>{const x=X-QX,r=qRand(x,z);if(r<-.02)return max(-20,-1+(r+.02)*70);
+// Riffbucht vor dem Strand: der Meeresboden reicht hier weiter hinaus. Alles darin baut g_meer.js
+const QMB=[152,229,76],qBucht=(x,z)=>hypot(x-QMB[0],z-QMB[1]);
+const qHoch=(X,z)=>{const x=X-QX,r=qRand(x,z);if(r<-.02){const t=max(-20,-1+(r+.02)*70),d=qBucht(x,z);return d<98?max(t,lerp(-20,-13.500+1.800*sin(x*.07+1)*cos(z*.06)+.8*sin(x*.19+z*.13),1-sst(72,98,d))):t}
  let h=lerp(-1,QEB,sst(-.02,.07,r));const s=1-sst(34,70,hypot((x-QSTR[0])*.75,z-QSTR[1]));h=lerp(h,lerp(-1,2.600,sst(-.03,.24,r)),s);
  const dx=max(0,abs(x-QTAF.x)-QTAF.b/2),dz=max(0,abs(z-QTAF.z)-QTAF.t/2);h=lerp(h,QTA,(1-sst(0,28,hypot(dx,dz)))*sst(0,.1,r));
  if(h>QGR)h=lerp(QGR,h,sst(21,25,abs(z-QDE.z)+sin(x*.13)*.8));
@@ -26,6 +28,7 @@ function*qLand(g){
   float ba_=fbm(vec2(hh_*.9+fbm(q_*.05)*2.5,3.));vec3 fe_=mix(vec3(.44,.17,.10),vec3(.90,.52,.30),smoothstep(.25,.75,ba_))*(.7+.5*n2_);fe_=mix(fe_,vec3(.97,.80,.60),smoothstep(.72,.8,ba_)*.6);
   a_=mix(a_,fe_,smoothstep(.14,.3,sl_+n2_*.08));
   float str_=max(smoothstep(3.5,2.3,hh_+n1_*1.4),smoothstep(4.3,3.5,hh_+n1_*.5)*smoothstep(66.,54.,length((q_-vec2(112.,150.))*vec2(.75,1.))+n1_*8.));vec3 sa_=vec3(.95,.84,.62)*(.88+.18*n2_)*(1.+.05*sin(q_.x*2.+q_.y*3.+n2_*8.));sa_=mix(sa_,vec3(.66,.54,.38),smoothstep(.6,-.1,hh_));a_=mix(a_,sa_,str_);
+  if(hh_<-3.){float ti_=smoothstep(-4.,-11.,hh_);a_=mix(a_,mix(vec3(.62,.60,.50),vec3(.80,.72,.52),n1_)*(.8+.3*n2_)*(1.+.10*sin(q_.x*1.3+q_.y*2.1+n1_*9.)),ti_);a_=mix(a_,vec3(.52,.24,.36)*(.7+.6*n2_),ti_*smoothstep(.60,.72,fbm(q_*.11+20.))*.8);a_=mix(a_,vec3(.16,.40,.34)*(.7+.6*n2_),ti_*smoothstep(.62,.72,fbm(q_*.13+41.))*.8);}
   float w_=99.;${W}
   float de_=step(vWN.y,-.5);float ks_=smoothstep(2.9,2.3,w_+n2_*.7);a_=mix(a_,vec3(.93,.70,.47)*(.82+.3*n2_)*(1.-.14*smoothstep(.3,.0,abs(w_-1.1)-.1)),ks_*step(sl_,.35)*(1.-str_)*(1.-de_));
   float r_=bx_(q_,vec4(-130.,50.,27.,22.));a_=mix(a_,mix(vec3(.36,.46,.17),vec3(.60,.64,.28),n2_),smoothstep(.6,-.6,r_+n2_*2.)*(1.-ks_)*step(hh_,8.));
@@ -34,9 +37,9 @@ function*qLand(g){
   ${QKIP.map(k=>`{vec2 k_=q_-vec2(${k.map(v=>v.toFixed(1))});float l_=length(k_),s_=step(l_,2.6);if(hh_<7.||de_>.5){vec3 g_=mix(vec3(1.,.80,.12),vec3(.12,.13,.18),step(.5,fract((k_.x+k_.y)*.55))*step(2.05,l_));float pf_=step(abs(k_.x),.28)*step(abs(k_.y+.1),1.1)+step(abs(k_.x)+abs(k_.y-.95),1.05)*step(k_.y,.95)*step(0.,.95-k_.y);g_=mix(g_,vec3(.12,.13,.18),step(.5,pf_)*step(l_,1.9));a_=mix(a_,g_,s_);}}`).join('')}
   diffuseColor.rgb=a_*mix(vec3(.50,.44,.52),vec3(1.),ao_);`,emis:`totalEmissiveRadiance+=diffuseColor.rgb*(vec3(.12,.10,.10)+vec3(.30,.27,.24)*step(vWN.y,-.5)+vec3(.10,.08,.07)*step(abs(q_.y+60.),27.)*step(abs(q_.x+65.),58.)*step(vWP.y,24.));`+CAUS});
  const K=6,N=30,S=2.600,O=-K*N*S/2;let n=0;
- for(let a=0;a<K;a++)for(let b=0;b<K;b++){const P_=[],Q=[],C=[],I_=[];let hoch=-99;
-  for(let j=0;j<=N;j++){for(let i=0;i<=N;i++){const x=QX+O+(a*N+i)*S,z=O+(b*N+j)*S,h=qHoch(x,z);hoch=max(hoch,h);P_.push(x,h,z);const nx=qHoch(x-1.500,z)-qHoch(x+1.500,z),nz=qHoch(x,z-1.500)-qHoch(x,z+1.500),l=hypot(nx,3,nz);Q.push(nx/l,3/l,nz/l);let o=0;if(h>-3)for(let k=0;k<6;k++){const e=max(0,(qHoch(x+cos(k*PI/3)*8,z+sin(k*PI/3)*8)-h)/8);o+=e/sqrt(1+e*e)}C.push(1-o/6,0,0);if(i<N&&j<N){const q=j*(N+1)+i;I_.push(q,q+N+1,q+1,q+1,q+N+1,q+N+2)}}if(j%5===4)yield n/36*.8}
-  n++;if(hoch<-8)continue;const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P_,3));q.setAttribute('normal',new T.Float32BufferAttribute(Q,3));q.setAttribute('color',new T.Float32BufferAttribute(C,3));q.setIndex(I_);const o=new T.Mesh(q,M);o.receiveShadow=true;o.castShadow=hoch>20;g.add(o)}
+ for(let b=0;b<=K;b++)for(let a=b<K?0:K/2;a<K;a++){const P_=[],Q=[],C=[],I_=[];let hoch=-99;
+  for(let j=0;j<=N;j++){for(let i=0;i<=N;i++){const x=QX+O+(a*N+i)*S,z=O+(b*N+j)*S,h=qHoch(x,z);hoch=max(hoch,h);P_.push(x,h,z);const nx=qHoch(x-1.500,z)-qHoch(x+1.500,z),nz=qHoch(x,z-1.500)-qHoch(x,z+1.500),l=hypot(nx,3,nz);Q.push(nx/l,3/l,nz/l);let o=0;if(h>-3)for(let k=0;k<6;k++){const e=max(0,(qHoch(x+cos(k*PI/3)*8,z+sin(k*PI/3)*8)-h)/8);o+=e/sqrt(1+e*e)}C.push(1-o/6,0,0);if(i<N&&j<N){const q=j*(N+1)+i;I_.push(q,q+N+1,q+1,q+1,q+N+1,q+N+2)}}if(j%5===4)yield n/39*.8}
+  n++;if(hoch<-8&&qBucht(O+(a+.5)*N*S,O+(b+.5)*N*S)>125)continue;const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P_,3));q.setAttribute('normal',new T.Float32BufferAttribute(Q,3));q.setAttribute('color',new T.Float32BufferAttribute(C,3));q.setIndex(I_);const o=new T.Mesh(q,M);o.receiveShadow=true;o.castShadow=hoch>20;g.add(o)}
  // Deckel mit rundem Himmelsloch. Oben Tafelberg, unten Oberdrunten
  {const s=new T.Shape(),L=[];const x0=QDE.x0,x1=QDE.x1,h=QDE.hb;for(let i=0;i<=26;i++)L.push([lerp(x0,x1,i/26),-h]);for(let i=0;i<=14;i++)L.push([x1+(i%14?1.600*sin(i*2.300):0),lerp(-h,h,i/14)]);for(let i=26;i>=0;i--)L.push([lerp(x0,x1,i/26),h]);for(let i=14;i>=0;i--)L.push([x0+(i%14?1.600*sin(i*1.700):0),lerp(-h,h,i/14)]);
   L.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const l=new T.Path();l.absarc(QDE.lx,0,QDE.lr,0,TAU,true);s.holes.push(l);

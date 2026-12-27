@@ -5,7 +5,7 @@ function*qkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.nex
  const q=qAlt();yield .99;const m=new T.Mesh(q,qAtMat(1));m.receiveShadow=true;g.add(m);yield 1;
 }
 const qErst=(L,...a)=>{for(const f of L){const r=f(...a);if(r)return r}return null};
-const WELTTEIL={w:468,rand:233,qEvTest,QLEUT,QTI,qTest:{get QDN(){return QDN},get QVD(){return QVD}},ufer:[QX,222,PI],H:qHoch,gl:qBoden_,bau:qkBau,text:()=>drText(),
+const WELTTEIL={w:468,rand:233,grenze:qmGrenze,qEvTest,QLEUT,QTI,qTest:{get QDN(){return QDN},get QVD(){return QVD}},ufer:[QX,222,PI],H:qHoch,gl:qBoden_,bau:qkBau,text:()=>drText(),
  schwer:()=>qEreig(1)?.3:1,
  takt(dt){for(const f of QTAKT)f(dt)},ctx:()=>P.mode<2||P.mode===86||QCTX.immer?.[P.mode]?qErst(QCTX,P.x-QX,P.z):null,
  klaps:()=>!!qErst(QKLAPS,P.x-QX,P.z),klapsM(){if(P.slapCd>0)return;P.slapCd=.3;P.slaps++;if(avatar)avatar.u.slap=.3;SFX.swing();QKLM[P.mode]?.()},
