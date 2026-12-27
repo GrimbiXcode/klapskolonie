@@ -58,7 +58,7 @@ function boNimm(i){const q=S.bof[i];if(!q)return;const f=boFertig(q);if(q[0]==='
 const boHtml=()=>{if((S.bok|0)<1)return'';const n=boFn();return`<h3>Doppelter Boden${n?' · '+S.bof.length+' von '+n:''}</h3>`+(n?`<div class="rg">${S.bof.map((q,i)=>{const f=boFertig(q),k=f&&q[3]||q[0];return`<button class="rf" data-b="${i}">${ruSvg(k)}<b lang="de">${f?RU[k].n:'wird geprüft'}</b></button>`}).join('')}${'<div class="rf leer"></div>'.repeat(max(0,n-S.bof.length))}</div><p>Antippen zum Herausholen. Geduld lohnt sich.</p>`:'<p>Herr Bodenmann würde tauschen. Lerne «Doppelter Boden» im Skilltree.</p>')+((S.bok|0)>1&&!P.bo?'<div class="row"><button data-a="borein">Hineinklettern</button></div>':'')};
 /** Rechnung und Krebs mit Krawatte: an die nächste Person, sonst trifft es dich */
 function boWeiter(k){ruTake(k,1);const q=ziele(P.x,P.y,P.z,9).sort((a,b)=>a.d-b.d)[0];if(q){const l=q.d||1;if(k==='kk'){SFX.klick();geld(9);toast('Er hat verhandelt. 9 Stäbli.',1)}else{SFX.stemp();geld(5);toast('Bezahlt. Ohne zu lesen. 5 Stäbli.',1)}sag_(q.o,k==='kk'?'Einverstanden! EINVERSTANDEN!':'Diverse Erschütterungen?!',1.9);setTimeout(()=>q.hit((q.x-P.x)/l,(q.z-P.z)/l),500);inc('bozahl')}
- else if(k==='kk'){toast('Niemand da. Er verhandelt mit dir.');ruZwick()}else{S.en=min(100,S.en+4);SFX.eat();toast('Niemand da. Gegessen. Schmeckt nach Amt.')}return true}
+ else if(k==='kk'){toast('Niemand da. Er verhandelt mit dir.');ruZwick()}else{S.en=min(magen(),S.en+4);SFX.eat();toast('Niemand da. Gegessen. Schmeckt nach Amt.')}return true}
 
 // ───────── Diebe und Verlorenes ─────────
 /** true: Bodenmann hat den Dieb erwischt */
@@ -136,7 +136,7 @@ function boNutz(d){const k=d.k,a=k[0],hoch=v=>{P.vy=v;P.y+=.06;toAir(0)};d.t=now
  else if(k==='gi'){SFX.juhu();confetti(P.x,P.y+.8,P.z,40,2);toast('Darin: ein kleineres Geschenk.')}
  else if(a==='h'){SFX.whoosh();hoch(k==='h1'?10:7);toast(k==='h1'?'Schaufel. Oder Wippe.':k==='h2'?'Plopp.':'Aufgespannt!')}
  else if(a==='t'||a==='b'||a==='s'||k==='ro'){SFX.whoosh();P.vx=sin(P.yaw)*5;P.vz=cos(P.yaw)*5;P.mode=1;toast(a==='t'?'Der Teppich rutscht. Mit dir.':'Einmal quer durchs Wohnzimmer.')}
- else if(a==='e'||a==='g'){if(now>(BO.ess||0)){BO.ess=now+15;S.en=min(100,S.en+8);dirty=true;SFX.ruelps()}toast('Ein Bissen. Man sieht es kaum.')}
+ else if(a==='e'||a==='g'){if(now>(BO.ess||0)){BO.ess=now+15;S.en=min(magen(),S.en+8);dirty=true;SFX.ruelps()}toast('Ein Bissen. Man sieht es kaum.')}
  else if(a==='w'){SFX.boing();hoch(5);toast('Echo. Von einem Hut.')}
  else{SFX.gate();toast('Er hat es beschriftet: «Unklar.»')}}
 
@@ -190,7 +190,7 @@ const BOH={k:'bod',n:'Doppelter Boden',x:BOFX,w:16,get ufer(){return[BOFX+.6,boZ
   if(abs(x)<.8&&z>2.500)return{t:'boraus',f:()=>boRaus('Wieder draussen. Riecht nach Rucksack.')};
   if(hypot(x,z+3)<.9)return boBes()&&S.s.boende?{t:'boku2',h:.8,f:()=>{inc('boreku');gain(15);boRaus('In seinen Rucksack hinein. Aus deinem heraus.')}}:{t:'boku',f:()=>{SFX.klopf();setTimeout(()=>{SFX.klopf();toast(pick(['Es klopft zurück.','Von innen: «Besetzt!»','Jemand Kleines räuspert sich.']))},700)}};
   if(o&&now-o.fl>3.300&&hypot(P.x-o.x,P.z-o.z)<.9)return{t:'boreden',f:()=>{if(boBes()&&S.bok===2)rede('Herr Bodenmann',BOKA[3].a,()=>{if(S.bok===2){S.boz=0;boKap(3)}});else rede('Herr Bodenmann',[boStand()===3?'Klapsen Sie! Zum Reissverschluss hinaus! Alle sieben!':pick(BORE)])}};
-  if(hypot(x+2.300,z+1.700)<.75)return{t:'bobett',h:.7,f:()=>{if(now<(BO.bett||0)){SFX.no();toast('«Zimmerstunde!»');return}BO.bett=now+60;S.en=min(100,S.en+30);dirty=true;inc('bobett');gain(5);SFX.schnarch?.();SFX.murmel();toast('Geschlafen. Er verlangt Kurtaxe.')}};
+  if(hypot(x+2.300,z+1.700)<.75)return{t:'bobett',h:.7,f:()=>{if(now<(BO.bett||0)){SFX.no();toast('«Zimmerstunde!»');return}BO.bett=now+60;S.en=min(magen(),S.en+30);dirty=true;inc('bobett');gain(5);SFX.schnarch?.();SFX.murmel();toast('Geschlafen. Er verlangt Kurtaxe.')}};
   if(hypot(x-.32,z)<.6)return{t:'bolicht',f:()=>act('boli',b.s,BOU.boli.value>.5?0:1)};return null},
  klaps(){const b=P.bo;if(!b)return false;const L=[[BOF.b,0],...(b.raeu?[[BOF.r,1]]:[]),...(BOF.ga&&BOF.ga.r.g.visible?[[BOF.ga,2]]:[]),...(boStand()===3?BOF.z.map((o,i)=>[o,3+i]):[])];let q=null,d=.95;
   for(const l of L){if(!l[0]||now-l[0].fl<(l[1]>2?6:3.200))continue;const e=boTr(l[0],1.050);if(e<d){d=e;q=l}}

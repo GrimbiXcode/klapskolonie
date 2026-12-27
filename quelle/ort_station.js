@@ -149,7 +149,7 @@ const cd=(d,s)=>{if(now<(d.cd||0))return 0;d.cd=now+s;return 1};
 Object.assign(LBT,{osta_mikro:'Ins Mikroskop schauen',osta_bett:'Kurz hinlegen',osta_guck:'Am Schneehaufen klopfen',osta_feuer:'Am Feuer wärmen'});
 Object.assign(DTU,{
  osta_mikro:d=>{if(!cd(d,3))return;SFX.klick();toast(pick(['Eine Schneeflocke. Sie winkt.','Du siehst ein sehr grosses Auge. Es ist deins.','Ein winziger Pinguin. Er klapst eine Bakterie.','Forschungsergebnis: kalt.']))},
- osta_bett:d=>{if(!cd(d,5))return;S.en=min(100,S.en+15);SFX.pust();puff(d.x+.5,d.y+1,d.z+1,8,.6,1,-1,1.2);toast(pick(['Zzz. Von oben schnarcht es zurück.','Das Kissen riecht nach Fischstäbli.','Drei Sekunden Schlaf. Neuer Rekord.']))},
+ osta_bett:d=>{if(!cd(d,5))return;S.en=min(magen(),S.en+15);SFX.pust();puff(d.x+.5,d.y+1,d.z+1,8,.6,1,-1,1.2);toast(pick(['Zzz. Von oben schnarcht es zurück.','Das Kissen riecht nach Fischstäbli.','Drei Sekunden Schlaf. Neuer Rekord.']))},
  osta_guck:d=>{if(!cd(d,3))return;SFX.klopf();setTimeout(()=>{SFX.hm();rede('Schneehaufen',[pick(['«Psst! Ich bin ein ganz normaler Schnee.»','«Du verscheuchst die Forschungsobjekte! Also dich.»','«Passwort?» ... «Falsch. Aber komm ruhig näher.»'])])},400)},
- osta_feuer:d=>{if(!cd(d,3))return;S.en=min(100,S.en+10);gain(2);SFX.pust();puff(RS[0]-10,d.y+.8,RS[1]+12,16,1,2.5,-1,1);toast(pick(['Warm! Deine Federn dampfen.','Die Suppe ist aus Schnee. Jetzt ist sie weg.','Ein Funke auf dem Po. Ausgezeichnet.']))}});
+ osta_feuer:d=>{if(!cd(d,3))return;S.en=min(magen(),S.en+10);gain(2);SFX.pust();puff(RS[0]-10,d.y+.8,RS[1]+12,16,1,2.5,-1,1);toast(pick(['Warm! Deine Federn dampfen.','Die Suppe ist aus Schnee. Jetzt ist sie weg.','Ein Funke auf dem Po. Ausgezeichnet.']))}});
 }

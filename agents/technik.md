@@ -24,6 +24,7 @@ Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur
 | `act(k, …)`, `onEvent` | Ereignis an alle, Empfang |
 | `num(v, min, max, ersatz)` | jeden fremden oder gespeicherten Wert begrenzen |
 | `rk(k)` | gelernte Stufe einer Fähigkeit |
+| `attr(k)`, `magen()` | Punkte eines Attributs (0 bis 10), grösster Wert für `S.en`. Essen immer mit `S.en=min(magen(),S.en+n)`, nie mit 100 |
 | `P.mode` | 0 Gehen, 1 Bauch, 2 geklapst, 3 Schwimmen, 4 Luft, 5 Rutsche, darüber Fahrzeuge und Sonderzustände |
 
 ## Einhängestellen für ein neues Gebiet

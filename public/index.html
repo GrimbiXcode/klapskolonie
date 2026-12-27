@@ -76,7 +76,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.18.0</p><p id="pc" hidden></p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.20.0</p><p id="pc" hidden></p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -256,6 +256,17 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #pass_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}#pass_ li{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;color:#6f6650;min-width:0}#pass_ li.da{color:#30283a;font-weight:800}#pass_ svg{width:100%;max-width:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pass_ li.neu svg{animation:stemp .45s cubic-bezier(.2,1.6,.5,1)}@keyframes stemp{from{scale:2.4;opacity:0}}
 @media (max-width:480px){#pasd{grid-template-columns:1fr}#pasd section:first-child{grid-template-columns:112px 1fr;column-gap:14px}#pasb{grid-row:1/4}#pasd section+section{border-left:0;border-top:2px dashed #d8cba8}}
 .dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
+/* Attribute: ein Messblatt vom Arzt auf einem Klemmbrett, siehe quelle/attribut.js */
+#skills #zatt,#attribut #zsky{min-height:44px;padding:4px 14px;font-size:15px;border:1.5px solid currentColor;white-space:nowrap}:is(#zatt,#zsky) b:not(:empty){display:inline-block;min-width:22px;margin-left:7px;padding:1px 6px;border-radius:11px;background:#ffb052;color:#2a1100;font-size:14px;text-align:center}
+#attribut{--df:#26263a;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+#attribut>div{max-width:860px;padding:26px 16px 18px;background:linear-gradient(#8d95a5,#666e80) 50% 0/120px 14px no-repeat,#fbfaf3;border-radius:8px;border:7px solid #9a6a42;box-shadow:0 14px 40px rgba(0,0,0,.45);color:#26263a}
+#atkopf{display:flex;align-items:center;gap:14px;margin-bottom:12px}#atkopf p{margin:0;line-height:1.4;font-weight:700}#atp{display:block;font:400 22px/1.2 "Lilita One",sans-serif;color:#a02c17}
+#atbild{flex:none;width:120px;height:120px;border-left:12px solid #f2c53d;background:repeating-linear-gradient(#26263a 0 1.5px,#0000 1.5px 12px) 0 0/9px 100% no-repeat,#dfeaf0;border-radius:3px}#atbild canvas{display:block;width:100%;height:100%}
+#atl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#atl li{display:grid;grid-template-columns:32px minmax(0,1fr) 50px;gap:2px 10px;align-items:center;padding:10px 0;border-top:1.5px solid #c9d3d6}
+#atl svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#atl h3{margin:0;font-size:17px;line-height:1.2}#atl p{margin:0;font-size:14px;line-height:1.35;font-weight:700;color:#4d4c5c}#atl em{display:block;font-style:normal;color:#2b4a86}
+.atk{display:flex;gap:3px;margin:5px 0}.atk i{flex:1;max-width:20px;height:11px;border:1.5px solid #26263a;border-radius:3px;background:#fffef8}.atk i.an{background:#d9532c}.atk i:nth-child(5){height:17px;margin:-3px 0;border-radius:8px}
+.dlg #atl button{width:50px;height:50px;min-height:0;padding:0;border-radius:50%;background:#ffb052;color:#2a1100;font:400 28px/1 "Lilita One",sans-serif}.dlg #atl button:disabled{background:none;border:1.5px dashed #a5a3a0;color:#8a8890;box-shadow:none;opacity:1}
+@media (max-width:640px){#atl{grid-template-columns:1fr}}@media (max-width:480px){#attribut>div{padding:22px 10px 14px}#attribut header{gap:8px}#attribut h2{font-size:22px}#atbild{width:96px;height:96px}#skills header{gap:8px;padding-left:12px;padding-right:12px}#skills h2{font-size:21px;min-width:0;hyphens:auto;overflow-wrap:anywhere}#skills #zatt{padding:4px 10px}}
 /* Klapsbuch: ein kariertes Schulheft mit Registern, siehe quelle/buch.js */
 #buch{--df:#26263a;--ac:#b8331b;padding:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px));overflow:hidden}
 #buch>div{position:relative;max-width:620px;height:100%;max-height:900px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 48px;background:#1f5a63;border-radius:8px 16px 16px 8px;padding:8px 8px 4px 20px;box-shadow:inset 13px 0 0 -2px #17454c,0 14px 40px rgba(0,0,0,.45)}
@@ -303,11 +314,16 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
 <div class="dlg" id="skills" hidden>
   <canvas id="hic" aria-hidden="true"></canvas>
   <div id="tree"></div>
-  <header><h2 id="hin"></h2><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><h2 id="hin"></h2><button id="zatt">Attribute<b id="atz"></b></button><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <button class="hiw" id="hil" aria-label="Voriges Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="hiw" id="hir" aria-label="Nächstes Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div id="det"><div id="hip"></div><p><b id="dn"></b><span id="ds_" aria-live="polite"></span></p><button class="go" id="learn">Lernen</button></div>
 </div>
+<div class="dlg" id="attribut" hidden><div>
+  <header><h2>Messblatt</h2><button id="zsky">Skilltree<b id="atsk"></b></button><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="atkopf"><div id="atbild" role="img" aria-label="Dein Pinguin, vermessen"></div><p><b id="atp"></b><span id="atbef" role="status"></span></p></div>
+  <ul id="atl"></ul>
+</div></div>
 <div class="dlg" id="zeich" hidden><div role="img" aria-label="Kinderzeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes">
   <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <svg id="zbild" viewBox="0 0 360 260" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
@@ -413,6 +429,6 @@ addEventListener('online',()=>{if(!ws){warte=0;auf()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ws&&K.grund!=='anderswo')auf()});
 })();
 </script>
-<script type="module" src="/spiel.js?v=e3b00c7ad0" onerror="LADE.fehler()"></script>
+<script type="module" src="/spiel.js?v=74d2a5106e" onerror="LADE.fehler()"></script>
 </body>
 </html>

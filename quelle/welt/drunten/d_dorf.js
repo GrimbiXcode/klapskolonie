@@ -11,7 +11,7 @@ const qdPl=(x,z)=>hypot(P.x-QX-x,P.z-z),qdL=k=>QLEUT.find(o=>o.k===k),qdSag=(k,t
 // Später, in Spielzeit: hält beim Pausieren an und verfällt beim Abräumen
 const QDB=[],qdBald=(f,ms)=>QDB.push([now+ms/1000,f]);
 const qdDran=(k,s)=>{if(now<(P[k]||0))return false;P[k]=now+s;return true};      // Sperrfrist, true: es geht
-const qdEss=n=>{S.en=min(100,S.en+n);SFX.eat()};
+const qdEss=n=>{S.en=min(magen(),S.en+n);SFX.eat()};
 
 // ───────── Häuser: offene Läden, vorne begehbar. w: Blick zur Strasse ─────────
 const QDH={post:{x:-12,z:116,b:11,h:3.900,c:'#d8322f',dc:'#ffc22e',n:'POST'},helm:{x:-12,z:104,b:8.400,c:'#e8c878',dc:'#8f99b3'},past:{x:-12,z:93.300,b:8.600,c:'#f4e7cf',dc:'#d8642e'},haar:{x:-12,z:80,b:8.400,c:'#d9a0b8',dc:'#c8d2da'},
@@ -62,8 +62,8 @@ QEV.qdsp=(by,my,k)=>{const H=QDH[k],a=QDSP[k];if(!H||!a)return;const[x,z]=qdW(H,
  if(my){gain(4);inc('drladen');let n=0;for(const o of QLEUT){const X=o.x-QX-x,Z=o.z-z,v=X*s+Z*c,u=X*c-Z*s;if(v>1.500&&v<9&&abs(u)<3.500&&qlFrei(o)&&o.k!=='kind'&&n++<3)qdBald(()=>{if(QLM)qLeutWirf(o,s,c)},450)}}};
 
 // ── Pastetenbäcker
-const QDPA=[['Pastete. Inhalt: Pastete.'],['Chili! Der Ausgang ist oben!',()=>{qdLuft(sin(P.yaw)*2,15,cos(P.yaw)*2);SFX.rakete()}],['Mit Kohl. Man spürt ihn kommen.',()=>{wachs(1.450,9);qdBald(()=>SFX.furz(),900)}],['Darin war eine kleinere Pastete. Auch gut.',()=>{S.en=min(100,S.en+20)}],['Rand verbrannt, Mitte gefroren. Perfekt.'],['Kaffeefüllung. Du bist sehr wach.',()=>{P.kof=now+15}]];
-qdLad('past',()=>S.en>97?'Pastete verschenken':'Pastete essen',()=>{if(!qdDran('qdpT',.8))return;if(S.en>97){toast('Du bist satt. Jemand anders nicht.');qdPast();return}
+const QDPA=[['Pastete. Inhalt: Pastete.'],['Chili! Der Ausgang ist oben!',()=>{qdLuft(sin(P.yaw)*2,15,cos(P.yaw)*2);SFX.rakete()}],['Mit Kohl. Man spürt ihn kommen.',()=>{wachs(1.450,9);qdBald(()=>SFX.furz(),900)}],['Darin war eine kleinere Pastete. Auch gut.',()=>{S.en=min(magen(),S.en+20)}],['Rand verbrannt, Mitte gefroren. Perfekt.'],['Kaffeefüllung. Du bist sehr wach.',()=>{P.kof=now+15}]];
+qdLad('past',()=>S.en>magen()-3?'Pastete verschenken':'Pastete essen',()=>{if(!qdDran('qdpT',.8))return;if(S.en>magen()-3){toast('Du bist satt. Jemand anders nicht.');qdPast();return}
  const q=QDPA[(P.qdpN=(P.qdpN??-1)+1)%QDPA.length];qdEss(45);SFX.knusper();gain(3);inc('drpast');toast(q[0]);q[1]?.()},()=>qdPast());
 function qdPast(){const L=QLEUT.filter(o=>o.k!=='kind'&&!o.kopf&&qlFrei(o)&&hypot(o.x-P.x,o.z-P.z)<17&&o.k!=='qdpast');const o=L.length?pick(L):qdL('qdpast');if(o)qAct('qdpa',o.i)}
 QEV.qdpa=(by,my,i)=>{const o=QLEUT[num(i,0,999)|0];if(!o)return;const H=QDH.past,[x,z]=qdW(H,H.b*.2,-.4);sfxAt('swing',QX+x,z,40);qdZiel(1,[x,QEB+1.900,z],[o.x-QX,o.y+1.700,o.z],.95,()=>{sfxAt('klatsch',o.x,o.z,50);puff(o.x,o.y+1.700,o.z,22,3,2);for(let j=0;j<5;j++)qdWurf(6,o.x-QX,o.y+1.700,o.z,rnd(-2,2),rnd(1,3),rnd(-2,2),.8);qSag(o,pick(['Rahm! Im Ohr!','Kohl. Eindeutig Kohl.','Ich hatte Rhabarber bestellt!','Lieferung ist im Preis inbegriffen?']));if(my){qLeutWirf(o,o.x-QX-x,o.z-z);gain(4);inc('drpastw')}},1.500)};

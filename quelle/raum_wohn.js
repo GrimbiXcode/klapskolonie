@@ -310,7 +310,7 @@ Object.assign(DTU,{
  wo5:d=>{if(!einmal(d))return;SFX.no();P.vy=4;P.y+=.1;toAir(0);toast(pick(['AUTSCH! Gefunden. Mit der Flosse.','Drei Kinder rufen: MEINS!']))},
  wo6:d=>{if(!einmal(d,1.5))return;for(const s of[0,.35]){tone(880,870,.25,.18,'square',s,.01);tone(1100,1090,.25,.12,'square',s,.01)}puff(...da(d),12,.8,2);toast(pick(['Tuuut! Verspätung: 0,3 Sekunden.','Nächster Halt: Sofa.']))},
  wo7:d=>{if(!einmal(d))return;SFX.no();P.vy=6;P.y+=.1;toAir(0);toast(pick(['Au. Uschi mag das nicht.','Kurt sticht aus Liebe.']))},
- wo8:d=>{if(!einmal(d))return;SFX.dumpf();P.en_=0;S.en=min(100,S.en+10);puff(...da(d),14,2,2);toast(pick(['Eine halbe Wiederholung. Stark!','Die Hantel hat gewonnen.','Uff. Zeit für Fondue.']));gain(1)},
+ wo8:d=>{if(!einmal(d))return;SFX.dumpf();P.en_=0;S.en=min(magen(),S.en+10);puff(...da(d),14,2,2);toast(pick(['Eine halbe Wiederholung. Stark!','Die Hantel hat gewonnen.','Uff. Zeit für Fondue.']));gain(1)},
  wo9:d=>{if(!einmal(d))return;noten([7,4,7,12]);confetti(d.x,d.y+2,d.z,20);toast(pick(['Der Zwerg hat gezwinkert!','Ruedi grüsst nicht zurück. Er ist aus Gips.','Alle 47 Zwerge schauen dich an.']))},
  wo10:d=>{if(!einmal(d))return;rede('Kunstführerin',[pick(['Dieses Werk heisst «Fisch». Oder es ist ein Kaffeefleck.','Unbezahlbar. Sie hat vier Franken bezahlt.','Bitte nicht klapsen. Auch nicht künstlerisch.'])])},
  wo11:d=>{if(!einmal(d,2.5))return;SFX.dumpf();shake=.25;puff(...da(d),40,4,4);confetti(d.x,d.y+1.8,d.z,40);toast(pick(['Patent angemeldet!','Er macht jetzt Konfetti. Geplant war Toast.','Kleine Explosion. Ganz normal.']))},

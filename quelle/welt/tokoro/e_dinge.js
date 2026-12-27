@@ -11,7 +11,7 @@ const tdLetzt=[],tdImmer=m=>{(TCTX.immer??={})[m]=1},tdM=new T.Matrix4(),tdX=()=
 const tdIM=(g,q,n,m=tM,s=true)=>{const o=new T.InstancedMesh(q,m,n);o.frustumCulled=false;o.castShadow=s;o.receiveShadow=true;o.count=0;g.add(o);return o};
 const tdWelt=x=>x<1500?x+TX:x;                                          // Leute dürfen ihren Ort örtlich oder in Weltmassen führen
 const tdLeute=()=>typeof TLEUT==='undefined'?[]:TLEUT;
-const tdEss=n=>{S.en=min(100,S.en+n);SFX.eat();gain(1)},tdZahl=n=>{if(CY().g<n)return false;geld(-n);SFX.kasse();return true};
+const tdEss=n=>{S.en=min(magen(),S.en+n);SFX.eat();gain(1)},tdZahl=n=>{if(CY().g<n)return false;geld(-n);SFX.kasse();return true};
 
 // ───────── Grosses Becken mit Dampf und dem Berg ─────────
 const TDBERG={g:null,x:BEK[0],y:TER-.6,z:BEK[1],h:14,wach:0,klaps:null}; // wach: Teil D schaltet damit Atmung, Schneekappe und Klapse hier ab
@@ -40,7 +40,7 @@ TTAKT.push(dt=>{if(!tDa(...BEK,190))return;
   if(now>tdBlub){tdBlub=now+6+Math.random()*7;const a=Math.random()*TAU;sfxAt('blub',TX+BEK[0],BEK[1],60);for(let i=0;i<4;i++)puff(TX+BEK[0]+cos(a+i*.1)*7,TER,BEK[1]+sin(a+i*.1)*7,5,.6,1.800,3)}}
  if(tDa(...BEK,130)){const c=cam.quaternion,v=new V3(),s=new V3();TDDA.forEach(([x,y,z,q,f],i)=>{const k=(now*.09+f)%1;v.set(TX+x+sin(now*.3+i)*.8+k*1.500,y+k*5,z);s.setScalar(q*(.5+k)*min(1,k*5,(1-k)*3)*clamp((cam.position.distanceTo(v)-7)/7,0,1));tdDampf.setMatrixAt(i,tdM.compose(v,c,s))});tdDampf.count=30;tdDampf.instanceMatrix.needsUpdate=true}else tdDampf.count=0;
  // Sitzen und wachsen
- if(play&&P.mode<2&&tdImBad()){if(P.sp>3)P.tdB=max(0,(P.tdB||0)-dt);else P.tdB=(P.tdB||0)+dt;const n=min(3,floor(P.tdB/3));if(Math.random()<dt*5)puff(P.x+rnd(-.5,.5),TER,P.z+rnd(-.5,.5),2,.6,1.500,2);S.en=min(100,S.en+dt*.8);
+ if(play&&P.mode<2&&tdImBad()){if(P.sp>3)P.tdB=max(0,(P.tdB||0)-dt);else P.tdB=(P.tdB||0)+dt;const n=min(3,floor(P.tdB/3));if(Math.random()<dt*5)puff(P.x+rnd(-.5,.5),TER,P.z+rnd(-.5,.5),2,.6,1.500,2);S.en=min(magen(),S.en+dt*.8);
   if(n>(P.tdBs||0)){P.tdBs=n;wachs(tdStufe[n-1],30);SFX.wachs();toast(['Es kribbelt. Du bist grösser geworden.','Noch grösser. Der Schal spannt.','Doppelt so gross! Klapse treffen jetzt rundherum.'][n-1],n===3);if(n===3){P.grB=now+40;gain(20);inc('jkbad')}}
   else if(n===3&&P.grT-now<20){wachs(tdStufe[2],30);P.grB=now+40}}else if(P.tdB){if(!tdImBad()){P.tdB=0;P.tdBs=0}}
 });
@@ -183,7 +183,7 @@ TEV.tds=(by,my,i)=>{i=num(i,0,15)|0;const s=TDSB[i],auf=tdKO>>i&1,drin=play&&tdI
   else{const q=TDSB[tdHoch(i)];q.o=1;q.f.off=q.v.off=false;P.x=TX+TKH.x+6.700;P.z=tdSz(q);P.y=q.y+.55;P.mode=0;gain(4);toast('Zu. Und woanders wieder auf: '+['','zweiter','dritter','vierter'][q.i>>2]+' Stock')}}
  else if(my){gain(2);if(!auf)toast(pick(['Aufgeschoben. Irgendwo ging eine zu.','Schublade auf. Bitte leise zuklapsen.']))}};
 TANK.push(()=>{for(const r of remotes.values()){const a=tNetz(r,TDNZ);if(Array.isArray(a)&&a[6]){tdKO=num(a[6],0,65535,tdKO)|0;tdKN=1;break}}});
-TCTX.push(()=>{if(P.mode>1)return null;const s=tdIn();return s?{l:'Schlafen',h:.6,f:()=>{fade(()=>{S.en=100;SFX.schnarch();inc('jkschl');toast(pick(['Geschlafen wie ein Pullover.','Ausgeruht. Die Falten gehen wieder raus.','Acht Stunden in zwei Sekunden. Pünktlich.']))})}}:null});
+TCTX.push(()=>{if(P.mode>1)return null;const s=tdIn();return s?{l:'Schlafen',h:.6,f:()=>{fade(()=>{S.en=magen();SFX.schnarch();inc('jkschl');toast(pick(['Geschlafen wie ein Pullover.','Ausgeruht. Die Falten gehen wieder raus.','Acht Stunden in zwei Sekunden. Pünktlich.']))})}}:null});
 
 // ───────── Rettichfeld ─────────
 const TDR=[],TDHAUS=[-126,68];{const r=rng(88);for(let i=0;i<7;i++)for(let j=0;j<6;j++){const x=-143+i*8+(r()-.5)*2.500,z=44+j*7.200+(r()-.5)*2.500;if(hypot(x-TDHAUS[0],z-TDHAUS[1])<6.500||x>-95.500||abs(x+120)>25.500||abs(z-62)>20.500)continue;TDR.push({i:TDR.length,x,z,s:r()<.2?6+r()*3:2+r()*2.600,w:r()*6,t:-99,nass:0,g:1,b:0})}}

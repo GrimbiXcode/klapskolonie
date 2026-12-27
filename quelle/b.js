@@ -47,20 +47,15 @@ const grad=(x,z)=>[(H(x+.6,z)-H(x-.6,z))/1.2,(H(x,z+.6)-H(x,z-.6))/1.2];
 
 // ───────── Skills ─────────
 const SK={
- fuss:{b:0,n:'Flinke Füsse',m:3,g:'M9 4c-3 4-4 8-3 12h10c0-3-2-5-5-6zM6 20h4M12 20h4'},
- klaps:{b:0,n:'Flossenkraft',m:3,r:'fuss',g:'M7 21C4 14 6 6 12 3c1 6 0 12-5 18zM15 8l4-2M16 12h5M15 16l4 2'},
- bau:{b:0,n:'Rutschenbauer',m:3,r:'klaps',g:'M4 4c0 8 4 8 8 9s5 6 9 6M4 9v11M12 14v6'},
+ bau:{b:0,n:'Rutschenbauer',m:3,g:'M4 4c0 8 4 8 8 9s5 6 9 6M4 9v11M12 14v6'},
  dieb:{b:0,n:'Langfinger',m:2,r:'bau',g:'M5 17l4-7 6-1 4 6-3 5H8zM12 3v3M7 5l1 2M17 5l-1 2'},
  fed:{b:1,n:'Wasserfestes Gefieder',m:1,g:'M12 3c5 6 6 9 6 12a6 6 0 0 1-12 0c0-3 1-6 6-12z'},
- torp:{b:1,n:'Torpedo',m:3,r:'fed',g:'M3 12c5-6 12-6 18 0-6 6-13 6-18 0zM3 7l4 2M3 17l4-2'},
- lung:{b:1,n:'Tiefe Lunge',m:3,r:'fed',g:'M12 3v8M10 9c-4 0-6 5-5 11 3 1 5-1 5-4zM14 9c4 0 6 5 5 11-3 1-5-1-5-4z'},
- spurt:{b:1,n:'Haken schlagen',m:2,r:'torp',g:'M4 18l5-7 4 4 7-10M14 5h6v6'},
+ spurt:{b:1,n:'Haken schlagen',m:2,r:'fed',g:'M4 18l5-7 4 4 7-10M14 5h6v6'},
  akro:{b:2,n:'Akrobat',m:3,g:'M19 12a7 7 0 1 1-3-6M16 2v4h-4M12 9v4l3 2'},
  schna:{b:2,n:'Grosser Schnabel',m:2,r:'akro',g:'M3 9c6-4 12-4 18 2-6 1-9 6-14 5-3-1-4-4-4-7zM8 9h0'},
  charm:{b:2,n:'Charme',m:1,r:'schna',g:'M12 20C2 13 4 5 8 5c2 0 4 2 4 4 0-2 2-4 4-4 4 0 6 8-4 15z'},
  sorge:{b:2,n:'Fürsorge',m:2,r:'charm',g:'M4 12c0 5 4 8 8 8s8-3 8-8zM12 4c2 2 3 4 3 6H9c0-2 1-4 3-6z'},
- stand:{b:0,n:'Standfest',m:2,r:'dieb',g:'M8 3h8l-1 9 4 6H5l4-6zM4 21h16'},
- schnee:{b:0,n:'Schneeball\u00adwerfer',m:2,r:'stand',g:'M15 9m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M3 20l4-4M3 14l3-1M9 21l1-3'},
+ schnee:{b:0,n:'Schneeball\u00adwerfer',m:2,r:'dieb',g:'M15 9m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M3 20l4-4M3 14l3-1M9 21l1-3'},
  schleich:{b:0,n:'Leisetreter',m:2,r:'schnee',g:'M3 12c5-6 13-6 18 0M5 12c4 4 10 4 14 0M4 20L20 4'},
  sonar:{b:1,n:'Echolot',m:1,r:'spurt',g:'M5 19a14 14 0 0 1 14-14M9 19a10 10 0 0 1 10-10M14 19a5 5 0 0 1 5-5M19 19h0'},
  welle:{b:1,n:'Wellenspringer',m:2,r:'sonar',g:'M2 19c3-3 5-3 7 0 3-3 5-3 7 0 2-3 4-3 6 0M5 13c2-7 9-9 14-5M19 4v4h-4'},
@@ -82,8 +77,15 @@ const SK={
 };
 const BR=['Eis','Wasser','Familie','Forschung','Tiefe'];
 
+// ───────── Attribute: ein Punkt pro Stufe, je zehn Plätze. Wirkung und Messblatt in attribut.js ─────────
+const ATT={wat:0,kla:0,fre:0,spk:0,sch:0,lun:0,spr:0,rut:0},ATMX=10,attr=k=>S.kr[k]|0,atFrei=()=>max(0,S.lvl-1+S.krg-Object.keys(ATT).reduce((n,k)=>n+attr(k),0)),magen=()=>100+attr('fre')*10;
+// Bis 1.17 waren das Sterne im Skilltree. Jede gelernte Stufe wird zu gleichwertigen Punkten und zählt nicht gegen die neuen
+const ATALT={fuss:['wat',2],klaps:['kla',2],torp:['sch',2],lung:['lun',2],stand:['spk',3]};
+function attrAlt(){const q=S.kr&&typeof S.kr==='object'?S.kr:{};S.kr={};for(const k in ATT){const n=num(q[k],0,ATMX)|0;if(n)S.kr[k]=n}S.krg=num(S.krg,0,30)|0;
+ if(!S.sk||typeof S.sk!=='object')S.sk={};for(const k in ATALT){const n=num(S.sk[k],0,3)|0,[z,w]=ATALT[k];delete S.sk[k];if(!n)continue;const g=min(ATMX-attr(z),n*w);S.kr[z]=attr(z)+g;S.krg=min(30,S.krg+g)}}
+
 // ───────── Spielstand ─────────
-const fresh=()=>({v:1,name:'',color:COLS[floor(Math.random()*COLS.length)],xp:0,lvl:1,pts:0,sk:{},st:0,fi:0,gi:0,en:85,nest:null,slides:[],s:{},best:0,fam:0,q:0,art:0,gk:0,ru:[],zb:0,zn:[],hd:0,fu:0,spu:[0,0,0,0,0],bm:'',bp:[]});
+const fresh=()=>({v:1,name:'',color:COLS[floor(Math.random()*COLS.length)],xp:0,lvl:1,pts:0,sk:{},kr:{},krg:0,st:0,fi:0,gi:0,en:85,nest:null,slides:[],s:{},best:0,fam:0,q:0,art:0,gk:0,ru:[],zb:0,zn:[],hd:0,fu:0,spu:[0,0,0,0,0],bm:'',bp:[]});
 // Bis zu 10 Plätze im Browser. Die Liste hält je Platz seine Kennung und unter welchem Schlüssel der Stand liegt. KEY gehört zum gewählten Platz
 const PLK='klapskolonie-plaetze',PLA='klapskolonie-aktiv',PLM='klapskolonie-merk-',PLMAX=10;let PL=[];
 const pNeuId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -93,7 +95,7 @@ if(!pLies().length){ // vor 1.11 gab es nur einen Stand; war er im Konto, heisst
   try{localStorage.setItem(PLK,JSON.stringify(PL));if(m){localStorage.setItem(PLM+'alt',m);localStorage.removeItem('klapskolonie-konto')}}catch(e){}}
 let pAkt=PL[0];try{const a=localStorage.getItem(PLA);pAkt=PL.find(p=>p.id===a)||pAkt}catch(e){}
 let KEY=pAkt.k,S=fresh();
-function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,14)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.dk=num(S.dk,0,9)|0;S.db=num(S.db,0,1e6)|0;S.dt=num(S.dt,0,255)|0;S.zb=S.zb?1:0;S.bm=typeof S.bm==='string'&&/^[a-z]{2,8}$/.test(S.bm)?S.bm:'';S.bp=(Array.isArray(S.bp)?S.bp:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&/^[oge](:[a-z]{2,8})?$/.test(q[0])).slice(-24).map(q=>[q[0],num(q[1],0,100)|0,num(q[2],0,9999)|0,num(q[3],-180,180)|0]);S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,31)|0;S.bok=num(S.bok,0,3)|0;S.bom=num(S.bom,0,7)|0;S.boz=num(S.boz,0,7)|0;S.bof=Array.isArray(S.bof)?S.bof.slice(0,3):[];S.o1=num(S.o1,0,1048575)|0;S.o2=num(S.o2,0,1048575)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
+function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));attrAlt();S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,14)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.dk=num(S.dk,0,9)|0;S.db=num(S.db,0,1e6)|0;S.dt=num(S.dt,0,255)|0;S.zb=S.zb?1:0;S.bm=typeof S.bm==='string'&&/^[a-z]{2,8}$/.test(S.bm)?S.bm:'';S.bp=(Array.isArray(S.bp)?S.bp:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&/^[oge](:[a-z]{2,8})?$/.test(q[0])).slice(-24).map(q=>[q[0],num(q[1],0,100)|0,num(q[2],0,9999)|0,num(q[3],-180,180)|0]);S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,31)|0;S.bok=num(S.bok,0,3)|0;S.bom=num(S.bom,0,7)|0;S.boz=num(S.boz,0,7)|0;S.bof=Array.isArray(S.bof)?S.bof.slice(0,3):[];S.o1=num(S.o1,0,1048575)|0;S.o2=num(S.o2,0,1048575)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
 const STN=['Küken','Jungvogel','Erwachsen'];

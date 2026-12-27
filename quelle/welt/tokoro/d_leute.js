@@ -119,7 +119,7 @@ TTREF.push(n=>{for(const o of TLEUT)if(tlFrei(o)&&o.k!=='kind')n(o,(a,b)=>tLeutW
 // ───────── Ereignis 0: drei Sekunden Verspätung ─────────
 const tlBiegt=(o,e)=>{if(o.k==='kind'||o.k==='Rued'||!tlFrei(o))return 0;const t=e.t-(o.i%26)*.45;if(t<0||e.t>37)return 0;const q=t%9;return q<4.500?sst(0,.5,q)*(1-sst(3.700,4.500,q)):0};
 const TLGE=[['Trockenfisch in Geschenkpapier',1],['Eine Entschuldigung, gerahmt',0],['Drei Sekunden, in einer Dose',0],['Ein halber Fahrplan',0],['Ein warmes Handtuch',0]];
-function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(100,S.en+15);
+function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(magen(),S.en+15);
  toast((l===5?'Blitzschnell! ':'')+g[0]+', '+l+' Stäbli');sag_(o,l===5?'So schnell! Verzeihung!':pick(['Nein, WIR entschuldigen uns!','Das können wir nicht annehmen. Doch.','Es wird nie wieder pünktlicher.']));
  if(P.entZ===5){inc('jkentsch');geld(10);gain(30);confetti(P.x,P.y+2,P.z,30);setTimeout(()=>toast('Fünfmal zurückentschuldigt!',1),900)}}
 

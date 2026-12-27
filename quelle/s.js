@@ -273,7 +273,7 @@ function drawShip(dt){
 }
 
 // ───────── Körper: Pinguine und Robben stossen zusammen, Gleitende wie Billardkugeln ─────────
-const slidP=()=>P.mode===1&&hypot(P.vx,P.vz)>2.4||P.mode===2||P.mode===4||P.mode===5,bRad=o=>o===P?.48*scl():o.k==='s'?.9:o.k==='p'?.48:.46,bMas=o=>o===P?.6+.4*scl()+rk('stand')*.35:o.k==='s'?2.2:1,bUp=o=>o.k?o.st===2:o.mode===1&&o.sp>2.4||o.mode===2||o.mode===4||o.mode===5;
+const slidP=()=>P.mode===1&&hypot(P.vx,P.vz)>2.4||P.mode===2||P.mode===4||P.mode===5,bRad=o=>o===P?.48*scl():o.k==='s'?.9:o.k==='p'?.48:.46,bMas=o=>o===P?.6+.4*scl()+attr('spk')*.12:o.k==='s'?2.2:1,bUp=o=>o.k?o.st===2:o.mode===1&&o.sp>2.4||o.mode===2||o.mode===4||o.mode===5;
 const hitT=new Map(),pKey=(a,b)=>a<b?a+'|'+b:b+'|'+a,bHot=k=>(hitT.get(k)||0)>now,bId=o=>o.k?'#'+o.i:o.id;
 function bVel(o,dt){if(o.bt&&now-o.bt<.2){const k=1-exp(-dt*14),l=hypot(o.x-o.bx,o.z-o.bz)/dt;if(l<26){o.bvx=lerp(o.bvx,(o.x-o.bx)/dt,k);o.bvz=lerp(o.bvz,(o.z-o.bz)/dt,k)}}else o.bvx=o.bvz=0;o.bx=o.x;o.bz=o.z;o.bt=now}
 const thud=(x,y,z,v)=>{const d=hypot(x-P.x,z-P.z);if(d<45)sfxAt('dumpf',x,z,50,min(1.3,.15*v));if(d<60)puff(x,y+.4,z,round(3+min(9,v)),2.4,2.2)};

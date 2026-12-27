@@ -241,9 +241,9 @@ raumLeben(h,3,dt=>{const u=now-bx;sack.rotation.z=sin(now*1.3)*.02+(u<4?sin(u*5)
 A.fertig();
 Object.assign(LBT,{tkautom:'Fischstäbli ziehen',tksock:'Socke adoptieren',tkhut:'Drei Hüte anprobieren',tkboxs:'Boxsack klapsen',tksaft:'Shake trinken'});
 Object.assign(DTU,{
- tkautom:()=>{S.en=min(100,S.en+15);SFX.piep();toast(pick(['Ein Fischstäbli. Tiefgefroren. Wie früher.','Klonk. Es klemmt. Klaps hilft.','Du bekommst zwei! Sie waren zusammengeklebt.']))},
+ tkautom:()=>{S.en=min(magen(),S.en+15);SFX.piep();toast(pick(['Ein Fischstäbli. Tiefgefroren. Wie früher.','Klonk. Es klemmt. Klaps hilft.','Du bekommst zwei! Sie waren zusammengeklebt.']))},
  tksock:d=>{SFX.plopp();confetti(d.x,d.y+1.2,d.z,14,2);toast(pick(['Eine rote Socke. Sie heisst jetzt Ruedi.','Die Socke passt nicht. Du hast Flossen.','Grün mit Loch. Liebe auf den ersten Blick.']))},
  tkhut:d=>{SFX.klick();puff(d.x,d.y+2,d.z,10,1,2);toast(pick(['Jetzt bist du fast so gross wie Herr Dreier.','Der mittlere Hut riecht nach Mitte.','Drei Hüte, ein Kopf. Verschwendung.']))},
  tkboxs:()=>{bx=now;SFX.slap();setTimeout(()=>SFX.slap(),600);gain(1);toast(pick(['Der Sack klapst zurück!','Watsch! Er hat es verdient.','Training beendet. Uff.']))},
- tksaft:d=>{S.en=min(100,S.en+30);SFX.blub();hearts(d.x,d.y+1.4,d.z,5);toast(pick(['Algen-Shake. Schmeckt nach Teich.','Fisch-Smoothie. Mit Stückli!','Gesund. Leider.']))}});
+ tksaft:d=>{S.en=min(magen(),S.en+30);SFX.blub();hearts(d.x,d.y+1.4,d.z,5);toast(pick(['Algen-Shake. Schmeckt nach Teich.','Fisch-Smoothie. Mit Stückli!','Gesund. Leider.']))}});
 }
