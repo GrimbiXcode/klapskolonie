@@ -26,16 +26,16 @@ const inKab=x=>x>KABA;
 const mGrob=(C,B,h=HAUT[0],H_=HAAR[0])=>merge([[cyl(.24,.27,.8,7),C,M4(0,1.080,0,0,0,0,1.1,1,.85)],[new T.IcosahedronGeometry(.24,1),p=>p.y>1.84||p.z<-.06?H_:h,M4(0,1.77,0)],...[-1,1].flatMap(s=>[[cyl(.08,.1,.7,5),B,M4(s*.125,.34,0)],[cyl(.07,.06,.55,5),C,M4(s*.32,1.1,0,0,0,s*.14)]])]);
 function menge(g,V,n,m=HFM){
  const mk=(q,k)=>{const o=new T.InstancedMesh(q,m,k);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;o.count=0;g.add(o);return o},L=V.map(v=>({b:mk(v.b,n),a:mk(v.a,n*2),l:mk(v.l,n*2),l1:mk(v.l1,n*2),l2:mk(v.l2,n*2),f:mk(v.f,n),nb:0,ns:0,nt:0,nf:0}));
- const W=new T.Matrix4(),A=new T.Matrix4();
+ const W=new T.Matrix4(),A=new T.Matrix4(),B_=new T.Matrix4();
  return{L,neu(){for(const q of L)q.nb=q.ns=q.nt=q.nf=0},
-  /** o: {x,y,z,yaw,ph,sp,sc}, w: Haltung wie bei rigP, dazu m für freie Drehung */
+  /** o: {x,y,z,yaw,ph,sp,sc}, w: Haltung wie bei rigP, dazu m für freie Drehung und bow für die Verbeugung aus der Hüfte */
   put(v,o,w={}){const q=L[v%L.length],i=o.ph||0,t=now,k=min(1,(o.sp||0)/2),s=sin(t*3*max(.7,o.sp||0)+i),d=(o.x-cam.position.x)**2+(o.z-cam.position.z)**2,sc=o.sc||1;if(d>32400||q.nb>=n)return;
    let y=abs(s)*.07*k,rx=k*.12,rz=0,a0=-s*.9*k-.05,a1=s*.9*k-.05,z0=.13+.05*sin(t*1.7+i),z1=-z0,l0=s*k,l1=-l0;
    if(w.sit){y=-.22+(w.uh||0);rx=0;l0=-1.28;l1=-1.24}if(w.up){a0=-2.8+sin(t*11+i)*.25;a1=-2.8-sin(t*11+i)*.25}if(w.wink){a1=-2.7;z1=-.35+.4*sin(t*9+i)}if(w.schieb){a0=a1=-1.500;rx=.3}if(w.ess){a1=-2.150+.2*sin(t*3+i);z1=.35}
    if(w.zeig){a1=-1.5;z1=-.1}if(w.buch){a0=a1=-1.150;z0=-.3;z1=.3}if(w.tuck){a0=a1=-.8-.25*sin(t*4+i)}if(w.hark){a0=-1+.3*sin(t*2);a1=-1.1+.3*sin(t*2);rx=.2}if(w.lie){rx=-PI/2;y=.22}if(w.panik){a0=-2.900;a1=-2.700;z0=.5+.4*sin(t*17+i);z1=-z0}if(w.lach){rx=.25+.18*sin(t*15+i);a0=a1=-.8;z0=-.5;z1=.5}
    W.copy(M4(o.x,o.y+(w.gy||0),o.z,0,o.yaw||0,0,sc));if(w.m)W.multiply(w.m);W.multiply(M4(0,y,0,rx,0,rz));
    if(d>900&&!w.sit){if(q.nf<n)q.f.setMatrixAt(q.nf++,W);return}
-   q.b.setMatrixAt(q.nb,W);q.a.setMatrixAt(q.nb*2,A.copy(W).multiply(M4(.3,1.370,0,a0,0,z0)));q.a.setMatrixAt(q.nb*2+1,A.copy(W).multiply(M4(-.3,1.370,0,a1,0,z1)));q.nb++;
+   const U=w.bow?B_.copy(W).multiply(M4(0,.72,0,w.bow)).multiply(M4(0,-.72,0)):W;q.b.setMatrixAt(q.nb,U);q.a.setMatrixAt(q.nb*2,A.copy(U).multiply(M4(.3,1.370,0,a0,0,z0)));q.a.setMatrixAt(q.nb*2+1,A.copy(U).multiply(M4(-.3,1.370,0,a1,0,z1)));q.nb++;
    for(const[e,r]of[[1,l0],[-1,l1]]){A.copy(W).multiply(M4(e*.125,.68,0,r));if(w.sit){q.l1.setMatrixAt(q.ns,A);q.l2.setMatrixAt(q.ns++,A.multiply(M4(0,-.34,0,1.26+.1*sin(t*1.3+i+e))))}else q.l.setMatrixAt(q.nt++,A)}},
   fertig(){for(const q of L)for(const[o,c]of[[q.b,q.nb],[q.a,q.nb*2],[q.l,q.nt],[q.l1,q.ns],[q.l2,q.ns],[q.f,q.nf]]){o.count=c;o.visible=c>0;if(c)o.instanceMatrix.needsUpdate=true}}}}
 
