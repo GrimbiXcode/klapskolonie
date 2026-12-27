@@ -147,7 +147,7 @@ Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel,
 
 - **Leute auf der Piste** (`quelle/piste.js`): Ein Klaps löst eine von neun Reaktionen aus (Schneekugel, kopfüber im Schnee, Schneeballrache, Rakete …). Danach rennen alle an ihren Platz zurück.
 - **Ereignisse** laufen alle 125 Sekunden nach der gemeinsamen Uhr: Riesenkugel, Gaudirennen, Fonduewelle, Yeti auf dem Snowboard, Après-Ski.
-- **Pistenfahrzeug:** Leute aufladen und an Tal, Hütte oder Gipfel abladen, Kugel schieben, Shift schleudert Kugel oder Gäste weg, Leertaste ist Turbo. Start des Bully-GP beim gelben Tor im Tal.
+- **Pistenfahrzeug:** Leute aufladen und an Tal, Hütte oder Gipfel abladen, Kugel schieben, X (oder Shift) schleudert Kugel oder Gäste weg, Leertaste ist Turbo. Start des Bully-GP beim gelben Tor im Tal.
 - **Goldener Koch und Kino** (`quelle/show.js`): Der Ablauf der Show steht in `SCHR`, die Filmszenen in `film()`.
 - **Essen am Strand** (`quelle/imbiss.js`): Grill, Pommes mit Möwen, Melonen, Kokosnüsse, Picknickkörbe, Wettessen.
 - **Zurück-Taste:** `quelle/steuer.js` legt beim Start einen Verlaufseintrag an. Zurück öffnet deshalb das Menü, statt die Seite zu verlassen.
