@@ -113,6 +113,15 @@ Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug
 
 Plan und Karte: `quelle/plan/japan.md`. Code: `quelle/fern.js` (Flug, Pass, Kapitel), `quelle/klappe.js` und `quelle/welt/tokoro/`.
 
+## Drunten
+Der zweite Weltteil. Kapitänin Moni fragt an Gate 2, wohin es geht. Die Ansichtskarte in der Post von Klapswil hängt richtig, verkehrt hängt die Insel: In der Schlucht fällt man nach oben und läuft an der Decke weiter, durch das Dorf Oberdrunten. Wer dort über den Rand tritt, fällt in den Himmel und kommt am Strand wieder herunter.
+
+- **Mechaniken:** Kopfüber, Bumerang-Klaps (kommt zurück, oft an den eigenen Kopf), Känguru-Taxi, Emu-Reiten, Surfen auf Brett, Grill oder Kurt, eine Schraube, an der die ganze Insel hängt.
+- **Geschichte:** acht Kapitel vom unzustellbaren Brief bis zum Linksgewinde, acht Stempel auf der zweiten Doppelseite im Pass, sechs Ereignisse, fünf Fähigkeiten.
+- **Besetzung:** Menschen mit Helm. Einzige Pinguine sind die sechs Zwerge mit dem Schraubenschlüssel.
+
+Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel, Bumerang, Kopfstand, Fähigkeiten) und `quelle/welt/drunten/`.
+
 ## Der Klapsträger
 Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 

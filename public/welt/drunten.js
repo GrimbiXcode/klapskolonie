@@ -1,4 +1,4 @@
-import{BUFL,BUG,CAUS,CY,DKA,FAB,FEF,FZL,GLOW,HAAR,HAUT,HBAS,I,LIMB,LOFT,M4,NET,P,PI,RBX,S,SFX,SHINY,SPH,SPR,T,TAU,V3,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,capFi,ck,clamp,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,floor,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,kBox,kCyl,kFrame,kP,kRamp,kette,klSpeich,lerp,mGrob,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele}from'/spiel.js?v=69bcdbe873';
+import{BUFL,BUG,CAUS,CY,DKA,FAB,FEF,FZL,GLOW,HAAR,HAUT,HBAS,I,LIMB,LOFT,M4,NET,P,PI,RBX,S,SFX,SHINY,SPH,SPR,T,TAU,V3,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,capFi,ck,clamp,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,floor,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,kBox,kCyl,kFrame,kP,kRamp,kette,klSpeich,lerp,mGrob,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele}from'/spiel.js?v=85b4575049';
 // ───────── Anmeldestelle: Jede Datei der Insel meldet hier an, was sie kann. z_teil.js fragt der Reihe nach ab ─────────
 const QBAU=[],QATL=[],QTAKT=[],QCTX=[],QKLAPS=[],QMODI={},QKLM={},QKAM={},QEV={},QNETZ=[],QZIEL=[],QTREF=[],QWEG_=[],QANK=[];
 // QBAU: function*(g), gibt 0…1 ab. QATL: function*(), malt mit qFeld/qSchild in den Bildatlas. QTAKT: dt=>{}
@@ -983,7 +983,7 @@ function*qkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.nex
  const q=qAlt();yield .99;const m=new T.Mesh(q,qAtMat(1));m.receiveShadow=true;g.add(m);yield 1;
 }
 const qErst=(L,...a)=>{for(const f of L){const r=f(...a);if(r)return r}return null};
-const WELTTEIL={w:468,qEvTest,QLEUT,QTI,qTest:{},ufer:[QX,222,PI],H:qHoch,gl:qBoden_,bau:qkBau,text:()=>drText(),
+const WELTTEIL={w:468,qEvTest,QLEUT,QTI,qTest:{get QDN(){return QDN},get QVD(){return QVD}},ufer:[QX,222,PI],H:qHoch,gl:qBoden_,bau:qkBau,text:()=>drText(),
  schwer:()=>qEreig(1)?.3:1,
  takt(dt){for(const f of QTAKT)f(dt)},ctx:()=>P.mode<2||P.mode===86||QCTX.immer?.[P.mode]?qErst(QCTX,P.x-QX,P.z):null,
  klaps:()=>!!qErst(QKLAPS,P.x-QX,P.z),klapsM(){if(P.slapCd>0)return;P.slapCd=.3;P.slaps++;if(avatar)avatar.u.slap=.3;SFX.swing();QKLM[P.mode]?.()},

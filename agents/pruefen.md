@@ -15,7 +15,7 @@ npm run bild -- 6 560 --yaw=0 --aus=/pfad/bild.jpg   # Bild aus dem laufenden Sp
 
 ## Abläufe durchspielen
 
-`node test/welt.mjs` prüft Laden, Abräumen und Speicher der Weltteile im echten Spiel. Nach Änderungen an `welt.js` oder an einem Weltteil laufen lassen. Schneller geht es in drei Teilen nebeneinander: `reisen`, `spielen`, `stand`. `reisen tokoro` prüft den grossen Weltteil.
+`node test/welt.mjs` prüft Laden, Abräumen und Speicher der Weltteile im echten Spiel. Nach Änderungen an `welt.js` oder an einem Weltteil laufen lassen. Schneller geht es in drei Teilen nebeneinander: `reisen`, `spielen`, `stand`. `reisen tokoro` und `reisen drunten` prüfen die grossen Weltteile. Die Dauer der Baustücke gilt nur, wenn daneben kein anderer Browser läuft.
 
 Steuern im Test nur mit echten Tasten (`dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW'}))`). Was man direkt in `I.x` oder `I.y` schreibt, überschreibt `readKeys` sofort wieder, und der Test misst dann eine Fahrt ohne Lenken.
 

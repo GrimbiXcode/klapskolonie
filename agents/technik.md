@@ -50,7 +50,7 @@ Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git 
 
 ## Weltteile
 
-Quellen in `quelle/welt/<ziel>/*.js`, Lader in `quelle/welt.js`, kleinstes Vorbild ist `quelle/welt/probe/insel.js` (nur in Tests erreichbar). Eintrag in `WZIEL` mit eigenem Platz x über 2400, mindestens 1500 m vom nächsten entfernt. **Aus x allein folgt, wer wo ist.** Tokoro liegt bei 3200, die Mitte liegt immer bei z 0.
+Quellen in `quelle/welt/<ziel>/*.js`, Lader in `quelle/welt.js`, kleinstes Vorbild ist `quelle/welt/probe/insel.js` (nur in Tests erreichbar). Eintrag in `WZIEL` mit eigenem Platz x über 2400, mindestens 1500 m vom nächsten entfernt. **Aus x allein folgt, wer wo ist.** Tokoro liegt bei 3200, Drunten bei 6750, die Mitte liegt immer bei z 0.
 
 Der Weltteil legt `const WELTTEIL={…}` an. Das Spiel fragt überall nur `WELT`, die obige Tabelle gilt für ihn also nicht:
 
@@ -65,7 +65,10 @@ Der Weltteil legt `const WELTTEIL={…}` an. Das Spiel fragt überall nur `WELT`
 
 Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, `treffer(l, x, y, z, R)` Ziele für Rundumklapse, `ankunft()` statt `weltUfer`.
 
-- **Fernflug** (`quelle/fern.js`, gehört zum Kern): Kabine bei x 8400, Pass, Kapiteltexte `JKA`. Die Kabine `KAB` beantwortet dieselben Fragen wie ein Weltteil. Darum fragt das Spiel `fernO(x)` und nicht `WELT` direkt. Ein neues Ziel braucht dort die Auswahl am Gate und eine Doppelseite im Pass.
+- **Fernflug** (`quelle/fern.js`, gehört zum Kern): Kabine bei x 8400, Pass, Kapiteltexte `JKA`. Die Kabine `KAB` beantwortet dieselben Fragen wie ein Weltteil. Darum fragt das Spiel `fernO(x)` und nicht `WELT` direkt. Ein neues Ziel braucht: Eintrag in `FZL` (die Reihenfolge ist eine Netzkennung, nur hinten anhängen), Doppelseite `PAZ.<ziel>` im Pass, Zeile in `feWahl()` (`quelle/drunten.js`), Anzeigetafel in `raum_flug.js`, `SBI` in `himmel.js`.
+- **Kopfüber** (`quelle/drunten.js`): Wer auf dem Kopf steht, setzt jeden Schritt `P.kz=now+.1`. Kamera, Steuerung und Pinguin drehen dann von selbst. Nur in den Modi aus `kopfO` hängt man wirklich an der Decke, sonst ist es ein Kopfstand am Boden.
+- `WELT.schwer()` gibt den Faktor für die Schwerkraft. Achtung: `P.vy-=…*f()` liest `P.vy`, **bevor** `f` läuft. Eine Grenze gehört darum in den Rückgabewert.
+- `bauFrei` baut ohne feste Körper (bewegte oder gedrehte Teile), `wKam(yaw)` setzt die Kamera neu an. Feste Körper mit `t:2` sind Rampen und brauchen `ya`/`yb`, sonst ist `t:0` richtig.
 - **Grosse Weltteile** melden ihre Teile in einer Anmeldestelle an (`quelle/welt/tokoro/a_kern.js`: `TBAU`, `TTAKT`, `TCTX`, `TKLAPS`, `TMODI`, `TEV`, `TNETZ` …). So lassen sich Dateien unabhängig voneinander bauen, auch gleichzeitig.
 - **Viele Menschen:** `menge(gruppe, trachten, n)` zeichnet sie mit wenigen Aufrufen, in der Ferne mit grober Fassung.
 - `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
