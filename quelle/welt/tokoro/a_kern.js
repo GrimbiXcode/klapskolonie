@@ -6,8 +6,8 @@ const TBAU=[],TTAKT=[],TCTX=[],TKLAPS=[],TMODI={},TKLM={},TKAM={},TEV={},TNETZ=[
 const tAct=(...a)=>act('we',...a),tNetz=(r,i)=>{const p=peersL().find(p=>p.peer===r.id),a=p&&p.presence.wt;return Array.isArray(a)&&a[0]==='tokoro'?a[i+1]:undefined};
 const tDa=(x,z,R=60)=>(cam.position.x-TX-x)**2+(cam.position.z-z)**2<R*R,tNah=(x,z,y=P.y)=>hypot(P.x-TX-x,P.z-z)+max(0,abs(P.y-y)-2)*3;
 // Bogenflug (Modus 77): trägt den Pinguin in sek Sekunden zu einem festen oder bewegten Ziel. z: ()=>[x,y,z] örtlich, dann: was am Ziel passiert
-function tBogen(z,sek,hoch,dann){P.tb={x:P.x-TX,y:P.y,z:P.z,t:0,d:sek,h:hoch,z,f:dann};P.mode=77;P.vx=P.vy=P.vz=0}
-TMODI[77]=dt=>{const b=P.tb;if(!b){P.mode=0;return}b.t+=dt;const k=min(1,b.t/b.d),[x,y,z]=b.z(),X=TX+lerp(b.x,x,k),Z=lerp(b.z,z,k),dx=X-P.x,dz=Z-P.z;P.x=X;P.z=Z;P.y=lerp(b.y,y,k)+sin(k*PI)*b.h;if(hypot(dx,dz)>.01)P.yaw=atan2(dx,dz);P.pitch=1.300;P.roll+=dt*4;P.sp=12;if(Math.random()<.6)puff(P.x,P.y,P.z,1,1,1);if(k>=1){P.tb=null;P.mode=0;P.pitch=P.roll=0;P.vx=P.vy=P.vz=0;b.f()}};
+function tBogen(z,sek,hoch,dann){P.tb={x:P.x-TX,y:P.y,z0:P.z,t:0,d:sek,h:hoch,z,f:dann};P.mode=77;P.vx=P.vy=P.vz=0}
+TMODI[77]=dt=>{const b=P.tb;if(!b){P.mode=0;return}b.t+=dt;const k=min(1,b.t/b.d),[x,y,z]=b.z(),X=TX+lerp(b.x,x,k),Z=lerp(b.z0,z,k),dx=X-P.x,dz=Z-P.z;P.x=X;P.z=Z;P.y=lerp(b.y,y,k)+sin(k*PI)*b.h;if(hypot(dx,dz)>.01)P.yaw=atan2(dx,dz);P.pitch=1.300;P.roll+=dt*4;P.sp=12;if(Math.random()<.6)puff(P.x,P.y,P.z,1,1,1);if(k>=1){P.tb=null;P.mode=0;P.pitch=P.roll=0;P.vx=P.vy=P.vz=0;b.f()}};
 TKAM[77]=()=>9;
 // ───────── Ereignisse: alle 120 s aus der gemeinsamen Uhr, nie zweimal dasselbe hintereinander ─────────
 // 0 Verspätung, 1 Stosszeit, 2 Fischauktion, 3 Automatenwanderung, 4 Blütensturm, 5 Klappe
