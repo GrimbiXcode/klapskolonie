@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='7e7306c636';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='3f0d54f4de';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -4256,7 +4256,7 @@ function bpTick(dt){const t=ck(),al=HAIA.t>now,fe=FEST.t>now;
 
 // ───────── Badetuch: Peitsche, Segel, Gespenst, Überwurf, Kurpraxis ─────────
 const TH_=[[-20,264],[50,263],[-86,262],[8,233]];let thT=0;
-function tuHilf(){if(S.s.tuh>1)return;inc('tuh');setTimeout(()=>toast('F: Tuchpeitsche',1),1300);setTimeout(()=>toast('Sprung halten: segeln'),2600);setTimeout(()=>toast('Shift: Gespenst · E: überwerfen oder auslegen'),3900)}
+function tuHilf(){if(S.s.tuh>1)return;inc('tuh');setTimeout(()=>toast('F: Tuchpeitsche',1),1300);setTimeout(()=>toast('Sprung halten: segeln'),2600);setTimeout(()=>toast('X: Gespenst · E: überwerfen oder auslegen'),3900)}
 // Leintuch mit Augenlöchern
 const GEIG=TUC.map(([a,b])=>{const P_=[[.02,1.66],[.26,1.6],[.42,1.42],[.5,1.15],[.56,.8],[.66,.4],[.78,.06]],g=new T.LatheGeometry(P_.map(([r,y])=>new T.Vector2(r,y)).reverse(),40),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),w=atan2(x,z),k=1+max(0,.9-y)*.16*sin(w*9);p.setXYZ(i,x*k,y+max(0,.4-y)*.35*sin(w*5+1),z*k)}g.computeVertexNormals();const L=[[g,q=>floor((q.y+3)*4.4)%2?a:b]];for(const s of[-1,1])L.push([SPH,'#14101c',M4(s*.17,1.27,.44,0,0,0,.09,.13,.05)]);L.push([SPH,'#14101c',M4(0,1.0,.53,0,0,0,.11,.07,.04)]);const o=merge(L);SHARED.add(o);return o});
 function segel(dt){if(!P.tu||!I.jump||P.kd||P.vy>2||P.mode!==4)return false;if(!(P.seg>now-.2)){SFX.whoosh();inc('ssegel')}P.seg=now;const g=max(gl(P.x,P.z,P.y),-.2),th=strand()&&TH_.some(q=>hypot(q[0]-P.x,q[1]-P.z)<5),sx=sin(camYaw)*I.y-cos(camYaw)*I.x,sz=cos(camYaw)*I.y+sin(camYaw)*I.x;P.vy=lerp(P.vy,th&&P.y-g<17?6.5:-1.35,1-exp(-dt*7))+17*dt*.6;const k=1-exp(-dt*2.4),V=8+rk('tuch');P.vx=lerp(P.vx,sx*V,k);P.vz=lerp(P.vz,sz*V,k);if(th&&now>(P.thT||0)){P.thT=now+9;toast('Aufwind!',1);SFX.ljodel()}P.airT=0;return true}
@@ -11569,7 +11569,7 @@ const PAD={i:-1,x:0,y:0,alt:[],nt:0,typ:'xbox',da:false};let gerA='tast';
 const padArt=id=>/054c|playstation|dualsense|dualshock|^wireless controller/i.test(id)?'ps':/057e|nintendo|joy-con|pro controller/i.test(id)?'nin':'xbox';
 function geraet(g){if(g===gerA)return;gerA=g;document.body.classList.toggle('pad',g==='pad');for(const q of KBD)if(q.k in KBP)q.e.textContent=g==='pad'?(PADN[PAD.typ][KBP[q.k]]??KBP[q.k]):q.t;$('stg').textContent=stText()}
 const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen, rechts Rucksack.`}
-  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, T Rucksack, Esc Menü.'};
+  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, X (oder Shift) Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, T Rucksack, Esc Menü.'};
 $('stg').textContent=stText();
 // Nur auf dem Handy: Hinweis auf den Computer, mit der Adresse dieses Servers
 if(touch&&min(screen.width,screen.height)<600&&location.host){const b=document.createElement('b');b.textContent=location.host;$('pc').append('Für den vollen Klapsspass: Spiel am Computer unter ',b);$('pc').hidden=false}
@@ -12711,12 +12711,16 @@ let ambK=0;function ambience(dt){
 
 // ───────── Eingabe ─────────
 const keys={},typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='range';
-const KM={KeyF:'slap',KeyE:'act',KeyQ:'eat',KeyB:'bld',KeyC:'foto',Space:'jump',ShiftLeft:'dive',ShiftRight:'dive',ControlLeft:'dive'};
+const KM={KeyF:'slap',KeyE:'act',KeyQ:'eat',KeyB:'bld',KeyC:'foto',Space:'jump',ShiftLeft:'dive',ShiftRight:'dive',KeyX:'dive'};
+// Strg gehört dem Browser: Strg + W schliesst den Tab, das lässt sich nicht verhindern. Darum liegt nichts darauf, nur ein Hinweis
+let strgT=-1e9;const strgTipp=()=>{const t=performance.now();if(t-strgT<3e4)return;strgT=t;toast('Bauch und Tauchen: Taste X. Strg gehört dem Browser, Strg + W schliesst den Tab.')};
+// Fünfmal Shift hintereinander öffnet bei Windows die Einrastfunktion, auch das kann keine Seite verhindern. Darum vorher auf X verweisen
+let shiftN=0,shiftT=-1e9;const shiftTipp=c=>{if(!/^Shift/.test(c)){shiftN=0;return}const t=performance.now();if(++shiftN>2&&t-shiftT>6e4){shiftT=t;toast('Nimm lieber X. Fünfmal Shift, und Windows will mitspielen.')}};
 function press(k){if(!play)return;audioOn();if(k==='act'&&SPR.l.length){weiter();return}if(P.mode===50){uSchreib();return}if(P.mode===31){sandWig();return}if(P.mode===7){wiggle();return}if(P.mode===12){wig2();return}if(P.mode===15||P.mode===17){wig3();return}if(P.mode===22||P.mode===23){wigB();return}if(k==='slap')doSlap();else if(k==='eat'){I.eat=1;if(P.mode!==83)eat()}else if(k==='foto')shoot();else if(k==='bld'){if(P.mode===3)blowBub();else if(rk('bau'))buildBtn()}else if(k==='jump'){I.jump=1;I.jp=1}else if(k==='dive'){I.dive=1;I.dp=1}else if(k==='act'){I.act=1;I.ap=1}}
 function release(k){if(k==='jump')I.jump=0;else if(k==='dive')I.dive=0;else if(k==='act')I.act=0;else if(k==='eat')I.eat=0}
 const anyDlg=()=>document.querySelector('.dlg:not([hidden])');
 $('map').onclick=()=>{const g=$('map').classList.toggle('gross');$('tr').classList.toggle('gross',g);drawMap()};$('menu').parentNode.addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!$('menu').contains(e.target)&&!e.target.closest('#tr'))$('menu').hidden=true},true);
-addEventListener('keydown',e=>{if(e.code==='Escape'){if(!e.repeat)esc();return}if(typing()||e.metaKey||!play||anyDlg())return;geraet('tast');if(e.code==='KeyK'){openSkills();return}if(e.code==='KeyM'&&!e.repeat){$('map').onclick();return}if(e.code==='KeyR'&&!e.repeat){rennTaste();return}if(!e.repeat&&ruTaste(e))return;if(KM[e.code]||/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(KM[e.code])press(KM[e.code])});
+addEventListener('keydown',e=>{if(e.code==='Escape'){if(!e.repeat)esc();return}if(typing()||e.metaKey||!play||anyDlg())return;geraet('tast');if(/^Control/.test(e.code)){if(!e.repeat)strgTipp();return}if(e.ctrlKey&&/^(Key[KMRT]|Digit.)$/.test(e.code))return;if(e.code==='KeyK'){openSkills();return}if(e.code==='KeyM'&&!e.repeat){$('map').onclick();return}if(e.code==='KeyR'&&!e.repeat){rennTaste();return}if(!e.repeat&&ruTaste(e))return;if(KM[e.code]||/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();if(e.repeat)return;shiftTipp(e.code);keys[e.code]=1;if(KM[e.code])press(KM[e.code])});
 addEventListener('keyup',e=>{keys[e.code]=0;if(KM[e.code])release(KM[e.code])});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;I.jump=I.dive=I.act=0;stk=null;I.x=I.y=0});
 for(const[i,k]of[['bs','slap'],['bj','jump'],['bd','dive'],['be','eat'],['bb','bld'],['bf','foto'],['act','act']]){const b=$(i);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}press(k)});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>release(k));b.addEventListener('contextmenu',e=>e.preventDefault())}
