@@ -1,8 +1,8 @@
 // ═════════ Stabil bleiben: weniger Speicher, Fehler abfangen, Grafikverlust überstehen, Ort merken ═════════
 // Normalen und Farben brauchen keine 32 Bit: 16 Bit sparen einen Drittel der Geometrie, im Arbeitsspeicher und auf der Grafikkarte
 const STAB=new Set();                                                   // feste Geometrien, die niemand teilt: dürfen von der Grafikkarte weichen
-function packen(){
-  const G=new Set(),A=new Map(),neu=new Map();scene.traverse(o=>{if(o.isMesh&&o.geometry)G.add(o.geometry)});
+function packen(wurzel=scene){
+  const G=new Set(),A=new Map(),neu=new Map();wurzel.traverse(o=>{if(o.isMesh&&o.geometry)G.add(o.geometry)});
   for(const g of G)for(const k in g.attributes){const a=g.attributes[k];A.set(a,(A.get(a)||0)+1)}
   for(const g of G){
     if(Object.values(g.attributes).every(a=>A.get(a)===1&&!a.isInterleavedBufferAttribute&&a.usage===T.StaticDrawUsage))STAB.add(g);

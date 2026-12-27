@@ -180,6 +180,7 @@ npm test                   # Regeln der Welten
 DATABASE_URL=… npm run test:konto   # Anmeldung und Spielstände, braucht eine leere Testdatenbank
 npm run last -- 100 20     # 100 simulierte Spieler, 20 Sekunden (nur Linux)
 npm run pruefen            # doppelte Namen und Syntax im gebauten Spiel
+node test/welt.mjs         # Weltteile laden und abräumen (braucht Playwright)
 npm run bild -- 6 560      # Bild aus dem laufenden Spiel (braucht Playwright)
 node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammensetzen
 ```
@@ -193,6 +194,8 @@ Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Fig
 ## Laden
 
 `vorbereiten()` in `quelle/schlank.js` übersetzt vor dem Startbild nur die Shader, die die Startkamera sieht. Die übrigen folgen danach mit `vorbereitenRest()` portionsweise im Hintergrund. Beim Messen bis zum Verschwinden des Ladeschirms warten, nicht nur bis der Startknopf frei ist.
+
+Die Seite `public/index.html` enthält nur Startbildschirm und Menüs und lädt das Spiel aus `public/spiel.js`. Weltteile wie Tokoro (geplant) liegen in `public/welt/` und kommen erst auf der Reise dazu (`quelle/welt.js`). Nach der Abreise gibt das Spiel ihren Speicher wieder frei. Alle Adressen tragen eine Kennung der Fassung. Wer nach einem Update noch ein altes Fenster offen hat, liest beim Abflug «Flug annulliert. Bitte Seite neu laden.»
 
 ## Stabilität und Speicherstand
 

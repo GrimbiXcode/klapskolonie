@@ -41,7 +41,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
   const bild=()=>new Promise(r=>{if(document.hidden){r();return}const u=setTimeout(r,200);requestAnimationFrame(()=>setTimeout(()=>{clearTimeout(u);r()}))});
   const fehler=()=>{if(!da)return;g('ltx').textContent='Das Spiel konnte nicht starten. Lad die Seite neu. Hilft das nicht, probier einen anderen Browser.';g('lbk').hidden=true;g('lneu').hidden=false};
   addEventListener('error',fehler);addEventListener('unhandledrejection',fehler);g('lneu').onclick=()=>location.reload();
-  return{zeig,bild,schritt(k,t){zeig(k,t);return bild()},weg(){if(!da)return;da=false;l.classList.add('weg');setTimeout(()=>{if(!da)l.hidden=true},400)}}})();
+  return{zeig,bild,fehler,schritt(k,t){zeig(k,t);return bild()},weg(){if(!da)return;da=false;l.classList.add('weg');setTimeout(()=>{if(!da)l.hidden=true},400)}}})();
 </script>
 <canvas id="c" aria-label="Spielwelt"></canvas>
 <style>

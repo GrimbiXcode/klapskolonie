@@ -49,5 +49,5 @@ Ein zusammenhängendes Gebiet baut am besten eine einzige Sitzung. Aufteilen loh
 - Zuerst selbst Gerüst, Prüfwerkzeug und Ausgangswerte anlegen und committen.
 - Pro Subagent ein eigener `git worktree`, Branch, Port und **eine eigene Quelldatei**, ganz in `{ … }` gehüllt.
 - Alle bekommen denselben schriftlichen Auftrag: Stil, Bausteine, Grenzen aus `aussehen.md`, dazu pro Raum eine Ideenliste und die freizuhaltenden Wege.
-- Subagents committen weder `public/index.html` noch die Version und pushen nicht. Bericht: ein Satz pro Raum, Dreiecke, neue Aktionen, Ungeprüftes.
+- Subagents committen weder `public/` noch die Version und pushen nicht. Bericht: ein Satz pro Raum, Dreiecke, neue Aktionen, Ungeprüftes.
 - Danach zusammenführen, jedes Bild selbst ansehen, alle neuen Aktionen auslösen.

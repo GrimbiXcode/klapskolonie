@@ -5,7 +5,7 @@ Eine CI gibt es nicht. Was hier nicht geprüft wird, merkt erst der Benutzer.
 ## Ablauf
 
 ```
-npm run bauen        # quelle/ → public/index.html
+npm run bauen        # quelle/ → public/index.html, spiel.js, welt/
 npm run pruefen      # Syntax, doppelte Namen, überschriebene Schlüssel, fehlende Töne (Sekunden)
 npm test             # Server, Räume, Version
 npm run bild -- 6 560 --yaw=0 --aus=/pfad/bild.jpg   # Bild aus dem laufenden Spiel (rund 40 s)
@@ -14,6 +14,8 @@ npm run bild -- 6 560 --yaw=0 --aus=/pfad/bild.jpg   # Bild aus dem laufenden Sp
 `npm run bild` kennt ausserdem `--y`, `--pit`, `--vor` (Sekunden vorspulen), `--handy` und `--js="T.mGo(2)"`. Bilder in den Scratchpad schreiben, nicht ins Repo.
 
 ## Abläufe durchspielen
+
+`node test/welt.mjs` prüft Laden, Abräumen und Speicher der Weltteile im echten Spiel. Nach Änderungen an `welt.js` oder an einem Weltteil laufen lassen. Schneller geht es in drei Teilen nebeneinander: `reisen`, `spielen`, `stand`.
 
 `test/spiel.mjs` ist der Baukasten für eigene Skripte (im Scratchpad, mit vollem Pfad importieren):
 
@@ -47,7 +49,7 @@ Gemeldete Fehler zuerst nachstellen und messen, dann beheben, dann gleich messen
 ## Merge nach `main` (nur nach Ja des Benutzers)
 
 1. `git fetch origin main`. Oft haben parallele Sitzungen inzwischen gemergt.
-2. Zuerst `main` in den eigenen Branch holen. Bei Konflikten in Listen beide Seiten behalten, `public/index.html` immer neu bauen. Modus- und Hutnummern, Tasten und Kürzel auf neue Überschneidungen prüfen.
+2. Zuerst `main` in den eigenen Branch holen. Bei Konflikten in Listen beide Seiten behalten, `public/` immer neu bauen. Modus- und Hutnummern, Tasten und Kürzel auf neue Überschneidungen prüfen.
 3. Version nach `AGENTS.md`, dann **alles** nochmals prüfen, auch die Gebiete der anderen.
 4. `git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`, oder per Pull Request, wenn der Benutzer einen will.
 5. Melden: welche Version live stehen muss, und ob sich der Server geändert hat.

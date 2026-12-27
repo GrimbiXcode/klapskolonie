@@ -53,7 +53,7 @@ Der Startbildschirm zeigt die Version aus `package.json`. **Hebe sie bei jeder A
 
 - Einmal pro Aufgabe, als letzter Schritt vor dem Commit, der gepusht wird. Nicht bei jedem Zwischencommit.
 - Kommt in derselben Aufgabe noch etwas nach, das schon gepusht ist, dann wieder anheben.
-- Der Befehl ändert `package.json` und `package-lock.json` und baut `public/index.html` neu. Alle drei gehören in den Commit. Die Zahl nie von Hand ändern.
+- Der Befehl ändert `package.json` und `package-lock.json` und baut `public/` neu. Alles davon gehört in den Commit. Die Zahl nie von Hand ändern.
 - Nur Dokumentation oder Tests geändert: Version bleibt.
 - Subagents heben die Version nicht an. Das macht, wer ihre Arbeit zusammenführt.
 - Nenne die neue Version im Schlussbericht.
@@ -71,7 +71,8 @@ So hat jeder Stand auf `main` eine eigene, höhere Nummer.
 
 ## Bauen und prüfen
 
-- Quellen liegen in `quelle/`. `public/index.html` entsteht daraus mit `npm run bauen` und wird mit eingecheckt. Nie direkt bearbeiten, bei Merge-Konflikten neu bauen.
+- Quellen liegen in `quelle/`. Daraus entstehen mit `npm run bauen` die Seite `public/index.html`, das Spiel `public/spiel.js` und die Weltteile in `public/welt/`. Alle werden mit eingecheckt. Nie direkt bearbeiten, bei Merge-Konflikten neu bauen.
 - `npm test` muss durchlaufen. Es prüft auch, ob der Startbildschirm die Version aus `package.json` zeigt.
+- Bauen und Prüfen brauchen `npm install` (für `acorn`). Der Server braucht es nicht.
 - `npm run pruefen` findet doppelte Namen. Sie verhindern sonst den Start oder überschreiben sich lautlos.
 - `npm run bild -- <x> <z>` macht ein Bild aus dem laufenden Spiel. Immer selbst anschauen. Mehr in `agents/pruefen.md`.

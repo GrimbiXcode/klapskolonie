@@ -22,7 +22,7 @@ const BGG=new T.Group(),BGF=new T.Group();scene.add(BGG,BGF); // BGF: Einzelheit
 }
 // Zeit, die bei allen gleich läuft (Gondel, Skifahrer, Fackelzug)
 let ckO=Date.now()/1e3;const ck=()=>now+ckO,ckSync=()=>{const d=Date.now()/1e3-ck();if(d>1.5)ckO+=d};
-const bY=(a,b)=>HB(BGX+a,BGZ+b),nearB=(r=200)=>play&&P.x>BGX-r&&P.z>-300,DP=(a,b)=>hypot(P.x-BGX-a,P.z-BGZ-b);
+const bY=(a,b)=>HB(BGX+a,BGZ+b),nearB=(r=200)=>play&&P.x>BGX-r&&!fernW(P.x)&&P.z>-300,DP=(a,b)=>hypot(P.x-BGX-a,P.z-BGZ-b);
 const HOLZ='#8a5230',HOLD='#5d3420',STA='#dfe5f0',DKL='#232b47',ROT='#d8322f',GEL='#ffc22e';
 const bM=(f,m=FAB,g=BGF)=>{const o=mesh(kGeo(f),m);g.add(o);return o},bau=(f,m,g)=>{const s=kS;kS=null;f();kS=s;return bM(f,m,g)};
 const BF_=(a,b,w=0,y=null)=>kFrame(BGX+a,y??bY(a,b),BGZ+b,w);

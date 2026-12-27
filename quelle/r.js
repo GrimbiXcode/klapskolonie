@@ -1,6 +1,6 @@
 // ═════════ Strand «Bad Klaps»: Lage und Gelände (reine Daten, bei allen gleich) ═════════
 // Erste Stufe der grossen Landmasse im Süden. +z führt landeinwärts; ab z=340 übernimmt i.js (Kuhweid, Klapswil).
-const LX0=-240,LZ0=165,LGS=2.5,LNX=192,LNZ=70,LXR=146,LZE=1262,inL=(x,z)=>z>220||z>165&&x<=165,nahL=(m=0)=>P.z>165-m;
+const LX0=-240,LZ0=165,LGS=2.5,LNX=192,LNZ=70,LXR=146,LZE=1262,inL=(x,z)=>x<=WELTX&&(z>220||z>165&&x<=165),nahL=(m=0)=>P.z>165-m;
 const zU=x=>230+5*sin(x*.023+.6)+3*sin(x*.061+2);                     // Uferlinie
 const PRZ=282,PRB=6,PRY=2.7,STR=72;                                   // Promenade: Mitte, halbe Breite, Höhe; Strasse ins Landesinnere bei x=STR
 function rawL(x,z){

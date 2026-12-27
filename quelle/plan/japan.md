@@ -1,6 +1,6 @@
 # Fernflug und Tokoro: der erste Weltteil
 
-Stand: Plan, noch nichts gebaut. Offene Fragen stehen am Schluss. Rahmen und Regeln für alle Weltteile: `flughafen.md`.
+Stand: Plan angenommen (drei Schritte, ein einziger Pinguin, Tokoro statt Tokio). **2a ist gebaut (1.12.2)**, 2b und 2c noch nicht. Rahmen und Regeln für alle Weltteile: `flughafen.md`.
 
 ![Karte](japan.png)
 
@@ -260,6 +260,8 @@ In einer Kopie des Spiels, mit einem Weltteil aus 420 m Gelände, 120 Häusern, 
 Diese Messung lief ohne Grafikkarte. Sie taugt zum Vergleich, nicht als Bildrate.
 
 ## Etappe 2a
+
+Gebaut. Der Aufbau steht in `agents/technik.md` unter «Weltteile». Anders als geplant: Jeder Weltteil hat einen eigenen Platz auf der x-Achse, darum braucht es das Feld `wt` nicht, um zu wissen, wer wo ist. Entenjet und Heli kommen gar nicht hinüber, nur der Dosenanzug hält sich an die Inselgrenze.
 
 - `bauen.mjs` schreibt `public/spiel.js` und pro Ziel `public/welt/<ziel>.js` aus `quelle/welt/<ziel>/`. `index.html` lädt nur noch das Spiel. Die Exporte erzeugt es selbst aus den Namen, die der Weltteil braucht.
 - Weltteile lesen Werte des Spiels nur. Für veränderliche wie `shake` gibt es Setzer.

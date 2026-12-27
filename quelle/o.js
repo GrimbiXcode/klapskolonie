@@ -259,7 +259,7 @@ function bergPose(o,m,kd,gk,es){const u=o.u,on=m===19||m===21||m===4&&kd,k=on?kd
   if(m===20){u.L.rotation.set(-1.3,0,.1);u.R.rotation.set(-1.3,0,-.1)}if(m===23){u.L.rotation.set(-1.4+sin(now*(u.wig>now?40:5))*.2,0,.1);u.R.rotation.set(-1.4+cos(now*(u.wig>now?40:5))*.2,0,-.1)}if(m===22){u.L.rotation.z=2.7+sin(now*18)*.3;u.R.rotation.z=-2.7-cos(now*18)*.3}if(m===25){u.L.rotation.z=2+sin(now*25)*.6;u.R.rotation.z=-2-sin(now*25)*.6}}
 const inGk=(g,m)=>g>0&&g<4&&m===0;
 function bergTick(dt){
-  ckSync();const pl=bAct=plyr().map(p=>({...p,es:p.id===NET.me?P.es.length:(remotes.get(p.id)?.es||0)})),near=nearB(120)||cam.position.x>60,ac=pl.some(p=>p.x>150);BGF.visible=cam.position.x>70&&cam.position.y>-6;
+  ckSync();const pl=bAct=plyr().map(p=>({...p,es:p.id===NET.me?P.es.length:(remotes.get(p.id)?.es||0)})),near=nearB(120)||cam.position.x>60&&!fernW(cam.position.x),ac=pl.some(p=>p.x>150);BGF.visible=cam.position.x>70&&!fernW(cam.position.x)&&cam.position.y>-6;
   if(play){if(P.kd&&![4,19,21].includes(P.mode))P.kd=0;if(P.rsm&&P.mode===2&&!P.swp){const q=exp(-dt*1.5);P.vx*=q;P.vz*=q;if(now>(P.rsT||0)&&P.y-gl(P.x,P.z,P.y)<.3)P.mode=0}if(P.rsm&&P.mode===0){const k=P.rsm;P.rsm=0;if(inG(P.x,P.z)&&P.y>1)mountG(k)}else if(P.mode!==2)P.rsm=0;if(P.mode===3||P.x<160&&P.es.length){if(P.es.length&&rk('ruck'))for(const k of P.es)if(ruPut('e'+k,1))toast(FON[k]+' eingepackt.');P.es=[]}if(P.mode!==19&&P.mode!==21)P.tow=null;if(P.mode!==19&&P.mode!==21&&P.mode!==4)P.surf=0;
     if(!S.s.berg&&inG(P.x,P.z)&&P.y>2){inc('berg');gain(50)}if(P.y>102&&P.mode===0&&!S.s.gipfel)inc('gipfel');skiTrail();
     // Schneekanonen

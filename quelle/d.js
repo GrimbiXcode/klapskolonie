@@ -86,7 +86,8 @@ NPC.push({i:12,k:'o',n:'Orka',x:39,z:101,home:[39,101],a:1.2,cd:8});
 for(const o of NPC){Object.assign(o,{y:o.k==='o'?-3:H(o.x,o.z),vx:0,vy:0,vz:0,yaw:o.i,st:0,t:o.i,tx:o.x,tz:o.z,job:0,c:0,ang:null,angT:0,slap:0,pitch:0,sp:0});
   o.o=o.k==='p'?makePenguin(o.i===4?1:2,o.col,[5,2,6,3,4,1][o.i]):mesh(o.k==='s'?SEALG:ORCG,SHINY);if(o.k==='o')o.o.scale.setScalar(1.15);scene.add(o.o);if(o.k==='p'){o.lb=label(o.n,'#ffe9c9');scene.add(o.lb)}}
 const orca=NPC[12],nnV=NN.map(nestView);
-const plyr=()=>{const l=[{id:NET.me,cy:camYaw,ab:P.ab,sp:P.sp,pr:rk('promi'),sl:rk('schleich'),x:P.x,y:P.y,z:P.z,mode:P.mode,safe:P.safe>now||friend()||!!(race&&race.on),fr:friend(),pk:P.pk>now||hat0()>0||!play,nest:S.nest&&[S.nest.x,S.nest.z,S.nest.s]}];for(const r of remotes.values())l.push({id:r.id,cy:r.cy||0,ab:r.ab,sp:r.sp||0,pr:r.pr,sl:r.sl_,x:r.x,y:r.y,z:r.z,mode:r.mode,safe:r.safe,fr:r.fr,pk:r.pk,nest:r.nest});return l};
+// Wer in einem Weltteil ist, zählt für die Figuren daheim nicht
+const plyr=()=>{const l=[{id:NET.me,cy:camYaw,ab:P.ab,sp:P.sp,pr:rk('promi'),sl:rk('schleich'),x:P.x,y:P.y,z:P.z,mode:P.mode,safe:P.safe>now||friend()||!!(race&&race.on),fr:friend(),pk:P.pk>now||hat0()>0||!play,nest:S.nest&&[S.nest.x,S.nest.z,S.nest.s]}];for(const r of remotes.values())l.push({id:r.id,cy:r.cy||0,ab:r.ab,sp:r.sp||0,pr:r.pr,sl:r.sl_,x:r.x,y:r.y,z:r.z,mode:r.mode,safe:r.safe,fr:r.fr,pk:r.pk,nest:r.nest});return l.filter(p=>!fernW(p.x))};
 // Gleiten nach einem Klaps oder auf dem Bauch. Liefert 'w', wenn im Wasser gelandet.
 function glide(o,dt,fr){
   let g=gl(o.x,o.z,o.y);const y0=o.y;
@@ -183,7 +184,7 @@ function syncRemotes(dt){
   for(const q of peers()){
     const a=q.presence.p;if(!Array.isArray(a))continue;seen.add(q.peer);let r=remotes.get(q.peer);
     const m=Array.isArray(q.presence.m)?q.presence.m:[],nm=cleanN(m[0]),cl=COLS.includes(m[1])?m[1]:COLS[0],st=num(m[2],0,2)|0,wr=num(m[5],0,WMAX)|0,rg=m[6]===1,ar=num(m[10],0,6)|0,key=nm+cl+st+'|'+wr+rg+ar;
-    let x=num(a[0],-565,570),y=num(a[1],-90,300),z=num(a[2],-560,1300);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
+    let x=num(a[0],-565,WXE),y=num(a[1],-90,300),z=num(a[2],-560,1300);const ab=a[14]===1,yw=num(a[3],-9,9)+(ab?SH.yaw:0);if(ab)[x,z]=toW(x,z);
     if(!r){r={id:q.peer,x,y,z,yaw:0,pitch:0,roll:0,sc:num(a[8],0,1e9),nv:nestView(),sl:new Map()};remotes.set(q.peer,r);toast(nm+' ist da!')}
     if(r.key!==key){r.key=key;r.art=ar;(r.fo||[]).forEach(o=>o.removeFromParent());r.fo=[];r.name=nm;r.col=cl;r.o&&r.o.removeFromParent();r.o=dress(makePenguin(st,cl,ar),wr,rg);scene.add(r.o);r.lb&&freeLabel(r.lb);r.lb=label(nm);scene.add(r.lb)}
     const k=1-exp(-dt*11);if(hypot(x-r.x,z-r.z)>20){r.x=x;r.y=y;r.z=z}
@@ -191,7 +192,7 @@ function syncRemotes(dt){
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
     // In der Gondel zählt Kabine und Platz: Die eigene Position käme immer etwas zu spät und schwebte hinter der Kabine her
     r.gc=-1;if(r.mode===18&&Number.isInteger(m[16])&&m[16]>99&&m[16]<100+GNC*10){r.gc=floor((m[16]-100)/10);r.gsl=m[16]%10;[r.x,r.y,r.z]=gSitz(gCab(r.gc),r.gsl)}
-    r.o.position.set(r.x,r.y,r.z);r.o.rotation.y=r.yaw;posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
+    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.y=r.yaw;posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);
     const n=q.presence.ns;
@@ -210,6 +211,7 @@ const allSlides=()=>{const a=[...fixedS,...myS];for(const r of remotes.values())
 const slideMax=()=>[0,25,50,80][rk('bau')];
 let prevS=null;
 function buildBtn(){
+  if(fernW(P.x)){SFX.no();return}
   if(!build){if(P.mode!==0){SFX.no();return}build={p:[r2(P.x),r2(P.z)],l:0,m:1};SFX.stone();return}
   const b=build;build=null;prevS&&freeObj(prevS.o);prevS=null;
   const l=hypot(P.x-b.p.at(-2),P.z-b.p.at(-1));if(l>1.2&&H(P.x,P.z)>0){b.p.push(r2(P.x),r2(P.z));b.l+=l}

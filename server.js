@@ -45,6 +45,8 @@ const DATEI = new Map(), summe = createHash('sha256');
   }
 })(PUB, '/');
 export const VERSION = summe.digest('hex').slice(0, 10);
+// Spiel und Weltteile gehören zusammen. Wer noch eine alte Fassung offen hat, bekommt hier keine neuen Dateien
+export const KENNUNG = String(DATEI.get('/index.html')?.roh).match(/\/spiel\.js\?v=(\w+)/)?.[1] || '';
 
 const SICHER = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
@@ -57,15 +59,16 @@ function eigeneSeite(req) {
   return !!h && (h === req.headers.host || h === ((CFG.proxy && req.headers['x-forwarded-host']) || req.headers.host));
 }
 function http_(req, res) {
-  let weg = '/'; try { weg = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { /* bleibt / */ }
+  let weg = '/', v = ''; try { const u = new URL(req.url, 'http://x'); weg = decodeURIComponent(u.pathname); v = u.searchParams.get('v'); } catch { /* bleibt / */ }
   if (weg === '/konto' || weg.startsWith('/konto/')) { konto(weg, req, res, { sicher: SICHER, proxy: CFG.proxy, eigen: eigeneSeite, raumOk: nameOk }); return; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SICHER).end(); return; }
   if (weg === '/health') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(stand())); return; }
   if (weg === '/raeume') { res.writeHead(200, { ...SICHER, 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(raeume())); return; }
   if (weg === '/' || /^\/w\/[^/]*\/?$/.test(weg)) weg = '/index.html';
-  const d = DATEI.get(weg);
+  const d = DATEI.get(weg), teil = weg === '/spiel.js' || weg.startsWith('/welt/');
+  if (teil && v !== KENNUNG) { res.writeHead(409, { ...SICHER, 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }).end('Flug annulliert. Bitte Seite neu laden.'); return; }
   if (!d) { res.writeHead(404, { ...SICHER, 'content-type': 'text/plain; charset=utf-8' }).end('Hier ist nur Eis.'); return; }
-  const h = { ...SICHER, 'content-type': d.typ, etag: d.etag, vary: 'accept-encoding', 'cache-control': weg === '/index.html' ? 'no-cache' : 'public, max-age=86400' };
+  const h = { ...SICHER, 'content-type': d.typ, etag: d.etag, vary: 'accept-encoding', 'cache-control': weg === '/index.html' ? 'no-cache' : teil ? 'public, max-age=31536000, immutable' : 'public, max-age=86400' };
   if (req.headers['if-none-match'] === d.etag) { res.writeHead(304, h).end(); return; }
   const ae = String(req.headers['accept-encoding'] || ''); let b = d.roh;
   if (d.br && /\bbr\b/.test(ae)) { b = d.br; h['content-encoding'] = 'br'; } else if (d.gz && /\bgzip\b/.test(ae)) { b = d.gz; h['content-encoding'] = 'gzip'; }
@@ -120,11 +123,12 @@ const sende = (s, text) => { if (s.ws && s.ws.readyState === 1) { s.ws.send(text
 const zustand = s => '{' + [...s.da].map(([k, v]) => `"${k}":${v}`).join(',') + '}';
 
 // Wo etwas passiert: Zustände, die nur an einem Ort zählen, gehen in voller Rate nur dorthin.
-function nahDran(an, von, feld) {
+export function nahDran(an, von, feld) {
+  const da = an.x < 2400;                                         // östlich davon liegen die Weltteile, dort zählt nur der Abstand
   if (feld === 'n') return an.x < 170 && an.z > -200;             // Figuren der Kolonie
-  if (feld === 'bk') return an.x > 90;                            // Skiberg
-  if (feld === 'at') return an.z < -170;                          // Atlantis
-  if (feld === 'st' || feld === 'vb') return an.z > 150;          // Strand
+  if (feld === 'bk') return da && an.x > 90;                            // Skiberg
+  if (feld === 'at') return da && an.z < -170;                          // Atlantis
+  if (feld === 'st' || feld === 'vb') return da && an.z > 150;          // Strand
   const dx = an.x - von.x, dz = an.z - von.z; return dx * dx + dz * dz < CFG.nah * CFG.nah;
 }
 const DROSSEL = new Set(['p', 'n', 'bk', 'at', 'st', 'vb', 'sh', 'dr']);      // laufende Bewegung; alles andere geht sofort

@@ -4,7 +4,7 @@ Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur
 
 ## Aufbau
 
-- `quelle/bauen.mjs` hängt alle Dateien der Liste `spiel` **in dieser Reihenfolge** zu einem einzigen Modul zusammen. `e.js` bleibt zuletzt.
+- `quelle/bauen.mjs` hängt alle Dateien der Liste `spiel` **in dieser Reihenfolge** zu einem einzigen Modul zusammen, `public/spiel.js`. `e.js` bleibt zuletzt. Weltteile sind eigene Module, siehe unten.
 - **Ein gemeinsamer Namensraum.** Ein doppelter Name, und das Spiel startet nicht. Schlüssel in `SFX`, `LBT`, `SK`, `DTU` und `WEAR` überschreiben sich dagegen **lautlos**. Darum eigenes Präfix pro Gebiet (Grube `g…`, Klapsträger `v…`), auch für Zähler in `S.s` und Netz-Ereignisse. `npm run pruefen` findet beides, dazu Töne, die es nicht gibt (sie bleiben stumm). Zähler und Ereignisse findet es nicht: diese mit `grep` suchen.
 - Der Code ist dicht, mit sehr langen Zeilen und kurzen deutschen Namen. Den Stil beibehalten. Kommentare auf Deutsch, dort wo etwas nicht offensichtlich ist.
 - Lesen mit `sed -n … | cut -c1-900`. Ändern mit einem Python-Skript und `assert s.count(alt) == 1` vor jedem Ersetzen.
@@ -48,6 +48,27 @@ Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit 
 
 Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git branch -r`). Zwei Sitzungen griffen schon zur selben Nummer.
 
+## Weltteile
+
+Quellen in `quelle/welt/<ziel>/*.js`, Lader in `quelle/welt.js`, kleinstes Vorbild ist `quelle/welt/probe/insel.js` (nur in Tests erreichbar). Eintrag in `WZIEL` mit eigenem Platz x über 2400, mindestens 1500 m vom nächsten entfernt. **Aus x allein folgt, wer wo ist.** Tokoro bekommt 3200, die Mitte liegt immer bei z 0.
+
+Der Weltteil legt `const WELTTEIL={…}` an. Das Spiel fragt überall nur `WELT`, die obige Tabelle gilt für ihn also nicht:
+
+| Schlüssel | Zweck |
+|---|---|
+| `w`, `ufer: [x, z, yaw]`, `H(x, z)`, `bau(g, x)` | Pflicht: Kantenlänge, Ankunft, Boden, Aufbau in die Gruppe `g` |
+| `gl`, `gradL`, `grenze(o)` | nur wenn anders als `H` samt festen Körpern (`addS`) und Kreis |
+| `takt(dt)`, `ctx()`, `klaps()`, `modi(dt, wx, wz, mv, wy)` | jeder Schritt, Taste E, Klaps ins Leere (`true`: erledigt), Modus ab 71 (dafür `MMAX` anheben) |
+| `licht(dt)`, `karte()`, `ziele(dot)`, `text()` | Stimmung, eigenes Kartenbild 208 × 208, Kartenpunkte, Aufgabe im Menü |
+| `netz()`, `ereignis([k, …], by)` | Anwesenheitsfeld `wt`, Empfang von `act('we', k, …)` |
+| `weg()` | eigene Uhren und Verweise lösen. Gruppe, feste Körper, Geometrien und Texturen räumt der Lader ab |
+
+- `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
+- Namen aus dem Spiel einfach benutzen, `bauen.mjs` trägt die Importe ein. Sie sind **nur lesbar**: Für `shake` und Ähnliches Setzer in `welt.js` anlegen (`setBebe`). Eigene Namen dürfen im Spiel nicht vorkommen. Beides meldet schon das Bauen.
+- `weltLaden(k, sag)` gibt `''` oder einen Grund aus `WMELD` zurück. Drei Sekunden nach der Abreise räumt `weltTick` ab.
+- Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt.
+- Bereichsprüfungen im Spiel (`inG`, `inL`, `inA`) enden bei `WELTX`. Neue Prüfungen wie `P.x > 165` ebenso begrenzen, sonst gilt der Weltteil als Skiberg. Mitspieler drüben haben `r.weg`.
+
 ## Mehrspieler
 
 - **Alles Regelmässige allein aus `ck()` berechnen:** Fahrzeuge, Ereignisse, Rundgänge. Dann stimmt es bei allen ohne Netzverkehr und ohne Gastgeber.
@@ -73,7 +94,7 @@ Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git 
 - Geländenetze in Stücke teilen, Verstreutes mit `instF` in Felder gruppieren.
 - `kRnd = 0` für Kisten ohne Fasen: halbiert die Dreiecke. Winziges braucht winzige Geometrie.
 - Ein neues Gebiet darf nicht langsamer sein als Klapswil. Zeichenaufrufe, Dreiecke und Ladezeit vorher und nachher messen.
-- Weltteile (Japan und folgende) werden erst beim Hinfliegen geladen, nicht beim Start. Der Aufbau dazu steht in `quelle/plan/flughafen.md`.
+- Weltteile (Japan und folgende) werden erst beim Hinfliegen geladen, nicht beim Start. Siehe «Weltteile».
 - Vom Umbau auf WebGPU wurde abgeraten: rund 50 eigene Shader-Stellen.
 
 ## Spielstand

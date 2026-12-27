@@ -196,7 +196,7 @@ function chisel(r,n,fl=1,seg=5){ // Kugel mit zufälligen Ebenen behauen
 }
 
 // ───────── Wasser ─────────
-const watU={t:U.t,q:U.q,cp:{value:cam.position},fogColor:{value:scene.fog.color},ff:{value:new T.Vector2(70,420)},hm:{value:null},rf:{value:null},rm:{value:new T.Matrix4()},hb:{value:null},hs:{value:null},ur:{value:0}};
+const watU={t:U.t,q:U.q,cp:{value:cam.position},fogColor:{value:scene.fog.color},ff:{value:new T.Vector2(70,420)},hm:{value:null},rf:{value:null},rm:{value:new T.Matrix4()},hb:{value:null},hs:{value:null},hw:{value:null},wr:{value:new T.Vector3()},ur:{value:0}};
 {
   const d=new Uint8Array((GN+1)**2);for(let i=0;i<d.length;i++)d[i]=clamp((HG[i]+20)/24*255,0,255);
   const tx=new T.DataTexture(d,GN+1,GN+1,T.RedFormat);tx.unpackAlignment=1;tx.minFilter=tx.magFilter=T.LinearFilter;tx.needsUpdate=true;watU.hm.value=tx;
@@ -205,11 +205,12 @@ const watU={t:U.t,q:U.q,cp:{value:cam.position},fogColor:{value:scene.fog.color}
 }
 const water=only1(new T.Mesh(new T.PlaneGeometry(2200,2200),new T.ShaderMaterial({transparent:true,side:T.DoubleSide,uniforms:watU,
  vertexShader:`varying vec3 w;varying vec4 rp;uniform mat4 rm;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;rp=rm*p;gl_Position=projectionMatrix*viewMatrix*p;}`,
- fragmentShader:`varying vec3 w;varying vec4 rp;uniform float t,ur,q;uniform vec3 cp,fogColor;uniform vec2 ff;uniform sampler2D hm,hb,hs,rf;${SKYG}${NOI}
+ fragmentShader:`varying vec3 w;varying vec4 rp;uniform float t,ur,q;uniform vec3 cp,fogColor;uniform vec2 ff;uniform sampler2D hm,hb,hs,hw,rf;uniform vec3 wr;${SKYG}${NOI}
  vec2 gn(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f);float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),e=h21(i+vec2(1,1));return du*(vec2(b-a,c-a)+(a-b-c+e)*u.yx);}
  void main(){nt_=cp.y<0.?0.:clamp(fogColor.r-2.,0.,1.);vec2 p=w.xz;float dist=length(cp-w);vec3 V=(cp-w)/dist;float lod=1./(1.+dist*.018);
  vec2 n=gn(p*.16+vec2(t*.10,t*.06))*.13+gn(p*.42-vec2(t*.16,-t*.11))*.12+gn(p*1.15+vec2(-t*.35,t*.3))*.09*lod;if(q>.5)n+=gn(p*3.1+vec2(t*.7,t*.5))*.06*lod*lod;
  vec2 uv=(p+${(GS/2).toFixed(1)})/${GS.toFixed(1)};float h=texture2D(hm,uv).r*24.-20.;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)h=-20.;if(p.x>165.&&p.y>-180.&&p.x<565.&&p.y<220.)h=texture2D(hb,(p-vec2(165.,-180.))/400.).r*24.-20.;if(p.y>165.&&p.y<340.&&abs(p.x)<240.&&(p.x<165.||p.y>220.))h=texture2D(hs,(p-vec2(-240.,165.))/vec2(480.,175.)).r*24.-20.;
+ if(wr.z>0.&&p.x>wr.x&&p.y>wr.y&&p.x<wr.x+wr.z&&p.y<wr.y+wr.z)h=texture2D(hw,(p-wr.xy)/wr.z).r*24.-20.;
  vec3 c;float a;
  if(cp.y<0.){ // von unten: helles Fenster nach oben, sonst Spiegelung der Tiefe
   vec3 N=normalize(vec3(n.x*2.2,1.,n.y*2.2));vec3 D=-V;float up=dot(D,N);vec3 R=refract(D,-N,1.33);float win=smoothstep(.62,.76,up);
