@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='c2ddf9e1bb';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='85cd616c9d';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -7996,7 +7996,7 @@ function autoFrei(dt,mv,wx,wz){const w=fahrFrei(dt,mv,wx,wz,{lenk:2.9,vmax:18,zu
 function fahrHupe(){const m=P.mode;if(m!==70&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===70){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
 // ── Raser: fünf Leute, die auf dem Trottoir nicht bremsen ──
 const RASER=[0,1,3,9,7].map((weg,n)=>{const o=neuL('e',0,0,LY,0,{weg,v:6.2+n*.35,eig:raserEig}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z);o.tg=mesh(ETRG,HFM);LAF.add(o.tg);o.kt=0;o.nt=0;return o});
-function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2,vor=dx*s+dz*c;
+function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2&&!zsRuhe(),vor=dx*s+dz*c;
  if(d0>45||SPRG.n){o.x=x;o.z=z}if(nah&&vor>0&&P.mode<5&&!q.p&&hypot(P.x-x,P.z-z)<6){x=lerp(x,P.x,.75);z=lerp(z,P.z,.75)} // zieht dir absichtlich vor die Füsse
  if(hypot(x-o.x,z-o.z)>.25)geh(o,x,z,min(13,o.v*.95+d0*.7),dt);const v=o.sp;o.sp=0;o.y=lerp(o.y,HS(o.x,o.z)+.24,min(1,dt*12));
  if(nah&&now>o.kt){o.kt=now+1.7+Math.random()*1.6;sfxAt('klingel',o.x,o.z,45)}
@@ -13364,7 +13364,9 @@ const ZEE=(()=>{const o=mesh(EGGG,SHINY);o.scale.setScalar(1.35);o.visible=false
 function eiTick(dt,E){const s=ZE[0],an=E.an&&s.n===E.n,W=zeWeg(E.n),da=an&&hypot(cam.position.x-ZEZ[0],cam.position.z-ZEZ[1])<150;ZEE.o.visible=da&&!s.f;ZEE.u.visible=da&&!!s.f;ZS.ex=0;if(!an){ZEE.p=0;ZEE.meins=0;return}
  if(NET.host&&!s.f){let n=0;if(ZS.exv)n++;for(const r of remotes.values())if(r.zs&&r.zs.ex)n++;if(n)s.p=min(W,s.p+dt*[0,.62,1.45,2.1,2.6][min(4,n)]);if(s.p>=W)s.f=r2(E.u)}
  ZEE.p=s.p<ZEE.p-3?s.p:lerp(ZEE.p,s.p,1-exp(-dt*6));const[x,z]=zeEi(E.n,ZEE.p),g=H(x,z),v=zeStart(E.n),yaw=atan2(ZEZ[0]-v[0],ZEZ[1]-v[1]);
- const d=hypot(P.x-x,P.z-z),nah=play&&!zsDrin()&&!s.f&&d<2.4&&P.mode<3&&abs(P.y-g)<2;ZS.exv=ZS.ex=nah&&P.sp>.4?1:0;if(ZS.ex)ZEE.meins+=dt;if(nah&&d<1.35){const k=1.35/(d||1);P.x=x+(P.x-x)*k;P.z=z+(P.z-z)*k}
+ const d=hypot(P.x-x,P.z-z),nah=play&&!zsDrin()&&!s.f&&d<3&&P.mode<3&&abs(P.y-g)<2;ZS.exv=ZS.ex=nah&&hypot(I.x,I.y)>.2?1:0;
+ if(ZS.ex){ZEE.meins+=dt;const ux=sin(yaw),uz=cos(yaw),a=(P.x-x)*ux+(P.z-z)*uz+.8;if(a>0){const q=min(a,dt*6);P.x-=ux*q;P.z-=uz*q}} // Wer schiebt, bleibt hinter dem Ei und rutscht nicht daran vorbei
+ if(nah&&d<1.35){const k=1.35/(d||1);P.x=x+(P.x-x)*k;P.z=z+(P.z-z)*k}
  if(nah&&!ZEE.sag&&ZEE.meins>2.5){ZEE.sag=1;toast(zeNah(x,z,4).length>1?'Es rollt!':'Schwer. Zu zweit rollt es besser.')}
  if(!s.f){ZEE.o.position.set(x,g+1.05,z);ZEE.o.rotation.set(ZEE.p/1.05,yaw,.35,'YXZ');blob(x,g,z,1.2);if(now>ZEE.ms&&Math.random()<dt*.3){ZEE.ms=now+5;sag_({x,y:g+.6,z},pick(['Hallo?','Sind wir schon da?','Ich habe um neun eine Sitzung!','Nicht so schütteln!','Es ist sehr rund hier drin.']),2.4)}}
  else{const u=E.u-s.f;ZEE.u.position.set(ZEZ[0],H(...ZEZ)+1.35,ZEZ[1]);
@@ -13396,6 +13398,8 @@ for(const q of ZVK)bau(()=>{kFrame(q.x,LY,q.z,PI);const c=q.i?'#e8364f':'#2f9e5b
 for(const q of ZVK)for(const s of[0,1]){const t=textP(q.i?'NEIN':'JA',1.3,.6,'','#fff',.8);t.position.set(q.x,LY+2.42,q.z+.36+(s?.06:-.06));t.rotation.y=s?0:PI;ZGR[2].add(t)}
 const ZVT=(()=>{const t=textP(' ',5.6,1.5,'#25243f','#fff',.5);t.position.set(-8.5,LY+3.9,552);t.rotation.y=PI;ZGR[2].add(t);const r=t.clone();r.position.z=552.12;r.rotation.y=0;ZGR[2].add(r);bau(()=>{kFrame(-8.5,LY,552.06,0);for(const s of[-1,1])kBox(s*2.9,0,0,.12,4.75,.12,'#5b3a28',2);kBox(0,4.7,0,6,.12,.16,'#5b3a28',0)},HFM,ZGR[2]);return{...t.userData,s:''}})();
 const zvTafel=(a,b)=>{if(ZVT.s===a+b)return;ZVT.s=a+b;const{k,x,tx}=ZVT,w=k.width,h=k.height;x.fillStyle='#25243f';x.fillRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffd23d';x.font=round(h*.3)+'px "Lilita One",sans-serif';x.fillText(a,w/2,h*.3,w-24);x.fillStyle='#fff';x.font=round(h*.27)+'px "Lilita One",sans-serif';x.fillText(b,w/2,h*.71,w-24);tx.needsUpdate=true};
+// Wer Möbel spielt oder an der Urne steht, wird nicht von E-Trottis umgefahren
+function zsRuhe(){const E=zeU(2);return zsIn(2)||E.an&&E.u<ZVH&&hypot(P.x+8.5,P.z-550.5)<7}
 const zvGes=n=>(n*7+floor(n/5))%5,zvGilt=()=>{const E=zeU(2),s=ZE[2];return E.an&&s.n===E.n&&E.u>ZVH&&s.s===1?zvGes(E.n):-1},zvFuerMich=()=>play&&!zsDrin()&&P.mode<5&&zeOrt[2]()?zvGilt():-1;
 function wahlTick(dt,E){const s=ZE[2],an=E.an&&s.n===E.n,G=ZVG[zvGes(E.n)],r=max(0,Math.ceil(ZVH-E.u)),da=zeOrt[2]();
  if(NET.host&&an&&E.u>ZVH&&!s.s)s.s=s.ja+s.ne?(s.ja>=s.ne?1:2):3;

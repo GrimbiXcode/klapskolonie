@@ -78,7 +78,7 @@ function autoFrei(dt,mv,wx,wz){const w=fahrFrei(dt,mv,wx,wz,{lenk:2.9,vmax:18,zu
 function fahrHupe(){const m=P.mode;if(m!==70&&m!==38)return false;if(P.slapCd<=0){P.slapCd=.45;if(m===70){act('ltk',r2(P.x),r2(P.z));inc('ltkli')}else act('hupe',r2(P.x),r2(P.z))}return true}
 // ── Raser: fünf Leute, die auf dem Trottoir nicht bremsen ──
 const RASER=[0,1,3,9,7].map((weg,n)=>{const o=neuL('e',0,0,LY,0,{weg,v:6.2+n*.35,eig:raserEig}),z=zielS(o,ck());o.x=z.x;o.z=z.z;o.y=HS(z.x,z.z);o.tg=mesh(ETRG,HFM);LAF.add(o.tg);o.kt=0;o.nt=0;return o});
-function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2,vor=dx*s+dz*c;
+function raserEig(o,dt){const q=zielS(o,ck());let x=q.x,z=q.z;const d0=hypot(x-o.x,z-o.z),dx=P.x-o.x,dz=P.z-o.z,d=hypot(dx,dz),s=sin(o.yaw),c=cos(o.yaw),nah=play&&d<11&&abs(P.y-o.y)<2&&!zsRuhe(),vor=dx*s+dz*c;
  if(d0>45||SPRG.n){o.x=x;o.z=z}if(nah&&vor>0&&P.mode<5&&!q.p&&hypot(P.x-x,P.z-z)<6){x=lerp(x,P.x,.75);z=lerp(z,P.z,.75)} // zieht dir absichtlich vor die Füsse
  if(hypot(x-o.x,z-o.z)>.25)geh(o,x,z,min(13,o.v*.95+d0*.7),dt);const v=o.sp;o.sp=0;o.y=lerp(o.y,HS(o.x,o.z)+.24,min(1,dt*12));
  if(nah&&now>o.kt){o.kt=now+1.7+Math.random()*1.6;sfxAt('klingel',o.x,o.z,45)}
