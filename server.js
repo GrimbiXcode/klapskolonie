@@ -131,7 +131,7 @@ export function nahDran(an, von, feld) {
   if (feld === 'st' || feld === 'vb') return da && an.z > 150;          // Strand
   const dx = an.x - von.x, dz = an.z - von.z; return dx * dx + dz * dz < CFG.nah * CFG.nah;
 }
-const DROSSEL = new Set(['p', 'n', 'bk', 'at', 'st', 'vb', 'sh', 'dr']);      // laufende Bewegung; alles andere geht sofort
+const DROSSEL = new Set(['p', 'n', 'bk', 'at', 'st', 'vb', 'sh', 'dr', 'zs']);      // laufende Bewegung; alles andere geht sofort
 
 function takt() {
   const t = Date.now();

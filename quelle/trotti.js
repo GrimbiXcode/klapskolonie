@@ -65,7 +65,7 @@ function trotRide(dt,mv,wx,wz){const R=P.tro;if(!R){P.mode=0;return}
  if(R.akku<=0){toast('Akku leer. Bitte schieben.',1);SFX.brr?.();trotAb(0);P.mode=0;toAir(0);P.vy=5;return}
  if(I.jp){trotAb(1);const v=P.fv;toAir(0);P.vx=sin(P.yaw)*v*.7;P.vz=cos(P.yaw)*v*.7;P.vy=6.5;P.safe=now+1.5}}
 // ── Putschauto: dreimal kräftig an dieselbe Stelle der Bande, dann bricht es aus ──
-function bandeHau(a,q,v){if(v<6)return false;const B=P.ban,pos=a==='x'?P.z:P.x;if(!B||B.a!==a||B.q!==q||abs(B.p-pos)>3.2||now-B.t>9)P.ban={a,q,p:pos,n:1,t:now};else if(now-B.t>.5){B.n++;B.t=now;B.p=pos}else return false;
+function bandeHau(a,q,v){if(v<6||zsIn(3))return false;const B=P.ban,pos=a==='x'?P.z:P.x;if(!B||B.a!==a||B.q!==q||abs(B.p-pos)>3.2||now-B.t>9)P.ban={a,q,p:pos,n:1,t:now};else if(now-B.t>.5){B.n++;B.t=now;B.p=pos}else return false;
  const n=P.ban.n;puff(P.x,P.y+.3,P.z,6+n*6,3,3);if(n===1)toast('Die Bande wackelt …');else if(n===2){toast('Es knackt! Nochmals, genau hier!');SFX.stone()}
  if(n<3)return false;const dx=a==='x'?q:0,dz=a==='z'?q:0;P.ban=null;P.frei=1;P.yaw=atan2(dx,dz);if(a==='x')P.x=CHA[0]+q*(CHA[2]/2+2);else P.z=CHA[1]+q*(CHA[3]/2+2);P.y=LY+1.5;P.fy=3;P.fv=13;P.bvx_=P.bvz_=0;P.vx=dx*13;P.vz=dz*13;P.fn=now+9;act('lpa',r2(P.x),r2(P.z));shake=.7;inc('lflucht');gain(35);toast('Ausgebrochen!',1);toast('Das Putschauto gehört jetzt dir. F hupt.');fahnd(1,16);return true}
 function autoFrei(dt,mv,wx,wz){const w=fahrFrei(dt,mv,wx,wz,{lenk:2.9,vmax:18,zug:1.3,hoch:.5,r:1.05});if(P.sp>7&&Math.random()<dt*14)puff(P.x-sin(P.yaw)*1.2,P.y-.2,P.z-cos(P.yaw)*1.2,1,1,1);

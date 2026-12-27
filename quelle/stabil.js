@@ -37,7 +37,7 @@ function ortTick(){
   if(now<ortT||hatT>0)return;ortT=now+1;
   if(P.bo)S.ort=[r2(P.bo.x),r2(P.bo.y),r2(P.bo.z),0];                                 // im eigenen Rucksack: dort weiter, wo er steht
   else if(inKab(P.x)){const[x,z]=WTOR2;S.ort=[x,r2(gl(x,z,20)),z,0]}                      // Neuladen im Flug: zurück an Gate 2
-  else if(P.mode<71&&!P.ab&&!P.ride&&!ORTM.has(P.mode)&&[P.x,P.y,P.z,P.yaw].every(Number.isFinite)&&boden(P.x,P.y,P.z)!==null)S.ort=[r2(P.x),r2(P.y),r2(P.z),r2(P.yaw%TAU)];
+  else if(P.mode<71&&!zsDrin()&&!P.ab&&!P.ride&&!ORTM.has(P.mode)&&[P.x,P.y,P.z,P.yaw].every(Number.isFinite)&&boden(P.x,P.y,P.z)!==null)S.ort=[r2(P.x),r2(P.y),r2(P.z),r2(P.yaw%TAU)];
   if(now>ortS){ortS=now+3;S.at=Date.now();const j=JSON.stringify(S);kontoMerk(j);try{localStorage.setItem(KEY,j)}catch(e){}}
 }
 function heim(){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1);P.vx=P.vy=P.vz=0}else beach()}

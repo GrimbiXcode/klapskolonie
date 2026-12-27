@@ -171,6 +171,23 @@ Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel,
 - **Putschauto auf der Flucht** (`bandeHau`): Dreimal mit Schwung dieselbe Stelle der Bande rammen, dann bricht das Auto aus und fährt überall.
 - **Chilbi-Ereignisse** (`quelle/chilbi.js`): alle 75 Sekunden nach der gemeinsamen Uhr eines von fünf: Säulirennen mit Wette, Ballonjagd, durchdrehendes Riesenrad, goldene Wurst, Feuerwerk. «Klaps den Lukas» steht immer.
 
+## Zusammen spielen
+
+In vier Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lang alle im Raum ein, die das Gebiet schon kennen. Mitmachen geht mit dem Knopf, mit **G** oder am Controller mit Steuerkreuz links. Die Rohrpost bringt einen hin und danach an die alte Stelle zurück. Leere Plätze füllen Leute, darum geht alles auch allein. Kern: `quelle/zusammen.js`.
+
+| Gong | Spiel |
+|---|---|
+| Startinsel, Ufer | **Letzter auf der Scholle:** Die Scholle zerbröselt. Wer hineinfällt, wird Robbe und wirft Fische |
+| Strand, Volleyballfeld | **Volleyball**, bis drei gegen drei, auf fünf Punkte |
+| Klapswil, Brunnenplatz | **Verstecken als Möbel:** Wer sucht, hat acht Klapse. Möbel müssen ab und zu husten |
+| Chilbi, Putschautos | **Putschauto-Fussball** mit einem Cervelat, auf fünf Tore |
+
+Wer gewinnt, trägt die **Wanderglocke**. Sie bimmelt bei jedem Schritt, und wer den Träger klapst, hat sie. Gewinne sind Erfahrung und Stäbli, nie Fähigkeitspunkte.
+
+Dazu kommen vier **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt) und **Reise nach Jerusalem** auf dem Karussell der Chilbi.
+
+Ein Spiel beginnt mit `act('zs','go',spiel,startzeit)`. Alles Weitere steht im Anwesenheitsfeld `zs`. Unter den Mitspielenden rechnet die kleinste Kennung Ball, Figuren und Ende; fällt sie weg, übernimmt die nächste. Die Ereignisse rechnet `NET.host`.
+
 ## Stände und bunte Stadt
 
 - **Stände** (`quelle/buden.js`): Vier auf dem Markt, fünf auf der Chilbi, jeder mit eigenem Spiel, Kundschaft und Verkäufer. Ein Klaps auf den Stand räumt ihn für 13 Sekunden ab.

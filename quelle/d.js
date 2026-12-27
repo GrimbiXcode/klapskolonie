@@ -6,7 +6,7 @@ const toastBox=$('toasts');
 // Kurze grosse Meldungen knallen einzeln über den Pinguin, alles andere klebt als Zettel oben. Lange Texte bleiben länger stehen
 const GRQ=[];let grAn=0;
 function grossZeig(){const t=GRQ.shift();if(t===undefined){grAn=0;return}grAn=1;const d=document.createElement('div'),z=max(2400,1100+t.length*50);d.textContent=t;d.className=t.length>22?'l':t.length>12?'m':'';d.style.animationDuration=z+'ms';$('gross').replaceChildren(d);setTimeout(()=>d.remove(),z);setTimeout(grossZeig,1000)}
-function toast(t,big){t=String(t);if(big&&t.length<=40){if(GRQ.at(-1)!==t)GRQ.push(t);if(GRQ.length>3)GRQ.shift();if(!grAn)grossZeig();return}
+function toast(t,big){t=String(t);if(ZSF.t)t=t.toUpperCase();if(big&&t.length<=40){if(GRQ.at(-1)!==t)GRQ.push(t);if(GRQ.length>3)GRQ.shift();if(!grAn)grossZeig();return}
   for(const o of[...toastBox.children])if(o.textContent===t)o.remove();const d=document.createElement('div'),z=clamp(2000+t.length*60,3400,7500);d.textContent=t;if(big)d.className='t';d.style.animationDuration=z+'ms';toastBox.append(d);while(toastBox.children.length>(innerHeight<700?2:3))toastBox.firstChild.remove();setTimeout(()=>d.remove(),z)}
 function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
 function gain(n){S.spu[2]+=n;
@@ -303,7 +303,7 @@ function hitMe(dx,dz,pw,who){
   if(panSchutz())return;
   if(P.safe>now||P.mode>5&&P.mode!==10&&P.mode!==13&&P.mode!==19&&P.mode!==21||race&&race.on&&P.mode!==3)return;if(P.mode===10)endDrone();pw*=1-attr('spk')*.08;P.ride=null;P.vx=dx*pw;P.vz=dz*pw;P.vy=4.4;P.safe=now+2.2;fxSlap(P);shake=.5;
   if(P.mode===3){P.vy=1;return}if(P.kd){P.rsm=P.kd;P.rsT=now+1.6;P.kd=0;P.rl=null}P.mode=2;P.flatT=1-attr('spk')*.07;P.y+=.12;
-  ruFall();toast(who+'!');if(S.st>0&&rk('handg')<2&&Math.random()<.6){S.st--;act('drop',NET.me.slice(0,8)+(now*10|0),r2(P.x),r2(P.z));dirty=true}
+  ruFall();toast(who+'!');if(S.st>0&&!zsDrin()&&rk('handg')<2&&Math.random()<.6){S.st--;act('drop',NET.me.slice(0,8)+(now*10|0),r2(P.x),r2(P.z));dirty=true}
 }
 let shake=0;
 function chomped(){

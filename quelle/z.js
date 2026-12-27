@@ -163,10 +163,10 @@ let vbS='';const vbZ=()=>{const s=VBN.a+' : '+VBN.b;if(s===vbS)return;vbS=s;cons
 function vbRing(x,z,k){const p=VRI.geometry.attributes.position,y=HS(x,z);for(let i=0;i<p.count;i++)p.setY(i,HS(x+p.getX(i)*k,z+p.getZ(i)*k)-y);p.needsUpdate=true;VRI.position.set(x,y+.07,z);VRI.scale.set(k,1,k)}
 function vbSch(tx,tz,T_){const B=VBN;let y1=HS(tx,tz)+.25;for(let i=0;i<8;i++){const vx=(tx-B.x)/T_,vy=(y1-B.y)/T_+4.5*T_,tn=(VBX-B.x)/vx,yn=B.y+vy*tn-4.5*tn*tn;B.vx=vx;B.vz=(tz-B.z)/T_;B.vy=vy;if(tn<=0||yn>VBB+2.75)break;T_+=.12}B.lx=tx;B.lz=tz;B.lt=now+T_;SFX.plopp()}
 function vbHit(q,ax,luft){const B=VBN;if(B.s!==1&&B.s!==0||B.s===1&&B.x>VBX+.3)return false;const d=hypot(q.x-B.x,q.z-B.z);if(B.s===0&&B.sv!==0||B.s===1&&(d>2.15||B.y-q.y>3||B.y-q.y<-.5))return false;if(B.s===1&&B.vx>0)return false;const sm=luft&&B.y>VBB+1.5;B.s=1;B.sch=sm?1:0;vbSch(VBX+2+Math.random()*5.2,clamp(VBZ+ax*3.2+(Math.random()-.5)*1.6,VBZ-3.6,VBZ+3.6),(sm?.72:1.55)*(1-rk('schme')*.09));if(sm){SFX.slap();shake=max(shake,.15);inc('schmett')}return true}
-function vbStart(){Object.assign(VBN,{on:1,own:NET.me,a:0,b:0,s:0,sv:0,t:now+.2});inc('svb');gain(8);SFX.pfiff();toast('Klapsen schlägt auf. Bis fünf.')}
+function vbStart(){if(ZSA[1])return;Object.assign(VBN,{on:1,own:NET.me,a:0,b:0,s:0,sv:0,t:now+.2});inc('svb');gain(8);SFX.pfiff();toast('Klapsen schlägt auf. Bis fünf.')}
 function vbPunkt(w){const B=VBN;B[w?'b':'a']++;B.s=2;B.sv=w;B.t=now+1.7;SFX[w?'no':'gate']();if(!w){gain(8);confetti(B.x,VBB+1,B.z,10)}toast(B.a+' : '+B.b,1);
  if(max(B.a,B.b)>=5){B.on=0;B.t=now+4;if(!w){inc('ssieg');gain(90);SFX.up();confetti(P.x,P.y+3,P.z,70);toast('Satz gewonnen!',1)}else{toast('Satz verloren. Nochmal?')}}}
-function vbTick(dt){const B=VBN;let ow=B.own===NET.me&&B.on;
+function vbTick(dt){if(zsVolleyBild(dt))return;const B=VBN;let ow=B.own===NET.me&&B.on;
  if(ow){if(hypot(P.x-VBX,P.z-VBZ)>24||P.mode>5){B.on=0;ow=0;toast('Spiel abgebrochen.')}
   else if(B.s===0){if(B.sv===0){B.x=P.x+sin(P.yaw)*.8;B.z=P.z+cos(P.yaw)*.8;B.y=P.y+1.25*scl()+.25+abs(sin(now*4))*.25;B.vx=B.vy=B.vz=0;if(P.x>VBX-.6)P.x=VBX-.6}else{const o=VO[0];B.x=o.x-.5;B.z=o.z;B.y=VBB+1.9;if(now>B.t){B.s=1;B.sch=0;vbSch(VBX-2.5-Math.random()*4.5,VBZ+(Math.random()-.5)*6,1.75);o.ar=now+.4}}}
   else if(B.s===1){B.vy-=9*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.z+=B.vz*dt;if(P.x>VBX-.5&&P.x<VBX+9&&abs(P.z-VBZ)<5)P.x=VBX-.5;
