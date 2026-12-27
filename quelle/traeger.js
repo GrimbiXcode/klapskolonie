@@ -139,7 +139,7 @@ function ziele(x,y,z,R,aus){const l=[],n=(o,hit,oy)=>{const d=hypot(o.x-x,o.z-z)
  if(inV(x,y,z)){for(const o of VL)if(now-o.fl>5)n(o,(a,b)=>act('vsl',o.i,r2(a),r2(b)));for(const o of KONL)if(o.st===1)n(o,(a,b)=>act('vks',o.i,r2(a),r2(b)));for(const o of VZI)if(o.w<now)n(o,()=>act('vzi',o.i))}
  else if(inU(x,y,z)){for(const o of UL)if(frei(o))n(o,(a,b)=>act('usl',o.i,r2(a),r2(b)))}
  else if(inS(x,y,z)){}
- else if(inFl(x,z)){for(const o of FREI)if(now-o.fl>3)n({get x(){return o.X},get y(){return o.y},get z(){return o.Z},yaw:o.yaw},(a,b)=>act('fhre',o.i,r2(a),r2(b)))}
+ else if(inFl(x,z)){for(const o of FREI)if(now-o.fl>3)n({get x(){return o.X},get y(){return o.y},get z(){return o.Z},yaw:o.yaw},(a,b)=>act('fhre',o.i,r2(a),r2(b)));if(inRla({x,y:P.y,z}))for(const o of RLAG)if(now-o.fl>4)n(o,()=>act('rlag',o.i))}
  else if(inGr(x,z)){for(const o of GML)if(frei(o)&&!o.weg)n(o,(a,b)=>act('gml',o.i,r2(a),r2(b)))}
  else if(z>LZW){for(const o of LEU_S)if(frei(o))n(o,(a,b)=>act('lsk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
  else if(inL(x,z)){for(const o of BP)if(frei(o))n(o,(a,b)=>act('srk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}

@@ -116,6 +116,8 @@ Der Heimathafen von Klaps Air, auf einem Damm im Meer westlich von Klapswil und 
 
 Ein Rundflug beginnt mit dem Ereignis `fhbo` und der Startzeit. Danach rechnet `flAt()` den Ort des Flugzeugs allein aus der gemeinsamen Uhr. Das Anwesenheitsfeld `fl` (`flPack`) trägt die Startzeit für später Dazukommende, dazu den Platz an Bord, die Zahl der Anhänger und das eingewiesene Flugzeug. Die Ereignisse (`apEv`) folgen ebenfalls der Uhr. Modus 62 ist der Rundflug, 63 das Einweisen, 64 der Gepäckschlepper, 65 die Mitfahrt auf einem Anhänger, 66 das Gepäckband.
 
+**Restaurant «Zum letzten Aufruf»** (`quelle/speis.js`), oberes Stockwerk, Südende: Bestelltes startet in der Küche, dreht eine Schlaufe und landet auf einem Tisch, manchmal auf einem anderen als angesagt. Klapsen fängt Teller in der Luft. Die Teller der Gäste (`rlaNP`) und die Essensschlacht (`rlaS`, alle 210 Sekunden) folgen der gemeinsamen Uhr, Bestellungen gehen als `rlab` mit Startzeit an alle. Offene Rechnungen treibt Oberkellner Otto Anflug zu Fuss ein.
+
 ## Tokoro
 Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug geschafft ist. Tokoro ist Japanisch und heisst «Ort». Das Quellwasser der Insel lässt alles aufquellen, und niemand findet das besonders.
 - **Fernflug:** Kabine mit Turbulenzen, in denen alles schwebt, Servierwagen und Notausgang. Dazu der Reisepass mit acht Stempeln.
