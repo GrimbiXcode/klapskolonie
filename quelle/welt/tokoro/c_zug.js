@@ -55,7 +55,7 @@ TMODI[75]=(dt,wx,wz,mv)=>{const z=P.zt;if(!z){P.mode=0;return}const q=tzW[z.c],v
   if(z.h>0||z.vh>0){z.vh-=17*dt;z.h=max(0,z.h+z.vh*dt);if(!z.h)z.vh=0;if(z.h>1.200){z.h=1.200;z.vh=-1;SFX.klick()}}else if(I.jp){z.vh=5;SFX.jump()}}
  const p=tzOrt(z.c,z.u,z.v,(z.d?TZD:1)+z.h);P.x=TX+p[0];P.y=p[1];P.z=p[2];P.pitch=lerp(P.pitch,z.d&&z.l?1.350:0,1-exp(-dt*12));P.roll=0};
 TKAM[75]=()=>P.zt?.d?9:4.600;
-TKLM[75]=()=>{const z=P.zt;if(!z)return;let b=null,m=2.200;
+TKLM[75]=()=>{const z=P.zt;if(!z)return;let b=null,m=2.700;
  for(const r of remotes.values()){const a=r.mode===75&&tNetz(r,TZI);if(Array.isArray(a)&&hypot(r.x-P.x,r.z-P.z)<2.200&&abs(r.y-P.y)<1.500){tAct('tzst',r.id,r2(sin(P.yaw)),r2(cos(P.yaw)));SFX.slap();gain(5);return}}
  if(z.d){puff(P.x,P.y+.2,P.z,8,2,2);return}for(const o of tzFG)if(o.c===z.c&&now-o.fl>2.500){const d=hypot(o.s-z.u,o.v-z.v);if(d<m){m=d;b=o}}if(b){tAct('tzfg',b.i);gain(4);inc('jkfahrg');kette('Fahrgast')}};
 TEV.tzfg=(by,my,i)=>{const o=tzFG[num(i,0,tzFG.length-1)|0];if(now-o.fl<2)return;o.fl=now;const p=tzOrt(o.c,o.s*.95,o.v,1.500);sfxAt('slap',TX+p[0],p[2],40);sfxAt('squawk',TX+p[0],p[2],40);if(P.mode===75&&!P.zt?.d&&P.zt?.c===o.c)sag_({get x(){return TX+tzOrt(o.c,o.s*.95,o.v,1)[0]},get y(){return tzOrt(o.c,0,o.v,.6)[1]},get z(){return tzOrt(o.c,o.s*.95,o.v,1)[2]}},pick(TZSP),2.100)};
