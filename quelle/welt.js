@@ -70,7 +70,7 @@ function weltTick(dt){
   const x=WELT&&fernW(cam.position.x)&&!inKab(cam.position.x)?WELT.x:0;if(water.position.x!==x)water.position.x=x;
 }
 /** Innerhalb des Weltteils halten. Er kann mit grenze(o) selbst bestimmen, sonst gilt ein Kreis */
-function weltGrenze(o){const K=fernO(o.x);if(!K)return false;if(K.grenze)return K.grenze(o);const R=WELT.w/2-15,d=hypot(o.x-WELT.x,o.z);if(d<R)return false;o.x=WELT.x+(o.x-WELT.x)*R/d;o.z*=R/d;return true}
+function weltGrenze(o){const K=fernO(o.x);if(!K)return false;if(K.grenze)return K.grenze(o);const R=WELT.rand||WELT.w/2-15,d=hypot(o.x-WELT.x,o.z);if(d<R)return false;o.x=WELT.x+(o.x-WELT.x)*R/d;o.z*=R/d;return true}
 function weltUfer(){const[x,z,yaw]=fernO(P.x).ufer;P.x=x;P.z=z;P.y=gl(x,z,400);P.yaw=yaw||0;P.vx=P.vy=P.vz=P.sp=0;P.mode=0;P.pitch=P.roll=0;P.ride=P.sw=P.rl=null;P.kd=P.ab=P.bd=P.rol=0;P.safe=now+3;camInit=false}
 // Wer an einem anderen Ort ist, wird nicht gezeichnet
 const wWeg=r=>abs(r.x-P.x)>1500;

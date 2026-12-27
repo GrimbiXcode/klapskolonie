@@ -1,6 +1,6 @@
 # Drunten (Australien), Etappe 3a und 3b
 
-**Stand:** freigegeben, im Bau. Karte: `australien.png`, Prüfung: `node quelle/plan/australien.mjs karte.svg`.
+**Stand:** gebaut (1.14.0), beide Etappen. Karte: `australien.png`, Prüfung: `node quelle/plan/australien.mjs karte.svg`.
 
 In der Post von Klapswil hängt eine Ansichtskarte verkehrt herum. Sie hängt richtig. Verkehrt hängt die Insel, von der sie kommt: **Drunten**. An manchen Stellen fällt man dort nach oben. Die Leute haben sich daran gewöhnt und tragen Helme.
 
