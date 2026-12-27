@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='385ed3e707';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='c2ddf9e1bb';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -1323,7 +1323,7 @@ const GRQ=[];let grAn=0;
 function grossZeig(){const t=GRQ.shift();if(t===undefined){grAn=0;return}grAn=1;const d=document.createElement('div'),z=max(2400,1100+t.length*50);d.textContent=t;d.className=t.length>22?'l':t.length>12?'m':'';d.style.animationDuration=z+'ms';$('gross').replaceChildren(d);setTimeout(()=>d.remove(),z);setTimeout(grossZeig,1000)}
 function toast(t,big){t=String(t);if(ZSF.t)t=t.toUpperCase();if(big&&t.length<=40){if(GRQ.at(-1)!==t)GRQ.push(t);if(GRQ.length>3)GRQ.shift();if(!grAn)grossZeig();return}
   for(const o of[...toastBox.children])if(o.textContent===t)o.remove();const d=document.createElement('div'),z=clamp(2000+t.length*60,3400,7500);d.textContent=t;if(big)d.className='t';d.style.animationDuration=z+'ms';toastBox.append(d);while(toastBox.children.length>(innerHeight<700?2:3))toastBox.firstChild.remove();setTimeout(()=>d.remove(),z)}
-function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
+function fade(fn){$('fade').style.background='';$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
 function gain(n){S.spu[2]+=n;
   S.xp+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts++;SFX.up();toast('Stufe '+S.lvl+'!',1);if(S.lvl===2)toast(touch?'Ein Attributspunkt! Tipp auf den Stern.':'Ein Attributspunkt! Messblatt: Taste L.');
     if(S.lvl===3)0;if(S.lvl===5)0;puff(P.x,P.y+1,P.z,24,4,5)}
@@ -13158,7 +13158,7 @@ function zsHin(){const g=ZS.g,L=zsLeute(g),i=max(0,L.indexOf(NET.me)),a=i*2.4+.5
  P.ride=null;P.kd=0;P.rol=P.bd=0;P.x=c[0]+cos(a)*r;P.z=c[1]+sin(a)*r*(g===3?.3:1);P.y=(g===0?ZSX[1]:HS(P.x,P.z))+(g===3?.3:9);P.vx=P.vz=0;P.vy=-3;P.pitch=P.roll=0;P.mode=4;toAir(0);P.safe=now+2.4;P.okx=undefined;camYaw=P.yaw=atan2(c[0]-P.x,c[1]-P.z);camInit=false;puff(P.x,P.y,P.z,24,3,4)}
 function zsRaus(sag){if(!zsDrin())return;const b=ZS.back;if(sag)toast(sag);ZS.g=-1;ZS.st=0;ZS.sch=0;zsAugen(0);SFX.zpost();
  fade(()=>{if(zsDrin())return;P.ride=null;P.vx=P.vy=P.vz=0;P.pitch=P.roll=0;P.frei=0;P.x=b[0];P.y=b[1]+(b[4]?0:.02);P.z=b[2];P.yaw=camYaw=b[3];P.mode=b[4];P.safe=now+2;P.okx=undefined;camInit=false;puff(P.x,P.y+.5,P.z,16,3,3)})}
-let zsBl=0;function zsAugen(v){if(v===zsBl)return;zsBl=v;$('fade').style.opacity=v?.97:0;$('fade').style.background=v?'#14122a':''}
+let zsBl=0;function zsAugen(v){if(v===zsBl)return;zsBl=v;$('fade').style.opacity=v?.97:0;if(v)$('fade').style.background='#14122a'}
 
 // ───────── Wanderglocke: Wer den Träger klapst, hat sie ─────────
 const ZGL=merge([[new T.LatheGeometry([[.02,.3],[.16,.29],[.2,.2],[.22,.02],[.3,-.22],[.27,-.22],[.2,0],[.02,.2]].map(p=>new T.Vector2(...p)),24).scale(1,1,.72),'#d9a23a'],[sph(10,8),'#7a4a1c',M4(0,-.24,0,0,0,0,.075)],[new T.TorusGeometry(.29,.055,6,26),'#c8322f',M4(0,.42,-.17,.95,0,0,1,1,1.6)],...[-.17,0,.17].map(x=>[sph(8,6),'#fff6e2',M4(x,.24-abs(x)*.5,.155,0,0,0,.035)])]);SHARED.add(ZGL);
@@ -13303,7 +13303,7 @@ function zsBox(){const e=$('zsb'),b=$('zsk');let tx='',bt='',f=null;const g=ZS.g
   else if(g===1)tx='Links '+D.sc[0]+' : '+D.sc[1]+' Rechts · '+r;else if(g===3)tx='Rot '+D.sc[0]+' : '+D.sc[1]+' Blau · '+r;
   else tx=t<18?(zmSucht(D,NET.me)?'Augen zu! ':'Versteck dich! ')+Math.ceil(18-t):(zmIch()?ZMO[ZS.mk][0]:'Klapse: '+max(0,ZS.val))+' · '+r}
  else if(play&&hat0()<=0){let q=-1;for(let i=0;i<4;i++){const s=ZSA[i];if(s&&zsT(i)<-.8&&zsKennt(i)&&s.weg!==1&&zsLeute(i).length)q=i}if(q>=0&&!fernW(P.x)){const s=ZSA[q];tx=zsWer(s.by)+' ruft: '+ZSN[q]+' in '+Math.ceil(-zsT(q));bt='Mitmachen';f=()=>zsRein(q);if(s.ruf!==1){s.ruf=1;SFX.zgong()}}}
- e.hidden=!tx;if(tx&&ZS.box!==tx+bt){ZS.box=tx+bt;setT('zst',tx);b.firstChild.nodeValue=bt+' ';}ZS.f=f}
+ e.hidden=!tx;if(tx&&ZS.box!==tx+bt){ZS.box=tx+bt;setT('zst',tx);b.textContent=bt;}ZS.f=f}
 const zsTaste=()=>{if($('zsb').hidden||!ZS.f)return false;ZS.f();return true};
 $('zsk').onclick=zsTaste;
 function zsTick(dt){zsNetz();for(let i=0;i<4;i++)ZGR[i].visible=hypot(cam.position.x-ZGO[i].x,cam.position.z-ZGO[i].z)<(i===2?95:120)&&cam.position.y>-9&&cam.position.y<200;
