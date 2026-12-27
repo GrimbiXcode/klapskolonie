@@ -24,6 +24,7 @@ Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur
 | `act(k, …)`, `onEvent` | Ereignis an alle, Empfang |
 | `num(v, min, max, ersatz)` | jeden fremden oder gespeicherten Wert begrenzen |
 | `rk(k)` | gelernte Stufe einer Fähigkeit |
+| `attr(k)`, `magen()` | Punkte eines Attributs (0 bis 10), grösster Wert für `S.en`. Essen immer mit `S.en=min(magen(),S.en+n)`, nie mit 100 |
 | `P.mode` | 0 Gehen, 1 Bauch, 2 geklapst, 3 Schwimmen, 4 Luft, 5 Rutsche, darüber Fahrzeuge und Sonderzustände |
 
 ## Einhängestellen für ein neues Gebiet
@@ -44,6 +45,8 @@ Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit 
 | `t.js` | `WMAX`, `MMAX` für neue Hüte und Modi |
 | `stabil.js` | `ORTM`: Modi, in denen der Ort nicht gespeichert wird |
 | `himmel.js` | `SBI`: Sternbild mit einem Platz pro Fähigkeit |
+| `sterne.js` | `SKT`: Beschreibung und ein Text pro Stufe. Wer eine Wirkung ändert, ändert den Text. Was fehlt oder zu lang ist, meldet `npm run pruefen` |
+| `buch.js` | Klapsbuch: Geschichte in `BKG`, eine Notiz pro Kapitel in `BKN`, ein Satz pro Zähler aus `DISC` in `BKE`, allenfalls ein Gerücht in `BKH`. Was fehlt, meldet `npm run pruefen`. Ein Weltteil markiert sein Ziel in `ziele(dot)` mit `#ffc22e`, sonst findet es das Buch nicht |
 | `server.js` | `nahDran` und `DROSSEL` für laufende Bewegungen; neue Servermodule im `Dockerfile` |
 
 Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git branch -r`). Zwei Sitzungen griffen schon zur selben Nummer.
@@ -67,6 +70,7 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 
 - **Fernflug** (`quelle/fern.js`, gehört zum Kern): Kabine bei x 8400, Pass, Kapiteltexte `JKA`. Die Kabine `KAB` beantwortet dieselben Fragen wie ein Weltteil. Darum fragt das Spiel `fernO(x)` und nicht `WELT` direkt. Ein neues Ziel braucht: Eintrag in `FZL` (die Reihenfolge ist eine Netzkennung, nur hinten anhängen), Doppelseite `PAZ.<ziel>` im Pass, Zeile in `feWahl()` (`quelle/drunten.js`), Anzeigetafel in `raum_flug.js`, `SBI` in `himmel.js`.
 - **Verfolger im Wasser:** `P.gej=now+.3` jeden Schritt setzen, dann pocht der rote Rand wie beim Orka. Aktionen beim Schwimmen gibt es auf Drunten über `QCTX.immer[3]`. Reicht ein Weltteil über seinen Kreis hinaus, gibt er `grenze(o)` ab (`qmGrenze`). Schwimmtests brauchen im Stand `sk:{fed:1}`, sonst treibt der Pinguin nur an der Oberfläche.
+- **Wohnung im Rucksack** (`quelle/boden.js`, Kern): Raum bei x 7600 bis 8000, `BOH` antwortet wie `KAB`. Jeder Besitzer hat einen eigenen Platz auf der z-Achse (`boSl(id)`). `P.bo` merkt sich, woher man kam. `nebenR(x)` heisst: in einem Raum, der zu keinem Weltteil gehört. Neue Dinge im Rucksack brauchen eine Zeile in `boTausch` und `boNutz` und, ohne eigene Form, eine in `BODG`.
 - **Kopfüber** (`quelle/drunten.js`): Wer auf dem Kopf steht, setzt jeden Schritt `P.kz=now+.1`. Kamera, Steuerung und Pinguin drehen dann von selbst. Nur in den Modi aus `kopfO` hängt man wirklich an der Decke, sonst ist es ein Kopfstand am Boden.
 - `WELT.schwer()` gibt den Faktor für die Schwerkraft. Achtung: `P.vy-=…*f()` liest `P.vy`, **bevor** `f` läuft. Eine Grenze gehört darum in den Rückgabewert.
 - `bauFrei` baut ohne feste Körper (bewegte oder gedrehte Teile), `wKam(yaw)` setzt die Kamera neu an. Feste Körper mit `t:2` sind Rampen und brauchen `ya`/`yb`, sonst ist `t:0` richtig.
@@ -78,12 +82,13 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 - `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
 - Namen aus dem Spiel einfach benutzen, `bauen.mjs` trägt die Importe ein. Sie sind **nur lesbar**: Für `shake` und Ähnliches Setzer in `welt.js` anlegen (`setBebe`). Eigene Namen dürfen im Spiel nicht vorkommen. Beides meldet schon das Bauen.
 - `weltLaden(k, sag)` gibt `''` oder einen Grund aus `WMELD` zurück. Drei Sekunden nach der Abreise räumt `weltTick` ab.
-- Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt.
+- Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt. Nach jedem Ausliefern trifft das alle offenen Fenster: Der Fernflug bietet dann «Neu laden und abheben» an (`feNeu`, `feWeiter`).
+- **Keine Meldung darf in eine Sackgasse führen** (B). Jeder Knopf muss etwas ändern, und nach Esc muss es weitergehen.
 - Bereichsprüfungen im Spiel (`inG`, `inL`, `inA`) enden bei `WELTX`. Neue Prüfungen wie `P.x > 165` ebenso begrenzen, sonst gilt der Weltteil als Skiberg. Mitspieler drüben haben `r.weg`.
 
 ## Tasten
 
-- **Nie Strg, Alt oder die Windows-Taste belegen.** Strg + W (Laufen) schliesst den Tab, und keine Seite kann das verhindern. Der Benutzer bekam so mitten im Spiel die Frage «Seite verlassen». Die Nachfrage (`beforeunload` in `steuer.js`) bleibt als letzte Sicherung.
+- **Nie Strg, Alt oder die Windows-Taste belegen.** Strg + W (Laufen) schliesst den Tab, und im Fenster kann das keine Seite verhindern. Nur im Vollbild greift die Tastensperre (`SPERR` in `e.js`), neue Tasten dort eintragen. Der Benutzer bekam so mitten im Spiel die Frage «Seite verlassen». Die Nachfrage (`beforeunload` in `steuer.js`) bleibt als letzte Sicherung.
 - **Shift nur als Zweitbelegung.** Fünfmal Shift öffnet bei Windows die Einrastfunktion. Haupttaste für Bauch und Tauchen ist X, Texte nennen X.
 - Belegung in `KM` (`e.js`), Hilfetext in `stText()` (`steuer.js`).
 

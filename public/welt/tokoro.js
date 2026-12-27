@@ -1,4 +1,4 @@
-import{$,CAUS,CY,D,FAB,FEF,FKOC,HAAR,HAUT,HBAS,HFM,I,JKA,KLEIN,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,kitzeln,klSpeich,klein,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rnd,rng,round,sag_,schrumpfe,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,toAir,toast,tone,vNah,verpasst,vox,wKam,wachs,weltUfer,ziele}from'/spiel.js?v=c8906196b7';
+import{$,CAUS,CY,D,FAB,FEF,FKOC,HAAR,HAUT,HBAS,HFM,I,JKA,KLEIN,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,kitzeln,klSpeich,klein,lerp,leutG,mGrob,magen,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rnd,rng,round,sag_,schrumpfe,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,toAir,toast,tone,vNah,verpasst,vox,wKam,wachs,weltUfer,ziele}from'/spiel.js?v=646e1bb0f1';
 // ───────── Anmeldestelle: Jede Datei der Insel meldet hier an, was sie kann. z_teil.js fragt der Reihe nach ab ─────────
 const TBAU=[],TTAKT=[],TCTX=[],TKLAPS=[],TMODI={},TKLM={},TKAM={},TEV={},TNETZ=[],TZIEL=[],TTREF=[],TWEG_=[],TANK=[],TATL=[];
 // TBAU: function*(g), gibt 0…1 ab. TTAKT: dt=>{}. TCTX: (x,z)=>{t oder l, f, h}|null (örtlich). TKLAPS: (x,z)=>true, wenn getroffen
@@ -352,10 +352,10 @@ TMODI[78]=dt=>{const n=P.tn;if(!n){P.mode=0;return}n.t+=dt;const q=tNudel(n.s),z
  const p=tzNP(n.s,n.u,(klein()?-.12:.12)+n.h);P.x=TX+p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=1.250+q[4]*.6;P.roll=-n.u*.35;P.sp=n.v;if(Math.random()<dt*14)puff(P.x,P.y,P.z,1,1.200,1.500);
  if(now>(n.k||0)){n.k=now+.7;SFX.tznudel()}
  if(klein())n.u=clamp(n.u,-.4,.4);else if(abs(n.u)>1.280){const e=sign(n.u);P.tn=null;P.mode=0;toAir(1);P.vx=sin(p[3])*n.v*.7-cos(p[3])*e*4;P.vz=cos(p[3])*n.v*.7+sin(p[3])*e*4;P.vy=3;P.tzN=now+1.500;toast('Von der Nudel gerutscht. Passiert den Besten.');return}
- for(const o of TZGA){const d=o.s-n.s;if(d>0&&d<15&&n.wn!==o.i){n.wn=o.i;sag_(tzGO(o),pick(['Da kommt etwas Grosses!','Meins!','Ist das der Pinguin im Menu?']),2.300);SFX.tzstab()}if(abs(d)<.75&&tzStab(o).k>.6&&n.h<.8&&n.u*o.e>-.35){P.tn=null;SFX.tzstab();SFX.squawk();sag_(tzGO(o),pick(['Hab dich!','Zu zäh. Ab in die Suppe!','Der war noch nicht durch.']),2.300);const w=TSTP[7];tBogen(()=>[w[0]+1.500,w[1]+.1,w[2]+.6],2.800,20,()=>{SFX.splash();puff(P.x,P.y+.4,P.z,50,4,5);S.en=min(100,S.en+40);inc('jksuppe');gain(15);toast('In der Suppe. Das war der kürzere Weg.',1)});return}}
+ for(const o of TZGA){const d=o.s-n.s;if(d>0&&d<15&&n.wn!==o.i){n.wn=o.i;sag_(tzGO(o),pick(['Da kommt etwas Grosses!','Meins!','Ist das der Pinguin im Menu?']),2.300);SFX.tzstab()}if(abs(d)<.75&&tzStab(o).k>.6&&n.h<.8&&n.u*o.e>-.35){P.tn=null;SFX.tzstab();SFX.squawk();sag_(tzGO(o),pick(['Hab dich!','Zu zäh. Ab in die Suppe!','Der war noch nicht durch.']),2.300);const w=TSTP[7];tBogen(()=>[w[0]+1.500,w[1]+.1,w[2]+.6],2.800,20,()=>{SFX.splash();puff(P.x,P.y+.4,P.z,50,4,5);S.en=min(magen(),S.en+40);inc('jksuppe');gain(15);toast('In der Suppe. Das war der kürzere Weg.',1)});return}}
  if(n.s>=TNL-.6){P.tn=null;P.mode=0;toAir(0);P.vx=sin(p[3])*n.v*.8;P.vz=cos(p[3])*n.v*.8;P.vy=3.500;P.tzN=now+2;inc('jknudel');gain(30);toast(n.b>2?'Unten. Die Nudel ist jetzt etwas kürzer.':'Unten! '+n.t.toFixed(1)+' Sekunden auf der Nudel',1);if(P.toA&&S.jk===4){inc('jkliefer');SFX.fanfare();confetti(P.x,P.y+2,P.z,40)}}};
 TKAM[78]=()=>8.500;
-TKLM[78]=()=>{const n=P.tn;if(!n)return;for(const o of TZGA)if(abs(o.s-n.s)<3.400&&now-o.fl>6){tAct('tzga',o.i);gain(6);return}n.b=(n.b||0)+1;S.en=min(100,S.en+6);SFX.eat();puff(P.x,P.y+.3,P.z,6,1.500,2);inc('jkbiss');if(n.b===3)toast('Sie schmeckt nach Rinne.')};
+TKLM[78]=()=>{const n=P.tn;if(!n)return;for(const o of TZGA)if(abs(o.s-n.s)<3.400&&now-o.fl>6){tAct('tzga',o.i);gain(6);return}n.b=(n.b||0)+1;S.en=min(magen(),S.en+6);SFX.eat();puff(P.x,P.y+.3,P.z,6,1.500,2);inc('jkbiss');if(n.b===3)toast('Sie schmeckt nach Rinne.')};
 const tzGO=o=>{const[X,Y,Z,w]=tNudel(o.s);return{x:TX+X-cos(w)*o.e*2.500,y:Y-.47,z:Z+sin(w)*o.e*2.500}};
 TEV.tzga=(by,my,i)=>{const o=TZGA[num(i,0,4)|0];if(now-o.fl<5)return;o.fl=now;const p=tzGO(o);sfxAt('slap',p.x,p.z,50);sfxAt('squawk',p.x,p.z,50);puff(p.x,p.y+1.200,p.z,14,3,3);sag_(p,pick(['Meine Stäbchen!','Das Essen wehrt sich!','Ich bestelle nie wieder etwas Bewegliches.']),2.300)};
 TTREF.push(n=>{for(const o of TZGA)if(now-o.fl>5)n(tzGO(o),()=>tAct('tzga',o.i))});
@@ -548,7 +548,7 @@ TTREF.push(n=>{for(const o of TLEUT)if(tlFrei(o)&&o.k!=='kind')n(o,(a,b)=>tLeutW
 // ───────── Ereignis 0: drei Sekunden Verspätung ─────────
 const tlBiegt=(o,e)=>{if(o.k==='kind'||o.k==='Rued'||!tlFrei(o))return 0;const t=e.t-(o.i%26)*.45;if(t<0||e.t>37)return 0;const q=t%9;return q<4.500?sst(0,.5,q)*(1-sst(3.700,4.500,q)):0};
 const TLGE=[['Trockenfisch in Geschenkpapier',1],['Eine Entschuldigung, gerahmt',0],['Drei Sekunden, in einer Dose',0],['Ein halber Fahrplan',0],['Ein warmes Handtuch',0]];
-function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(100,S.en+15);
+function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(magen(),S.en+15);
  toast((l===5?'Blitzschnell! ':'')+g[0]+', '+l+' Stäbli');sag_(o,l===5?'So schnell! Verzeihung!':pick(['Nein, WIR entschuldigen uns!','Das können wir nicht annehmen. Doch.','Es wird nie wieder pünktlicher.']));
  if(P.entZ===5){inc('jkentsch');geld(10);gain(30);confetti(P.x,P.y+2,P.z,30);setTimeout(()=>toast('Fünfmal zurückentschuldigt!',1),900)}}
 
@@ -633,7 +633,7 @@ TTAKT.push(dt=>{if(!TLM)return;if(!tlSpat){tlSpat=1;TCTX.push(tlSpaet)}const t=c
 
 // ───────── Karte ─────────
 const tlWer=n=>{const o=TLEUT.find(o=>o.k===n);return o?[o.x-TX,o.z]:[0,0]},
- tlZielP=()=>{const n=S.jk|0,F=jkF();return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:n===9||n>9&&n<12&&F?tlWer('Okawari'):n===10?[-73,-107]:n===12&&!F||n===12||n===13?[-29.100,41.450]:null};
+ tlZielP=()=>{const n=S.jk|0,F=jkF();if(P.tiD&&(n===12||n===13)){const o=n===12&&!F&&tiO.find(o=>!o.ok&&ck()-o.t<27);return n===13?[TIX+18.500,-5.700]:F?[TIX-10,-7]:[o?TIX-17+o.b*3:TIX-4,13.500]}return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:n===9||n>9&&n<12&&F?tlWer('Okawari'):n===10||n===11&&!klein()?[-73,-107]:n===12&&!F||n===12||n===13?[-29.100,41.450]:null};
 TZIEL.push(dot=>{TSTP.forEach(([x,,z],i)=>{if(!((S.pt|0)>>i&1)&&i<7)dot(TX+x,z,'#fff6ea',3.500,'#d8322f')});if(tEreig(2))dot(TX+TLMK[0],TLMK[1],'#5d9fe8',6+2*sin(now*7),'#fff');const z=tlZielP();if(z)dot(TX+z[0],z[1],'#ffc22e',7+1.500*sin(now*6),'#fff')});
 // ═════════ Dinge von Tokoro: Quellwasser, Becken mit Berg, Automaten, Kiesgarten, Kapselhotel, Rettiche, Riesensocke, Läden ═════════
 // Modi: 79 auf einem wandernden Automaten, 81 Reitfisch, 82 Schirmsegel. Zustand am Pinguin: P.toE Eimer voll, P.toA trägt einen Automaten
@@ -648,7 +648,7 @@ const tdLetzt=[],tdImmer=m=>{(TCTX.immer??={})[m]=1},tdM=new T.Matrix4(),tdX=()=
 const tdIM=(g,q,n,m=tM,s=true)=>{const o=new T.InstancedMesh(q,m,n);o.frustumCulled=false;o.castShadow=s;o.receiveShadow=true;o.count=0;g.add(o);return o};
 const tdWelt=x=>x<1500?x+TX:x;                                          // Leute dürfen ihren Ort örtlich oder in Weltmassen führen
 const tdLeute=()=>typeof TLEUT==='undefined'?[]:TLEUT;
-const tdEss=n=>{S.en=min(100,S.en+n);SFX.eat();gain(1)},tdZahl=n=>{if(CY().g<n)return false;geld(-n);SFX.kasse();return true};
+const tdEss=n=>{S.en=min(magen(),S.en+n);SFX.eat();gain(1)},tdZahl=n=>{if(CY().g<n)return false;geld(-n);SFX.kasse();return true};
 
 // ───────── Grosses Becken mit Dampf und dem Berg ─────────
 const TDBERG={g:null,x:BEK[0],y:TER-.6,z:BEK[1],h:14,wach:0,klaps:null}; // wach: Teil D schaltet damit Atmung, Schneekappe und Klapse hier ab
@@ -677,7 +677,7 @@ TTAKT.push(dt=>{if(!tDa(...BEK,190))return;
   if(now>tdBlub){tdBlub=now+6+Math.random()*7;const a=Math.random()*TAU;sfxAt('blub',TX+BEK[0],BEK[1],60);for(let i=0;i<4;i++)puff(TX+BEK[0]+cos(a+i*.1)*7,TER,BEK[1]+sin(a+i*.1)*7,5,.6,1.800,3)}}
  if(tDa(...BEK,130)){const c=cam.quaternion,v=new V3(),s=new V3();TDDA.forEach(([x,y,z,q,f],i)=>{const k=(now*.09+f)%1;v.set(TX+x+sin(now*.3+i)*.8+k*1.500,y+k*5,z);s.setScalar(q*(.5+k)*min(1,k*5,(1-k)*3)*clamp((cam.position.distanceTo(v)-7)/7,0,1));tdDampf.setMatrixAt(i,tdM.compose(v,c,s))});tdDampf.count=30;tdDampf.instanceMatrix.needsUpdate=true}else tdDampf.count=0;
  // Sitzen und wachsen
- if(play&&P.mode<2&&tdImBad()){if(P.sp>3)P.tdB=max(0,(P.tdB||0)-dt);else P.tdB=(P.tdB||0)+dt;const n=min(3,floor(P.tdB/3));if(Math.random()<dt*5)puff(P.x+rnd(-.5,.5),TER,P.z+rnd(-.5,.5),2,.6,1.500,2);S.en=min(100,S.en+dt*.8);
+ if(play&&P.mode<2&&tdImBad()){if(P.sp>3)P.tdB=max(0,(P.tdB||0)-dt);else P.tdB=(P.tdB||0)+dt;const n=min(3,floor(P.tdB/3));if(Math.random()<dt*5)puff(P.x+rnd(-.5,.5),TER,P.z+rnd(-.5,.5),2,.6,1.500,2);S.en=min(magen(),S.en+dt*.8);
   if(n>(P.tdBs||0)){P.tdBs=n;wachs(tdStufe[n-1],30);SFX.wachs();toast(['Es kribbelt. Du bist grösser geworden.','Noch grösser. Der Schal spannt.','Doppelt so gross! Klapse treffen jetzt rundherum.'][n-1],n===3);if(n===3){P.grB=now+40;gain(20);inc('jkbad')}}
   else if(n===3&&P.grT-now<20){wachs(tdStufe[2],30);P.grB=now+40}}else if(P.tdB){if(!tdImBad()){P.tdB=0;P.tdBs=0}}
 });
@@ -820,7 +820,7 @@ TEV.tds=(by,my,i)=>{i=num(i,0,15)|0;const s=TDSB[i],auf=tdKO>>i&1,drin=play&&tdI
   else{const q=TDSB[tdHoch(i)];q.o=1;q.f.off=q.v.off=false;P.x=TX+TKH.x+6.700;P.z=tdSz(q);P.y=q.y+.55;P.mode=0;gain(4);toast('Zu. Und woanders wieder auf: '+['','zweiter','dritter','vierter'][q.i>>2]+' Stock')}}
  else if(my){gain(2);if(!auf)toast(pick(['Aufgeschoben. Irgendwo ging eine zu.','Schublade auf. Bitte leise zuklapsen.']))}};
 TANK.push(()=>{for(const r of remotes.values()){const a=tNetz(r,TDNZ);if(Array.isArray(a)&&a[6]){tdKO=num(a[6],0,65535,tdKO)|0;tdKN=1;break}}});
-TCTX.push(()=>{if(P.mode>1)return null;const s=tdIn();return s?{l:'Schlafen',h:.6,f:()=>{fade(()=>{S.en=100;SFX.schnarch();inc('jkschl');toast(pick(['Geschlafen wie ein Pullover.','Ausgeruht. Die Falten gehen wieder raus.','Acht Stunden in zwei Sekunden. Pünktlich.']))})}}:null});
+TCTX.push(()=>{if(P.mode>1)return null;const s=tdIn();return s?{l:'Schlafen',h:.6,f:()=>{fade(()=>{S.en=magen();SFX.schnarch();inc('jkschl');toast(pick(['Geschlafen wie ein Pullover.','Ausgeruht. Die Falten gehen wieder raus.','Acht Stunden in zwei Sekunden. Pünktlich.']))})}}:null});
 
 // ───────── Rettichfeld ─────────
 const TDR=[],TDHAUS=[-126,68];{const r=rng(88);for(let i=0;i<7;i++)for(let j=0;j<6;j++){const x=-143+i*8+(r()-.5)*2.500,z=44+j*7.200+(r()-.5)*2.500;if(hypot(x-TDHAUS[0],z-TDHAUS[1])<6.500||x>-95.500||abs(x+120)>25.500||abs(z-62)>20.500)continue;TDR.push({i:TDR.length,x,z,s:r()<.2?6+r()*3:2+r()*2.600,w:r()*6,t:-99,nass:0,g:1,b:0})}}
@@ -1147,7 +1147,7 @@ TKLAPS.unshift((x,z)=>{
  for(let i=0;i<80;i++){const o=TRHS[i];if(trSteht(o)&&abs(o.x-x-fx)<o.w/2+.6&&abs(o.z-z-fz)<o.d/2+.6){SFX.slap();act('we','trk',i);return true}}
  return false});
 TTREF.push((n,x,y,z,R)=>{if(!trOff()||!trIn(x-TX,z,10))return;for(const o of[...TRST,...TRTE])if(now-o.fl>4)n(trStO(o),(a,b)=>act('we','trsl',o.i,r2(a),r2(b)))});
-TZIEL.push(dot=>{const n=S.jk|0;if(n===5||n===6)dot(TX+(jkF()?TRTE[0].hx:P.trk||n===6?TRTOR[0]:46),jkF()?TRTE[0].hz:P.trk||n===6?TRTOR[1]:22,'#ffc22e',6+sin(now*5),'#fff');else if(n===7)dot(TX+BEK[0],BEK[1],'#ffc22e',6+sin(now*5),'#fff');else if(n===8)dot(TX+TRUR.x,TRUR.z,'#d8322f',7+sin(now*5),'#fff');for(const g of TRGL)if(g.id!=='ich'&&g.id!=='u')dot(g.x,g.z,'#3f9a5a',6)});
+TZIEL.push(dot=>{const n=S.jk|0;if(n===5||n===6)dot(TX+(jkF()?TRTE[0].hx:P.trk||n===6?TRTOR[0]:46),jkF()?TRTE[0].hz:P.trk||n===6?TRTOR[1]:22,'#ffc22e',6+sin(now*5),'#fff');else if(n===7)dot(TX+BEK[0],BEK[1],'#ffc22e',6+sin(now*5),'#fff');else if(n===8)dot(TX+TRUR.x,TRUR.z,'#d8322f',7+sin(now*5),'#ffc22e');for(const g of TRGL)if(g.id!=='ich'&&g.id!=='u')dot(g.x,g.z,'#3f9a5a',6)});
 // ───────── Netz: [Kampf, Stufe, Brüllen, Sitz, Kostüm, gefallene Blöcke …] ─────────
 const TRNI=TNETZ.length,trCode=(b,i)=>i*16+b.m+320*(round(b.t)%1000)+320000*(((round(b.w/TAU*16)%16)+16)%16);
 TNETZ.push(()=>[(S.jk|0)===8&&trKampf()?1:0,P.mode===83?P.trS|0:0,P.trR>now?1:0,P.mode===85?P.trA:0,P.trk||P.mode===83?1:0,...TRBL.map((b,i)=>b.m?trCode(b,i):0).filter(Boolean)]);

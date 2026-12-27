@@ -264,7 +264,7 @@ TKLAPS.unshift((x,z)=>{
  for(let i=0;i<80;i++){const o=TRHS[i];if(trSteht(o)&&abs(o.x-x-fx)<o.w/2+.6&&abs(o.z-z-fz)<o.d/2+.6){SFX.slap();act('we','trk',i);return true}}
  return false});
 TTREF.push((n,x,y,z,R)=>{if(!trOff()||!trIn(x-TX,z,10))return;for(const o of[...TRST,...TRTE])if(now-o.fl>4)n(trStO(o),(a,b)=>act('we','trsl',o.i,r2(a),r2(b)))});
-TZIEL.push(dot=>{const n=S.jk|0;if(n===5||n===6)dot(TX+(jkF()?TRTE[0].hx:P.trk||n===6?TRTOR[0]:46),jkF()?TRTE[0].hz:P.trk||n===6?TRTOR[1]:22,'#ffc22e',6+sin(now*5),'#fff');else if(n===7)dot(TX+BEK[0],BEK[1],'#ffc22e',6+sin(now*5),'#fff');else if(n===8)dot(TX+TRUR.x,TRUR.z,'#d8322f',7+sin(now*5),'#fff');for(const g of TRGL)if(g.id!=='ich'&&g.id!=='u')dot(g.x,g.z,'#3f9a5a',6)});
+TZIEL.push(dot=>{const n=S.jk|0;if(n===5||n===6)dot(TX+(jkF()?TRTE[0].hx:P.trk||n===6?TRTOR[0]:46),jkF()?TRTE[0].hz:P.trk||n===6?TRTOR[1]:22,'#ffc22e',6+sin(now*5),'#fff');else if(n===7)dot(TX+BEK[0],BEK[1],'#ffc22e',6+sin(now*5),'#fff');else if(n===8)dot(TX+TRUR.x,TRUR.z,'#d8322f',7+sin(now*5),'#ffc22e');for(const g of TRGL)if(g.id!=='ich'&&g.id!=='u')dot(g.x,g.z,'#3f9a5a',6)});
 // ───────── Netz: [Kampf, Stufe, Brüllen, Sitz, Kostüm, gefallene Blöcke …] ─────────
 const TRNI=TNETZ.length,trCode=(b,i)=>i*16+b.m+320*(round(b.t)%1000)+320000*(((round(b.w/TAU*16)%16)+16)%16);
 TNETZ.push(()=>[(S.jk|0)===8&&trKampf()?1:0,P.mode===83?P.trS|0:0,P.trR>now?1:0,P.mode===85?P.trA:0,P.trk||P.mode===83?1:0,...TRBL.map((b,i)=>b.m?trCode(b,i):0).filter(Boolean)]);

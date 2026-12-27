@@ -3,10 +3,14 @@ const P={x:NEST0[0],y:3.2,z:NEST0[1]+20,vx:0,vy:0,vz:0,yaw:PI,pitch:0,roll:0,mod
 let play=false,now=0,camYaw=PI,camPit=.3,camD=6.5,dragT=-9,build=null,race=null,avatar=null,avKey='';
 const I={x:0,y:0,jump:0,dive:0,act:0,jp:0,dp:0,sp:0};
 const toastBox=$('toasts');
-function toast(t,big){const d=document.createElement('div');d.textContent=t;if(big)d.className='t';toastBox.append(d);while(toastBox.children.length>3)toastBox.firstChild.remove();setTimeout(()=>d.remove(),big?2200:3400)}
+// Kurze grosse Meldungen knallen einzeln über den Pinguin, alles andere klebt als Zettel oben. Lange Texte bleiben länger stehen
+const GRQ=[];let grAn=0;
+function grossZeig(){const t=GRQ.shift();if(t===undefined){grAn=0;return}grAn=1;const d=document.createElement('div'),z=max(2400,1100+t.length*50);d.textContent=t;d.className=t.length>22?'l':t.length>12?'m':'';d.style.animationDuration=z+'ms';$('gross').replaceChildren(d);setTimeout(()=>d.remove(),z);setTimeout(grossZeig,1000)}
+function toast(t,big){t=String(t);if(big&&t.length<=40){if(GRQ.at(-1)!==t)GRQ.push(t);if(GRQ.length>3)GRQ.shift();if(!grAn)grossZeig();return}
+  for(const o of[...toastBox.children])if(o.textContent===t)o.remove();const d=document.createElement('div'),z=clamp(2000+t.length*60,3400,7500);d.textContent=t;if(big)d.className='t';d.style.animationDuration=z+'ms';toastBox.append(d);while(toastBox.children.length>(innerHeight<700?2:3))toastBox.firstChild.remove();setTimeout(()=>d.remove(),z)}
 function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
 function gain(n){S.spu[2]+=n;
-  S.xp+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts++;SFX.up();toast('Stufe '+S.lvl+'!',1);
+  S.xp+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts++;SFX.up();toast('Stufe '+S.lvl+'!',1);if(S.lvl===2)toast(touch?'Ein Attributspunkt! Tipp auf den Stern.':'Ein Attributspunkt! Messblatt: Taste L.');
     if(S.lvl===3)0;if(S.lvl===5)0;puff(P.x,P.y+1,P.z,24,4,5)}
   dirty=true;
 }
@@ -44,7 +48,7 @@ function collect(){
   }else if(ITM.some((it,i)=>i<PEB&&!it.t&&hypot(it.x-P.x,it.z-P.z)<.9)&&now>(P.fullT||0)){P.fullT=now+9;SFX.no()}
   if(S.fi<capFi())for(let i=PEB;i<PEB+BFI;i++){const it=ITM[i];if(!it.t&&hypot(it.x-P.x,it.z-P.z)<1.1){act('take',i);S.fi++;pulse('hf');gain(8);SFX.fish();break}}
 }
-function eat(){if(P.mode===52){rSender();return}if(strEat()||bergEat())return;if(S.fi<1){if(!zbEss())SFX.no();return}S.fi--;S.en=min(100,S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
+function eat(){if(P.mode===52){rSender();return}if(strEat()||bergEat())return;if(S.fi<1){if(!zbEss()&&!raub())SFX.no();return}S.fi--;S.en=min(magen(),S.en+35);inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true}
 
 // ───────── Fische (lokal, jeder sieht seine eigenen) ─────────
 const SCH=16,FPS=7,fish=[],fishM=only1(IM(FISHG,SCH*FPS,SHINY)),sch=[];fishM.castShadow=false;
@@ -192,7 +196,7 @@ function syncRemotes(dt){
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
     // In der Gondel zählt Kabine und Platz: Die eigene Position käme immer etwas zu spät und schwebte hinter der Kabine her
     r.gc=-1;if(r.mode===18&&Number.isInteger(m[16])&&m[16]>99&&m[16]<100+GNC*10){r.gc=floor((m[16]-100)/10);r.gsl=m[16]%10;[r.x,r.y,r.z]=gSitz(gCab(r.gc),r.gsl)}
-    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.set(0,r.yaw,lerp(r.o.rotation.z,r.mode===86||r.mode===87?PI:0,min(1,dt*9)),'YXZ');posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]*min(1,r.gr||1));trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]*min(1,r.gr||1));
+    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.set(0,r.yaw,lerp(r.o.rotation.z,r.mode===86||r.mode===87?PI:0,min(1,dt*9)),'YXZ');atForm(r.o,num(a[18],0,1330)|0);posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]*min(1,r.gr||1));trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]*min(1,r.gr||1));
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);
     const n=q.presence.ns;
@@ -281,7 +285,7 @@ onEvent=(e,by)=>{
   else if(k==='tdrop')drops.delete(kn(a));
   else if(k==='slap'){
     const dx=num(b,-1,1),dz=num(c,-1,1),pw=num(d,0,18);
-    if(a===NET.me)hitMe(dx,dz,pw,typeof f==='string'?cleanN(f):remotes.get(by)?.name||'Jemand');
+    if(a===NET.me){const s=P.safe;hitMe(dx,dz,pw,typeof f==='string'?cleanN(f):remotes.get(by)?.name||'Jemand');if(P.safe!==s&&attr('spk')>4&&typeof f!=='string'&&remotes.has(by))act('slap',by,r2(-dx),r2(-dz),9)}
     else if(typeof a==='string'&&a[0]==='#'){const o=NPC[num(+a.slice(1),0,26,-1)];if(o){if(!mine)fxSlap(o);if(NET.host)slapNpc(o,dx,dz,pw,by);else if(mine){o.vx=dx*pw;o.vz=dz*pw}}}
     else if(!mine){const r=remotes.get(a);if(r)fxSlap(r)}
   }
@@ -297,8 +301,8 @@ onEvent=(e,by)=>{
 function fxSlap(o){const d=hypot(o.x-P.x,o.z-P.z);sfx('slap',d);puff(o.x,o.y+.7,o.z,14,4,4);if(o.k==='s')sfx('oerk',d);else if(o.k==='f'||o.k==='h'||o.k==='c')sfx('hm',d);else sfx('squawk',d)}
 function hitMe(dx,dz,pw,who){
   if(panSchutz())return;
-  if(P.safe>now||P.mode>5&&P.mode!==10&&P.mode!==13&&P.mode!==19&&P.mode!==21||race&&race.on&&P.mode!==3)return;if(P.mode===10)endDrone();pw*=1-rk('stand')*.24;P.ride=null;P.vx=dx*pw;P.vz=dz*pw;P.vy=4.4;P.safe=now+2.2;fxSlap(P);shake=.5;
-  if(P.mode===3){P.vy=1;return}if(P.kd){P.rsm=P.kd;P.rsT=now+1.6;P.kd=0;P.rl=null}P.mode=2;P.flatT=1;P.y+=.12;
+  if(P.safe>now||P.mode>5&&P.mode!==10&&P.mode!==13&&P.mode!==19&&P.mode!==21||race&&race.on&&P.mode!==3)return;if(P.mode===10)endDrone();pw*=1-attr('spk')*.08;P.ride=null;P.vx=dx*pw;P.vz=dz*pw;P.vy=4.4;P.safe=now+2.2;fxSlap(P);shake=.5;
+  if(P.mode===3){P.vy=1;return}if(P.kd){P.rsm=P.kd;P.rsT=now+1.6;P.kd=0;P.rl=null}P.mode=2;P.flatT=1-attr('spk')*.07;P.y+=.12;
   ruFall();toast(who+'!');if(S.st>0&&rk('handg')<2&&Math.random()<.6){S.st--;act('drop',NET.me.slice(0,8)+(now*10|0),r2(P.x),r2(P.z));dirty=true}
 }
 let shake=0;

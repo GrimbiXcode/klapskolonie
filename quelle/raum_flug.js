@@ -17,8 +17,8 @@ bau(()=>{const W='#f4f6fa',N='#1d2a52',R='#d8322f',G='#8f99b3',H_='#a9733f',Y='#
  // Gate-Tische
  for(const z of[-40,0,40]){kBox(-50,o,z-3,1.800,1.100,.8,N,1);kBox(-50,o+1.100,z-3,2,.08,1,W,1)}
  // Bänke, Pflanzen
- for(const z of[-8,16,24,32,48,56])for(const x of z>10?[-8,-2,9]:[-8]){if(z===16&&x===-8||z===-8&&0)continue;kBox(x,o+.42,z,3.200,.12,.7,N,1);kBox(x,o+.55,z+.34,3.200,.6,.1,N,0);for(const s of[-1,1])kBox(x+s*1.300,o,z,.12,.42,.6,G,0)}
- for(const[x,y,z]of[[-11,o,28],[-11,o,-27],[2.600,o,62],[11,.06,10],[-11,.06,-14],[11,.06,-8]]){kCyl(x,y,z,.45,.6,'#c96a3a',12,1.200,1);for(let i=0;i<6;i++)kP('sph 8 6',M4(x+cos(i)*.35,y+1.150+i*.1,z+sin(i*1.900)*.35,0,i,.6,.16,.6,.3),'#2f9a4c')}
+ for(const z of[-8,16,24,32])for(const x of z>10?[-8,-2,9]:[-8]){if(z===16&&x===-8||z===-8&&0)continue;kBox(x,o+.42,z,3.200,.12,.7,N,1);kBox(x,o+.55,z+.34,3.200,.6,.1,N,0);for(const s of[-1,1])kBox(x+s*1.300,o,z,.12,.42,.6,G,0)}
+ for(const[x,y,z]of[[-11,o,28],[-11,o,-27],[2.600,o,45.800],[11,.06,10],[-11,.06,-14],[11,.06,-8]]){kCyl(x,y,z,.45,.6,'#c96a3a',12,1.200,1);for(let i=0;i<6;i++)kP('sph 8 6',M4(x+cos(i)*.35,y+1.150+i*.1,z+sin(i*1.900)*.35,0,i,.6,.16,.6,.3),'#2f9a4c')}
  // Unten: Technik hinter der Wand
  kBox(-8,.06,-21,8,4.800,.24,W,1);kBox(6,.06,-21,12,4.800,.24,W,1);kBox(-2,3.900,-21,4,.960,.24,W,1);
  for(let i=0;i<7;i++)kCyl(-10.500+i*3.300,0,-61,.3,4.900,i%2?Y:G,8,1,1);
@@ -34,8 +34,8 @@ flSch('FUNDBÜRO: Alles gefunden ausser Ihnen',6,.55,FTMX+6,FLY+1.700,FTZ+46,-PI
 {const m=textP('',1.100,1.100,'#14101c','#fff');m.position.set(FTMX-9.740,FLY+FU+1.250,FTZ+13.600);m.rotation.y=PI/2;m.scale.setScalar(.75);FLk.add(m);flFotoM.m=m}
 function Y_(){return'#ffc22e'}
 const FFUND=['Drei Regenschirme, ein Gebiss, ein Cello. Nichts davon gehört dir.','Ein Fisch! Ob er dir gehört, ist jetzt egal.','Dein Selbstvertrauen. Es lag unter dem Cello.','Ein linker Schuh. Wir hatten gestern den rechten.'];
-function flRaumSlap(){if(flD(...FKIO.map((v,i)=>v-(i?9:0)),FLY+FU)<3.600&&!(P.fhd>now)){P.fhd=now+20;SFX.slap();SFX.eat();S.en=min(100,S.en+25);inc('fhdieb');P.fzo=now+14;dirty=true;toast('Dreieck geklaut. Zumstein hat es gesehen.',1);return true}return false}
-function flRaumCtx(o){if(flD(FTMX+8,FTZ-53,o)<2.400)return P.fhd>now?null:{t:'fhkauf',f:()=>{if(flZahl(3)){P.fhd=now+8;S.en=min(100,S.en+60);SFX.eat();inc('fhdrei');toast('Ein Dreieck, so gross wie du. Zollfrei!',1)}}};
+function flRaumSlap(){if(flD(...FKIO.map((v,i)=>v-(i?9:0)),FLY+FU)<3.600&&!(P.fhd>now)){P.fhd=now+20;SFX.slap();SFX.eat();S.en=min(magen(),S.en+25);inc('fhdieb');P.fzo=now+14;dirty=true;toast('Dreieck geklaut. Zumstein hat es gesehen.',1);return true}return false}
+function flRaumCtx(o){if(flD(FTMX+8,FTZ-53,o)<2.400)return P.fhd>now?null:{t:'fhkauf',f:()=>{if(flZahl(3)){P.fhd=now+8;S.en=min(magen(),S.en+60);SFX.eat();inc('fhdrei');toast('Ein Dreieck, so gross wie du. Zollfrei!',1)}}};
  if(flD(FFUN[0]-1,FFUN[1])<2.600)return P.fhf>now?null:{t:'fhfund',f:()=>{P.fhf=now+30;const i=floor(Math.random()*4);if(i===1){S.fi=min(capFi(),(S.fi|0)+1);dirty=true}SFX.gate();inc('fhfund');gain(5);toast(FFUND[i])}};
  if(flD(-352,572)<2.900)return P.fhs>now?null:{t:'fhschr',f:()=>{P.fhs=now+20;SFX.klick();inc('fhschr');gain(5);toast(pick(['Eine Schraube bleibt übrig. Das tut sie immer.','Die Schraube passt nirgends. Oder überall.','Du legst sie zurück. Sicher ist sicher.']))}};
  if(flD(...FZOL)<3)return P.fhz>now?null:{t:'fhzoll',f:()=>{P.fhz=now+25;SFX.stempel?SFX.stempel():SFX.klick();inc('fhzoll');gain(4);toast(pick(['Nichts zu verzollen? Das macht zwei Formulare.','Du verzollst dich selbst. Einfuhr eines Pinguins: bewilligt.','Zumstein ist oben. Bitte warten Sie seit gestern.']))}};

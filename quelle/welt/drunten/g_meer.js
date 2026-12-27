@@ -94,7 +94,7 @@ const QMP=(()=>{const r=rng(1933),L=[];[9,5,4,4,3].forEach((n,k)=>{for(let j=0;j
 const qmOrt=(o,t)=>{const a=o.ph+t*o.w,x=o.cx+cos(a)*o.R,z=o.cz+sin(a)*o.R,f=qsY(x,z);return[x,clamp(o.k===1?f+.7:-6+3.200*sin(t*.23+o.ph*3),f+.8,-1.400),z]};
 const qmSack=()=>P.qmS??=[0,0,0,0,0],qmVoll=()=>qmSack().reduce((a,b)=>a+b,0);
 function qmGut(k,leise){inc('drjagd');jagdAn();const K=P.qmC&&now-P.qmC.t<9?P.qmC:P.qmC={n:0};K.n++;K.t=now;gain(5+QMPR[k]*3+min(5,K.n-1)*4);const S_=qmSack();let t=QMNA[k];
- if(k===0&&S.fi<capFi()){S.fi++;SFX.fish();t='Büchse geknackt. Ein Fisch für dich'}else if(qmVoll()<12){S_[k]++;SFX.fish();t+=' im Netz ('+qmVoll()+' von 12)'}else{S.en=min(100,S.en+12);SFX.eat();t='Netz voll. Direkt gegessen'}
+ if(k===0&&S.fi<capFi()){S.fi++;SFX.fish();t='Büchse geknackt. Ein Fisch für dich'}else if(qmVoll()<12){S_[k]++;SFX.fish();t+=' im Netz ('+qmVoll()+' von 12)'}else{S.en=min(magen(),S.en+12);SFX.eat();t='Netz voll. Direkt gegessen'}
  if(k===1&&S_[1]&&!(S_[1]%2)){inc('drpaar');gain(15);t='Links und rechts. Ein Paar Stiefel!'}if(k===4){inc('drgold');SFX.up();confetti(P.x,P.y+1,P.z,20)}
  const c=S.dk===10?drN():0;if(c===8&&!P.qmF8){P.qmF8=1;SFX.fanfare();toast(DKA[10].f,1)}else if(c&&c<8)toast(t+'. '+c+' von 8 für Nell');else if(!leise||K.n<2)toast(t);if(K.n>2)toast('Jagd × '+K.n,1)}
 QEV.qmf=(by,my,i)=>{const o=QMP[num(i,0,QMP.length-1)|0];if(!o||o.weg>now)return;o.weg=now+16;puff(QX+o.x,o.y,o.z,14,2.500,1.500,-2,1.500);if(my)qmGut(o.k)};

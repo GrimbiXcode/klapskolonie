@@ -165,7 +165,7 @@ const ev1=onEvent;
 onEvent=(e,by)=>{
   const[k,a,b]=e,mine=by===NET.me;
   if(k==='foto'){const o=NPC[num(b,16,19,16)|0];if(o.k!=='f')return;o.ft=now+.6;const d=hypot(o.x-P.x,o.z-P.z);sfx('klick',d);if(a===NET.me&&play){$('flash').style.animation='none';$('flash').offsetWidth;$('flash').style.animation='blitz .7s ease-out';phReq={o,t:now};inc('foto');gain((P.mode===4||P.mode===1||P.slaps!==P.fsl?24:14)+rk('promi')*6);P.fsl=P.slaps}}
-  else if(k==='pet'){const o=NPC[num(b,16,19,16)|0];hearts(o.x+sin(o.yaw),o.y+1.4,o.z+cos(o.yaw),5);sfxAt('aww',o.x,o.z);if(a===NET.me){S.en=min(100,S.en+18);if(S.fi<capFi()&&Math.random()<.6){S.fi++;SFX.fish()}inc('pet');gain(9);dirty=true}}
+  else if(k==='pet'){const o=NPC[num(b,16,19,16)|0];hearts(o.x+sin(o.yaw),o.y+1.4,o.z+cos(o.yaw),5);sfxAt('aww',o.x,o.z);if(a===NET.me){S.en=min(magen(),S.en+18);if(S.fi<capFi()&&Math.random()<.6){S.fi++;SFX.fish()}inc('pet');gain(9);dirty=true}}
   else if(k==='heb'){if(a===NET.me&&play&&P.mode<6&&P.mode!==3&&P.pk<now){P.mode=9;P.ride=null;P.hi=num(b,16,19,16)|0;P.lost=0;P.vx=P.vy=P.vz=0;P.roll=P.pitch=0;inc('heb');SFX.squawk()}}
   else if(k==='setz'){if(a===NET.me&&P.mode===9)setDown()}
   else if(k==='ball')bagT=now+26;

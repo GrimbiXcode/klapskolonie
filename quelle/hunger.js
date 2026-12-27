@@ -14,13 +14,15 @@ const HUI=(()=>{const f=(...m)=>merge(m.map(q=>[FISHG,'#ffb35c',M4(...q)])),esse
   ()=>[merge([[sph(40,28),p=>sin(p.x*9+1)*sin(p.y*9)*sin(p.z*9+.5)>.42?'#d99a1c':'#ffd65c',M4()]]),.3,.1],()=>[ORCG,1.15,.12]]]})();
 const HUSZ={s:null},HUIK=new Map(),HUM_=new Map();
 // Bild einer Speise, einmal gebacken und dann als Leinwand behalten
-function huBild(st,i){const key=st+'_'+i;let k=HUIK.get(key);if(k)return k;const N=176,H_=HUSZ;
- if(!H_.s){const s=H_.s=new T.Scene(),d=new T.DirectionalLight('#fff',PI*.5);d.position.set(.5,1,1);s.add(new T.AmbientLight('#fff',PI*.66),d);const m=H_.m=new T.MeshLambertMaterial({vertexColors:true});m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb=sqrt(clamp(gl_FragColor.rgb,0.,1.));')};s.overrideMaterial=m;H_.c=new T.OrthographicCamera(-1,1,1,-1,.1,400)}
- let[g,yaw,nei]=HUI[st][i]();const o=new T.Group(),q=g.isObject3D?g:new T.Mesh(g);o.add(q);o.rotation.set(nei,yaw,0);o.traverse(e=>{e.layers.set(0);e.frustumCulled=false});H_.s.add(o);o.updateMatrixWorld(true);
+function huBild(st,i){const key=st+'_'+i;let k=HUIK.get(key);if(!k)HUIK.set(key,k=objBild(...HUI[st][i](),176));return k}
+// Zeichnet ein einzelnes Objekt oder eine Geometrie auf eine eigene Leinwand. echt: mit den eigenen Materialien, sonst nur Eckenfarben
+function objBild(g,yaw,nei,N,echt){let k;const H_=HUSZ;
+ if(!H_.s){const s=H_.s=new T.Scene(),d=new T.DirectionalLight('#fff',PI*.5);d.position.set(.5,1,1);s.add(new T.AmbientLight('#fff',PI*.66),d);const m=H_.m=new T.MeshLambertMaterial({vertexColors:true});m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb=sqrt(clamp(gl_FragColor.rgb,0.,1.));')};H_.m=m;H_.c=new T.OrthographicCamera(-1,1,1,-1,.1,400)}
+ const o=new T.Group(),q=g.isObject3D?g:new T.Mesh(g);o.add(q);o.rotation.set(nei,yaw,0);o.traverse(e=>{e.layers.set(0);e.frustumCulled=false});H_.s.add(o);o.updateMatrixWorld(true);
  const B=new T.Box3().setFromObject(o,true),m=B.getCenter(new V3()),e=B.getSize(new V3()),r=max(e.x,e.y)/2*1.04,c=H_.c;c.left=c.bottom=-r;c.right=c.top=r;c.updateProjectionMatrix();c.position.set(m.x,m.y,m.z+e.z+50);c.far=e.z*2+100;c.updateProjectionMatrix();
  const rt=new T.WebGLRenderTarget(N,N,{samples:4}),cc=ren.getClearColor(new T.Color()),ca=ren.getClearAlpha(),au=ren.shadowMap.autoUpdate,vor=ren.getRenderTarget(),px=new Uint8Array(N*N*4);
- ren.shadowMap.autoUpdate=false;ren.setClearColor(0,0);ren.setRenderTarget(rt);ren.clear();ren.render(H_.s,c);ren.readRenderTargetPixels(rt,0,0,N,N,px);ren.setRenderTarget(vor);ren.shadowMap.autoUpdate=au;ren.setClearColor(cc,ca);rt.dispose();o.removeFromParent();
- k=document.createElement('canvas');k.width=k.height=N;const x=k.getContext('2d'),d=x.createImageData(N,N);for(let y=0;y<N;y++)d.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);x.putImageData(d,0,0);HUIK.set(key,k);return k}
+ ren.shadowMap.autoUpdate=false;ren.setClearColor(0,0);ren.setRenderTarget(rt);ren.clear();H_.s.overrideMaterial=echt?null:H_.m;ren.render(H_.s,c);ren.readRenderTargetPixels(rt,0,0,N,N,px);ren.setRenderTarget(vor);ren.shadowMap.autoUpdate=au;ren.setClearColor(cc,ca);rt.dispose();o.removeFromParent();
+ k=document.createElement('canvas');k.width=k.height=N;const x=k.getContext('2d'),d=x.createImageData(N,N);for(let y=0;y<N;y++)d.data.set(px.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);if(echt)for(let i=0;i<d.data.length;i++)if(i%4<3)d.data[i]=sqrt(d.data[i]/255)*255;x.putImageData(d,0,0);return k}
 function huTex(st,i){const key=st+'_'+i;let t=HUM_.get(key);if(t)return t;const k=document.createElement('canvas'),x=k.getContext('2d');k.width=k.height=320;
  const W=[[160,120,92],[78,128,58],[242,128,58],[112,66,54],[204,64,56],[112,186,50],[206,188,50],[160,56,50],[160,196,50]],zu=[[88,262,20],[58,298,12]],kreis=(l,p)=>{x.beginPath();for(const[a,b,r]of l){x.moveTo(a+r+p,b);x.arc(a,b,r+p,0,TAU)}x.fill()};
  x.fillStyle='#2a2b4a';kreis(W,6);kreis(zu,5);x.fillStyle='#fffdf6';kreis(W,0);kreis(zu,0);

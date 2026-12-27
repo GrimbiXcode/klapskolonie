@@ -119,7 +119,7 @@ TTREF.push(n=>{for(const o of TLEUT)if(tlFrei(o)&&o.k!=='kind')n(o,(a,b)=>tLeutW
 // ───────── Ereignis 0: drei Sekunden Verspätung ─────────
 const tlBiegt=(o,e)=>{if(o.k==='kind'||o.k==='Rued'||!tlFrei(o))return 0;const t=e.t-(o.i%26)*.45;if(t<0||e.t>37)return 0;const q=t%9;return q<4.500?sst(0,.5,q)*(1-sst(3.700,4.500,q)):0};
 const TLGE=[['Trockenfisch in Geschenkpapier',1],['Eine Entschuldigung, gerahmt',0],['Drei Sekunden, in einer Dose',0],['Ein halber Fahrplan',0],['Ein warmes Handtuch',0]];
-function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(100,S.en+15);
+function tlEnt(o,e){o.ent=e.n;const t=e.t-(o.i%26)*.45,q=t%9,l=q<1.500?5:q<2.800?3:1;if(P.entN!==e.n){P.entN=e.n;P.entZ=0}P.entZ++;SFX.tlsorry();tlBlick(o);geld(l);gain(4);puff(o.x,o.y+1.200,o.z,10,1.500,2);const g=TLGE[(o.i+P.entZ)%5];if(g[1])S.en=min(magen(),S.en+15);
  toast((l===5?'Blitzschnell! ':'')+g[0]+', '+l+' Stäbli');sag_(o,l===5?'So schnell! Verzeihung!':pick(['Nein, WIR entschuldigen uns!','Das können wir nicht annehmen. Doch.','Es wird nie wieder pünktlicher.']));
  if(P.entZ===5){inc('jkentsch');geld(10);gain(30);confetti(P.x,P.y+2,P.z,30);setTimeout(()=>toast('Fünfmal zurückentschuldigt!',1),900)}}
 
@@ -204,5 +204,5 @@ TTAKT.push(dt=>{if(!TLM)return;if(!tlSpat){tlSpat=1;TCTX.push(tlSpaet)}const t=c
 
 // ───────── Karte ─────────
 const tlWer=n=>{const o=TLEUT.find(o=>o.k===n);return o?[o.x-TX,o.z]:[0,0]},
- tlZielP=()=>{const n=S.jk|0,F=jkF();return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:n===9||n>9&&n<12&&F?tlWer('Okawari'):n===10?[-73,-107]:n===12&&!F||n===12||n===13?[-29.100,41.450]:null};
+ tlZielP=()=>{const n=S.jk|0,F=jkF();if(P.tiD&&(n===12||n===13)){const o=n===12&&!F&&tiO.find(o=>!o.ok&&ck()-o.t<27);return n===13?[TIX+18.500,-5.700]:F?[TIX-10,-7]:[o?TIX-17+o.b*3:TIX-4,13.500]}return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:n===9||n>9&&n<12&&F?tlWer('Okawari'):n===10||n===11&&!klein()?[-73,-107]:n===12&&!F||n===12||n===13?[-29.100,41.450]:null};
 TZIEL.push(dot=>{TSTP.forEach(([x,,z],i)=>{if(!((S.pt|0)>>i&1)&&i<7)dot(TX+x,z,'#fff6ea',3.500,'#d8322f')});if(tEreig(2))dot(TX+TLMK[0],TLMK[1],'#5d9fe8',6+2*sin(now*7),'#fff');const z=tlZielP();if(z)dot(TX+z[0],z[1],'#ffc22e',7+1.500*sin(now*6),'#fff')});

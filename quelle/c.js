@@ -485,8 +485,8 @@ function posePenguin(o,mode,sp,pitch,roll,dt,tm){
   if(mode===8)l=r=2.75+sin(tm*3)*.1;if(mode===9)l=r=.5+sin(tm*16)*.25;if(mode===8||u.ba){if(!u.ba){u.ba=mesh(BAG,SHINY);u.ba.scale.setScalar(1.05);o.add(u.ba)}u.ba.visible=mode===8;u.ba.position.y=-.1}
   if(mode===6)l=r=.9+sin(tm*5+o.id)*.25;if(mode===7)l=r=.02;
   if(u.slap>0){u.slap-=dt;const k=1-clamp(u.slap/.3,0,1);r=.3+1.4*sin(k*PI);rx=lerp(1.4,-1.9,k);b.rotation.y+=lerp(-.6,.9,k)*sin(k*PI)}
-  u.L.rotation.set(lx,0,l);u.R.rotation.set(rx,0,-r);
-  if(u.tail)u.tail.rotation.set(ly?-.1+sin(tm*(8+sp))*.22:-.3-min(sp,6)*.03+sin(tm*3+o.id)*.05,ly?0:.25,.12+sin(tm*(3+sp*.8)+o.id)*(.07+min(sp,10)*.02));
+  if(u.dick){l+=u.dick*.55;r+=u.dick*.55}u.L.rotation.set(lx,0,l);u.R.rotation.set(rx,0,-r);
+  if(u.tail)u.tail.rotation.set(ly?-.1+sin(tm*(8+sp))*.22:-.3-(u.dick||0)*1.1-min(sp,6)*.03+sin(tm*3+o.id)*.05,ly?0:.25,.12+sin(tm*(3+sp*.8)+o.id)*(.07+min(sp,10)*.02));
 }
 function packPose(o,mode,tm){const u=o.u;if(!u.bx){u.bx=giftGroup(1);u.bx.scale.set(1.78,1.62,1.78);u.b.add(u.bx)}const on=mode===7;u.bx.visible=on;for(const m of[u.L,u.R,u.A,u.B])m.visible=!on;if(u.tail)u.tail.visible=!on;const w=on&&(u.wig>tm);u.b.rotation.z=0;u.tilt.rotation.z=w?sin(tm*46)*.16:on?sin(tm*2)*.03:0}
 // Robbe

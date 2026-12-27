@@ -57,7 +57,7 @@ function lukTick(){const u=now-FES.lt,h=u<.45?FES.lk*(1-(1-u/.45)**2):u<.9?FES.l
 function feSlap(hit){const E=fest_();
  if(hit(LUK_t[0],LUK_t[1]-.6,2.8,LY)){if(now-FES.lt<1.6)return true;const k=luK();SFX.slap();shake=max(shake,.2);act('flu',r2(k));const s=k>.93?6:floor(k*6);setTimeout(()=>{toast(['Flaumfeder','Fischstäbchen','Watschler','Halbstarke Flosse','Robbenschreck','Fast! Ganz knapp!','KLAPSMEISTER!'][s],s>5);gain([1,2,3,5,8,12,45][s]);if(s>5)inc('fluk')},450);return true}
  if(E.k===1&&E.an)for(const b of BLO)if(b.o.visible&&hit(b.x,b.z,2.5,b.y-.6,2.9)){SFX.slap();balPop(b,E);return true}
- if(E.k===3&&WUR_t.o.visible&&hit(WUR_t.x,WUR_t.z,2.8,LY)){SFX.slap();act('fwu',E.n%9973);inc('fwurst');gain(50);toast('Wurst gefangen!',1);S.en=100;return true}
+ if(E.k===3&&WUR_t.o.visible&&hit(WUR_t.x,WUR_t.z,2.8,LY)){SFX.slap();act('fwu',E.n%9973);inc('fwurst');gain(50);toast('Wurst gefangen!',1);S.en=magen();return true}
  if(E.k===0&&E.an)for(const q of SAU)if(hit(q.x,q.z,2,LY)){SFX.slap();SFX.quiek();sag_(q,pick(['Quiek!','Ich trainiere!','Nicht vor dem Rennen!']),2.2);return true}
  return false}
 {const alt=trotCtx;trotCtx=d=>{const E=fest_();if(E.k===0&&E.an&&E.u<13.5&&FES.wn!==E.n&&abs(P.x-SAX[0])<4){let b=null,m=2.4;for(const q of SAU){const e=d(q.x,q.z);if(e<m){m=e;b=q}}if(b)return{t:'wette',k:b.i,l:'Auf '+SAN[b.i]+' wetten',f:()=>{FES.wn=E.n;FES.wette=b.i;SFX.pling();hearts(b.x,LY+1.4,b.z,5);toast('Hopp '+SAN[b.i]+'!',1)}}}return alt(d)}}

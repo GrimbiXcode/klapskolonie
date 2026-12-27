@@ -34,7 +34,7 @@ SHARED.add(WEAR[29]=merge([ // Kipphelm: gelb, mit Pfeilen in beide Richtungen u
  [new T.SphereGeometry(.3,22,12,0,TAU,PI*.5,PI*.5),p=>abs(p.x)<.04?'#1d2433':'#d8322f',M4(0,2.020,-.02)],[cyl(.38,.38,.03,24),'#d8322f',M4(0,2.020,-.02)],
  ...[0,PI].flatMap(a=>[[RBX(.05,.16,.02),'#1d2433',M4(sin(a)*.4,1.350,-.02+cos(a)*.385,0,a)],[new T.ConeGeometry(.07,.09,3),'#1d2433',M4(sin(a)*.4,a?1.250:1.450,-.02+cos(a)*.385,a?PI:0,a)]])]));
 
-SHARED.add(WEAR[31]=merge([ // Haimelone: Melone mit Rückenflosse
+SHARED.add(WEAR[32]=merge([ // Haimelone: Melone mit Rückenflosse
  [new T.SphereGeometry(.4,26,14,0,TAU,0,PI*.5),'#2a2f45',M4(0,1.240,-.02,0,0,0,1,.92,1)],[cyl(.41,.41,.08,28),'#d8322f',M4(0,1.280,-.02)],[LOFT([[0,.96,1.060,0],[.035,1.040,1.140,0],[.06,.9,1,0]],26).rotateX(-PI/2),'#2a2f45',M4(0,1.210,-.02)],
  [EXT([[-.2,0],[.24,0],[-.16,.42]],.07,.02),'#7f93a8',M4(0,1.560,-.02,0,-PI/2)]]));
 
@@ -60,7 +60,7 @@ const drText=()=>{const k=drK(),n=S.dk|0;return['Drunten'+(k.n?', Kapitel '+n:''
 function drGo(n){const lohn=[0,30,70,90,140,160,180,160,300,0,120,160,180,300][S.dk|0]||0;if(S.dk)gain(lohn);S.dk=n;const k=DKA[n];S.db=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.dk===n)toast(k.h)},1000);
  if(n===5){geld(40);S.pts++;inc('drhalb');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(28);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Korkenhut',1),2300)}
  if(n===9){geld(60);S.pts+=2;inc('drende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(29);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und der Kipphelm',1),2300)}
- if(n===14){geld(60);S.pts+=2;inc('drmende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(31);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Haimelone',1),2300)}}
+ if(n===14){geld(60);S.pts+=2;inc('drmende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(32);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Haimelone',1),2300)}}
 /** Wer Kapitel n vergibt, ruft dies im Gespräch auf: Ist n dran (das vorige fertig), erzählt er es und gibt true zurück */
 const drRede=n=>{if((S.dk|0)!==n-1||n>1&&n!==10&&!drF())return false;const k=DKA[n];SFX.blaett();rede(k.w,k.a,()=>{if((S.dk|0)===n-1)drGo(n)});return true};
 PAZ.drunten={f:'dt',n:'Drunten',o:['Steg','Post','Oberdrunten','Pub','Strand','Schafstation','Emu-Hauptquartier','Geheim'],c:['#d8642e','#d8322f','#8a5bc0','#b98a4e','#1f8fd6','#5a8f3a','#6b4630','#1fae9a'],lohn:'Drunten ganz gestempelt! Ein Fähigkeitspunkt.',

@@ -275,7 +275,8 @@ function xmasCtx(){
 }
 function xmasHud(){
   if(inB(P.x,P.z)&&P.mode!==7&&!S.s.fab){inc('fab');gain(25);0}
-  const b=$('xb'),pk=P.mode===7||P.mode===12||P.mode===15||P.mode===17,ins=(fNear(P.x,P.z)||P.ab)&&!(race&&race.on),fr=friend();const lb=inR(P.x,P.z,24),c=P.ab?sBroken():lb?rBroken():nBroken(),CF=P.ab?SFULL:lb?RFULL:CH_FULL;b.hidden=!(pk&&!P.car||ins&&c>0&&!pk||fr)||!!race;if(!b.hidden){const am=!pk&&!(fr&&!(ins&&c>0));b.className=pk?'pk':am?(c>=CF?'voll':''):'fr';$('xi').style.width=(pk?P.fr/(P.mode>14?needS():needW()):!am?(P.fr0-now)/oDur():min(1,c/CF))*100+'%'}
+  const lb=inR(P.x,P.z,24),c=P.ab?sBroken():lb?rBroken():nBroken(),da=P.ab||inB(P.x,P.z)||inR(P.x,P.z,14),b=$('xb'),an=!race&&!fernW(P.x)&&!BDA[P.mode]&&(da||c>0&&fNear(P.x,P.z));
+  if(b.hidden===an)b.hidden=!an;if(an)chaosSchild(c,P.ab?SFULL:lb?RFULL:CH_FULL);befreien();orkaFisch()
 }
 // Kamera bleibt vor den Wänden und unter der Decke
 function camWall(a,p){if(P.ab&&P.mode!==10){ // an Bord: im Schiffsrahmen prüfen

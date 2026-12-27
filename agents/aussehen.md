@@ -43,6 +43,8 @@ Leere Flächen sind ein Fehler. Die Stadt «wirkte leer», der Klapsträger soll
 
 - **Zuerst auf dem Handy ansehen (B):** 390 × 844 hoch und 844 × 390 quer, dazu 360 breit. Der Skilltree war dort zu breit. Lange Wörter mit `\u00ad` trennen.
 - **Anzeigen im Spiel nie von selbst ausblenden (B).** Auf Schnee brauchen helle Symbole einen dunklen Grund.
+- **Dezent heisst nicht unsichtbar (B).** Feine Balken ohne Beschriftung und kleine Schrift ohne Grund sieht niemand. Anzeigen sind Gegenstände, die mitspielen (`quelle/anzeige.js`): Blechschild fürs Chaos, reissendes Band beim Befreien (`BDA` und `BDW` pro Modus), abgenagter Fisch für den Orka. Zähler oben bekommen die Klasse `taf`, Meldungen (`toast`) sind Zettel, kurze grosse stehen über dem Pinguin. Anzeigen gehören dorthin, wo man hinschaut, und bewegen sich nur, wenn sich etwas ändert.
+- IDs in `a.html` sind einmalig. Ein doppeltes `id` nimmt lautlos einer anderen Taste das Aussehen.
 - **Das Handy darf nie zoomen (B).**
 - **Warten ist nie stumm (B).** Fortschritt und aktueller Schritt sichtbar, bei Fehlern ein Weg weiter. Auch das Ende des Ladens darf nicht hängen.
 - **PC (B):** Maus wird gefangen und steuert den Blick, Esc öffnet das Menü und gibt sie frei, Controller werden von selbst erkannt.

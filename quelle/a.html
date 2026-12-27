@@ -106,18 +106,44 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #ring.up{animation:up .7s}@keyframes up{40%{transform:scale(1.35)}}
 #brk{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:44px;padding:0 9px;border-radius:22px;font:800 13px Nunito,sans-serif;background:rgba(18,18,56,.45)!important}#brk[hidden]{display:none}#brk svg{width:23px;height:23px}#tl #brk kbd{top:auto;bottom:-15px}#brk.voll{color:#ffb052}#brk.pl svg{animation:up .45s}
 #bag{display:flex;gap:10px;font-size:14px;font-weight:800}
-#bag span{display:flex;align-items:center;gap:3px;padding:2px 8px 2px 5px;border-radius:12px;background:rgba(18,18,56,.45);transition:opacity .8s}#bag span:has(b[hidden]){display:none}#bag span.dim{opacity:.85}#bag .pl{animation:up .45s}#bag .vl{animation:vl .45s}@keyframes vl{25%{transform:translateX(-4px) scale(1.2)}60%{transform:translateX(4px) scale(1.2)}}#bag svg{width:19px;height:19px}
-/* Chaos, Freizappeln, Freundschaft: feine Linie an der Oberkante, wächst aus der Mitte */
-#xb{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(18,18,56,.22)}
-#xi{display:block;height:100%;margin:0 auto;width:0;transition:width .2s;background:repeating-linear-gradient(115deg,#ff4a4f 0 9px,#fff 9px 18px)}
-#xb.pk{height:6px}#xb.pk #xi{background:#fff}#xb.fr #xi{background:#7fe4ff}#xb.voll #xi{animation:lo .5s infinite alternate}
-#top{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(420px,calc(100% - 196px));display:grid;gap:4px;justify-items:center;text-align:center;filter:var(--sh)}
+#bag span{display:flex;align-items:center;gap:3px;padding:2px 8px 2px 5px;border-radius:12px;background:rgba(18,18,56,.45);transition:opacity .8s}#bag span:has(b[hidden]){display:none}#bag span.dim{opacity:.85}#bag #stb{color:#ffd98a}#bag .pl{animation:up .45s}#bag .vl{animation:vl .45s}@keyframes vl{25%{transform:translateX(-4px) scale(1.2)}60%{transform:translateX(4px) scale(1.2)}}#bag svg{width:19px;height:19px}
+/* Chaos: Blechschild an zwei Schnüren, siehe quelle/anzeige.js */
+#xb{position:relative;width:min(232px,100%);margin-top:-14px;padding-top:26px;transform:rotate(var(--sw,0deg));transform-origin:26px 0;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+#xb::before,#xb::after{content:"";position:absolute;top:-30px;width:3px;height:60px;background:#3a2418}#xb::before{left:25px}#xb::after{right:25px}
+#xb>div{position:relative;z-index:1;padding:7px 11px 10px;color:#fff6e2;background:#c9252c;border:3px solid #fff6e2;border-radius:10px;outline:3px solid #7c1218;box-shadow:0 7px 14px rgba(20,8,20,.45)}
+#xw{display:flex;align-items:flex-end;font:400 27px/1 "Lilita One",sans-serif;letter-spacing:1px}#xw i{font-style:normal;transition:transform .3s}#xz{margin-left:auto;font:400 18px/1.1 "Lilita One",sans-serif;letter-spacing:0;white-space:nowrap}
+#xst{display:flex;gap:3px;margin-top:8px}#xst i{flex:1;height:15px;border-radius:3px;background:#7c1218;transition:transform .3s}#xst .k{background:#ffd23d}#xst .k:nth-child(odd){transform:rotate(9deg)}#xst .k:nth-child(3n){transform:rotate(-11deg) translateY(2px)}
+#xb.voll{margin-bottom:22px}#xb.voll::after{height:38px;transform:rotate(24deg);transform-origin:50% 0}#xb.voll #xst i{animation:lo .4s infinite alternate}
+/* Orka-Freundschaft: ein Fisch, der abgenagt wird */
+#xf{display:grid;justify-items:center;font:400 18px/1.1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:5px #22163f;paint-order:stroke fill}#hud #xf svg{width:150px;height:60px;overflow:visible;stroke-width:3;-webkit-text-stroke:0}#xf.bald svg{animation:lo .4s infinite alternate}
+/* Befreien: direkt unter dem Pinguin */
+#frei{position:absolute;left:0;right:0;margin:0 auto;width:min(320px,calc(100% - 40px));bottom:max(170px,23%);text-align:center}
+#bdw{font:400 clamp(34px,10.500vw,46px)/1 "Lilita One",sans-serif;letter-spacing:1px;color:#fff;-webkit-text-stroke:9px #22163f;paint-order:stroke fill;transform:rotate(-3deg);margin-bottom:7px}
+#hud #frei svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 5px rgba(20,8,20,.45));stroke:none}
+#bdt{margin-top:2px;font:400 19px/1.1 "Lilita One",sans-serif;color:#ffd23d;-webkit-text-stroke:5px #22163f;paint-order:stroke fill}
+#bdm{display:none}#frei.muschel #bdm{display:inline}#frei.muschel #bdb{display:none}#hud #frei.muschel svg{margin-top:40px;width:82%;margin-left:9%}#frei.teller #bdg{fill:#fff}
+#hud:has(#frei:not([hidden])) #act em{display:none}
+@media (max-height:480px){#frei{bottom:16px;width:270px}#bdw{font-size:32px}}
+@media (min-height:481px) and (hover:hover) and (pointer:fine){#frei{bottom:112px}}
+#top{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(420px,calc(100% - 196px));display:grid;gap:9px;justify-items:center;text-align:center}
+@media (max-width:600px){#top{left:78px;right:88px;width:auto;transform:none}}
+@media (max-height:480px){#top{left:300px;right:142px;width:auto;transform:none}}
+/* Zähler oben: Blechtafeln */
+.taf{padding:6px 14px 7px;font:400 19px/1.2 "Lilita One",sans-serif;font-variant-numeric:tabular-nums;color:#fff6e2;background:#27408f;border:2.500px solid #fff6e2;border-radius:10px;outline:2.500px solid #14235c;box-shadow:0 5px 11px rgba(20,8,20,.4)}
+.taf.rot{background:#c9252c;outline-color:#7c1218}#cihud.taf{background:#6a2a94;outline-color:#34104e}
 #cihud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;font:800 16px Nunito,sans-serif;color:#fff}#cihud[hidden]{display:none}#cist{display:flex;gap:3px}#cist svg{width:24px;height:24px;fill:rgba(20,12,40,.45);stroke:#fff;stroke-width:1.5}#cist svg.an{fill:#ff3d9a}#cist svg.bl{animation:cibl .5s steps(2) infinite}@keyframes cibl{50%{fill:rgba(20,12,40,.45)}}#cimi{flex-basis:100%}
-#race{font-weight:800;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
-#race button{font-size:14px;padding:0 14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--beak);text-decoration-thickness:2px}
-#toasts{display:grid;gap:2px;justify-items:center}
-#toasts div{font-weight:800;font-size:14px;line-height:1.25;animation:to 3.4s both}
-#toasts div.t{font:400 21px/1.1 "Lilita One",sans-serif;animation-duration:2.2s}
+#race button{font-size:15px;margin-top:4px;padding:0 16px;min-height:44px;border-radius:22px;color:#2a1100;background:#ffb052}
+/* Meldungen: angeklebte Zettel. Grosse Momente stehen über dem Pinguin */
+#toasts{display:grid;gap:13px;justify-items:center;margin-top:9px}
+#toasts div{position:relative;max-width:340px;padding:14px 14px 10px;font-weight:800;font-size:17px;line-height:1.25;text-wrap:balance;color:#2b2140;background:#fff8e6;border-radius:3px 12px 4px 14px;box-shadow:0 5px 13px rgba(20,16,50,.42);rotate:-1.500deg;animation:to 3.4s both}
+#toasts div:nth-child(even){rotate:1.200deg}#toasts div::before{content:"";position:absolute;left:50%;top:-8px;width:66px;height:17px;margin-left:-33px;background:#ffb052;transform:rotate(3deg)}
+#toasts .t{font:400 19px/1.2 "Lilita One",sans-serif}#toasts .t::before{background:#ff5a4a}
+#gross{position:absolute;left:12px;right:12px;bottom:56%;text-align:center}
+#gross div{font:400 clamp(44px,13vw,78px)/1 "Lilita One",sans-serif;letter-spacing:1px;text-wrap:balance;color:#ffd23d;-webkit-text-stroke:11px #22163f;paint-order:stroke fill;rotate:-4deg;animation:gr 2.4s both}
+#gross .m{font-size:clamp(30px,8.500vw,56px);-webkit-text-stroke-width:9px;rotate:-3deg}#gross .l{font-size:clamp(23px,6.400vw,42px);line-height:1.1;-webkit-text-stroke-width:7px;rotate:-2deg}
+@media (min-height:481px) and (max-height:700px){#toasts div{font-size:15px;padding:11px 10px 7px}}
+@media (max-height:480px){#hud #frei.muschel svg{margin-top:22px;width:64%;margin-left:18%}#toasts{position:fixed;left:14px;top:60px;width:270px;margin:0}#gross div{font-size:44px}#gross .m{font-size:34px}#gross .l{font-size:27px}}
+@keyframes gr{0%{opacity:0;transform:scale(.3)}7%{opacity:1;transform:scale(1.18)}12%,86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.9)}}
 @keyframes to{0%{opacity:0;transform:translateY(-8px)}8%,80%{opacity:1;transform:none}100%{opacity:0}}
 #tr{position:absolute;right:10px;top:12px;display:grid;justify-items:center;gap:0}
 #map{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--ln);opacity:.86;pointer-events:auto;cursor:pointer;transition:width .2s,height .2s;margin-bottom:2px}
@@ -160,16 +186,22 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
   <div id="tl">
     <div id="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle class="tr" cx="25" cy="25" r="19"/><circle id="he" cx="25" cy="25" r="19" pathLength="100"/><circle id="hx" cx="25" cy="25" r="14.800" pathLength="100"/><circle id="ha" cx="25" cy="25" r="23" pathLength="100"/></svg><b id="hl"></b></div>
     <button id="brk" hidden aria-label="Rucksack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11a6 6 0 0 1 12 0v9.500H6zM9.500 5V3.500h5V5M6 13.500h12M10 13.500V17h4v-3.500M3 14.500V19M21 14.500V19"/></svg><b id="rkn"></b><kbd>T</kbd></button>
-    <div id="bag"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c0-5 4-8 9-8s7 4 7 7-3 5-8 5-8-1-8-4z"/></svg><b id="hs"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8z"/></svg><b id="hf"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM12 10v10M4 10V7h16v3M12 7c-5 0-5-4-2-4 2 0 2 4 2 4s0-4 2-4c3 0 3 4-2 4z"/></svg><b id="hg"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M9 10a4 4 0 0 1 3-2.500"/></svg><b id="hp"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 18 2 12 4 8c4-5 12-5 16 0 2 4-1 10-8 12zM12 20V5M12 20L7 6M12 20l5-14"/></svg><b id="hm"></b></span></div>
+    <div id="bag"><span id="stb" aria-label="Stäbli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.200 21.300 2.700 17.800a2 2 0 0 1 0-2.800L15 2.700a2 2 0 0 1 2.800 0l3.500 3.500a2 2 0 0 1 0 2.800L9 21.300a2 2 0 0 1-2.800 0zM8 14.500v.01M11.500 15v.01M12 10v.01M15.500 10.500v.01M16 6.500v.01"/></svg><b id="hst" hidden></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c0-5 4-8 9-8s7 4 7 7-3 5-8 5-8-1-8-4z"/></svg><b id="hs"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8z"/></svg><b id="hf"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM12 10v10M4 10V7h16v3M12 7c-5 0-5-4-2-4 2 0 2 4 2 4s0-4 2-4c3 0 3 4-2 4z"/></svg><b id="hg"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M9 10a4 4 0 0 1 3-2.500"/></svg><b id="hp"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 18 2 12 4 8c4-5 12-5 16 0 2 4-1 10-8 12zM12 20V5M12 20L7 6M12 20l5-14"/></svg><b id="hm"></b></span></div>
   </div>
   <div id="tr">
     <canvas id="map" width="208" height="208" role="button" aria-label="Karte"></canvas>
     <button id="bsk" aria-label="Skilltree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.700z"/></svg><b id="skn"></b></button>
+    <button id="bbu" aria-label="Klapsbuch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500C5 3.700 5.700 3 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500zM5 19.500C5 18.700 5.700 18 6.500 18H19M14 3v8l-2-1.600L10 11V3"/></svg></button>
     <button id="bme" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button id="vb1" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   </div>
-  <div id="xb" hidden><i id="xi"></i></div>
-  <div id="top"><div id="race" hidden><div id="rtx"></div><button id="rbt"></button></div><div id="toasts" aria-live="polite"></div></div>
+  <div id="top"><div id="xb" hidden role="img" aria-label="Chaos"><div><div id="xw"><i>C</i><i>H</i><i>A</i><i>O</i><i>S</i><b id="xz"></b></div><div id="xst"></div></div></div>
+    <div id="xf" hidden><svg viewBox="0 0 150 60" aria-hidden="true"><defs><clipPath id="xfc"><rect id="xfk" x="0" y="0" width="104" height="60"/></clipPath></defs><g stroke="#22163f" stroke-width="10"><path d="M12 30h92M34 16v28M52 13v34M70 13v34M88 16v28M12 30L2 14M12 30L2 46"/></g><g stroke="#fff6e2" stroke-width="5"><path d="M12 30h92M34 16v28M52 13v34M70 13v34M88 16v28M12 30L2 14M12 30L2 46"/></g><g clip-path="url(#xfc)"><path fill="#5ec8f2" stroke="#22163f" d="M106 8C76 0 42 6 22 26L3 10v40l19-16c20 20 54 26 84 18z"/><path stroke="#fff" d="M46 24c10-6 22-8 34-8"/></g><path fill="#5ec8f2" stroke="#22163f" d="M104 7c22 2 38 12 43 24-6 12-22 20-43 22 8-14 8-32 0-46z"/><circle cx="125" cy="25" r="5" fill="#fff" stroke="#22163f"/><path stroke="#22163f" d="M146 33l-14 3"/></svg><span id="xft"></span></div>
+    <div id="race" class="taf" hidden><div id="rtx"></div><button id="rbt"></button></div><div id="toasts" aria-live="polite"></div></div>
+  <div id="gross" aria-live="polite"></div>
+  <div id="frei" hidden><div id="bdw"></div><svg viewBox="0 0 320 58" aria-hidden="true"><defs><pattern id="bd-gift" width="40" height="58" patternUnits="userSpaceOnUse"><path fill="#ffcf2e" d="M0 0h40v58H0z"/><path fill="#e3262f" d="M0 22h40v14H0z"/></pattern><pattern id="bd-tau" width="22" height="58" patternUnits="userSpaceOnUse"><path fill="#8a5a2b" d="M0 0h22v58H0z"/><path stroke="#e2b36c" stroke-width="13" d="M-6 52L28 6M-28 52L6 6M16 52L50 6"/></pattern><pattern id="bd-stein" width="64" height="58" patternUnits="userSpaceOnUse"><path fill="#8d93a8" d="M0 0h64v58H0z"/><path stroke="#5b6079" stroke-width="3" d="M8 10l12 14-6 10 12 16M44 8l-8 16 14 8-4 18"/></pattern><pattern id="bd-muschel" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h8v8H0z"/></pattern><pattern id="bd-teller" width="46" height="58" patternUnits="userSpaceOnUse"><path fill="#7a3f1d" d="M0 0h46v58H0z"/><circle cx="12" cy="21" r="7" fill="#b5321f"/><circle cx="34" cy="36" r="8" fill="#d98a2b"/></pattern><pattern id="bd-sand" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#f0c877" d="M0 0h24v24H0z"/><circle cx="5" cy="6" r="2.500" fill="#c9954a"/><circle cx="17" cy="15" r="2" fill="#fff0c4"/><circle cx="9" cy="19" r="1.500" fill="#c9954a"/></pattern></defs>
+    <g id="bdb"><rect id="bdg" y="5" width="320" height="48" rx="7" fill="#3a2a63" stroke="#22163f" stroke-width="4"/><path id="bdr" stroke="#22163f" stroke-width="2.500" stroke-linejoin="round"/></g>
+    <g id="bdm" stroke="#22163f" stroke-width="4" stroke-linejoin="round"><path fill="#4a1f52" d="M40 40h250l-20 10H60z"/><circle cx="110" cy="37" r="9" fill="#fff6e2"/><path fill="#ff9fb0" d="M28 40h264c-14 18-60 24-132 24S42 58 28 40z"/><g id="bdo"><path fill="#ffb9c4" d="M28 40C40 8 92-8 160-8s120 16 132 48z"/><path fill="none" d="M160 38V-6M118 38L96 0M74 38L52 12M202 38l22-38M246 38l22-26"/></g></g></svg><div id="bdt"></div></div>
   <div id="stick"><i></i></div>
   <button id="act" hidden aria-label="Aktion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M4.5 6l2 2M19.500 6l-2 2M12 10a5 5 0 0 1 0 10a5 5 0 0 1 0-10z"/></svg><kbd>E</kbd><i></i><em></em></button>
   <div id="pad">
@@ -205,10 +237,10 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 .nd span{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);width:116px;font:800 13px/1.1 Nunito,sans-serif;color:#fff;text-align:center;hyphens:manual;text-shadow:0 0 5px #0b0c27,0 0 5px #0b0c27,0 1px 2px #0b0c27;pointer-events:none}.nd.lock span{color:#b9bfe6}.eng .nd span,#tree section[inert] .nd span{display:none}
 .dlg .hiw{position:absolute;top:44%;width:48px;height:64px;padding:0;display:grid;place-content:center}.hiw svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hil{left:4px}#hir{right:4px}
 #skills #det{position:absolute;left:50%;bottom:0;width:min(560px,100%);transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:0 20px max(16px,env(safe-area-inset-bottom))}
-#det p{margin:0}#dn{display:block;font:400 25px/1.1 "Lilita One",Nunito,sans-serif}#ds_{display:block;margin-top:3px;font-size:15px;color:#dfe3ff}#learn{min-width:112px;min-height:50px;font-size:18px}
+#det p{margin:0}#dn{display:block;font:400 25px/1.1 "Lilita One",Nunito,sans-serif}#dr{display:block;margin-top:3px;font-size:14px;color:#dfe3ff}#dt_{grid-column:1/-1;font-size:15px;line-height:1.3;text-shadow:0 1px 6px #0b0c27}#dt_ span{display:block}#dt_ span:empty{display:none}#ds_{color:#fff;margin-bottom:4px}#dj{color:#c9d0ff}#dw{color:var(--ac)}#dz{color:#ffd9d2}#learn{min-width:112px;min-height:50px;font-size:18px}
 #hip{grid-column:1/-1;display:flex;justify-content:center}.dlg #hip button{width:24px;min-height:32px;height:32px;padding:0;display:grid;place-content:center}#hip button::after{content:"";width:7px;height:7px;border-radius:50%;background:#8f97cc}#hip button.can::after{background:var(--ac)}#hip button[aria-current=true]::after{width:12px;height:12px;background:#fff}#hip button.can[aria-current=true]::after{background:var(--ac)}
-#skills.schmal .hiw{top:auto;bottom:calc(126px + env(safe-area-inset-bottom))}.schmal .nd span{width:92px;font-size:12px}
-@media (max-height:480px){#hip{display:none!important}#skills #det{padding-bottom:10px}#dn{font-size:20px}#ds_{font-size:14px;margin:0}#learn{min-height:44px}.dlg .hiw{top:36%}}
+#skills.schmal .hiw{top:auto;bottom:calc(216px + env(safe-area-inset-bottom))}.schmal .nd span{width:92px;font-size:12px}
+@media (max-height:480px){#hip{display:none!important}#skills #det{padding-bottom:10px}#dn{font-size:20px}#skills #det{width:min(720px,84%);gap:2px 14px}#dt_{font-size:14px;line-height:1.25}#dt_ #ds_{margin:0}#dn,#dr{display:inline}#dr{margin-left:10px}#learn{min-height:44px}.dlg .hiw{top:36%}}
 #cbox{margin-top:12px}#cbox p{margin:8px 0}#code{width:100%;font:600 16px/1.35 ui-monospace,monospace;color:var(--df);background:rgba(255,255,255,.1);border:1.5px solid var(--ln);border-radius:12px;padding:10px;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}#bsk.neu{animation:neu 1s ease-out 2}@keyframes neu{40%{transform:scale(1.35);color:var(--ac,#ffb052)}}@media (prefers-reduced-motion:reduce){#bsk.neu{animation:none}}
 #zeich>div{position:relative;width:min(560px,100%);margin:6vh auto 0}#zeich .zu{position:absolute;right:6px;top:6px;z-index:1;color:#26263a}#zbild{display:block;width:100%;height:auto;max-height:82vh;background:#fff8e6;border-radius:4px 14px 6px 18px;transform:rotate(-1.6deg);box-shadow:0 14px 40px rgba(0,0,0,.4);fill:none}
 #ruckd{left:auto;width:min(420px,100%)}#rkt{font:800 15px Nunito,sans-serif;color:var(--ac)}
@@ -224,6 +256,41 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #pass_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}#pass_ li{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;color:#6f6650;min-width:0}#pass_ li.da{color:#30283a;font-weight:800}#pass_ svg{width:100%;max-width:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pass_ li.neu svg{animation:stemp .45s cubic-bezier(.2,1.6,.5,1)}@keyframes stemp{from{scale:2.4;opacity:0}}
 @media (max-width:480px){#pasd{grid-template-columns:1fr}#pasd section:first-child{grid-template-columns:112px 1fr;column-gap:14px}#pasb{grid-row:1/4}#pasd section+section{border-left:0;border-top:2px dashed #d8cba8}}
 .dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
+/* Attribute: ein Messblatt vom Arzt auf einem Klemmbrett, siehe quelle/attribut.js */
+#skills #zatt,#attribut #zsky{min-height:44px;padding:4px 14px;font-size:15px;border:1.5px solid currentColor;white-space:nowrap}:is(#zatt,#zsky) b:not(:empty){display:inline-block;min-width:22px;margin-left:7px;padding:1px 6px;border-radius:11px;background:#ffb052;color:#2a1100;font-size:14px;text-align:center}
+#attribut{--df:#26263a;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+#attribut>div{max-width:860px;padding:26px 16px 18px;background:linear-gradient(#8d95a5,#666e80) 50% 0/120px 14px no-repeat,#fbfaf3;border-radius:8px;border:7px solid #9a6a42;box-shadow:0 14px 40px rgba(0,0,0,.45);color:#26263a}
+#atkopf{display:flex;align-items:center;gap:14px;margin-bottom:12px}#atkopf p{margin:0;line-height:1.4;font-weight:700}#atp{display:block;font:400 22px/1.2 "Lilita One",sans-serif;color:#a02c17}
+#atbild{flex:none;width:120px;height:120px;border-left:12px solid #f2c53d;background:repeating-linear-gradient(#26263a 0 1.5px,#0000 1.5px 12px) 0 0/9px 100% no-repeat,#dfeaf0;border-radius:3px}#atbild canvas{display:block;width:100%;height:100%}
+#atl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#atl li{display:grid;grid-template-columns:32px minmax(0,1fr) 50px;gap:2px 10px;align-items:center;padding:10px 0;border-top:1.5px solid #c9d3d6}
+#atl svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#atl h3{margin:0;font-size:17px;line-height:1.2}#atl p{margin:0;font-size:14px;line-height:1.35;font-weight:700;color:#4d4c5c}#atl em{display:block;font-style:normal;color:#2b4a86}
+.atk{display:flex;gap:3px;margin:5px 0}.atk i{flex:1;max-width:20px;height:11px;border:1.5px solid #26263a;border-radius:3px;background:#fffef8}.atk i.an{background:#d9532c}.atk i:nth-child(5){height:17px;margin:-3px 0;border-radius:8px}
+.dlg #atl button{width:50px;height:50px;min-height:0;padding:0;border-radius:50%;background:#ffb052;color:#2a1100;font:400 28px/1 "Lilita One",sans-serif}.dlg #atl button:disabled{background:none;border:1.5px dashed #a5a3a0;color:#8a8890;box-shadow:none;opacity:1}
+@media (max-width:640px){#atl{grid-template-columns:1fr}}@media (max-width:480px){#attribut>div{padding:22px 10px 14px}#attribut header{gap:8px}#attribut h2{font-size:22px}#atbild{width:96px;height:96px}#skills header{gap:8px;padding-left:12px;padding-right:12px}#skills h2{font-size:21px;min-width:0;hyphens:auto;overflow-wrap:anywhere}#skills #zatt{padding:4px 10px}}
+/* Klapsbuch: ein kariertes Schulheft mit Registern, siehe quelle/buch.js */
+#buch{--df:#26263a;--ac:#b8331b;padding:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px));overflow:hidden}
+#buch>div{position:relative;max-width:620px;height:100%;max-height:900px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 48px;background:#1f5a63;border-radius:8px 16px 16px 8px;padding:8px 8px 4px 20px;box-shadow:inset 13px 0 0 -2px #17454c,0 14px 40px rgba(0,0,0,.45)}
+#bkr{display:flex;gap:4px;align-items:flex-end;min-width:0}.dlg #bkr button{flex:0 1 auto;min-width:0;min-height:44px;padding:4px clamp(7px,2.6vw,16px);border-radius:10px 10px 0 0;font-size:clamp(13px,3.9vw,16px);box-shadow:none}
+.dlg #bkr [data-s=o]{background:#f2c53d}.dlg #bkr [data-s=g]{background:#8ccabb}.dlg #bkr [data-s=e]{background:#f0a596}.dlg #bkr [aria-selected=false]{filter:brightness(.82)}.dlg #bkr [aria-selected=true]{min-height:48px}
+.dlg #bkb>.zu{color:#fff;margin:0}
+#bkp{grid-column:1/-1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:0 6px 6px 0;background:#fcf9ee;color:#26263a}#bkp *{touch-action:pan-y}
+#bkp>div{position:relative;min-height:100%;padding:20px 20px 24px 34px;overflow:hidden;background:linear-gradient(90deg,transparent 22px,#e79a8f 22px 23px,transparent 23px),repeating-linear-gradient(#0000 0 17px,#dbe5e6 17px 18px),repeating-linear-gradient(90deg,#0000 0 17px,#dbe5e6 17px 18px),#fcf9ee}
+#bkf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:14px}.dlg #bkf button{width:56px;height:44px;padding:0;display:grid;place-content:center;color:#fff}#bkf button:disabled{opacity:.3}#bkf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bkh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px!important;margin-bottom:16px!important}.dlg .bkh h2{flex:0 1 auto;font-size:28px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}.bkh small{margin-left:auto;font-weight:800;font-size:15px}
+.bkb{flex:none;display:block;width:30px;height:30px}.bkb svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bkp h3{margin:0 0 4px;font-size:20px;line-height:1.2;overflow-wrap:anywhere}#bkp p{margin:0 0 8px;font-size:16px;line-height:1.45;font-weight:700}#bkp p.gross{font-size:20px}#bkp .bki{font-style:italic;color:#2b4a86}#bkp .bkx{margin-top:16px;color:#5f5c54;font-size:15px}#bkp h3.bkg{margin-top:26px}
+.bka{margin:0 0 16px;padding:14px 14px 10px;background:#fffef8;border:1.5px solid #26263a;border-radius:3px 10px 4px 9px}.bka.an{background:#fff3c4}.bka small{display:block;font-weight:800;font-size:14px;color:#5a4a12}#bkp .bkw{font-weight:800;color:#a02c17}
+.bkk{margin:0 0 20px}.bkr_{display:flex;flex-wrap:wrap;gap:4px 8px}
+.dlg .bkm,.dlg .bkl_{min-height:44px;padding:6px 14px;font-size:15px;border:1.5px solid #26263a;box-shadow:none;border-radius:8px}.dlg .bkm.an{background:#b8331b;border-color:#b8331b;color:#fff}.dlg .bkl_{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+#bkp blockquote{margin:4px 0 0;padding:10px 14px 4px;background:#e8f0ea;border-radius:2px 12px 12px 12px}#bkp blockquote p{font-weight:600}#bkp cite{display:block;font-style:normal;font-weight:800;margin-bottom:4px}
+.bkn{display:flex;flex-wrap:wrap;gap:4px}.bkn i{width:16px;height:16px;border:1.5px solid #26263a;border-radius:3px;background:#fffef8}.bkn i.an{background:#26263a}
+.dlg .bkz{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;text-align:left;font-size:18px;border-radius:4px;box-shadow:none}.bkz b{font-weight:800;min-width:0;overflow-wrap:anywhere;hyphens:auto}.bkz u{flex:1;min-width:12px;height:8px;border-bottom:2.5px dotted #8d8a80;text-decoration:none}.bkz span{flex:none;font-size:15px}.bkz.fertig span{background:#26263a;color:#fcf9ee;padding:2px 8px;border-radius:5px}
+.bkst{position:absolute;right:14px;top:56px;rotate:-9deg;padding:3px 12px;border:3px solid #b8331b;border-radius:6px;color:#b8331b;font:400 20px/1.2 "Lilita One",sans-serif;opacity:.8;pointer-events:none}
+#bkp .bku{list-style:none;margin:0;padding:0}.bku li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;font-weight:700;line-height:1.35}.bku em{flex:none;font-style:normal;font-weight:800;font-size:14px;color:#5f5c54}
+.bko i{display:block;height:36px;border-bottom:2px solid #b9b5a6}
+.bkd{position:absolute;width:62px;height:62px;margin:-31px;color:#1f3f8f;opacity:.26;pointer-events:none}.bkd svg{width:100%;height:100%;fill:currentColor}
+#bbu.neu{animation:neu 1s ease-out 2}@media (prefers-reduced-motion:reduce){#bbu.neu{animation:none}}
+@media (min-height:481px) and (max-height:560px){#top{max-width:calc(100% - 290px)}}@media (max-height:560px){#tr #bbu{position:absolute;right:100%;top:14px}#buch>div{max-width:860px;grid-template:auto minmax(0,1fr) 44px/136px minmax(0,1fr) 48px;column-gap:0}#bkr{grid-area:1/1/3/2;flex-direction:column;align-items:stretch;justify-content:flex-start}.dlg #bkr button{border-radius:10px 0 0 10px;font-size:15px;padding:4px 10px;min-height:46px}#bkp{grid-area:1/2/4/3;border-radius:6px}#bkb>.zu{grid-area:1/3}#bkf{grid-area:3/1}.dlg #bkf button{width:36px}#bks{font-size:13px;text-align:center;line-height:1.1}}
 #menu{left:auto;width:min(380px,100%)}
 #menu ul{list-style:none;padding:0;margin:0 0 16px}
 #menu li{border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent);padding:9px 0;display:flex;justify-content:space-between;gap:10px}
@@ -241,17 +308,22 @@ body[data-stil="1"] #hud #pad button:nth-child(odd),body[data-stil="1"] #hud #ac
 body[data-stil="1"] #map,body[data-stil="3"] #map{border:2px solid #25243f;outline:3px solid rgba(249,243,230,.9)}
 body[data-stil="2"] #hud :is(#pad button,#act){background:#fff!important;color:#0b0b18;border:2.5px solid #0b0b18!important}body[data-stil="2"] #hud #bs{background:#ffd93b!important}body[data-stil="2"] #hud :is(#pad,#act) svg{filter:none;stroke-width:2.4}
 body[data-stil="2"] #map{border:3px solid #0b0b18}body[data-stil="2"] .dlg .row button{border-width:2.5px;border-color:#0b0b18}
-body[data-stil="2"] #toasts div.t{color:#ffd93b;-webkit-text-stroke:5px #0b0b18;paint-order:stroke fill}
+body[data-stil="2"] #toasts div{background:#fff;color:#0b0b18;border:2.500px solid #0b0b18}body[data-stil="2"] #gross div{-webkit-text-stroke-color:#0b0b18}
 body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)}
 </style>
 <div class="dlg" id="skills" hidden>
   <canvas id="hic" aria-hidden="true"></canvas>
   <div id="tree"></div>
-  <header><h2 id="hin"></h2><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><h2 id="hin"></h2><button id="zatt">Attribute<b id="atz"></b></button><span class="big" id="spt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <button class="hiw" id="hil" aria-label="Voriges Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="hiw" id="hir" aria-label="Nächstes Sternbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div id="det"><div id="hip"></div><p><b id="dn"></b><span id="ds_" aria-live="polite"></span></p><button class="go" id="learn">Lernen</button></div>
+  <div id="det"><div id="hip"></div><p><b id="dn"></b><span id="dr"></span></p><button class="go" id="learn">Lernen</button><div id="dt_" aria-live="polite"><span id="ds_"></span><span id="dj"></span><span id="dw"></span><span id="dz"></span></div></div>
 </div>
+<div class="dlg" id="attribut" hidden><div>
+  <header><h2>Messblatt</h2><button id="zsky">Skilltree<b id="atsk"></b></button><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="atkopf"><div id="atbild" role="img" aria-label="Dein Pinguin, vermessen"></div><p><b id="atp"></b><span id="atbef" role="status"></span></p></div>
+  <ul id="atl"></ul>
+</div></div>
 <div class="dlg" id="zeich" hidden><div role="img" aria-label="Kinderzeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes">
   <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <svg id="zbild" viewBox="0 0 360 260" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
@@ -279,7 +351,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <p id="net1"></p>
   <ul id="plist"></ul>
   <div id="ges" hidden><b></b><span></span></div>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="passb" hidden>Reisepass</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="buk_">Klapsbuch</button><button id="passb" hidden>Reisepass</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
   <h3>Optionen</h3>
   <div class="row"><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button></div>
   <label id="blw">Tempo beim Umsehen<input type="range" id="blick" min="0.3" max="2.5" step="0.1"></label>
@@ -300,5 +372,11 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
 <div class="dlg" id="pass" hidden><div>
   <header><h2>Reisepass</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="pasd"><section><div id="pasb"></div><b id="pasn"></b><span id="pasg"></span><small>Gültig bis 2071. Augen: zwei.</small></section><section><div id="pasw" role="tablist" aria-label="Weltteil"></div><ul id="pass_"></ul><span id="pasz"></span></section></div>
+</div></div>
+<div class="dlg" id="buch" hidden aria-label="Klapsbuch"><div id="bkb">
+  <nav id="bkr" role="tablist" aria-label="Klapsbuch"><button role="tab" data-s="o">Offen</button><button role="tab" data-s="g">Ge­schichten</button><button role="tab" data-s="e">Erlebnisse</button></nav>
+  <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="bkp"></div>
+  <footer id="bkf"><button id="bkl" aria-label="Zurückblättern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bks" role="status"></span><button id="bkv" aria-label="Weiterblättern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></footer>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>

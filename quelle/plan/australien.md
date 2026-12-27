@@ -107,7 +107,7 @@ Eigene Doppelseite, acht Stempel: Steg, Post, Oberdrunten, Pub, Strand, Schafsta
 - Die vollste Stelle unter Klapswil bleibt (664 Zeichenaufrufe, 2.7 Mio Dreiecke).
 - Handybilder hoch und quer ohne Überlauf sind, auch an der Decke.
 
-## Ausbau: die Riffbucht (gebaut, 1.16.0)
+## Ausbau: die Riffbucht (gebaut, 1.23.0)
 
 Auftrag des Benutzers: «Man soll im meer auch jagen können oder gejagt werden.» Code: `quelle/welt/drunten/g_meer.js`, Boden in `a_land.js` (`QMB`, Mitte 152/229, Radius 76, Tiefe rund 14 m).
 

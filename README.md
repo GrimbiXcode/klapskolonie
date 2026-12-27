@@ -50,13 +50,32 @@ Gespeichert werden Discord-ID, Anzeigename und Spielstände, sonst nichts. Eine 
 
 Die Taste steht auf dem Startbildschirm, im Spiel unter der Karte (auf flachen Bildschirmen nur im Menü). Safari auf dem iPhone kann Webseiten nicht im Vollbild zeigen, dort fehlt sie.
 
+Im Vollbild sperrt das Spiel Browser-Kürzel wie Strg + W, soweit der Browser es erlaubt. Esc öffnet dann das Menü, langes Esc verlässt das Vollbild.
+
 ## Steuerung
 
 Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustaste klapst, rechte führt die Aktion aus. **Esc** öffnet das Menü mit den Optionen und gibt die Maus frei. Controller werden erkannt, sobald man eine Taste drückt, und bedienen auch Menü und Startbildschirm. Die ganze Belegung steht im Menü unter **Steuerung**.
 
+## Klapsbuch
+
+Ein kariertes Schulheft, in dem der Pinguin alles aufschreibt. Es öffnet sich mit **J**, mit dem Buch neben der Karte, im Menü oder am Controller mit einem Druck auf den linken Stick. Blättern: wischen, Pfeile, A/D oder LB/RB.
+
+- **Offen:** alle begonnenen Geschichten mit der nächsten Aufgabe, dem Stand, der Entfernung und der Himmelsrichtung. «Auf die Karte» setzt ein rotes Buchzeichen auf die kleine Karte, in jeder Gegend. Weit weg klebt es am Rand. Unter «Gehört» stehen höchstens zwei Gerüchte über Gegenden, die noch niemand gefunden hat.
+- **Geschichten:** pro abgeschlossenem Kapitel eine Notiz, dazu der Dialog zum Nachlesen. Kommende Kapitel bleiben leere Seiten.
+- **Erlebnisse:** 474 kleine Dinge, nach Gegend geordnet. Was fehlt, ist nur eine leere Zeile. Unentdeckte Gegenden stehen nicht im Buch.
+
+Alles entsteht aus dem vorhandenen Spielstand, auch bei alten Ständen. Neu gespeichert werden nur das Buchzeichen `S.bm` und die Abdrücke `S.bp`. Code: `quelle/buch.js`.
+
 ## Rucksack
 
 Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.
+
+**Doppelter Boden:** Ist der Rucksack ganz ausgebaut und fast voll, klopft es von unten. Dort wohnt Herr Bodenmann, Untermieter seit 1987. Seine Geschichte hat vier Kapitel. Danach oder unterwegs:
+
+- **Tauschfächer** (Skilltree, 1 bis 3): etwas nach unten geben, weiterspielen, etwas anderes herausholen. Auf Stufe 3 passt auch ein Mensch hinein.
+- **Hausordnung** (Skilltree, 1 bis 2): Herr Bodenmann fängt Verlorenes auf und frisiert Diebe.
+- **Wohnung:** aus dem Rucksackfenster hineinklettern. Möbel ist, was gerade im Rucksack liegt, und jedes tut etwas. Wer daneben steht, schrumpft mit und kann hinterher.
+- **Unterwegs:** Hausfest, Waschtag, Umzug, Besuch der Schwiegermutter. Ein Klaps mitten im Sprung wird von unten erwidert.
 
 Im Labor der Forschungsstation steht auf der Gefriertruhe die **Znünibox**: acht Fächer für Essen, auch ohne Rucksack. Sind die Flossen voll, wandern Fische von selbst hinein. Wer sie hat, wird langsamer hungrig.
 
@@ -103,6 +122,8 @@ Hannes’ Bauch (Kapitel «Hannes hat Hunger») liegt im selben Raum, ist aber n
 Der Heimathafen von Klaps Air, auf einem Damm im Meer westlich von Klapswil und offen zusammen mit der Stadt. Die Strasse geht hinter dem Chilbiplatz durch den Fels weiter, vom Chilbiplatz fährt auch ein Shuttle. Lage, Gelände, Flugbahn und Gepäckband stehen als reine Daten in `quelle/flugr.js`, Bauten, Mechaniken, Ereignisse und Geschichte in `quelle/flug.js`, die Einrichtung des Terminals in `quelle/raum_flug.js`, der Plan mit Karte in `quelle/plan/flughafen.md`. `inFl(x, z)` schaltet Boden, Karte und Taste E um. `node quelle/plan/flughafen.mjs` prüft Gelände, Einschnitt und Flugbahn gegen das echte Gelände.
 
 Ein Rundflug beginnt mit dem Ereignis `fhbo` und der Startzeit. Danach rechnet `flAt()` den Ort des Flugzeugs allein aus der gemeinsamen Uhr. Das Anwesenheitsfeld `fl` (`flPack`) trägt die Startzeit für später Dazukommende, dazu den Platz an Bord, die Zahl der Anhänger und das eingewiesene Flugzeug. Die Ereignisse (`apEv`) folgen ebenfalls der Uhr. Modus 62 ist der Rundflug, 63 das Einweisen, 64 der Gepäckschlepper, 65 die Mitfahrt auf einem Anhänger, 66 das Gepäckband.
+
+**Restaurant «Zum letzten Aufruf»** (`quelle/speis.js`), oberes Stockwerk, Südende: Bestelltes startet in der Küche, dreht eine Schlaufe und landet auf einem Tisch, manchmal auf einem anderen als angesagt. Klapsen fängt Teller in der Luft. Die Teller der Gäste (`rlaNP`) und die Essensschlacht (`rlaS`, alle 210 Sekunden) folgen der gemeinsamen Uhr, Bestellungen gehen als `rlab` mit Startzeit an alle. Offene Rechnungen treibt Oberkellner Otto Anflug zu Fuss ein.
 
 ## Tokoro
 Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug geschafft ist. Tokoro ist Japanisch und heisst «Ort». Das Quellwasser der Insel lässt alles aufquellen, und niemand findet das besonders.
@@ -209,7 +230,15 @@ node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammens
 
 Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, Pfeile, Mausrad oder A/D blättern, W/S wechselt den Stern. Am Controller blättern LB und RB. Solange er offen ist, wird die Spielwelt nicht gezeichnet.
 
+Unter dem Himmel steht, was die gewählte Fähigkeit tut, was man schon hat und was der nächste Punkt bringt. Die Texte liegen in `quelle/sterne.js` (`SKT`). Unentdeckte bleiben ein Fragezeichen.
+
 Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
+
+## Attribute
+
+Jede Stufe gibt neben dem Fähigkeitspunkt einen Attributspunkt. Das Messblatt (Taste L, oder «Attribute» im Skilltree) verteilt sie auf acht Werte mit je zehn Plätzen: Watscheltempo, Klapskraft, Fresssack, Speckschicht, Schwimmtempo, Lungenvolumen, Sprungkraft, Rutschbauch. Ab fünf Punkten kommt je eine Sonderkraft dazu. Füsse, Flossen und Bauch wachsen sichtbar mit, auch bei Mitspielern.
+
+Werte und Punkte stehen in `quelle/b.js` (`ATT`, `attr(k)`, `atFrei()`), Messblatt, Körperform und Sonderkräfte in `quelle/attribut.js`. Fünf frühere Sterne (Flinke Füsse, Flossenkraft, Standfest, Torpedo, Tiefe Lunge) rechnet `attrAlt()` beim Laden in gleichwertige Punkte um.
 
 ## Laden
 
