@@ -28,7 +28,7 @@ Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur
 
 ## Einhängestellen für ein neues Gebiet
 
-Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit Bauten, Figuren, Mechaniken, Ereignissen und Geschichte. Vorbild ist `gruber.js` und `grube.js`. Alle Fundstellen der Vorbilder zeigt `grep -nE '\b(inGr|grCtx|slapGr|grText|grubeTick)\b' quelle/*.js`, für Räume unter der Erde dasselbe mit `inS`.
+Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit Bauten, Figuren, Mechaniken, Ereignissen und Geschichte. Vorbilder sind `gruber.js` und `grube.js`, am neusten `flugr.js`, `flug.js` und `raum_flug.js`. Alle Fundstellen der Vorbilder zeigt `grep -nE '\b(inGr|grCtx|slapGr|grText|grubeTick)\b' quelle/*.js`, für Räume unter der Erde dasselbe mit `inS`.
 
 | Datei | Was |
 |---|---|
@@ -53,7 +53,7 @@ Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git 
 - **Alles Regelmässige allein aus `ck()` berechnen:** Fahrzeuge, Ereignisse, Rundgänge. Dann stimmt es bei allen ohne Netzverkehr und ohne Gastgeber.
 - Übers Netz geht nur, was jemand auslöst: `act('kürzel', …)`. Den Empfang mit `onEvent` verketten und alle Werte mit `num` begrenzen.
 - **Wer später kommt, muss den Stand sehen.** Dauerhaftes gehört ins Anwesenheitsfeld des Gebiets (`sPack()` als Vorbild).
-- **Der Server nimmt nur 24 Felder** pro Nachricht und Spieler und 6000 Zeichen, der Rest fällt still weg. Das Spiel kennt schon 26 Feldnamen. Bestehende Felder mitbenutzen oder die Grenze in `server.js` anheben.
+- **Der Server nimmt nur 32 Felder** pro Nachricht und Spieler und 6000 Zeichen, der Rest fällt still weg. Das Spiel kennt schon 27 Feldnamen. Bestehende Felder mitbenutzen oder die Grenze in `server.js` anheben.
 - Verfolger rechnet der verfolgte Spieler, frei laufende Gegner der Gastgeber (`NET.host`).
 - Mitfahrende übertragen Fahrzeug und Platz, nicht den Ort. Sonst fahren sie neben der Gondel her.
 - `Math.random` beim Aufbau ist verboten: Die Welt muss bei allen gleich sein. `rng(zahl)` nehmen. Die Reihenfolge in `DING` und `LEU_S` ist eine Netzkennung, darum nur hinten anhängen.
@@ -73,7 +73,7 @@ Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git 
 - Geländenetze in Stücke teilen, Verstreutes mit `instF` in Felder gruppieren.
 - `kRnd = 0` für Kisten ohne Fasen: halbiert die Dreiecke. Winziges braucht winzige Geometrie.
 - Ein neues Gebiet darf nicht langsamer sein als Klapswil. Zeichenaufrufe, Dreiecke und Ladezeit vorher und nachher messen.
-- Weltteile (Japan und folgende) werden erst beim Hinfliegen geladen, nicht beim Start.
+- Weltteile (Japan und folgende) werden erst beim Hinfliegen geladen, nicht beim Start. Der Aufbau dazu steht in `quelle/plan/flughafen.md`.
 - Vom Umbau auf WebGPU wurde abgeraten: rund 50 eigene Shader-Stellen.
 
 ## Spielstand

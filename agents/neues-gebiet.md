@@ -10,7 +10,7 @@ Gibt der Benutzer ein Gebiet direkt in Auftrag («Erstelle ein weiteres Gebiet: 
 
 ## 2. Plan im Repo
 
-Bei grossen Gebieten nach dem Muster von `quelle/plan/grube.md`, ohne die Version anzuheben:
+Bei grossen Gebieten nach dem Muster von `quelle/plan/flughafen.md` und `grube.md`, ohne die Version anzuheben:
 
 - `<gebiet>.md`: Lage und Masse, Orte, Mechaniken mit Zahlen, Ereignisse, **fertige Dialoge**, Fähigkeiten, Tabelle der Codestellen, Abgleich, Spielstand, «Fertig, wenn …», Entscheidungen.
 - `<gebiet>.mjs`: rechnet Gelände und Bahnen mit den echten Daten nach. Fand schon Flugbahnen unter dem Boden und Strassen durchs Käseregal.
