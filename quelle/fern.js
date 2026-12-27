@@ -98,12 +98,19 @@ function feEin(hin,z=WELT?.k||'tokoro'){if(P.fe)return;const zi=max(0,FZL.indexO
  P.fe={hin,z:FZL[zi],zi,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
  if(hin>0)feLad();inc('jkflug')}
 function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden(f.z,q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
-// Klappt das Laden nicht, gibt es immer zwei Auswege
-function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
-function feHeim(t){P.fe=null;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
+// Klappt das Laden nicht, gibt es immer zwei Auswege. Bei einer neuen Fassung auf dem Server hilft nur Neuladen, nochmals versuchen brächte ewig dieselbe Meldung
+function feFehler(r){SFX.gong();const heim_=['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')];
+ if(r==='alt'){wahl('Durchsage von Moni','«Das Flugzeug wurde umgebaut, während du eingestiegen bist.» Einmal neu laden, dann geht der Flug nach '+feN()+' weiter.',[['Neu laden und abheben',feNeu],heim_]);return}
+ wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],heim_])}
+// Neu laden, nur auf Knopfdruck. Vorher nachfragen, ob der Server da ist, sonst stünde man vor einer leeren Seite. feWeiter() steigt danach wieder ein
+async function feNeu(){const f=P.fe;if(!f)return;f.err='';toast('Flugzeug wird gewechselt …');let ok=false;try{ok=(await fetch('/',{cache:'no-store',signal:AbortSignal.timeout?.(8e3)})).ok}catch(e){}
+ if(P.fe!==f)return;if(!ok){f.err='netz';feFehler('netz');return}
+ const[x,z]=WTOR2;S.ort=[x,r2(gl(x,z,20)),z,0];LSS('kk-flug',f.z+' '+Date.now());save();ZUR.weg=1;location.reload()}
+function feWeiter(){const[z,t]=(LSS('kk-flug')||'').split(' ');LSS('kk-flug',null);if(FZL.includes(z)&&abs(Date.now()-t)<6e5)feEin(1,z)}
+function feHeim(t){P.fe=null;P.feX=1;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
 function feAnk(){const f=P.fe;if(!f||f.weg||!f.da)return;f.weg=1;if(f.hin<0){act('fel',-1);inc('jkheim');gain(15);feHeim();confetti(P.x,P.y+2,P.z,20);return}
  fade(()=>{const n=feN();P.fe=null;if(!WELT){feHeim(n+' ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
-function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
+function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;P.feX=1;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
 
 const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl:()=>KABY,gradL:()=>[0,0],
  grenze(o){const x=clamp(o.x,KABX-4.650,KABX+4.650),z=clamp(o.z,-13.700,13.700);if(x===o.x&&z===o.z)return false;o.x=x;o.z=z;return true},
@@ -137,14 +144,17 @@ const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl
  takt:kabTick};
 const NULLM=new T.Matrix4().makeScale(0,0,0),kabO=p=>({x:KABX+p.x,y:KABY-.2,z:p.z}),kabWag=()=>[...remotes.values()].find(r=>r.mode===73&&inKab(r.x));
 function kabAb(){P.mode=0;P.kw=null;P.x-=1;toAir(0);P.vy=3;P.vx=-2}
-function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.feX=0;const e=feZ(),t=feTur(),nul=feNull(),st=e-f.d;
+function kabTick(dt){const f=P.fe;if(!f){if(!P.feX)feHeim();return}P.feX=0;   // feX: die Heimreise läuft schon, die Blende braucht einen Moment
+ if(f.err&&!anyDlg()){feHeim('Zurück am Gate. Das Buffet war gut.');return}                 // Meldung mit Esc geschlossen: heim, sonst sässe man ohne Ziel fest
+ const e=feZ(),t=feTur(),nul=feNull(),st=e-f.d;
  // Boarding, Start, Reise, Landung
  if(!f.los&&st>0){f.los=1;SFX.turbine();toast('Start! Bitte alles festhalten, was dir gehört.',1);if(P.mode<2){P.vz=-5;P.mode=1}}
  if(st>0&&st<8){setBebe(.12);if(P.mode===1)P.vz-=dt*3}KABU.kfl.value=clamp((st-5)/4,0,1);KABU.kfs.value+=dt*(st>0?min(1.500,st*.12):0);
  const n=st>FEW?floor((st-FEW)/15):-1;if(t>8.500&&f.wn!==n){f.wn=n;SFX.gong();toast('«Turbulenzen. Bitte loslassen.»',1)}
  if(nul&&(P.mode<2||P.mode===4)){P.mode=71;P.vy=1.200;SFX.wupp();inc('jkschweb')}
  if(P.nul_&&!nul){SFX.dumpf();setBebe(.35);SFX.crash()}P.nul_=nul;
- if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
+ if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>25&&P.mode===73&&!nul){SFX.gong();toast('«Wagen verstauen. Wir landen jetzt.»',1);kabAb()}   // sonst flöge man mit dem Wagen ewig weiter
+ if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
  const s=f.err?'KEIN ZIEL':st<0?'BOARDING '+ceil(-st):f.rf?'LANDUNG, SOBALD ES PASST':f.da?'ZIEL IST DA. SCHLAFEN ERLAUBT.':'ZIEL WIRD GEBAUT '+round(f.q*100)+' %';if(f.an!==s){f.an=s;for(const m of[KANZ,KST]){const{k,x,tx}=m.userData;x.fillStyle='#14182b';x.fillRect(0,0,k.width,k.height);x.fillStyle='#ffc22e';x.fillText(s,256,k.height*.54,490);tx.needsUpdate=true}}
  // Reisende und alles, was nicht festgeschraubt ist
  const env=nul?sin((t-11)/4*PI):0,L=[0,0,0,0];KABM.neu();let red=null;
