@@ -62,13 +62,20 @@ Ein kariertes Schulheft, in dem der Pinguin alles aufschreibt. Es öffnet sich m
 
 - **Offen:** alle begonnenen Geschichten mit der nächsten Aufgabe, dem Stand, der Entfernung und der Himmelsrichtung. «Auf die Karte» setzt ein rotes Buchzeichen auf die kleine Karte, in jeder Gegend. Weit weg klebt es am Rand. Unter «Gehört» stehen höchstens zwei Gerüchte über Gegenden, die noch niemand gefunden hat.
 - **Geschichten:** pro abgeschlossenem Kapitel eine Notiz, dazu der Dialog zum Nachlesen. Kommende Kapitel bleiben leere Seiten.
-- **Erlebnisse:** 438 kleine Dinge, nach Gegend geordnet. Was fehlt, ist nur eine leere Zeile. Unentdeckte Gegenden stehen nicht im Buch.
+- **Erlebnisse:** 474 kleine Dinge, nach Gegend geordnet. Was fehlt, ist nur eine leere Zeile. Unentdeckte Gegenden stehen nicht im Buch.
 
 Alles entsteht aus dem vorhandenen Spielstand, auch bei alten Ständen. Neu gespeichert werden nur das Buchzeichen `S.bm` und die Abdrücke `S.bp`. Code: `quelle/buch.js`.
 
 ## Rucksack
 
 Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.
+
+**Doppelter Boden:** Ist der Rucksack ganz ausgebaut und fast voll, klopft es von unten. Dort wohnt Herr Bodenmann, Untermieter seit 1987. Seine Geschichte hat vier Kapitel. Danach oder unterwegs:
+
+- **Tauschfächer** (Skilltree, 1 bis 3): etwas nach unten geben, weiterspielen, etwas anderes herausholen. Auf Stufe 3 passt auch ein Mensch hinein.
+- **Hausordnung** (Skilltree, 1 bis 2): Herr Bodenmann fängt Verlorenes auf und frisiert Diebe.
+- **Wohnung:** aus dem Rucksackfenster hineinklettern. Möbel ist, was gerade im Rucksack liegt, und jedes tut etwas. Wer daneben steht, schrumpft mit und kann hinterher.
+- **Unterwegs:** Hausfest, Waschtag, Umzug, Besuch der Schwiegermutter. Ein Klaps mitten im Sprung wird von unten erwidert.
 
 Im Labor der Forschungsstation steht auf der Gefriertruhe die **Znünibox**: acht Fächer für Essen, auch ohne Rucksack. Sind die Flossen voll, wandern Fische von selbst hinein. Wer sie hat, wird langsamer hungrig.
 

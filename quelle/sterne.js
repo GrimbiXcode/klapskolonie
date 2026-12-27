@@ -64,6 +64,8 @@ const SKT={
  kuehl:['Glace schmilzt nicht mehr. Bei grossem Hunger frisst du von selbst einen Fisch.','Kühl, dunkel, riecht nach Fisch'],
  werk:['Schaufel und Saugglocke im Griff. Ein Diplom gab es nicht.','Schneller graben, Saugglocke fliegt 28 Meter','Noch schneller, Saugglocke fliegt 36 Meter'],
  kipp:['Rucksack auskippen, und alle ringsum fliegen um. Aufräumen musst du selber.','Alles raus, alle um','Noch weiter raus, noch mehr Leute um'],
+ dopp:['Gib Herrn Bodenmann etwas nach unten. Nach einer Weile kommt etwas anderes zurück.','Ein Tauschfach','Zwei Tauschfächer','Drei Tauschfächer, eines passt für einen Menschen'],
+ hausord:['Herr Bodenmann passt auf deinen Rucksack auf. Er führt darüber Buch.','Er fängt alles, was herausfällt','Dazu erwischt er jeden Dieb statt nicht einmal jeden zweiten'],
  // Alp
  geis:['Geissen reiten. Lenken ist ein Gespräch.','15 % schneller, höhere Sprünge','30 % schneller, noch höhere Sprünge','45 % schneller. Die Geiss jodelt'],
  murm:['Die Murmeltiere haben dir den Plan gezeigt. Er war verkehrt herum.','Du kommst aus dem Bau, wo du hinschaust'],
