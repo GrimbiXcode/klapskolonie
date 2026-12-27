@@ -35,7 +35,7 @@ function*tLand(g){
   float str_=smoothstep(4.6,2.4,hh_+n1_*1.6);vec3 sa_=vec3(.86,.76,.56)*(.86+.22*n2_);sa_=mix(sa_,vec3(.52,.44,.33),smoothstep(.7,-.1,hh_));a_=mix(a_,sa_,str_);
   float w_=99.;${W}
   vec2 pl_=q_+vec2(sin(floor(q_.y/1.1)*5.)*.4,0.);vec2 pf_=abs(fract(pl_/vec2(1.6,1.1))-.5);float fu_=smoothstep(.5,.44,max(pf_.x,pf_.y));vec3 st_=mix(vec3(.38,.36,.35),mix(vec3(.62,.59,.57),vec3(.76,.71,.66),fract(sin(dot(floor(pl_/vec2(1.6,1.1)),vec2(12.9,78.2)))*437.)),fu_)*(.85+.25*n2_);
-  a_=mix(a_,st_,smoothstep(2.7,2.5,w_+n2_*.35)*step(sl_,.3));
+  a_=mix(a_,st_,max(smoothstep(2.7,2.5,w_+n2_*.35),step(bx_(q_,vec4(0.,72.,4.9,42.)),0.))*step(sl_,.3));
   float r_=bx_(q_,vec4(-120.,62.,27.,22.));if(r_<1.){float fu2_=sin(q_.x*1.571);vec3 er_=mix(vec3(.25,.15,.09),vec3(.47,.31,.19),smoothstep(-.7,.8,fu2_))*(.75+.5*n2_);a_=mix(a_,er_,smoothstep(.4,-.4,r_+n2_));}
   float k_=bx_(q_,vec4(122.,-10.,46.,60.));if(k_<1.){vec3 as_=vec3(.33,.33,.35)*(.8+.4*n2_);vec2 r2_=abs(mod(q_-vec2(122.,-10.)+vec2(12.,12.),24.)-12.);as_=mix(as_,vec3(.92),step(min(abs(r2_.x-12.),abs(r2_.y-12.)),.16)*step(.5,fract((q_.x+q_.y)/3.)));a_=mix(a_,as_,smoothstep(.3,-.3,k_));}
   float m_=min(bx_(q_,vec4(48.,140.,17.,9.)),bx_(q_,vec4(36.,14.,18.,14.)));a_=mix(a_,mix(vec3(.50,.50,.52),vec3(.64,.62,.60),n2_)*(.94+.06*step(.03,min(fract(q_.x/4.),fract(q_.y/4.)))),smoothstep(.3,-.3,m_));

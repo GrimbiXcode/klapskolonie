@@ -3,7 +3,7 @@
 // Jeder Weltteil hat seinen eigenen Platz auf der Karte (x > WELTX). So weiss man allein aus dem Ort, wer wo ist.
 const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
-const WTOR2=[-351,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
+const WTOR2=[-346,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
 const WSTAT={stueck:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
 let wLauf=null,wLeer=0;
