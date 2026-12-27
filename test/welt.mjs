@@ -23,13 +23,13 @@ if (mit('reisen')) {
   await s.hin(6, 560); await s.vor(1); const vor = await lage(), lauf = [], offen = [];
   for (let n = 0; n < 6; n++) { const l = await laden(); await s.hin(X, 100); await s.vor(1); await lage();
     // Mitzählen, was der Weltteil selbst angelegt hat und ob alles davon freigegeben wird. Die Gesamtzahlen taugen dafür nicht: Sie wachsen auch daheim, wenn neue Leute und Schilder ins Bild kommen
-    await s.js(T => { const je = (w, f) => w.traverse(o => { if (o.geometry) f(o.geometry); if (o.isInstancedMesh) f(o); for (const m of [o.material].flat()) if (m) { f(m); for (const k in m) if (m[k]?.isTexture) f(m[k]); } }), da = new Set(), eigen = new Set(), g = T.WELT.g; g.removeFromParent(); je(T.scene, x => da.add(x)); T.scene.add(g); je(g, x => { if (!da.has(x)) eigen.add(x); }); eigen.add(T.WELT.tief);
-      window.__zahl = { eigen: eigen.size, frei: 0 }; for (const x of eigen) x.addEventListener('dispose', () => window.__zahl.frei++); });
-    await s.hin(6, 560); await s.vor(4); const z = await s.js(() => window.__zahl); if (z.eigen < 100 || z.frei < z.eigen) offen.push(z); if (!n) console.log('eigene Dinge der Insel', JSON.stringify(z)); lauf.push([l.stueck, l.pausen, l.ms, ...Object.values(await lage()), await mb()].map(v => Math.round(v * 10) / 10)); }
-  console.log('längstes Stück ms, Pausen, ms, Geometrien, Texturen, Programme, Körper, Rasterfelder, MB'); for (const l of lauf) console.log('  ', l.join('  '));
+    await s.js(T => { const je = (w, f) => w.traverse(o => { if (o.geometry) f(o.geometry); if (o.isInstancedMesh) f(o); for (const m of [o.material].flat()) if (m) { f(m); for (const k in m) if (m[k]?.isTexture) f(m[k]); } }), da = new Set(), eigen = new Set(), g = T.WELT.g; g.removeFromParent(); je(T.scene, x => da.add(x)); T.scene.add(g); je(g, x => { if (!da.has(x) && !T.SHARED.has(x)) eigen.add(x); }); eigen.add(T.WELT.tief); // SHARED: absichtlich geteilte Formen wie Hüte, sie bleiben und werden wiederverwendet
+      const zahl = window.__zahl = { eigen: eigen.size, frei: 0 }, frei = () => { zahl.frei++; }; for (const x of eigen) x.addEventListener('dispose', frei); });
+    await s.hin(6, 560); await s.vor(4); const z = await s.js(() => window.__zahl); if (z.eigen < 100 || z.frei < z.eigen) offen.push(z); if (!n) console.log('eigene Dinge der Insel', JSON.stringify(z)); lauf.push([l.stueck, l.wo, l.bild, l.pausen, l.ms, ...Object.values(await lage()), await mb()].map(v => Math.round(v * 10) / 10)); }
+  console.log('längstes Stück ms, bei Stand (unter 1 Aufbau, 1.1 Kisten, 1.2 Shader, ab 2 Geometrien), grösste Textur ms, Pausen, ms, Geometrien, Texturen, Programme, Körper, Rasterfelder, MB'); for (const l of lauf) console.log('  ', l.join('  '));
   ok('abgeräumt', await s.js(T => !T.WELT)); const nach = await lage();
   ok('feste Körper wie vorher', nach.fest === vor.fest && nach.raster === vor.raster, [vor, nach]);
-  ok('alles vom Weltteil freigegeben, bei jeder Reise', !offen.length, offen); const a = lauf[2], b = lauf[5]; ok('Shader und Arbeitsspeicher wachsen nicht', b[5] <= a[5] && b[8] - a[8] < 2, [a[8], b[8]]);
+  ok('alles vom Weltteil freigegeben, bei jeder Reise', !offen.length, offen); const a = lauf[2], b = lauf[5]; ok('Shader und Arbeitsspeicher wachsen nicht', b[7] <= a[7] && b[10] - a[10] < 2, [a[10], b[10]]);
   ok('kein Stück über 60 ms', lauf.every(l => l[0] < 60));
 }
 if (mit('stand')) {

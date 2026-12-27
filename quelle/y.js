@@ -1,5 +1,6 @@
 // ═════════ Atlantis: Bewohner, Strömungen, Scherben des Sonnenherzens ═════════
-const kGeo=f=>{const o=kS,s=kS=sink();kFrame(0,0,0,0);f();kS=o;const t=new T.BufferGeometry();for(const[a,b]of[['position','P'],['normal','N'],['color','C']])t.setAttribute(a,new T.BufferAttribute(s[b].slice(0,s.n*3),3));SHARED.add(t);return t};
+let wBaut=false; // wahr, solange ein Weltteil baut: Seine Geometrien räumt der Lader wieder ab
+const kGeo=f=>{const o=kS,s=kS=sink();kFrame(0,0,0,0);f();kS=o;const t=new T.BufferGeometry();for(const[a,b]of[['position','P'],['normal','N'],['color','C']])t.setAttribute(a,new T.BufferAttribute(s[b].slice(0,s.n*3),3));if(!wBaut)SHARED.add(t);return t};
 const aMesh=(f,m=ATS,p=ATG)=>{const o=mesh(kGeo(f),m);p.add(o);return o};
 const SCOL=[[3.2,1.9,.35],[.4,1.5,3.6],[3.4,.6,1.8],[.5,3,1.2],[1.9,.7,3.6]].map(c=>hdr(...c)),TONE=[392,440,523.3,587.3,659.3];
 const AT={r:0,s:[0,0,0,1,0],h:[null,null,null,null,null],lk:[0,0,0,0,0],aw:0,kp:0,bp:0,la:null},atlOn=()=>P.z<-120&&P.y<4||P.z<-190;

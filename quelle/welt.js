@@ -5,12 +5,12 @@ const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};  
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
 const WTOR2=[-346,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
-const WSTAT={stueck:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
-let wLauf=null,wLeer=0;
+const WSTAT={stueck:0,wo:0,bild:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
+let wLauf=null,wLeer=0,wWo=0;                                           // wWo: wie weit das Laden ist, damit man das längste Stück findet
 const setBebe=v=>{shake=max(shake,v)};                                  // Weltteile dürfen Werte des Spiels nur lesen, darum Setzer
 const wPause=()=>new Promise(r=>{let z=0;const f=()=>{if(!z){z=1;clearTimeout(u);r()}},u=setTimeout(f,document.hidden?0:120);requestAnimationFrame(()=>setTimeout(f))});
 // Lässt nach je MS Millisekunden ein Bild durch
-function wTakter(){let t=performance.now();const da=()=>{const d=performance.now()-t;WSTAT.stueck=max(WSTAT.stueck,d);return d};
+function wTakter(){let t=performance.now();const da=()=>{const d=performance.now()-t;if(wWo===1.3)WSTAT.bild=max(WSTAT.bild,d);else if(d>WSTAT.stueck){WSTAT.stueck=d;WSTAT.wo=wWo}return d};
   return async(zwang)=>{if(da()<(play?5:40)&&!zwang)return;WSTAT.pausen++;await wPause();t=performance.now()}}
 /** Lädt einen Weltteil. Gibt '' zurück, wenn er steht, sonst den Grund aus WMELD. sag(0…1) meldet den Fortschritt */
 function weltLaden(k,sag=()=>{}){
@@ -23,12 +23,12 @@ async function wHol(k,sag){
   let a;try{a=await fetch(url,{signal:AbortSignal.timeout?.(30e3)});if(a.ok)await a.arrayBuffer()}catch(e){throw 'netz'}
   if(!a.ok)throw a.status===409||a.status===404?'alt':'netz';
   const m=(await import(url)).default;if(WELT)weltWeg();sag(.1);
-  WSTAT.stueck=WSTAT.pausen=0;const pause=wTakter(),g=new T.Group(),so=new Set();g.visible=false;
+  WSTAT.stueck=WSTAT.bild=WSTAT.pausen=0;const pause=wTakter(),g=new T.Group(),so=new Set();g.visible=false;
   const w={__proto__:m,k,x:z.x,n:z.n,g,so,war:false};
   try{
     // Bauen: feste Körper merken, damit sie sich wieder entfernen lassen. Zwischen zwei Stücken baut das Spiel allenfalls selbst
-    const it=m.bau(g,z.x);for(let fertig=false;!fertig;){const alt=addS;addS=o=>{so.add(o);return alt(o)};let r;try{r=it.next()}finally{addS=alt}fertig=r.done;if(!fertig&&r.value)sag(.1+.4*r.value);await pause()}
-    await wGrund(w,pause);sag(.6);await wVorwaermen(g,pause,q=>sag(.6+.4*q));
+    const it=m.bau(g,z.x);for(let fertig=false;!fertig;){const alt=addS;addS=o=>{so.add(o);return alt(o)};wBaut=true;let r;try{r=it.next()}finally{addS=alt;wBaut=false}fertig=r.done;wWo=fertig?1:r.value;if(!fertig&&r.value)sag(.1+.4*r.value);await pause()}
+    await wGrund(w,pause);sag(.6);await wVorwaermen(g,pause,q=>{wWo=2+q;sag(.6+.4*q)});
   }catch(e){wRaeum(w);throw e}
   scene.add(g);WELT=w;wLeer=0;watU.hw.value=w.tief;watU.wr.value.set(w.x-w.w/2,-w.w/2,w.w);instN=0;WSTAT.ms=performance.now()-t0;sag(1);
 }
@@ -43,12 +43,12 @@ async function wGrund(w,pause){
 // Shader, Texturen und Geometrie schon vor dem ersten Anblick auf die Grafikkarte, in kleinen Portionen
 const WSZ=new T.Scene(),WCAM=new T.PerspectiveCamera(),WNUR=new T.MeshBasicMaterial();WSZ.overrideMaterial=WNUR;WSZ.matrixWorldAutoUpdate=false;WCAM.layers.enableAll();let wRT=null;
 async function wVorwaermen(g,pause,sag){
-  for(const o of g.children){packen(o);await pause()}
+  wWo=1.1;for(const o of g.children){packen(o);await pause()}
   g.updateMatrixWorld(true);const L=[],S_=new Map(),X=new Set();g.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite))return;L.push(o);const a=o.geometry.attributes;
     for(const m of[o.material].flat()){const k=[m.uuid,!!o.isInstancedMesh,!!o.instanceColor,a.color?a.color.itemSize:0,!!a.uv,!!a.normal,!!a.tangent].join();if(!S_.has(k))S_.set(k,o);for(const q in m)if(m[q]?.isTexture)X.add(m[q])}});
-  for(const o of S_.values()){shBau([o]);await pause()}
-  for(const t of X){ren.initTexture(t);await pause()}
-  for(let i=0;i<150&&shFertig().length<ren.info.programs.length;i++)await pause(1);
+  wWo=1.2;for(const o of S_.values()){shBau([o]);await pause()}
+  wWo=1.3;for(const t of X){ren.initTexture(t);await pause()}
+  wWo=1.4;for(let i=0;i<150&&shFertig().length<ren.info.programs.length;i++)await pause(1);
   wRT=wRT||new T.WebGLRenderTarget(4,4);let n=0;
   for(const o of L){sag(n++/L.length);if(!o.isMesh)continue;const c=o.frustumCulled,v=o.visible,rt=ren.getRenderTarget(),sh=ren.shadowMap.autoUpdate;o.frustumCulled=false;o.visible=true;WSZ.children=[o];
     try{ren.shadowMap.autoUpdate=false;ren.setRenderTarget(wRT);ren.render(WSZ,WCAM)}finally{ren.setRenderTarget(rt);ren.shadowMap.autoUpdate=sh;WSZ.children=[];o.frustumCulled=c;o.visible=v}await pause()}

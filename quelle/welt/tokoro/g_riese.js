@@ -207,7 +207,7 @@ TEV['tru']=(by,my,dx,dz)=>{if(now-TRUR.hit<2.500||TRUR.k<.9)return;TRUR.hit=now;
 function trFinale(){TRUR.fin=now;setTimeout(()=>{for(let b=0;b<20;b++)trFall(b,15,Math.atan2(TRBX(b)-TRUR.x,TRBZ(b)-TRUR.z));trStapf(TX+TRUR.x,EBN,TRUR.z,40,1);setBebe(1);SFX.boom();SFX.crash()},1500);
  setTimeout(()=>{SFX.trklapp();if(P.mode===83)trSchnitt('');rede('Okawari',['Schnitt! Das war die Szene. Elf Jahre. Das war sie.','… Hatte jemand die Kamera an?'],()=>{if((S.jk|0)===8)jkGo(9)})},4200)}
 function trUrs(dt){const o=TRUO,w=trWach(),kf=TRKF;TRUR.k=clamp(TRUR.k+(kf?dt/11:-dt/11),0,1);
- const da=typeof TDBERG!=='undefined'?TDBERG.g:TRBG;if(da)da.visible=!w&&TRUR.k<=0;o.visible=w||TRUR.k>0;const im=TRUR.k<=0;TRUE_.off=!im;
+ const da=typeof TDBERG!=='undefined'?TDBERG.g:TRBG;if(da)da.visible=!w&&TRUR.k<=0;if(typeof TDBERG!=='undefined'){TDBERG.wach=da.visible?0:1;for(const q of TDBERG.fest||[])q.off=!da.visible}o.visible=w||TRUR.k>0;const im=TRUR.k<=0;TRUE_.off=!im;
  if(da&&da.visible){const a=now-TRUR.fl;if(da===TRBG)da.scale.set(1+(a<.8?sin(a*22)*.02*(.8-a):0)+sin(now*.8)*.004,1,1)}
  if(!o.visible)return;const a=now-TRUR.hit,f=now-TRUR.fin<9&&TRUR.fin>-50?sst(.4,1.500,now-TRUR.fin):0;let pit=0,sp=0,yo=0,wi=.13,wk=0;
  if(im){TRUR.x=BEK[0];TRUR.z=BEK[1];TRUR.y=TER-3.400;TRUR.yaw+=adiff(tDa(BEK[0],BEK[1],70)?atan2(P.x-TX-BEK[0],P.z-BEK[1]):.6,TRUR.yaw)*min(1,dt*.8);yo=sin(now*1.100)*.12;const q=now-TRUR.fl;if(q<1)yo+=sin(q*20)*.3*(1-q);wk=(S.jk|0)>8&&sin(now*.5)>-.2?1:0}
@@ -256,7 +256,7 @@ TCTX.unshift((x,z)=>{const d=(a,b)=>hypot(x-a,z-b);
 // ───────── Klaps ─────────
 TKLAPS.unshift((x,z)=>{
  if(P.trI>0&&trIn(x,z,25)){P.trI--;trWurf(0);if(!P.trI)toast('Das war der letzte Eiswürfel.');return true}
- if(hypot(x-BEK[0],z-BEK[1])<9.500&&TRUR.k<=0){if(cos(atan2(BEK[0]-x,BEK[1]-z)-P.yaw)<0)return false;SFX.slap();act('we',trWach()&&!((S.jk|0)===7)?'trul':'trbg',0);return true}
+ if(hypot(x-BEK[0],z-BEK[1])<9.500&&TRUR.k<=0&&(trWach()||(S.jk|0)===7)){if(cos(atan2(BEK[0]-x,BEK[1]-z)-P.yaw)<0)return false;SFX.slap();act('we',trWach()&&!((S.jk|0)===7)?'trul':'trbg',0);return true}
  if(!trIn(x,z,14))return false;const fx=sin(P.yaw),fz=cos(P.yaw),vor=(a,b,r)=>{const dx=a-x,dz=b-z,d=hypot(dx,dz);return d<r&&(d<.9||(dx*fx+dz*fz)/d>.2)?d:99};
  let b=null,bd=99;for(const o of[...TRTE,...(trOff()?TRST:[])]){if(now-o.fl<4)continue;const d=vor(o.x,o.z,2.400);if(d<bd){bd=d;b=o}}if(b){act('we','trsl',b.i,r2(fx),r2(fz));return true}
  for(const g of TRGL)if(g.id!=='ich'&&vor(g.x-TX,g.z,g.sz*.36+3)<99){if(g.id==='e')act('we','trer');else if(g.id==='u')act('we','trul',0);else act('we','trs',g.id,r2(fx*.4),r2(fz*.4));trDram(2);return true}
