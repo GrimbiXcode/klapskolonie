@@ -181,7 +181,7 @@ function netzCtx(){const g=geiS();if(g&&g.h&&nS(geiO(g),2.800))return{t:'sgei',f
  for(const[id,r]of remotes)if(draVon(r)&&(r.sp||0)<6&&hypot(r.x-P.x,r.z-P.z)<2.800&&![...remotes.values()].some(q=>q.mode===59&&q.al&&q.al[2]&64&&hypot(q.x-r.x,q.z-r.z)<2))return{t:'smit',f:()=>{sLost();P.mit=id;P.le=null;P.pms=0;toast('Springen pumpt. Immer abwechselnd.')}};
  if(nS(DRAP,2.400))return{t:'sdra',f:draLos};
  if(nS(GEA,2))return{t:'sgraus',f:()=>{SFX.whoosh();fade(sHalt)}};
- if(nS(GEN,2.300)&&now>(P.znu||0))return{t:'sznu',f:()=>{P.znu=now+40;S.en=min(100,S.en+50);SFX.eat();inc('sznu');dirty=true;sag_(GEMO[S.s.sznu%3].position,pick(['Wir machen seit elftausend Jahren Znüni. Um neun geht es weiter.','Der Direktor weiss von nichts. Der Direktor sitzt da drüben.','Unten klopft es. Wir machen nie auf.','Nimm noch ein Stück. Es wird nicht weniger. Wir haben es versucht.']),4)}};return null}
+ if(nS(GEN,2.300)&&now>(P.znu||0))return{t:'sznu',f:()=>{P.znu=now+40;S.en=min(magen(),S.en+50);SFX.eat();inc('sznu');dirty=true;sag_(GEMO[S.s.sznu%3].position,pick(['Wir machen seit elftausend Jahren Znüni. Um neun geht es weiter.','Der Direktor weiss von nichts. Der Direktor sitzt da drüben.','Unten klopft es. Wir machen nie auf.','Nimm noch ein Stück. Es wird nicht weniger. Wir haben es versucht.']),4)}};return null}
 
 // ───────── Maulwurfsgang: Shift halten, überall. Modus 60 ─────────
 const MHG=merge([[sph(12,7),'#5a4030',M4(0,.02,0,0,0,0,.62,.34,.62)],[sph(8,5),'#7a5638',M4(.3,.12,.25,0,0,0,.26)],[sph(8,5),'#4a3428',M4(-.34,.08,-.1,0,0,0,.28)]]);SHARED.add(MHG);

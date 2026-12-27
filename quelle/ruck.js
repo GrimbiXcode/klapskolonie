@@ -56,9 +56,9 @@ function ruRaus(i){const q=S.ru[i];if(!q)return false;const k=q[0],a=k[0],n=+k[1
  if(a==='t')return tausch(P.tu?'t'+P.tu:'',()=>P.tu=n);
  if(k==='ro'){if(P.mode!==0||!ruRoll())return nein('Hier rollt nichts. Am Strand und in Klapswil schon.');return tausch(P.bd?'b'+P.bd:'',()=>{P.bd=0;P.rol=1;P.mode=30;P.pitch=0;if(P.z>LZW)inc('rstadt')})}
  if(a==='b'){if(!strand())return nein('Das Brett will ans Meer.');return tausch(P.bd?'b'+P.bd:'',()=>P.bd=n)}
- if(k==='gs'){ruTake(k,1);S.en=min(100,S.en+8);P.hz=max(0,P.hz-20);SFX.ruelps();toast('Lauwarm. Mit Sandkorn.');inc('rsuppe');return true}
+ if(k==='gs'){ruTake(k,1);S.en=min(magen(),S.en+8);P.hz=max(0,P.hz-20);SFX.ruelps();toast('Lauwarm. Mit Sandkorn.');inc('rsuppe');return true}
  if(a==='g'){if(P.gl)return nein('Eins nach dem anderen.');ruTake(k,1);P.gl=n;P.glT=now+42;P.glM=now+99;if(!strEat())P.gl=0;return true}
- if(a==='e'){ruTake(k,1);if(inG(P.x,P.z)&&P.es.length<tabC()&&P.mode!==3){P.es.push(n);SFX.fish()}else{S.en=min(100,S.en+FEN[n]);SFX.eat();inc('schmaus');puff(P.x,P.y+1,P.z,6,1.5,2);if(n===0||n===6)P.kof=max(P.kof||0,now+9)}return true}
+ if(a==='e'){ruTake(k,1);if(inG(P.x,P.z)&&P.es.length<tabC()&&P.mode!==3){P.es.push(n);SFX.fish()}else{S.en=min(magen(),S.en+FEN[n]);SFX.eat();inc('schmaus');puff(P.x,P.y+1,P.z,6,1.5,2);if(n===0||n===6)P.kof=max(P.kof||0,now+9)}return true}
  if(k==='zw'){if(P.z<LZW)return nein('«Hier hat es keinen Rasen.» Er bleibt drin.');if((P.zw|0)>=zMax())return nein('Mehr Zwerge folgen dir nicht.');ruTake(k,1);P.zw=(P.zw|0)+1;SFX.plopp();toast('«Endlich Luft!»');return true}
  if(k==='kr'){ruTake(k,1);const o=ruNah(11);SFX.klick();if(o&&Math.random()<.85){ruHau(o,o.x-P.x,o.z-P.z,2);toast('Zwick!',1);inc('rkrebs')}else ruZwick();return true}
  return false}
@@ -198,7 +198,7 @@ function ruckTick(dt){
 
 // ───────── Znünibox: liegt in der Forschungsstation. Hält Essen frisch, und der Hunger kommt langsamer ─────────
 const ZBN=8,zbRein=k=>{if(!S.zb||S.zn.length>=ZBN)return false;S.zn.push(k);dirty=true;return true};
-function zbEss(i=S.zn.length-1){const k=S.zn[i];if(!k)return false;if(S.en>97){toast('Du bist satt. Deckel zu.');return true}S.zn.splice(i,1);S.en=min(100,S.en+(k==='fi'?35:FEN[+k[1]]));inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true;return true}
+function zbEss(i=S.zn.length-1){const k=S.zn[i];if(!k)return false;if(S.en>magen()-3){toast('Du bist satt. Deckel zu.');return true}S.zn.splice(i,1);S.en=min(magen(),S.en+(k==='fi'?35:FEN[+k[1]]));inc('eat');SFX.eat();puff(P.x,P.y+1,P.z,6,1.5,2);dirty=true;return true}
 function zbFuell(){let n=0;while(P.es.length&&zbRein('e'+P.es[P.es.length-1])){P.es.pop();n++}while(S.fi>0&&zbRein('fi')){S.fi--;n++}if(n)SFX.plopp();else SFX.no()}
 // Sind die Flossen voll, wandert ein Fisch in die Box. So ist wieder Platz für den nächsten
 let zbT=0;function zbTick(){if(!play||!S.zb||now<zbT||S.fi<capFi()||S.zn.length>=ZBN)return;zbT=now+.8;S.fi--;zbRein('fi');SFX.plopp();if(now>(P.zbT||0)){P.zbT=now+60;toast('Ab in die Znünibox. '+S.zn.length+' von '+ZBN)}}

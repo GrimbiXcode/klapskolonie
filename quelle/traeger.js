@@ -139,7 +139,7 @@ function ziele(x,y,z,R,aus){const l=[],n=(o,hit,oy)=>{const d=hypot(o.x-x,o.z-z)
  if(inV(x,y,z)){for(const o of VL)if(now-o.fl>5)n(o,(a,b)=>act('vsl',o.i,r2(a),r2(b)));for(const o of KONL)if(o.st===1)n(o,(a,b)=>act('vks',o.i,r2(a),r2(b)));for(const o of VZI)if(o.w<now)n(o,()=>act('vzi',o.i))}
  else if(inU(x,y,z)){for(const o of UL)if(frei(o))n(o,(a,b)=>act('usl',o.i,r2(a),r2(b)))}
  else if(inS(x,y,z)){}
- else if(inFl(x,z)){for(const o of FREI)if(now-o.fl>3)n({get x(){return o.X},get y(){return o.y},get z(){return o.Z},yaw:o.yaw},(a,b)=>act('fhre',o.i,r2(a),r2(b)))}
+ else if(inFl(x,z)){for(const o of FREI)if(now-o.fl>3)n({get x(){return o.X},get y(){return o.y},get z(){return o.Z},yaw:o.yaw},(a,b)=>act('fhre',o.i,r2(a),r2(b)));if(inRla({x,y:P.y,z}))for(const o of RLAG)if(now-o.fl>4)n(o,()=>act('rlag',o.i))}
  else if(inGr(x,z)){for(const o of GML)if(frei(o)&&!o.weg)n(o,(a,b)=>act('gml',o.i,r2(a),r2(b)))}
  else if(z>LZW){for(const o of LEU_S)if(frei(o))n(o,(a,b)=>act('lsk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
  else if(inL(x,z)){for(const o of BP)if(frei(o))n(o,(a,b)=>act('srk',o.i,o.k==='k'?6:5,r2(a),r2(b)))}
@@ -320,7 +320,7 @@ function vCtx(){const m=P.mode;{const q=vCtx2();if(q!==undefined)return q}if(m==
  for(const[i,q]of VPAD.entries())if(n(q,2.900,0))return{t:'vjet',k:i,f:()=>jetRein(i)};
  if((S.vk|0)===7&&!vF()&&!VBO.k&&n([0,32],9,0))return{t:'vthu',f:()=>bossLos(2)};
  if((S.vk|0)>=8&&!VBO.k&&n([0,-17],3,0))return{t:'vthu',f:()=>bossLos(2)};
- if(n([12.500,17.500],2.600,-8))return now<(P.dow||0)?null:{t:'vdoe',f:()=>{P.dow=now+25;S.en=min(100,S.en+60);SFX.eat();inc('vdoe');gain(10);toast(pick(['Kebab. Mit allem. Auch mit Fisch.','Scharf! Sehr scharf!']));dirty=true}};
+ if(n([12.500,17.500],2.600,-8))return now<(P.dow||0)?null:{t:'vdoe',f:()=>{P.dow=now+25;S.en=min(magen(),S.en+60);SFX.eat();inc('vdoe');gain(10);toast(pick(['Kebab. Mit allem. Auch mit Fisch.','Scharf! Sehr scharf!']));dirty=true}};
  return null}
 function vModes(dt,mv){if(P.mode===59){sLore(dt,mv);return}if(P.mode===60){maulGang(dt,mv);return}if(P.mode===61){nSwim(dt,mv);return}if(P.mode>57){grModes(dt);return}if(P.mode===56){radTick(dt);return}if(P.mode===57){anzTick(dt,mv);return}if(P.mode===54)greifTick(dt);else jetTickpi(dt,mv)}
 const ev20=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e,my=by===NET.me;

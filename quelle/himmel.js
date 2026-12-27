@@ -2,9 +2,9 @@
 // SBI[Gebiet]=[Farbton, Zeichnung (100 × 100), Sterne in der Reihenfolge der Fähigkeiten].
 // Fehlt ein Gebiet hier oder hat es mehr Fähigkeiten als Sterne, verteilt hiPl die Sterne selbst entlang der Linie.
 const SBI={
- Eis:[205,'M50 8C36 8 33 20 35 30C24 44 22 62 28 78C34 92 66 92 72 78C78 62 76 44 65 30C67 20 64 8 50 8ZM44 23L50 29L56 23M50 36C36 42 34 66 40 82M50 36C64 42 66 66 60 82M31 40C20 50 14 62 16 72C24 66 28 58 28 52M69 40C80 50 86 62 84 72C76 66 72 58 72 52M36 88L30 95H46M64 88L70 95H54',[[36,91],[24,72],[28,49],[35,28],[50,8],[65,28],[73,50]]],
+ Eis:[205,'M50 8C36 8 33 20 35 30C24 44 22 62 28 78C34 92 66 92 72 78C78 62 76 44 65 30C67 20 64 8 50 8ZM44 23L50 29L56 23M50 36C36 42 34 66 40 82M50 36C64 42 66 66 60 82M31 40C20 50 14 62 16 72C24 66 28 58 28 52M69 40C80 50 86 62 84 72C76 66 72 58 72 52M36 88L30 95H46M64 88L70 95H54',[[36,91],[28,49],[50,8],[73,50]]],
  Reisen:[210,'M50 4C44 10 43 20 43 34L6 58V66L43 56V78L32 87V92L50 88L68 92V87L57 78V56L94 66V58L57 34C57 20 56 10 50 4ZM46 18H54M22 48V56M78 48V56',[[50,88],[43,56],[10,62],[50,12],[90,62]]],
- Wasser:[195,'M6 56C14 36 40 28 62 36C74 40 82 48 86 56L97 44C99 56 96 64 88 66C80 80 56 86 36 82C18 80 8 70 6 56ZM46 32C48 20 56 14 62 14C58 22 60 30 64 36M20 54C24 50 30 50 32 54C28 57 23 57 20 54ZM10 66C26 72 44 70 56 76M40 82C40 90 46 95 54 95C52 88 54 84 56 80M26 32C26 22 20 16 14 18M26 32C28 20 36 14 40 18',[[7,57],[24,36],[27,80],[47,30],[62,13],[75,41],[96,46]]],
+ Wasser:[195,'M6 56C14 36 40 28 62 36C74 40 82 48 86 56L97 44C99 56 96 64 88 66C80 80 56 86 36 82C18 80 8 70 6 56ZM46 32C48 20 56 14 62 14C58 22 60 30 64 36M20 54C24 50 30 50 32 54C28 57 23 57 20 54ZM10 66C26 72 44 70 56 76M40 82C40 90 46 95 54 95C52 88 54 84 56 80M26 32C26 22 20 16 14 18M26 32C28 20 36 14 40 18',[[7,57],[27,80],[47,30],[75,41],[96,46]]],
  Familie:[340,'M50 10C30 10 20 40 20 60C20 80 34 92 50 92C66 92 80 80 80 60C80 40 70 10 50 10ZM21 54L32 46L40 58L50 44L60 58L68 46L79 54M8 78C20 100 80 100 92 78M6 84C30 98 70 98 94 84M12 86L26 80M88 86L74 80M42 30V33M58 30V33M46 37L50 41L54 37',[[13,85],[21,56],[32,24],[50,10],[69,26],[79,56]]],
  Forschung:[165,'M20 44L70 14L80 30L30 60ZM20 44L10 52L16 62L30 60M70 14L76 8L88 28L80 30M48 48L26 92M52 46V94M56 44L80 92M92 6V14M88 10H96M40 32L49 48',[[26,92],[50,48],[13,56],[45,29],[81,19]]],
  Tiefe:[180,'M60 12C46 6 36 14 38 26L22 32L24 38L40 38C30 48 34 60 44 66C52 72 52 82 44 84C36 86 32 78 38 74M60 12C74 20 72 38 66 46C76 58 70 72 62 78C58 92 38 98 28 88C22 78 30 68 38 68M54 10L58 2L64 12L72 10L70 20L80 24L70 32M50 21V24M70 50C82 50 84 62 72 64',[[34,91],[60,80],[72,58],[40,53],[19,32],[61,11]]],
@@ -21,7 +21,7 @@ const SBI={
  Drunten:[25,'M50 92C46 82 38 78 28 80C16 82 8 70 10 58C12 44 22 34 34 30C40 20 46 22 48 32C54 34 58 32 60 22C64 34 70 42 80 48C92 56 92 72 82 80C72 88 58 82 50 92ZM46 8V18M40 13L46 8L52 13',[[50,91],[12,62],[34,31],[60,23],[86,62]]]};
 const HIF=[230,'M50 44C40 20 20 14 4 18C8 44 26 58 50 58C74 58 92 44 96 18C80 14 60 20 50 44M50 58V84M38 92L50 84L62 92M18 24C24 36 34 46 46 50M82 24C76 36 66 46 54 50',[[50,51]]];
 const hiPl=(L,n)=>{if(n<=L.length)return L.slice(0,n);const l=[0];for(let i=1;i<L.length;i++)l[i]=l[i-1]+hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return Array.from({length:n},(_,j)=>{const s=l.at(-1)*j/(n-1);let i=1;while(i<L.length-1&&l[i]<s)i++;const k=(s-l[i-1])/(l[i]-l[i-1]);return[lerp(L[i-1][0],L[i][0],k),lerp(L[i-1][1],L[i][1],k)]})};
-let sel='fuss';const canL=k=>S.pts>0&&kennt(k)&&rk(k)<SK[k].m&&(k==='flug'?allMax():!SK[k].r||rk(SK[k].r)>0);
+let sel='bau';const canL=k=>S.pts>0&&kennt(k)&&rk(k)<SK[k].m&&(k==='flug'?allMax():!SK[k].r||rk(SK[k].r)>0);
 // Eine Seite pro Gebiet, zuletzt das Fliegen
 const HI_S=[...BR.map((n,i)=>({n,l:Object.keys(SK).filter(k=>SK[k].b===i&&k!=='flug')})),{n:'Fliegen',l:['flug']}].filter(s=>s.l.length).map((s,i)=>{
  const o=SK[s.l[0]].o,F=s.l[0]==='flug'?HIF:SBI[s.n]||[i*47%360,null,[[14,84],[36,60],[22,34],[52,16],[76,32],[86,62]]],p=hiPl(F[2],s.l.length);
@@ -33,7 +33,7 @@ $('tree').innerHTML=HI_S.map(s=>`<section>${s.l.map(k=>`<button class="nd" data-
 $('hip').innerHTML=HI_S.map((s,i)=>`<button data-i="${i}"></button>`).join('');
 const HIM={u:0,z:0,W:0,H:0,G:0,D:0,x:$('hic').getContext('2d'),fig:[],fu:[],neu:{},t:0,auf:0,zg:null};
 const hiSek=[...$('tree').children],hiPkt=[...$('hip').children];
-function drawSkills(){
+function drawSkills(){setT('atz',atOffen()?String(atFrei()):'');
  const i=hiSeite(sel),s=HI_S[i],kn=kennt(sel),r=rk(sel),q=SK[sel];
  setT('spt',S.pts+(S.pts===1?' Punkt':' Punkte'));setT('hin',hiBek(s)?s.n:'Unbekanntes Sternbild');
  document.querySelectorAll('.nd').forEach(b=>{const k=b.dataset.k,s=SK[k],kn=kennt(k),lk=!kn||(k==='flug'?!allMax():s.r&&!rk(s.r));b.className='nd'+(rk(k)?' has':'')+(canL(k)?' can':'')+(lk&&!rk(k)?' lock':'')+(kn?'':' fremd');b.querySelector('path').setAttribute('d',kn?s.g:ORTZ[s.o]);b.lastElementChild.textContent=kn?s.n:'';b.setAttribute('aria-label',kn?hiKl(s.n)+(k==='flug'?'':', Stufe '+rk(k)+' von '+s.m):'Unbekannte Fähigkeit');b.setAttribute('aria-pressed',k===sel)});

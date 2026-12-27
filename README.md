@@ -116,6 +116,8 @@ Der Heimathafen von Klaps Air, auf einem Damm im Meer westlich von Klapswil und 
 
 Ein Rundflug beginnt mit dem Ereignis `fhbo` und der Startzeit. Danach rechnet `flAt()` den Ort des Flugzeugs allein aus der gemeinsamen Uhr. Das Anwesenheitsfeld `fl` (`flPack`) trägt die Startzeit für später Dazukommende, dazu den Platz an Bord, die Zahl der Anhänger und das eingewiesene Flugzeug. Die Ereignisse (`apEv`) folgen ebenfalls der Uhr. Modus 62 ist der Rundflug, 63 das Einweisen, 64 der Gepäckschlepper, 65 die Mitfahrt auf einem Anhänger, 66 das Gepäckband.
 
+**Restaurant «Zum letzten Aufruf»** (`quelle/speis.js`), oberes Stockwerk, Südende: Bestelltes startet in der Küche, dreht eine Schlaufe und landet auf einem Tisch, manchmal auf einem anderen als angesagt. Klapsen fängt Teller in der Luft. Die Teller der Gäste (`rlaNP`) und die Essensschlacht (`rlaS`, alle 210 Sekunden) folgen der gemeinsamen Uhr, Bestellungen gehen als `rlab` mit Startzeit an alle. Offene Rechnungen treibt Oberkellner Otto Anflug zu Fuss ein.
+
 ## Tokoro
 Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug geschafft ist. Tokoro ist Japanisch und heisst «Ort». Das Quellwasser der Insel lässt alles aufquellen, und niemand findet das besonders.
 - **Fernflug:** Kabine mit Turbulenzen, in denen alles schwebt, Servierwagen und Notausgang. Dazu der Reisepass mit acht Stempeln.
@@ -223,6 +225,12 @@ Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, 
 Unter dem Himmel steht, was die gewählte Fähigkeit tut, was man schon hat und was der nächste Punkt bringt. Die Texte liegen in `quelle/sterne.js` (`SKT`). Unentdeckte bleiben ein Fragezeichen.
 
 Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
+
+## Attribute
+
+Jede Stufe gibt neben dem Fähigkeitspunkt einen Attributspunkt. Das Messblatt (Taste L, oder «Attribute» im Skilltree) verteilt sie auf acht Werte mit je zehn Plätzen: Watscheltempo, Klapskraft, Fresssack, Speckschicht, Schwimmtempo, Lungenvolumen, Sprungkraft, Rutschbauch. Ab fünf Punkten kommt je eine Sonderkraft dazu. Füsse, Flossen und Bauch wachsen sichtbar mit, auch bei Mitspielern.
+
+Werte und Punkte stehen in `quelle/b.js` (`ATT`, `attr(k)`, `atFrei()`), Messblatt, Körperform und Sonderkräfte in `quelle/attribut.js`. Fünf frühere Sterne (Flinke Füsse, Flossenkraft, Standfest, Torpedo, Tiefe Lunge) rechnet `attrAlt()` beim Laden in gleichwertige Punkte um.
 
 ## Laden
 

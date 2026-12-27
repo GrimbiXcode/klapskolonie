@@ -3,17 +3,12 @@
 // Beschreibung höchstens 100 Zeichen, Stufe höchstens 62, sonst reicht der Platz auf dem Handy nicht. test/sterne.mjs prüft das.
 const SKT={
  // Eis
- fuss:['Watscheln, aber mit Absicht.','12 % schneller zu Fuss','24 % schneller zu Fuss','36 % schneller. Die Füsse kommen kaum mit'],
- klaps:['Mehr Wumms in der Flosse. Geklapste fliegen weiter und denken länger nach.','Klapse sind ein Viertel stärker','Klapse sind um die Hälfte stärker','Klapse sind vier Fünftel stärker'],
  bau:['Baut Rutschen aus Eis. Eine Baubewilligung hat noch nie jemand verlangt.','Eine Rutsche, 25 Meter lang','Zwei Rutschen, je 50 Meter','Drei Rutschen, je 80 Meter'],
  dieb:['Steine aus fremden Nestern holen. Du nennst es Ausleihen.','Schneller klauen, 5 Steine tragen','Kaum ist er da, ist er weg. 7 Steine tragen'],
- stand:['Wer dich klapst, merkt: Da ist etwas im Weg.','Du fliegst ein Viertel weniger weit','Du fliegst nur noch halb so weit'],
  schnee:['Klapst du ins Leere, fliegt ein Schneeball. Das Leere hat angefangen.','Schneebälle werfen','Schneebälle fliegen weiter und treffen härter'],
  schleich:['Auf Zehenspitzen. Pinguine haben welche, man muss nur suchen.','Wachen sehen dich 2 Meter später','Wachen sehen dich 4 Meter später'],
  // Wasser
  fed:['Du kannst schwimmen. Für einen Pinguin war es langsam Zeit.','Das Meer gehört dir'],
- torp:['Schnabel voraus, Flossen anlegen, nicht an Bremsen denken.','17 % schneller schwimmen','33 % schneller schwimmen','50 % schneller, und du springst höher heraus'],
- lung:['Länger tauchen. Atmen wird sowieso überschätzt.','23 Sekunden Luft','32 Sekunden Luft','41 Sekunden Luft'],
  spurt:['Klapsen unter Wasser gibt einen Schub. Der Orka hasst das.','Schub alle 1,9 Sekunden','Schub alle 1,2 Sekunden, und er hält länger'],
  sonar:['Beim Schwimmen siehst du Fische und Orka auf der Karte. Der Orka sieht dich auch ohne Karte.','Echolot auf der Karte, zeigt auch Versunkenes'],
  welle:['Höher aus dem Wasser springen. Die Landung ist Privatsache.','Höhere Sprünge','Noch höher. Möwen beschweren sich'],

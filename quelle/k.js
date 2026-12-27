@@ -67,7 +67,7 @@ onEvent=(e,by)=>{
 };
 function skillCtx(){
   if(P.mode===10)return{t:'landen',f:endDrone};if(P.mode!==0||!inR(P.x,P.z))return null;
-  if(rk('kaffee')&&!pCof.br&&!wired()&&hypot(P.x-RS[0]-8.4,P.z-RS[1]-4.8)<1.7)return{t:'kaffee',h:1,f:()=>{P.kof=now+20+rk('kaffee')*22;S.en=min(100,S.en+20);inc('kaffee');gain(8);SFX.eat();SFX.up();puff(pCof.x,FY+1.7,pCof.z,14,1,2,-1,1.4)}};
+  if(rk('kaffee')&&!pCof.br&&!wired()&&hypot(P.x-RS[0]-8.4,P.z-RS[1]-4.8)<1.7)return{t:'kaffee',h:1,f:()=>{P.kof=now+20+rk('kaffee')*22;S.en=min(magen(),S.en+20);inc('kaffee');gain(8);SFX.eat();SFX.up();puff(pCof.x,FY+1.7,pCof.z,14,1,2,-1,1.4)}};
   if(rk('drohne')&&!drBusy()&&now>(P.drT||0)&&hypot(P.x-DPOS[0],P.z-DPOS[1])<1.9)return{t:'drohne',f:startDrone};
   return null;
 }
