@@ -113,10 +113,10 @@ const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl
  netz:()=>P.fe?['kab',P.fe.t,P.fe.hin,P.mode===73?1:0,P.fe.d,P.fe.zi]:null,
  ziele(dot){},
  ctx(){const f=P.fe;if(!f)return null;const x=P.x-KABX,z=P.z;if(P.mode===73)return{t:'absp',f:kabAb};
-  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=100;SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. '+feN()+' wird gerade gebaut.')}}};
+  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=magen();SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. '+feN()+' wird gerade gebaut.')}}};
   if(P.mode>1)return null;if(abs(x)<1.300&&z>12.300)return{t:'fecock',f:()=>{if(feReif()){SFX.gong();toast('«Wenn Sie darauf bestehen.»',1);feAnk()}else{SFX.gate();toast(pick(['«Nein.»','«Ich lese. Seite 4. Es geht um Landungen.»','«Wir sind schon da. Nur noch nicht dort.»']))}}};
   if(x<-2.600&&z<-10.900)return{t:'feklo',f:()=>{SFX.gate();toast(pick(['«Besetzt!»','«Immer noch besetzt.»','«Ich habe Meilen gesammelt. Hier drin.»']))}};
-  if(x>1.200&&z<-11.500)return P.ftm>now?null:{t:'fetom',f:()=>{P.ftm=now+6;S.en=min(100,S.en+25);dirty=true;SFX.dose_();SFX.eat();inc('jksaft');gain(3);toast(pick(['Tomatensaft. Schmeckt nur über den Wolken.','Der Saft trinkt zurück.','Rot. Immerhin.']))}};
+  if(x>1.200&&z<-11.500)return P.ftm>now?null:{t:'fetom',f:()=>{P.ftm=now+6;S.en=min(magen(),S.en+25);dirty=true;SFX.dose_();SFX.eat();inc('jksaft');gain(3);toast(pick(['Tomatensaft. Schmeckt nur über den Wolken.','Der Saft trinkt zurück.','Rot. Immerhin.']))}};
   if(!kabWag()&&hypot(x-KAG,z+10.300)<1.500)return{t:'fewag',f:()=>{P.mode=73;P.kw={v:0,z:-10.300,r:new Set()};P.vx=P.vz=0;SFX.klick();if((S.s.jkwag|0)<2)toast('Vorwärts und rückwärts rollen. Klapsen gibt Schub.');inc('jkwag')}};
   let b=null,bd=1.150;for(const q of KFR){if(KP_[q.n].weg>now)continue;const d=hypot(q.x-x,q.z+.1-z);if(d<bd){bd=d;b=q}}
   return b?{t:'fesitz',k:b.r*7+b.c,f:()=>{P.mode=74;P.ks={q:b,k:.5,s:0,t:now+1.200};P.vx=P.vz=0;SFX.gate();toast('Klapsen: um die Armlehne kämpfen')}}:null},
@@ -170,7 +170,7 @@ function fernTick(dt){
   for(const t of TRA){const f=t.v>1.500;if(f&&t.st_&&P.mode===0&&abs(P.y-LY)<2&&hypot(t.x-P.x,t.z-P.z)<11)verpasst();t.st_=!f}
   {const b=flPh();if(b==='flug'&&P.flb_==='board'&&P.mode===0&&obF()&&hypot(P.x+350,P.z-660)<24)verpasst('Der Rundflug ist weg. Er kommt wieder.');P.flb_=b}
   if(P.puB>now&&P.puN&&P.mode===4&&I.jp&&P.airT>.12){P.puN=0;P.vy=9.500;P.vx+=sin(P.yaw)*9;P.vz+=cos(P.yaw)*9;SFX.whoosh();puff(P.x,P.y+.3,P.z,18,3,1)}
-  const k=rk('kauto');if(k){if(!kaT)kaT=now+20;if(now>kaT&&P.mode<5){kaT=now+(k>1?60:90);SFX.automat();if((S.fi|0)<capFi()){S.fi=(S.fi|0)+1;toast('Taschenautomat: ein Fisch')}else{S.en=min(100,S.en+30);toast('Taschenautomat: Znüni')}dirty=true}}
+  const k=rk('kauto');if(k){if(!kaT)kaT=now+20;if(now>kaT&&P.mode<5){kaT=now+(k>1?60:90);SFX.automat();if((S.fi|0)<capFi()){S.fi=(S.fi|0)+1;toast('Taschenautomat: ein Fisch')}else{S.en=min(magen(),S.en+30);toast('Taschenautomat: Znüni')}dirty=true}}
  }
  // Flugzeug am Flughafen, Mitreisende, Schild an Gate 2
  const nah=FLt.visible;FEJ.visible=nah||ck()-FEF.t<60&&cam.position.x<0;if(FEJ.visible){const o=feJetLage();FEJ.position.set(o.x,o.y+(o.y<.7?sin(now*1.200)*.08:0),o.z);FEJ.rotation.set(-o.p*-1,o.w,0);for(const m of FEJ.f)m.rotation.z+=dt*(1+o.v);if(o.v>5&&o.y<1)puff(o.x,.2,o.z,3,4,3)

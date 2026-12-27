@@ -139,7 +139,7 @@ QMODI[90]=dt=>{const q=P.qs;if(!q||q.a===undefined){P.mode=0;return}q.t+=dt;P.vx
   for(const w of L)if(w.m!==q.wn&&w.h>.8&&w.u>194&&abs(q.u-w.u)<1.500&&q.h<.8&&!wa){q.s=w.m;q.dr=0;q.p=0;q.im=0;SFX.drwelle();SFX.up();toast((S.s.drsurf|0)<3?'Drauf! Links und rechts weg vom Schaum, springen dreht':'Drauf!',1);break}
   if(I.jp&&!luft){if(q.u<QSAND+1.500){qsAb();return}q.vh=5.500;SFX.jump()}}
  const[x,z]=qsXZ(q.u,q.v),y=max(sin(now*1.600)*.05,qsY(x,z)+.06,hw*.92);q.y=lerp(q.y,y,1-exp(-dt*9));P.x=QX+x;P.z=z;P.y=q.y+q.h+[.1,.86,.42][q.a];P.yaw+=adiff(q.w,P.yaw)*min(1,dt*10)};
-QKAM[90]=()=>P.qs?.g?13:9;QKLM[90]=()=>{const q=P.qs;if(!q)return;if(q.a===1){SFX.eat();S.en=min(100,S.en+6);puff(P.x,P.y+.4,P.z,8,2,3);inc('drgw');if(S.s.drgw%4===1)toast('Eine Wurst ab dem fahrenden Grill. Geht.')}else if(q.a===2&&qsKu){SFX.slap();SFX.squawk();qSag(qsKu,pick(QSKR));q.vv=(q.vv||0)+3}else{SFX.splash();puff(P.x+sin(P.yaw),P.y,P.z+cos(P.yaw),14,3,3);if(!q.s)q.vv=min(7,(q.vv||0)+2.500)}};
+QKAM[90]=()=>P.qs?.g?13:9;QKLM[90]=()=>{const q=P.qs;if(!q)return;if(q.a===1){SFX.eat();S.en=min(magen(),S.en+6);puff(P.x,P.y+.4,P.z,8,2,3);inc('drgw');if(S.s.drgw%4===1)toast('Eine Wurst ab dem fahrenden Grill. Geht.')}else if(q.a===2&&qsKu){SFX.slap();SFX.squawk();qSag(qsKu,pick(QSKR));q.vv=(q.vv||0)+3}else{SFX.splash();puff(P.x+sin(P.yaw),P.y,P.z+cos(P.yaw),14,3,3);if(!q.s)q.vv=min(7,(q.vv||0)+2.500)}};
 const qsN=QNETZ.push(()=>P.mode===90&&P.qs?P.qs.a+1:0)-1,qsN2=QNETZ.push(()=>[r2(QSD.w),QSD.s?1:0])-1;
 
 // ───────── Kurt rettet ─────────
@@ -207,7 +207,7 @@ const QSTA=['«Nein.»','«Zu gross.»','«Wir kaufen nichts. Auch nichts Kleine
 function qsTuer(i){SFX.klopf();if(!qsAlle()){toast(pick(QSTA));return}const[x,z,w]=QSTO[(i+1)%3];SFX.wupp();inc('drdienst');fade(()=>{P.x=QX+x+sin(w)*1.600;P.z=z+cos(w)*1.600;P.y=gl(P.x,P.z,qsY(x,z)+1);P.vx=sin(w)*5;P.vz=cos(w)*5;P.vy=3;toAir(0);P.vy=3;P.yaw=w;wKam(w);SFX.plopp();toast(pick(['Dienstweg. Du bist jetzt etwas schmaler.','Es ging. Bitte nicht nachmessen.']))})}
 
 // ───────── Grill und Würste ─────────
-const qsEss=(e,t)=>{S.en=min(100,S.en+e);SFX.eat();puff(P.x,P.y+1,P.z,6,1.500,2);gain(2);if(t)toast(t)};
+const qsEss=(e,t)=>{S.en=min(magen(),S.en+e);SFX.eat();puff(P.x,P.y+1,P.z,6,1.500,2);gain(2);if(t)toast(t)};
 /** Fliegende Wurst i bei Grillinspektion: Ort, oder null */
 const qsWurst=(i,t)=>{const a=t-11.500-i*.62;if(a<0||t>43)return null;const c=floor(a/9.900),b=a%9.900,n=i+c*16;return{n,x:QSGP[0]+cos(i*2.400+b*.35)*(1.500+b*.75),z:QSGP[1]+1+sin(i*2.400+b*.35)*(1.200+b*.65),y:qsY(...QSGP)+1.100+b*.2+(b/9.900)**3*6+.25*sin(b*3+i),b}};
 QEV.qsw=(by,my,n)=>{QSWE.set(num(n,0,999)|0,now);if(QSWE.size>80)QSWE.clear();if(my){inc('drwurst');qsEss(14);gain(6);kette('Wurst');if(S.s.drwurst%5===1)toast(pick(['Gefangen und gegessen. Das Amt schaut weg.','Beweismittel vernichtet.','Knackig. Mit etwas Höhenluft.']))}};

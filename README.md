@@ -220,6 +220,12 @@ Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, 
 
 Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
 
+## Attribute
+
+Jede Stufe gibt neben dem Fähigkeitspunkt einen Attributspunkt. Das Messblatt (Taste L, oder «Attribute» im Skilltree) verteilt sie auf acht Werte mit je zehn Plätzen: Watscheltempo, Klapskraft, Fresssack, Speckschicht, Schwimmtempo, Lungenvolumen, Sprungkraft, Rutschbauch. Ab fünf Punkten kommt je eine Sonderkraft dazu. Füsse, Flossen und Bauch wachsen sichtbar mit, auch bei Mitspielern.
+
+Werte und Punkte stehen in `quelle/b.js` (`ATT`, `attr(k)`, `atFrei()`), Messblatt, Körperform und Sonderkräfte in `quelle/attribut.js`. Fünf frühere Sterne (Flinke Füsse, Flossenkraft, Standfest, Torpedo, Tiefe Lunge) rechnet `attrAlt()` beim Laden in gleichwertige Punkte um.
+
 ## Laden
 
 `vorbereiten()` in `quelle/schlank.js` übersetzt vor dem Startbild nur die Shader, die die Startkamera sieht. Die übrigen folgen danach mit `vorbereitenRest()` portionsweise im Hintergrund. Beim Messen bis zum Verschwinden des Ladeschirms warten, nicht nur bis der Startknopf frei ist.

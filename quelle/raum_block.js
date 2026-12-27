@@ -271,6 +271,6 @@ Object.assign(DTU,{
  bzug:d=>nur(d,3,()=>{SFX.tuut();puff(d.x,d.y+.6,d.z,18,1,2);toast(pick(['Nächster Halt: Sockenschublade.','Der Zug hat null Minuten Verspätung. Verdächtig.']))}),
  bkuck:d=>nur(d,3,()=>{for(let i=0;i<3;i++)setTimeout(()=>{tone(880,880,.14,.18,'triangle');setTimeout(()=>tone(700,700,.2,.18,'triangle'),170)},i*480);toast(pick(['Kuckuck! Es ist Teezeit. Wie immer.','Tante Käthi: «Er ist sensibel!»']))}),
  brak:d=>nur(d,6,()=>{SFX.rakete();puff(d.x,d.y+.3,d.z+1,50,3,3);setTimeout(()=>{SFX.pfrt();toast('Pfft. Halb gezündet, halb fertig.')},1100)}),
- bgrill:d=>nur(d,8,()=>{SFX.eat();S.en=min(100,S.en+15);puff(d.x,d.y+1.1,d.z-1,14,1,1.5);toast('Cervelat vom Dach. Schmeckt nach Freiheit und Taube.')}),
+ bgrill:d=>nur(d,8,()=>{SFX.eat();S.en=min(magen(),S.en+15);puff(d.x,d.y+1.1,d.z-1,14,1,1.5);toast('Cervelat vom Dach. Schmeckt nach Freiheit und Taube.')}),
  btaub:d=>nur(d,3,()=>{SFX.federn();puff(d.x,d.y+.5,d.z,30,3,3);hearts(d.x,d.y+1,d.z,6);toast(pick(['Gurr. (Das heisst: mehr.)','Eine Taube notiert sich dein Gesicht.']));gain(2)})});
 }

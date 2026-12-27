@@ -177,7 +177,7 @@ function grCtx(){if(P.mode===58)return P.gw?null:{t:'gab',f:bandAb};if(P.mode>1|
  if(zuB(GKIS,2.200)&&(S.mk|0)>0&&S.wear!==24)return{t:'ghelm',f:()=>{inc('ghelm');ziehAn(24,'Helm auf. Er riecht nach Schnitzel.')}};
  if(zuB(GUHR,2.300))return{t:'gstem',f:stempeln};
  if(zuB(GBU,3.300))return trag()?{t:'gbros',f:()=>{const g=P.br.pop();act('gbd',g);inc('gband');if((S.mk|0)===2&&mN()<=10)toast(mN()+' von 10')}}:{t:'gband',f:()=>{P.mode=58;P.gw=null;P.bs=1;P.vx=P.vz=P.vy=0;P.ride=null;SFX.gate();inc('gfahr')}};
- if(zuB(GKAN,2.600))return now<(P.gkaT||0)?null:{t:'gkant',f:()=>{P.gkaT=now+25;S.en=min(100,S.en+60);SFX.eat();SFX.knusper();inc('gkant');gain(8);toast(pick(['Was ist da drin? … Panade.','Paniertes, gefüllt mit Paniertem.','Der Maulwurf hinter der Theke nickt. Oder er schläft.']));dirty=true}};
+ if(zuB(GKAN,2.600))return now<(P.gkaT||0)?null:{t:'gkant',f:()=>{P.gkaT=now+25;S.en=min(magen(),S.en+60);SFX.eat();SFX.knusper();inc('gkant');gain(8);toast(pick(['Was ist da drin? … Panade.','Paniertes, gefüllt mit Paniertem.','Der Maulwurf hinter der Theke nickt. Oder er schläft.']));dirty=true}};
  if(zuB(GLIF,2.400)&&S.mk>3)return{t:'slift',f:()=>sRein(1)};
  if(zuB(GLIF,2.400))return{t:'glift',f:spruch(['Lift kommt gleich.','Der Knopf leuchtet. Seit 1987.','Von weit unten hört man Liftmusik.'])};
  if(zuB(GDIR,2.200))return{t:'gdir',f:spruch(['«Wir sind in einer Sitzung.» Man hört Kauen.','«Tiefer graben!», ruft jemand durch die Tür.','Der Teppich knirscht. Er ist wirklich paniert.'])};
