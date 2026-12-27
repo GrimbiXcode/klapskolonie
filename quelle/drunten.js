@@ -54,10 +54,10 @@ function kopfTick(dt){const z=P.kz>now?PI:0;if(calm){if(abs(kDr-z)>.01&&!kDrF){k
 const kopfK=()=>kDr>PI/2?-1:1;                                         // Vorzeichen für links und rechts
 
 // ───────── Bumerang ─────────
-// Bahn: Schleife aus dem Startpunkt hinaus und zurück. Trifft hin und zurück. Fangen: Klaps kurz vor der Rückkehr
+// Bahn: fast gerade hinaus, damit man zielen kann, und im weiten Bogen zurück. Trifft hin und zurück. Fangen: Klaps kurz vor der Rückkehr
 const BUG=merge([[new T.TubeGeometry(new T.QuadraticBezierCurve3(new V3(-.42,0,-.2),new V3(0,0,.42),new V3(.42,0,-.2)),14,.06,6),p=>abs(p.x)>.3?'#fff3d0':abs(p.x)>.2?'#d8322f':'#a8683a',M4(0,0,0,0,0,0,1,.45,1)]]);SHARED.add(BUG);
 const BUFL=[],buD=1.250;let buI=null;
-const buOrt=(b,k)=>{const f=sin(k*PI)*b.R,s=sin(k*TAU)*b.R*.3,z=b.by===NET.me?P:remotes.get(b.by)||b,q=k*k;return[lerp(b.x,z.x,q)+sin(b.w)*f+cos(b.w)*s,lerp(b.y,(z.y||0)+.75,q)+sin(k*PI)*.35*b.o,lerp(b.z,z.z,q)+cos(b.w)*f-sin(b.w)*s]};
+const buOrt=(b,k)=>{const f=sin(k*PI)*b.R,s=sin(k*TAU)*b.R*(k<.5?.07:.3),z=b.by===NET.me?P:remotes.get(b.by)||b,q=k*k;return[lerp(b.x,z.x,q)+sin(b.w)*f+cos(b.w)*s,lerp(b.y,(z.y||0)+.75,q)+sin(k*PI)*.35*b.o,lerp(b.z,z.z,q)+cos(b.w)*f-sin(b.w)*s]};
 /** Wirft einen Bumerang R Meter weit. o: −1 an der Decke. dann(o) wird für jeden Treffer gerufen */
 function buWurf(R,dann){if(P.bu)return false;P.bu={t:now,R,w:P.yaw,hit:new Set(),dann};act('dbu',r2(P.x),r2(P.y),r2(P.z),r2(P.yaw),R,P.kz>now?-1:1);SFX.drbum();inc('drwurf');return true}
 function buKl(){if(P.bu){if(!P.bu.f&&now-P.bu.t>buD-.5){P.bu.f=1;return true}return false}const n=P.buL?max(1,rk('bumer')):rk('bumer');if(!n||P.mode!==0&&P.mode!==86)return false;return buWurf((n>1?16:P.buL?13:10)*((P.buS|0)>2?2:1))}
