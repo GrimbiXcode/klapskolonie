@@ -13,7 +13,7 @@ const UMGEBUNG = new Set(['undefined', 'NaN', 'Infinity', 'arguments', 'window',
   ...Object.getOwnPropertyNames(globalThis).filter(n => /^[A-Z]|^(is|parse|encode|decode|structuredClone|queueMicrotask)/.test(n))]);
 /** frei: Namen aus dem Spiel. geschrieben: davon zugewiesene. unbekannt: gibt es nirgends. doppelt: heisst im Spiel schon etwas */
 export function freie(t, spiel) {
-  const baum = lies(t), eigen = vars(baum, sammle(baum.body, new Set())), frei = new Set(), geschrieben = new Set(), unbekannt = new Set();
+  const baum = lies(t), eigen = vars(baum, sammle(baum.body, new Set())), frei = new Set(), geschrieben = new Set(), unbekannt = new Set(), vielleicht = new Set();
   const nimm = (name, S, schreibt) => { if (S.some(s => s.has(name))) return; if (spiel.has(name)) { frei.add(name); if (schreibt) geschrieben.add(name); } else if (!UMGEBUNG.has(name)) unbekannt.add(name); };
   const ziel = (p, S) => { if (p.type === 'Identifier') nimm(p.name, S, true); else if (p.type === 'MemberExpression') geh(p, S); else if (p.type === 'AssignmentPattern') { ziel(p.left, S); geh(p.right, S); } else if (p.type === 'Property') { if (p.computed) geh(p.key, S); ziel(p.value, S); } else for (const k of kinder(p)) ziel(k, S); };
   const deko = (p, S) => { if (!p || p.type === 'Identifier') return; if (p.type === 'AssignmentPattern') { deko(p.left, S); geh(p.right, S); } else if (p.type === 'Property') { if (p.computed) geh(p.key, S); deko(p.value, S); } else for (const k of kinder(p)) deko(k, S); };
@@ -21,6 +21,7 @@ export function freie(t, spiel) {
     if (!n) return;
     switch (n.type) {
       case 'Identifier': nimm(n.name, S); return;
+      case 'UnaryExpression': if (n.operator === 'typeof' && n.argument.type === 'Identifier') vielleicht.add(n.argument.name); geh(n.argument, S); return; // mit typeof geprüfte Namen dürfen fehlen
       case 'MemberExpression': geh(n.object, S); if (n.computed) geh(n.property, S); return;
       case 'Property': case 'PropertyDefinition': case 'MethodDefinition': if (n.computed) geh(n.key, S); geh(n.value, S); return;
       case 'VariableDeclarator': deko(n.id, S); geh(n.init, S); return;
@@ -38,5 +39,5 @@ export function freie(t, spiel) {
     if (istFn(n)) { const s = new Set(n.id ? [n.id.name] : []); for (const p of n.params) muster(p, a => s.add(a)); if (n.type !== 'ArrowFunctionExpression') s.add('arguments'); vars(n.body, s); const T = [s, ...S]; for (const p of n.params) deko(p, T); geh(n.body, T); return; }
     for (const k of kinder(n)) geh(k, S);
   }
-  geh(baum, [eigen]); return { frei: [...frei].sort(), geschrieben: [...geschrieben], unbekannt: [...unbekannt], doppelt: [...eigen].filter(n => spiel.has(n)) };
+  geh(baum, [eigen]); return { frei: [...frei].sort(), geschrieben: [...geschrieben], unbekannt: [...unbekannt].filter(n => !vielleicht.has(n)), doppelt: [...eigen].filter(n => spiel.has(n)) };
 }

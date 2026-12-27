@@ -471,6 +471,7 @@ function makePenguin(st,color,art=0){
 }
 // Modi: 0 stehen/gehen, 1 Bauch, 2 geklapst, 3 schwimmen, 4 Luft, 5 Rutsche
 function posePenguin(o,mode,sp,pitch,roll,dt,tm){
+  if(mode===83){mode=abs(pitch)>.25?4:0;sp*=.18} // Riese auf Tokoro: geht wie ein Pinguin, nur langsamer im Takt
   const u=o.u,b=u.b,ly=mode===1||mode===2||mode===3||mode===5||mode===61;
   const tx=ly?PI/2:mode===6?.28-pitch*.8:0;if(mode===7||u.bx)packPose(o,mode,tm);u.pit=mode===4?pitch:adiff(u.pit,0)+adiff(tx+(mode===3||mode===5||mode===1?-pitch:0),u.pit)*(1-exp(-dt*12));
   u.tilt.rotation.set(u.pit,0,0);b.rotation.y=roll;u.my=lerp(u.my,mode===3?.45:ly?.4:.62,1-exp(-dt*14));u.tilt.position.y=u.my;
