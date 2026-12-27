@@ -50,6 +50,8 @@ Gespeichert werden Discord-ID, Anzeigename und Spielstände, sonst nichts. Eine 
 
 Die Taste steht auf dem Startbildschirm, im Spiel unter der Karte (auf flachen Bildschirmen nur im Menü). Safari auf dem iPhone kann Webseiten nicht im Vollbild zeigen, dort fehlt sie.
 
+Im Vollbild sperrt das Spiel Browser-Kürzel wie Strg + W, soweit der Browser es erlaubt. Esc öffnet dann das Menü, langes Esc verlässt das Vollbild.
+
 ## Steuerung
 
 Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustaste klapst, rechte führt die Aktion aus. **Esc** öffnet das Menü mit den Optionen und gibt die Maus frei. Controller werden erkannt, sobald man eine Taste drückt, und bedienen auch Menü und Startbildschirm. Die ganze Belegung steht im Menü unter **Steuerung**.
