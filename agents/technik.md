@@ -77,6 +77,12 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 - Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt.
 - Bereichsprüfungen im Spiel (`inG`, `inL`, `inA`) enden bei `WELTX`. Neue Prüfungen wie `P.x > 165` ebenso begrenzen, sonst gilt der Weltteil als Skiberg. Mitspieler drüben haben `r.weg`.
 
+## Tasten
+
+- **Nie Strg, Alt oder die Windows-Taste belegen.** Strg + W (Laufen) schliesst den Tab, und keine Seite kann das verhindern. Der Benutzer bekam so mitten im Spiel die Frage «Seite verlassen». Die Nachfrage (`beforeunload` in `steuer.js`) bleibt als letzte Sicherung.
+- **Shift nur als Zweitbelegung.** Fünfmal Shift öffnet bei Windows die Einrastfunktion. Haupttaste für Bauch und Tauchen ist X, Texte nennen X.
+- Belegung in `KM` (`e.js`), Hilfetext in `stText()` (`steuer.js`).
+
 ## Mehrspieler
 
 - **Alles Regelmässige allein aus `ck()` berechnen:** Fahrzeuge, Ereignisse, Rundgänge. Dann stimmt es bei allen ohne Netzverkehr und ohne Gastgeber.
