@@ -16,7 +16,7 @@ TBAU.push(function*(g){tjG=new T.Group();g.add(tjG);const[X,Z]=TJP;
  tjK=new T.InstancedMesh(RBX(.19,.17,.09),new T.MeshStandardMaterial({roughness:.4}),40);tjK.castShadow=false;for(let i=0;i<40;i++)tjK.setColorAt(i,col('#fff'));tjG.add(tjK);
  tjG.position.set(TX+X,EBN,Z);tjG.rotation.y=-PI/2;
  // Feste Wände. Fährt das Haus herum, sind sie aus
- tjS=[];const W=(x,z,hx,hz)=>{const o={t:0,x:TX+X-z,z:Z+x,hx:hz,hz:hx,c:1,s:0,y0:EBN,y1:EBN+2.900};addS(o);tjS.push(o)};W(-2,0,.1,2.200);W(2,0,.1,2.200);W(-1.400,2.150,.570,.1);W(1.400,2.150,.570,.1);W(0,-2.200,1.950,.1);W(0,-1.600,.4,.6);W(0,.32,1.060,.06);
+ tjS=[];const W=(x,z,hx,hz)=>{const o={t:0,x:TX+X-z,z:Z+x,hx:hz,hz:hx,c:1,s:0,y0:EBN,y1:EBN+2.900};addS(o);tjS.push(o)};W(-2,0,.1,2.200);W(2,0,.1,2.200);W(-1.400,2.150,.570,.1);W(1.400,2.150,.570,.1);W(0,-2.200,1.950,.1);W(0,-1.600,.4,.6);W(0,.32,.85,.06);
  {const q=tAt.Z.tjs,p=new T.PlaneGeometry(1.500,.55),u=p.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getX(i)?q[2]:q[0],u.getY(i)?q[1]:q[3]);tjT=new T.Mesh(p);tjT.position.set(0,2.560,2.250);tjT.visible=false;tjG.add(tjT)}yield 1});
 TWEG_.push(()=>{tjG=tjK=tjZ=tjA=tjT=null;tjS=0;P.tj=0});
 

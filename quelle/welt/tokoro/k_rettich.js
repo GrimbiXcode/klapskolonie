@@ -18,7 +18,7 @@ TWEG_.push(()=>{tqM=tqH=tqX=tqF=null;tqP=0;tqN=-9;P.tqr=0});
 // Wo liegt er zur Zeit t? Vor dem Start oben, nach der Fahrt als Steg im Wasser
 const tqBahn=t=>{const k=clamp((t-2.500)/TQT,0,1),u=k*k*(1.700-.7*k),p=tqCrv.getPointAt(u),v=tqCrv.getTangentAt(u),h=(x,z)=>max(tHoch(TX+x,z),-.35),y=h(p.x,p.z),y2=h(p.x+v.x*3,p.z+v.z*3),y3=h(p.x-v.x*3,p.z-v.z*3),lauf=k>0&&k<1;return{x:p.x,z:p.z,y:max(y,(y2+y3)/2)+.95+(lauf?.18*abs(sin(t*8)):0)-(k>=1?.35:0),w:atan2(v.x,v.z),n:atan2(y3-y2,6),k,lauf}};
 const tqWo=()=>tqF?tqBahn(ck()-tqF.t0):tqX?tqBahn(0):null,tqAktiv=()=>tqX&&ck()-tqX.t<(tqF?max(TQDA,tqF.t0-tqX.t+55):TQDA);
-TNETZ.push(()=>P.mode===97?r2(P.tqr?.u||0):0);const TQNZ=TNETZ.length-1;
+TNETZ.push(()=>tqAktiv()?[r2(tqX.t),tqF?r2(tqF.t0):0]:0);const TQNZ=TNETZ.length-1;
 TEV.tqz=(by,my,k)=>{const e=tEreig(6);if(!e||tqX)return;tqP+=num(k,0,2);tqC=now;if(tDa(TQR.x,TQR.z,60))sfxAt('zieh',TX+TQR.x,TQR.z,50)};
 TEV.tqx=(by,my)=>{if(!tqX)tqLos()};
 function tqLos(){tqX={t:ck(),n:tqN};tqF=null;const x=TX+TQR.x,z=TQR.z;if(!tDa(TQR.x,TQR.z,120)){toast('Vom Feld her: ein sehr langes «Plopp».');return}
@@ -28,7 +28,7 @@ function tqZieh(){if(now<(P.tqz||0))return;P.tqz=now+.42;const f=(ck()%1),takt=f
 const tqFeld=()=>hypot(tdX()-TQR.x,P.z-TQR.z)<3.600&&P.y<EBN+2;
 TKLAPS.unshift((x,z)=>{if(tEreig(6)&&!tqX&&tqFeld()){tqZieh();return true}return false});
 // ───────── Mitfahren ─────────
-TEV.tqt=(by,my,t)=>{t=num(t,0,1e10);if(tqX&&(!tqF||ck()-tqF.t0>TQT+9)&&abs(t-ck())<20)tqF={t0:t}};
+TEV.tqt=(by,my,t)=>{t=num(t,0,1e10);if(tqX&&(!tqF||ck()-tqF.t0>TQT+9)&&abs(t-ck())<20)tqF={t0:t};else if(tqF&&abs(t-tqF.t0)<3)tqF.t0=min(t,tqF.t0)};
 function tqAuf(){P.mode=97;P.tqr={u:0,s:floor(Math.random()*4)};P.vx=P.vy=P.vz=0;SFX.up()}
 function tqLoch(){SFX.whoosh();fade(()=>{if(!tqX)return;if(!tqF||ck()-tqF.t0>TQT+6){tqF={t0:ck()+1.500};tAct('tqt',tqF.t0)}const t=ck()-tqF.t0;if(t<TQT+3){tqAuf();wKam(tqWo().w,.3)}else{const w=tqWo();P.x=TX+w.x;P.z=w.z;P.y=w.y+3;P.mode=0;toAir(0)}toast('Drei Sekunden Wurzel. Jetzt festhalten: links und rechts Gewicht verlagern.')})}
 TEV.tqs=(by,my)=>{if(my||P.mode!==97)return;P.tqr.u+=(Math.random()<.5?-1:1)*1.100;SFX.slap();toast('Jemand macht sich Platz.')};
@@ -43,7 +43,7 @@ TCTX.unshift((x,z)=>{if(P.mode===97)return{l:'Abspringen',f:()=>{I.jp=1}};if(P.m
  if(e&&!tqX&&tqFeld())return{l:'Ziehen, im Takt',f:tqZieh};if(!tqAktiv())return null;
  if(hypot(x-TQR.x,z-TQR.z)<3.200&&P.y<EBN+2)return{l:'Ins Loch springen',f:tqLoch};const w=tqWo();
  if(w&&hypot(x-w.x,z-w.z)<4.500&&abs(P.y-w.y)<4){if(w.k<=0)return{l:'Auf den Rettich steigen',f:()=>{if(!tqF||ck()-tqF.t0>TQT+9){tqF={t0:ck()+1};tAct('tqt',tqF.t0)}tqAuf();toast('Links und rechts Gewicht verlagern.')}};if(w.k>=1)return{l:'Vom Steg abbeissen',f:()=>{tdEss(25);puff(P.x,P.y+1,P.z,8,2,2);toast('Der Steg schmeckt nach Rettich. Es ist ein Rettich.')}}}return null});
-TTAKT.push(dt=>{const e=tEreig(6);if(e&&e.n!==tqN){tqN=e.n;tqP=0;if(!tqX||!tqAktiv())tqX=tqF=null}if(!e&&!tqAktiv())tqN=-9;
+TTAKT.push(dt=>{const e=tEreig(6);if(!tqX)for(const q of remotes.values()){const a=tNetz(q,TQNZ);if(Array.isArray(a)&&abs(ck()-num(a[0],0,1e10))<TQDA+30){tqX={t:num(a[0],0,1e10),n:tqN};tqF=a[1]?{t0:num(a[1],0,1e10)}:null;if(!tqAktiv())tqX=tqF=null;break}}if(e&&e.n!==tqN){tqN=e.n;tqP=0;if(!tqX||!tqAktiv())tqX=tqF=null}if(!e&&!tqAktiv())tqN=-9;
  if(e&&!tqX){const p=tqP+e.t*.3;if(p>=TQZ||e.t>56)if(tqP>=TQZ-e.t*.3||e.t>56){tAct('tqx')}
   // Der Rettich ruckt und kommt langsam hoch
   const k=clamp(p/TQZ,0,1),r=now-(tqC||0)<.3?.12:.03;tdRM.setMatrixAt(TQR.i,M4(TX+TQR.x+sin(now*31)*r,EBN+.15*TQR.s*k,TQR.z+cos(now*27)*r,sin(TQW)*0+.1*sin(ck()*TAU),TQR.w,-.12*k,TQR.s*1.350));tdRM.instanceMatrix.needsUpdate=true}

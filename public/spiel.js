@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='bdf2f905f4';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='7e7306c636';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -96,7 +96,7 @@ if(!pLies().length){ // vor 1.11 gab es nur einen Stand; war er im Konto, heisst
   try{localStorage.setItem(PLK,JSON.stringify(PL));if(m){localStorage.setItem(PLM+'alt',m);localStorage.removeItem('klapskolonie-konto')}}catch(e){}}
 let pAkt=PL[0];try{const a=localStorage.getItem(PLA);pAkt=PL.find(p=>p.id===a)||pAkt}catch(e){}
 let KEY=pAkt.k,S=fresh();
-function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,9)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.dk=num(S.dk,0,9)|0;S.db=num(S.db,0,1e6)|0;S.dt=num(S.dt,0,255)|0;S.zb=S.zb?1:0;S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,29)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
+function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,14)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.dk=num(S.dk,0,9)|0;S.db=num(S.db,0,1e6)|0;S.dt=num(S.dt,0,255)|0;S.zb=S.zb?1:0;S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,30)|0;S.o1=num(S.o1,0,1048575)|0;S.o2=num(S.o2,0,1048575)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
 const STN=['Küken','Jungvogel','Erwachsen'];
@@ -206,7 +206,7 @@ function wandWache(o,x,y,z,dt){const m=o.mode;if(m>4||m===3||o.ab||!solidZ(o))re
 }
 const aIn=(x,y,z,m)=>{for(const b of aNear(x,z)){if(b.off||b.th||y>b.y1+m||y<b.y0-m)continue;const dx=x-b.x,dz=z-b.z;if(b.t===1){if(dx*dx+dz*dz<(b.r+m)**2)return b;continue}const lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c;if(abs(lx)<b.hx+m&&abs(lz)<b.hz+m&&y<sTop(b,lz)+m)return b}return null};
 const aLos=(a,b)=>{const d=hypot(b.x-a.x,b.y-a.y,b.z-a.z),n=max(1,Math.ceil(d/.7));for(let i=1;i<n;i++)if(aIn(lerp(a.x,b.x,i/n),lerp(a.y,b.y,i/n)+1,lerp(a.z,b.z,i/n),0))return false;return true};
-function aCam(a,p){const un=inU(a.x,a.y,a.z),sn=inS(a.x,a.y,a.z);if(!un&&!sn&&!inV(a.x,a.y,a.z)&&!inA(a.x,a.z)&&!fernW(a.x)&&!inG(a.x,a.z)&&!inL(a.x,a.z))return;const n=18;for(let i=1;i<=n;i++){const k=i/n,x=lerp(a.x,p.x,k),y=lerp(a.y,p.y,k),z=lerp(a.z,p.z,k);if(aIn(x,y,z,.28)||y<(un?UY:sn?sBod(x,z):H(x,z))+.3||sn&&y>sDek(x,z)-.35){const q=max(sn?.02:.16,k-(sn?.1:.08));p.set(lerp(a.x,p.x,q),lerp(a.y,p.y,q)+(sn?0:(1-q)*.45),lerp(a.z,p.z,q));return}}}
+function aCam(a,p){const un=inU(a.x,a.y,a.z),sn=inS(a.x,a.y,a.z);if(!un&&!sn&&!inV(a.x,a.y,a.z)&&!inA(a.x,a.z)&&!fernW(a.x)&&!inG(a.x,a.z)&&!inL(a.x,a.z))return;const n=18,wi=min(1,P.gr||1);for(let i=1;i<=n;i++){const k=i/n,x=lerp(a.x,p.x,k),y=lerp(a.y,p.y,k),z=lerp(a.z,p.z,k);if(aIn(x,y,z,.28*wi)||y<(un?UY:sn?sBod(x,z):H(x,z))+.3*wi||sn&&y>sDek(x,z)-.35){const q=max(sn?.02:.16,k-(sn?.1:.08));p.set(lerp(a.x,p.x,q),lerp(a.y,p.y,q)+(sn?0:(1-q)*.45*wi),lerp(a.z,p.z,q));return}}}
 // Weltgrenze: Heimatmeer, Strasse zum Krater, Krater
 const inWorld=(x,z)=>fernW(x)?!!fernO(x)&&!weltGrenze({x,z}):inLW(x,z)||x>167&&x<563&&z>-178&&z<218||x>100&&x<200&&abs(z)<62||hypot(x,z)<153||atR(x,z)<179||abs(x-32)<34&&z<-110&&z>-215;
 function bound(o){if(fernW(o.x)){o.okx=undefined;return weltGrenze(o)}if(inV(o.x,o.y,o.z)||inN(o.x,o.y,o.z)||o.mode>53&&o.mode!==70){o.okx=undefined;return false}if(o.y>14&&o.mode===4){o.okx=undefined;return false}if(inL(o.x,o.z)&&!inWorld(o.x,o.z)){if(o.mode===26||o.mode===27)return false;if(o.x<-165&&o.z>500&&o.z<900){if(o.okx!==undefined&&hypot(o.okx-o.x,o.okz-o.z)<9){o.x=o.okx;o.z=o.okz}else{o.x=clamp(o.x,-547,-206);o.z=clamp(o.z,530,867)}return true}if(o.x>184&&o.z>500&&o.z<900){if(o.okx!==undefined&&hypot(o.okx-o.x,o.okz-o.z)<5){o.x=o.okx;o.z=o.okz}else{const k=145/gRad(o.x,o.z);o.x=GRX+(o.x-GRX)*k;o.z=GRZ+(o.z-GRZ)*k}return true}if(o.x>150&&o.okx>165){o.z=219;return true}{const X_=XR(o.z)-.5;o.x=clamp(o.x,-X_,X_)};o.z=min(o.z,LZE-.5);return true}if(o.x>165&&o.z>-181&&!inWorld(o.x,o.z)){o.x=clamp(o.x,167.5,562.5);o.z=clamp(o.z,-177.5,217.5);return true}if(inWorld(o.x,o.z)){o.okx=o.x;o.okz=o.z;return false}const A=atR(o.x,o.z)<hypot(o.x,o.z),cx=A?AX:0,cz=A?AZ:0,R=A?178.5:152.5,d=hypot(o.x-cx,o.z-cz);let x=cx+(o.x-cx)*R/d,z=cz+(o.z-cz)*R/d;if(hypot(x-o.x,z-o.z)>3&&o.okx!==undefined){x=o.okx;z=o.okz}o.x=x;o.z=z;return true}
@@ -1503,7 +1503,7 @@ function syncRemotes(dt){
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
     // In der Gondel zählt Kabine und Platz: Die eigene Position käme immer etwas zu spät und schwebte hinter der Kabine her
     r.gc=-1;if(r.mode===18&&Number.isInteger(m[16])&&m[16]>99&&m[16]<100+GNC*10){r.gc=floor((m[16]-100)/10);r.gsl=m[16]%10;[r.x,r.y,r.z]=gSitz(gCab(r.gc),r.gsl)}
-    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.set(0,r.yaw,lerp(r.o.rotation.z,r.mode===86||r.mode===87?PI:0,min(1,dt*9)),'YXZ');posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
+    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.set(0,r.yaw,lerp(r.o.rotation.z,r.mode===86||r.mode===87?PI:0,min(1,dt*9)),'YXZ');posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]*min(1,r.gr||1));trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]*min(1,r.gr||1));
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);
     const n=q.presence.ns;
@@ -2950,7 +2950,7 @@ function krakTick(dt,pl){
   const ang=ARM.some(A=>now-A.t0<2.6);kCol2.copy(KRC[calmK?AT.aw>0?3:2:ang?1:0]);krS.material.color.lerp(kCol2,min(1,dt*3));krS.scale.set(1+sin(now*1.5)*.02,1+sin(now*(la?16:1.5))*(la?.06:.03),1);krB.rotation.y+=adiff(hypot(P.x-KPIT[0],P.z-KPIT[1])<40&&P.y<-30?atan2(P.x-KPIT[0],P.z-KPIT[1]):sin(now*.1)*1.5,krB.rotation.y)*min(1,dt*1.5);
   krE.forEach((g,i)=>{const bl=((now*.23+i*.02)%1)<.03;g.scale.y=la?.25:bl?.1:1;g.pu.rotation.set(clamp((krB.position.y+4.4-P.y)*.04,-.5,.5),0,0)});if(la&&Math.random()<.5)puff(KPIT[0],KY+9,KPIT[1],3,6,5,-4,2.5);
   ARM.forEach((A,k)=>{armPose(A,k);const kt=A.kt>now;for(let i=0;i<ASEG;i++){const p=A.p[i],n=A.p[min(ASEG-1,i+1)],b=A.p[max(0,i-1)],r=lerp(1.25,.17,(i/(ASEG-1))**.8);D.position.copy(p);D.up.set(0,1,0);D.lookAt(_t.set(p.x+n.x-b.x,p.y+n.y-b.y,p.z+n.z-b.z));D.scale.set(r,r,max(r*1.25,n.distanceTo(b)*.42));D.updateMatrix();armM.setMatrixAt(k*ASEG+i,D.matrix);kCol2.copy(krS.material.color);if(kt)kCol2.lerp(KRC[2],.8).multiplyScalar(1.3+.4*sin(now*8-i));armM.setColorAt(k*ASEG+i,kCol2)}
-    if(play&&P.mode===3&&!(P.safe>now)&&now-A.t0>.95&&now-A.t0<1.3&&!A.ck&&hypot(A.x-P.x,A.y-P.y-.4,A.z-P.z)<2.3){A.ck=1;P.mode=16;P.gr=k;P.gT=now+2.4;SFX.squawk();act('greif',k);dropA();inc('greif');dirty=true}});
+    if(play&&P.mode===3&&!(P.safe>now)&&now-A.t0>.95&&now-A.t0<1.3&&!A.ck&&hypot(A.x-P.x,A.y-P.y-.4,A.z-P.z)<2.3){A.ck=1;P.mode=16;P.grA=k;P.gT=now+2.4;SFX.squawk();act('greif',k);dropA();inc('greif');dirty=true}});
   D.up.set(0,1,0);armM.instanceMatrix.needsUpdate=true;armM.instanceColor.needsUpdate=true}
 
 // ───────── Quallen, Sternenwal, Schwärme ─────────
@@ -2999,7 +2999,7 @@ function atlModes(dt,wx,wz,mv,wy){
   P.sp=0;P.vx=P.vz=0;P.fr=max(0,P.fr-dt*.7);
   if(P.mode===15){const p=PLN[P.pn];P.x=p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=0;P.air=maxAir()}
   else if(P.mode===17){const c=CLAM[P.cm];P.x=c.x;P.z=c.z;P.y=c.y+.35;P.pitch=0}
-  else if(P.mode===16){const A=ARM[P.gr],o=A.tip;P.x=o.x;P.y=o.y-.6;P.z=o.z;P.yaw+=dt*4;P.sp=5;if(now>P.gT){P.mode=3;const a=atan2(P.x-KPIT[0],P.z-KPIT[1])+.4;P.vx=sin(a)*19;P.vz=cos(a)*19;P.vy=17;P.wurf=now+1.2;P.safe=now+4;SFX.whoosh();puff(P.x,P.y,P.z,30,5,4,-3);shake=.4}}
+  else if(P.mode===16){const A=ARM[P.grA|0],o=A.tip;P.x=o.x;P.y=o.y-.6;P.z=o.z;P.yaw+=dt*4;P.sp=5;if(now>P.gT){P.mode=3;const a=atan2(P.x-KPIT[0],P.z-KPIT[1])+.4;P.vx=sin(a)*19;P.vz=cos(a)*19;P.vy=17;P.wurf=now+1.2;P.safe=now+4;SFX.whoosh();puff(P.x,P.y,P.z,30,5,4,-3);shake=.4}}
 }
 function atlCtx(){
   if(P.mode===14)return{t:'ab',f:dismountH};if(!inA(P.x,P.z))return null;
@@ -3844,7 +3844,7 @@ const KRBG=merge([[sph(20,12),'#e8482f',M4(0,.13,0,0,0,0,.24,.11,.17)],...[-1,1]
   [LOFT([[0,.075,.46,0,2.2],[.2,.062,.34,-.05,2.2],[.42,.045,.2,-.13,2.2],[.6,.02,.05,-.2,2]],14),B,M4(0,.80,-.40,PI,0,0)],[LOFT([[0,.12,.14,0],[.24,.05,.34,.0],[.4,.02,.52,.02]],12),B,M4(0,.14,-.36,PI-.2,0,0)]]);
  WEAR[9]=merge([[LOFT([[-.52,.34,.02,0],[-.3,.9,.03,.03],[.1,1.0,.03,.04],[.5,.42,.02,0]],24),'#efcf8d',M4(0,1.28,-.02,-.1)],[new T.SphereGeometry(.27,24,12,0,TAU,0,PI/2),'#efcf8d',M4(0,1.27,-.03,-.1,0,0,1,.95,1)],[cyl(.275,.28,.06,24),'#e8364f',M4(0,1.31,-.03,-.1)],...[-1,1].map(s=>[sph(14,10),'#14101c',M4(s*.125,1.135,.235,0,s*.35,0,.095,.075,.035)]),[cyl(.012,.012,.12,6),'#14101c',M4(0,1.15,.265,0,0,PI/2)]]);
  SHARED.add(WEAR[8]);SHARED.add(WEAR[9])}
-const WMAX=29,MMAX=99;
+const WMAX=30,MMAX=99;
 // Jetski, Flamingo, Rollschuhe
 const JETG=c=>merge([[LOFT([[-1.35,.8,.34,.22,3.4],[-.9,1.02,.46,.24,3.4],[.1,1.02,.5,.26,3.2],[.9,.74,.44,.34,2.6],[1.45,.2,.2,.5,2]],24),p=>p.y<.18?'#f4f6ff':c],[LOFT([[-1.15,.4,.2,.62,3],[-.5,.42,.3,.64,3],[.2,.34,.26,.62,3]],16),'#232b47'],[LOFT([[.1,.5,.3,.62,3],[.5,.56,.5,.7,3],[1.0,.3,.26,.6,2.4]],16),p=>p.y>.8?'#f4f6ff':c],[cyl(.028,.028,.86,8),'#232b47',M4(0,1.08,.3,0,0,PI/2)],[LIMB([[0,.7,.6],[0,.95,.42],[0,1.08,.3]],[.07,.05,.045],8),'#232b47'],[LOFT([[0,.46,.04,0],[.26,.3,.02,.1]],12),'#a6dcff',M4(0,.98,.62,-.75)],[RBX(.5,.16,.3),'#232b47',M4(0,.14,-1.4)]]);
 const JSG=['#e8364f','#ffb81c','#19b3b0'].map(JETG);JSG.forEach(g=>SHARED.add(g));
@@ -11775,14 +11775,14 @@ function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.fe
 }
 
 // ───────── Wachsen, Pünktlich, Taschenautomat ─────────
-const wachs=(g,d)=>{if(g>=(P.grZ||1)||!(P.grT>now)){if(!(P.gr>1.05))SFX.wachs();P.grZ=g;P.grT=now+d}else P.grT=max(P.grT,now+d*.5)};
-{const e=SFX.eat;SFX['eat']=()=>{e();if(play&&!strip&&rk('quell'))wachs(1.15+.2*rk('quell'),6+5*rk('quell'))}}
+const wachs=(g,d)=>{if(P.klT>now){kleinAus();return}if(g>=(P.grZ||1)||!(P.grT>now)){if(!(P.gr>1.05))SFX.wachs();P.grZ=g;P.grT=now+d}else P.grT=max(P.grT,now+d*.5)};
+{const e=SFX.eat;SFX['eat']=()=>{e();if(play&&!strip&&rk('quell')&&!(P.klT>now))wachs(1.15+.2*rk('quell'),6+5*rk('quell'))}}
 function verpasst(t){if(now<(P.puC||0))return;P.puC=now+12;inc('jkspaet');if(rk('puenk')){P.puB=now+6;P.puN=rk('puenk')>1?1:0;SFX.whoosh();toast(P.puN?'Verpasst! Renn! Springen in der Luft: Druckluft':'Verpasst! Renn!',1)}else if(t)toast(t)}
 let kaT=0;
 {const z=ziele;ziele=(x,y,...r)=>{const l=z(x,y,...r);if(fernW(x))fernO(x)?.treffer?.(l,x,y,...r);return l}}
 function fernTick(dt){
  // Grösse: eigene und jene der Mitspieler
- const z=play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*4));if(z===1&&P.gr<1.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar)avatar.scale.setScalar(P.gr*(avatar.u.gs??=avatar.scale.x));
+ const z=play&&P.klT>now?KLEIN:play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*(z<1?7:4)));if(z===1&&abs(P.gr-1)<.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar){const k=P.gr*(avatar.u.gs??=avatar.scale.x);P.pla>now?avatar.scale.set(k*1.5,k*.1,k*1.5):avatar.scale.setScalar(k)};
  for(const r of remotes.values())if(r.o){r.gr=lerp(r.gr||1,r.grN||1,1-exp(-dt*4));r.o.scale.setScalar(r.gr*(r.o.u.gs??=r.o.scale.x))}
  if(play){
   for(const t of TRA){const f=t.v>1.500;if(f&&t.st_&&P.mode===0&&abs(P.y-LY)<2&&hypot(t.x-P.x,t.z-P.z)<11)verpasst();t.st_=!f}
@@ -11834,11 +11834,17 @@ const JKA=[
  {t:'Nochmals, bitte',n:60,k:'jkdram',w:'Okawari',a:['Das war perfekt. Nochmals, bitte.','Diesmal von unten. Ein Film braucht auch Leute, die wegrennen. Bitte mit Gefühl.'],h:'Klein in der Kartonstadt: vor dem Riesen wegrennen, theatralisch fallen, Kartonpanzer fahren. Das gibt Dramatik.',f:'So viel Gefühl. Zurück zu Okawari oder zur Regieassistenz am Tor.'},
  {t:'Der Berg',n:3,k:'jkberg',w:'Okawari',a:['Der Film braucht einen Berg. Wir haben einen. Er steht im Bad.','Klopfen Sie ihn bitte ab. Nur ob er stabil ist.'],h:'Den Berg im Grossen Becken oben im Badedorf dreimal klapsen.',f:'Der Berg hat ein Auge. Rede mit ihm.'},
  {t:'Schnitt!',n:3,k:'jkbauch',w:'Onkel Urs',a:['Ich bin der Urs. Wer sind Sie? Ist das Mittagessen schon vorbei?','Mir ist übrigens das Badetuch hinuntergefallen. Ungefähr 1966.'],h:'Urs sucht sein Badetuch in der Kartonstadt. Als Riese dreimal Bauch gegen Bauch: Tauchtaste. Eiswürfel halten ihn auf.',f:'Schnitt!'},
- {t:'Elf Jahre, ein Film',h:'Tokoro gehört dir. Im Kino von Klapswil läuft der Film, und in der Post hängt eine Karte verkehrt herum.'}];
+ {t:'Elf Jahre, ein Film',h:'Tokoro gehört dir. Im Kino von Klapswil läuft der Film. Und Okawari im Filmstudio hat schon wieder eine Idee.'},
+ {t:'Der kleine Film',n:1,k:'jkklein',w:'Okawari',a:['Der Film war ein Erfolg. Darum drehen wir die Fortsetzung.','Das Budget ist geschrumpft. Die Kulissen sind geschrumpft. Es fehlt nur noch die Besetzung.','Oben im Bad gibt es ein kaltes Becken. Bitte nicht zu lange einwirken lassen.'],h:'Mit dem Zug zum Badedorf. Neben dem Grossen Becken liegt ein kaltes. Hineinspringen.',f:'Du bist 20 cm gross. Okawari sucht dich schon. Er steht vielleicht auf dir.'},
+ {t:'Grosses Kino',n:8,k:'jkkitz',w:'Okawari',a:['Wunderbar. Ich sehe Sie kaum.','Die erste Szene heisst: Niemand bemerkt den Helden. Das können Sie bereits.'],h:'Winzig neben jemandem klapsen. Das kitzelt nur. Er klapst sich dann selbst.',f:'Acht Leute haben sich geklapst. Die Polizei sucht niemanden. Zurück zu Okawari.'},
+ {t:'Schichtwechsel',n:3,k:'jkschicht',w:'Okawari',a:['Für die zweite Szene brauchen wir ein Hochhaus. Von innen.','Der letzte Automat in der Gasse summt manchmal. Ich glaube, er summt ein Lied.','Der Münzschlitz ist offen. Für Sie jedenfalls.'],h:'Winzig in den Münzschlitz des letzten Automaten. Oben drei leuchtende Knöpfe bedienen.',f:'Drei Kunden zufrieden. Einer wollte Suppe und hat jetzt Socken. Herr Kozeni im Automaten hat noch etwas.'},
+ {t:'Noch kleiner',n:3,k:'jkpause',w:'Herr Kozeni',a:['Unser Pausenautomat klemmt. Das ist noch nie passiert.','Bitte schauen Sie hinein. Nur mit einem Auge. Die da drinnen sind schüchtern.'],h:'Im Automaten, mittlerer Stock: den Pausenautomaten dreimal klapsen.',f:'Und Schnitt!'},
+ {t:'Alle Schauspieler waren echt',h:'Die Fortsetzung läuft im Kino von Klapswil. Die Leinwand ist so gross wie eine Briefmarke.'}];
 const jkK=()=>JKA[S.jk|0]||JKA[0],jkN=()=>{const k=jkK();return !k.n?0:(S.jk|0)===1?(S.pt|0)&1:clamp((S.s[k.k]||0)-(S.jb|0),0,k.n)},jkF=()=>!!jkK().n&&jkN()>=jkK().n;
-const jkText=()=>{const k=jkK(),n=S.jk|0;return['Tokoro'+(k.n?', Kapitel '+n:'')+': '+k.t,jkF()?k.f:k.h+(k.n>1?' '+jkN()+' von '+k.n+'.':'')]};
-function jkGo(n){const lohn=[0,30,60,90,140,160,180,120,300][S.jk|0]||0;if(S.jk)gain(lohn);S.jk=n;const k=JKA[n];S.jb=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.jk===n)toast(k.h)},1000);if(n===5){geld(40);S.pts++;inc('jkende');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(26);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Bademantel',1),2300)}
- if(n===9){geld(60);S.pts+=2;inc('jkfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(27);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Monsterkapuze',1),2300)}}
+const jkText=()=>{const k=jkK(),n=S.jk|0;return['Tokoro'+(k.n?', Kapitel '+(n>9?n-1:n):'')+': '+k.t,jkF()?k.f:k.h+(k.n>1?' '+jkN()+' von '+k.n+'.':'')]};
+function jkGo(n){const lohn=[0,30,60,90,140,160,180,120,300,0,120,140,160,300][S.jk|0]||0;if(S.jk)gain(lohn);S.jk=n;const k=JKA[n];S.jb=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.jk===n)toast(k.h)},1000);if(n===5){geld(40);S.pts++;inc('jkende');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(26);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Bademantel',1),2300)}
+ if(n===9){geld(60);S.pts+=2;inc('jkfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(27);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Monsterkapuze',1),2300)}
+ if(n===14){geld(60);S.pts+=2;inc('jkklfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(30);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und ein Fingerhut',1),2300)}}
 {const b=beatRede;beatRede=()=>{if((S.fk|0)>4&&(S.jk|0)<1){P.yaw=atan2(BEAT.x-P.x,BEAT.z-P.z);SFX.blaett();rede('Beat Boarding',JKA[1].a,()=>jkGo(1));return}if((S.jk|0)===1&&!jkF()){P.yaw=atan2(BEAT.x-P.x,BEAT.z-P.z);rede('Beat Boarding',['Gate 2. Das zweite von links. Oder von rechts, je nachdem, wie Sie zu Ihrem Leben stehen.']);return}b()}}
 const DISC_J=['jkflug','jkraus','jkschweb','jkwagen','jksitz','jkheim','jkst0','jkrohr','jkdach','jkbad','jkquell','jkfisch','jkschirm','jknudel','jkauto','jkkreis','jkkapsel','jksocke','jkthun','jkbluet','jkumzug','jkgedr','jkentsch','jkende'].map(k=>()=>S.s[k]);
 // ═════════ Tokoro, zweiter Teil: Fähigkeiten «Klappe, die Zweite» und «Stapfer», Monsterkapuze, der Film im Kino, die verkehrte Karte ═════════
@@ -11907,6 +11913,80 @@ DTU['jkkarte']=()=>{if(now-KLKA.t<2.400)return;KLKA.t=now;SFX.blaett();inc('jkka
 const klSpeich=()=>{dirty=true};                                       // für Weltteile, die Werte des Spiels nur lesen dürfen
 const DISC_K=['jkhaus','jkkost','jkbrull','jkstrasse','jkpanz','jkkopf','jkdram','jktennis','jkrolle','jkberg','jkbauch','jkeis','jkersatz','jkschn','jkzwei','jkstapf','jkkarte','jkfilm'].map(k=>()=>S.s[k]);
 if(window.__test)Object.assign(window.__test,{KLKA,KLZ,klFilm:()=>FILM,klHit:(...a)=>hitMe(...a)});
+// ═════════ Winzig: 20 cm gross, Kitzelklaps, Aufheben und Werfen, Fähigkeiten «Eingegangen» und «Kitzelklaps», Fingerhut, die Fortsetzung im Kino ═════════
+// Gilt überall, darum im Spiel und nicht im Weltteil. Kaltes Becken, Schuhe und Hüte stehen in welt/tokoro/h_klein.js
+const KLEIN=.2,klein=()=>P.klT>now,kleinV=()=>(P.gr||1)<.98?P.gr**.45:1;
+{const b=BR.indexOf('Tokoro');Object.assign(SK,{
+ einge:{b,n:'Eingegangen',m:3,o:'tokoro',q:()=>S.s.jkklein||0,g:'M4 4l5 5M9 5v4H5M20 4l-5 5M15 5v4h4M4 20l5-5M5 15h4v4M20 20l-5-5M19 15h-4v4M12 11v2'},
+ kitzk:{b,n:'Kitzel\u00adklaps',m:2,o:'tokoro',q:()=>(S.s.jkkitz||0)>7,g:'M19 3c-8 1-13 6-14 14l-2 4M19 3c1 7-3 12-11 12M9 12l5-4M8 9l1 3 3 1'}})}
+Object.assign(LBT,{klauf:'Aufheben',klwurf:'Werfen',klab:'Hinunterspringen'});
+Object.assign(SFX,{
+ kork:()=>{tone(300,1100,.07,.45,'sine',0,.002);hiss(1500,.05,.5,1,500,.05);tone(900,220,.3,.22,'sine',.07,.005)},
+ kitzel_:()=>{for(let i=0;i<5;i++)tone(900+i%2*260,1100+i%2*200,.05,.13,'triangle',i*.06,.004)},
+ platt:()=>{hiss(260,.12,.7,1,120);tone(200,70,.12,.4,'triangle',0,.002);hiss(2200,.5,.12,2,900,.12)}});
+SHARED.add(WEAR[30]=merge([ // Fingerhut
+ [new T.CylinderGeometry(.3,.41,.52,26,6),p=>p.y<-.17?'#e9c46a':(sin(atan2(p.x,p.z)*13)*sin(p.y*46)>.35?'#8f99b3':'#cfd6e4'),M4(0,1.440,-.02)],[new T.SphereGeometry(.3,22,8,0,TAU,0,PI*.5),p=>sin(p.x*46)*sin(p.z*46)>.3?'#8f99b3':'#cfd6e4',M4(0,1.700,-.02,0,0,0,1,.5,1)],[new T.TorusGeometry(.41,.035,8,28),'#e9c46a',M4(0,1.190,-.02,PI/2)]]));
+
+/** Schrumpft für so viele Sekunden. Läuft es schon, zählt die längere Zeit */
+function schrumpfe(sek){const neu=!klein();P.klT=max(P.klT||0,now+sek);P.klW=0;P.klH=0;if(!neu)return;P.grT=0;P.grZ=1;SFX.kork();SFX.schrumpf();puff(P.x,P.y+.6,P.z,30,2.500,3);inc('jkklein');dirty=true;if((S.s.jkklein|0)<4)setTimeout(()=>{if(klein())toast('Springen lange halten: aufwärmen und wieder wachsen')},2600)}
+/** Wieder gross. t: Satz dazu */
+function kleinAus(t){if(!klein())return;P.klT=0;P.klW=0;P.pla=0;SFX.wachs();puff(P.x,P.y+.4,P.z,18,2.500,2);P.safe=max(P.safe||0,now+.8);if(t)toast(t)}
+// Was winzig nicht geht: Fahrzeuge, Kostüm und Panzer. Wer trotzdem einsteigt, ist wieder gross
+const kleinOk=m=>m<5||m===7||m===16||m>70&&!(m>82&&m<86);
+
+// ───────── Kitzelklaps: Das Opfer spürt etwas und klapst sich selbst ─────────
+const KZS=['Hihi! Wer war das?','Da krabbelt etwas!','Hatschi! Nein, doch nicht.','Eine Mücke? Im Schal?','Hör auf! Wer immer du bist!'];
+function kitzeln(q,kette_){const o=q.o;if(now-(o.kzz??-99)<1.400)return true;o.kzn=now-(o.kzz??-99)<20?(o.kzn||0)+1:1;o.kzz=now;SFX.kitzel_();puff(q.x,q.y+.4,q.z,8,1,2);sag_(o,pick(KZS));
+ const X=q.x,Y=q.y,Z=q.z;inc('jkkitz');gain(6);dirty=true;const a=Math.random()*TAU;setTimeout(()=>{q.hit(sin(a),cos(a));if(kette_||o.kzn>2){o.kzn=0;const r=ziele(X,Y,Z,4.500).find(r=>r.o!==o);if(r)setTimeout(()=>{r.hit(-sin(a),-cos(a));gain(8);toast('Weitergegeben! Der Nächste war es auch nicht.',1)},900)}},800);return true}
+{const s=slapHit;slapHit=()=>{
+ if(P.klTr&&klWirf())return;
+ if(klein()){const q=ziele(P.x,P.y,P.z,1.700)[0];if(q&&kitzeln(q))return}
+ else if(rk('kitzk')&&P.mode<3&&!P.tun&&Math.random()<rk('kitzk')*.1){const q=ziele(P.x,P.y,P.z,2.500)[0];if(q&&kitzeln(q,1))return}
+ s()}}
+
+// ───────── Eingegangen: Bauchplatsch in kaltes Wasser ─────────
+{const e=enterWater;enterWater=()=>{const m=P.mode,vy=P.vy,n=rk('einge');e();if(!n||P.mode!==3||!(m===1||m===4&&vy<-3)||now<(P.eiC||0)||klein())return;P.eiC=now+90;schrumpfe([0,15,25,40][n]);toast('Zu kalt. Eingegangen!',1);
+ if(n>2){let b=null,d=6;for(const r of remotes.values()){const l=hypot(r.x-P.x,r.z-P.z);if(l<d&&abs(r.y-P.y)<4){d=l;b=r}}if(b)act('klm',b.id)}}}
+
+// ───────── Grosse heben Winzige auf und werfen sie ─────────
+const KLRUF=['Klapswil, Telefon: «Ich bin gerade dran.» Beat Boarding legt auf.','Klapswil, Telefon: «Falsch verbunden. Aber schön, dass Sie anrufen.»','Klapswil, Telefon: Zöllner Zumstein hört nur Wasserrauschen. Er stempelt es ab.'];
+Object.assign(SFX,{telef_:()=>{for(let i=0;i<8;i++)tone(i%2?880:740,i%2?880:740,.06,.16,'square',i*.07,.003)}});
+const klNah=()=>{if(klein()||P.klTr||P.mode>1)return null;for(const r of remotes.values())if((r.grN||1)<.5&&(r.mode|0)<5&&!r.weg&&hypot(r.x-P.x,r.z-P.z)<1.500&&abs(r.y-P.y)<1.500)return r;return null};
+function klWirf(){const id=P.klTr;P.klTr=0;const r=remotes.get(id);if(!r)return false;act('klw',id,r2(sin(P.yaw)),r2(cos(P.yaw)));SFX.whoosh();inc('klwurf');toast('Und weg.');return true}
+{const c=context;context=()=>{if(play&&klein()&&P.klTg)return{t:'klab',f:()=>klLos(4)};if(play&&P.klTr)return{t:'klwurf',f:klWirf};const r=play&&klNah();return r?{t:'klauf',k:r.id,f:()=>{P.klTr=r.id;P.klTz=now+30;act('klh',r.id);SFX.up();toast('Klapsen: werfen')}}:c()}}
+function klLos(v){P.klTg=0;P.mode=0;P.y+=.15;toAir(0);P.vy=v}
+{const f=onEvent;onEvent=(e,by)=>{if(e[0]==='klh'){if(e[1]===NET.me&&by!==NET.me&&klein()&&P.mode<5&&remotes.has(by)){P.klTg=by;SFX.up();toast('Aufgehoben! Springen: hinunter',1)}return}
+ if(e[0]==='klw'){if(e[1]===NET.me&&P.klTg===by){const x=num(e[2],-1,1),z=num(e[3],-1,1);klLos(9);P.vx=x*17;P.vz=z*17;P.safe=now+1;SFX.squawk();SFX.whoosh();inc('klflug')}return}
+ if(e[0]==='klr'){if(play)toast(KLRUF[num(e[1],0,KLRUF.length-1)|0]);SFX.telef_();return}
+ if(e[0]==='klm'){if(e[1]===NET.me&&by!==NET.me&&play&&P.mode<5&&!klein()){schrumpfe(30);toast('Mit eingegangen!',1)}return}f(e,by)}}
+{const h=hitMe;hitMe=(dx,dz,pw,who)=>{if(klein()){pw*=1.700;P.klTg=0}h(dx,dz,pw,who)}}
+
+function kleinTick(dt){
+ if(!play)return;
+ if(P.klTr&&(!remotes.has(P.klTr)||now>P.klTz||P.mode>4||klein()))P.klTr=0;
+ if(!klein()){if(P.klT){P.klT=0;P.pla=0;P.klTg=0;SFX.wachs();SFX.plopp();puff(P.x,P.y+.4,P.z,18,2.500,2);toast('Plopp. Wieder normal.')}return}
+ if(!kleinOk(P.mode)){kleinAus('Dafür bist du zu klein. Warst.');return}
+ const r=P.klT-now;if(r<10&&!P.klW){P.klW=1;toast('Noch zehn Sekunden winzig')}
+ // Springen lange halten wärmt auf
+ P.klH=I.jump&&P.mode<5&&P.mode!==3?(P.klH||0)+dt:0;if(P.klH>1.600){kleinAus('Aufgewärmt. Wieder gross.');return}
+ // Platt gelaufen: segeln wie eine Briefmarke
+ if(P.pla>now&&P.mode===4)P.vy=max(P.vy,-.9);
+ // Auf dem Kopf eines andern
+ if(P.klTg){const q=remotes.get(P.klTg);if(!q||q.weg||P.mode>4||P.mode===2)P.klTg=0;else if(I.jump&&now-(P.klTs??=now)>.6){P.klTs=undefined;klLos(4)}else{P.mode=0;P.vx=P.vy=P.vz=P.sp=0;P.x=q.x;P.z=q.z;P.y=q.y+1.280*(q.gr||1);P.yaw=q.yaw||0;avatar.position.set(P.x,P.y,P.z)}}else P.klTs=undefined}
+{const f=fernTick;fernTick=dt=>{f(dt);kleinTick(dt)}}
+
+// ───────── Kino: Jede vierte Vorstellung ist die Fortsetzung. Leinwand: eine Briefmarke ─────────
+{const f=film;film=t=>{if(!S.s.jkklfilm||floor(ck()/42)%4!==0||now-FILM.r<4){f(t);return}
+ const x=FILM.x,u=t%42,tt=(s,y,z,c='#fff')=>{x.fillStyle=c;x.font=z+'px "Lilita One",sans-serif';x.textAlign='center';x.fillText(s,320,y,600)};x.fillStyle='#14182b';x.fillRect(0,0,640,300);
+ x.fillStyle='#fffdf6';for(let i=0;i<8;i++)for(let j=0;j<6;j++)if(i%7===0||j%5===0){x.beginPath();x.arc(292+i*8,120+j*8,4,0,TAU);x.fill()}x.fillRect(290,118,60,44);x.fillStyle='#8fc8e8';x.fillRect(296,124,48,32);x.fillStyle='#1b2440';const k=(u*1.300)%8;x.beginPath();x.ellipse(300+k*5,150-abs(sin(u*5))*4,3,4.500,0,0,TAU);x.fill();x.fillStyle='#d8322f';x.fillRect(330,130,10,26);
+ if(u<8)tt('DER KLEINE FILM',70,50,'#ffc22e');else if(u<20)tt('«Bitte aufrücken. Noch näher.»',230,26);else if(u<32)tt('«Ich glaube, das ist der Held.»',230,26);else tt('Alle Schauspieler waren echt.',230,30,'#ffc22e');FILM.tx.needsUpdate=true}}
+// ───────── Fernbedienung im Iglu: Belohnung für alle 40 Knöpfe des stillen Örtchens ─────────
+LBT.klfern='Fernbedienung drücken';
+const klVoll=()=>S.o1===1048575&&S.o2===1048575;
+{const c=context;context=()=>{const r=c();return !r&&play&&P.mode<2&&klVoll()&&nD()<2.600?{t:'klfern',f:klFern}:r}}
+function klFern(){SFX.piep();const k=floor(Math.random()*7);if(k===0){SFX.jodel();toast('Alphorn aus der Wand.')}else if(k===1){P.y+=.1;toAir(0);P.vy=13;SFX.wupp();toast('Schleudersitz, Heimversion.')}else if(k===2){act('klr',floor(Math.random()*KLRUF.length))}else if(k===3){confetti(P.x,P.y+2,P.z,40);SFX.juhu();toast('Applaus. Woher, ist unklar.')}else if(k===4){puff(P.x,P.y+1,P.z,40,5,3);SFX.whoosh();toast('Föhn, Stufe elf.')}else if(k===5){schrumpfe(20);toast('Falsche Taste. Oder die richtige.')}else toast('Nichts. Die Stimme bedankt sich.')}
+const DISC_KL=['jkklein','jkkitz','jkhutf','jkschuh','jkplatt','jkrechen','jkschwamm','jkmuenz','jkschicht','jkroll','jkpaus1','jkklo','jkklo40','jkschleu','jkernte','jkrodeo','klflug','jkklfilm'].map(k=>()=>S.s[k]);
+if(window.__test)Object.assign(window.__test,{klT:{schrumpfe,kleinAus,klein,ziele:(...a)=>ziele(...a)}});
 // ═════════ Drunten: Kapitel, Pass und Fähigkeiten des Astes «Drunten». Alles, was auch ausserhalb der Insel gilt ═════════
 // Die Insel selbst liegt in welt/drunten/. Hier: Kopfstand der Kamera (P.kz), Bumerang (buWurf), Emu, Wellenreiten, Hüte 28 und 29
 {const b=BR.length;Object.assign(SK,{
@@ -12394,7 +12474,7 @@ await LADE.schritt(87,'Karte wird gezeichnet …');
 // ───────── Bewegung ─────────
 const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
 const swimV=()=>(6.6+rk('torp')*1.1)*(S.wear===8?1.05+.06*rk('hai'):1)*boost(),_t=new V3(),_q=new V3();
-function setBelly(){P.mode=1;const v=hypot(P.vx,P.vz)+2.4;P.vx=sin(P.yaw)*v;P.vz=cos(P.yaw)*v;SFX.swing()}
+function setBelly(){P.mode=1;const v=hypot(P.vx,P.vz)+2.4*kleinV();P.vx=sin(P.yaw)*v;P.vz=cos(P.yaw)*v;SFX.swing()}
 function player(dt){
   const m=min(1,hypot(I.x,I.y)),fx=sin(camYaw),fz=cos(camYaw);let wx=0,wz=0;const kx=I.x*kopfK();
   if(m>.12){wx=fx*I.y-fz*kx;wz=fz*I.y+fx*kx;const l=hypot(wx,wz)||1;wx/=l;wz/=l}
@@ -12406,13 +12486,13 @@ function player(dt){
   P.slapCd-=dt;P.dash=max(0,P.dash-dt);S.en=max(0,S.en-dt*(P.mode===3?.34:P.mode===7?0:.24)*(S.zb?.6:1));
   const g=gl(P.x,P.z,P.y),wwx=P.x,wwy=P.y,wwz=P.z;
   if(P.mode===0){
-    const v=(1-(.15-.05*rk('pack'))*ruFill())*(P.brand?.78:1)*(P.bd?.85:1)*(3.7+stage()*.35)*(1+rk('fuss')*.12)*boost()*tired*mv;P.vx=lerp(P.vx,wx*v,1-exp(-dt*9));P.vz=lerp(P.vz,wz*v,1-exp(-dt*9));
+    const v=(1-(.15-.05*rk('pack'))*ruFill())*(P.brand?.78:1)*(P.bd?.85:1)*(3.7+stage()*.35)*(1+rk('fuss')*.12)*boost()*tired*mv*kleinV();P.vx=lerp(P.vx,wx*v,1-exp(-dt*9));P.vz=lerp(P.vz,wz*v,1-exp(-dt*9));
     if(mv)P.yaw+=adiff(wy,P.yaw)*min(1,dt*10);
     const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt,st=hypot(P.vx,P.vz)*dt,ok=(x,z)=>gl(x,z,P.y)-P.y<st*1.5+.06;
     if(ok(nx,nz)){P.x=nx;P.z=nz}else if(ok(nx,P.z))P.x=nx;else if(ok(P.x,nz))P.z=nz;
     if(solidZ(P))aCollide(P,.42*(P.gr||1),1);const h=gl(P.x,P.z,P.y);P.sp=hypot(P.vx,P.vz);
     if(P.y-h>.55)toAir(0);else P.y=h;
-    if(I.jp){P.vy=5.6+stage()*.7+(P.ab&&lAt(0,D1+.3,19,2.4)?6.5:0);P.y+=.08;toAir(0);SFX.jump()}
+    if(I.jp){P.vy=(5.6+stage()*.7)*(P.gr<.9?.55:1)+(P.ab&&lAt(0,D1+.3,19,2.4)?6.5:0);P.y+=.08;toAir(0);SFX.jump()}
     else if(I.dp&&P.mode===0){if(S.gk&&inG(P.x,P.z)&&!P.es.length)mountG(S.gk);else if(strDive()){}else setBelly()}
     if(P.y<WL(P.x,P.y,P.z)-.5)enterWater();
   }else if(P.mode===1){
@@ -12441,7 +12521,7 @@ function player(dt){
 function toAir(p){P.mode=4;P.pitch=p;P.roll=0;P.tp=P.tr=0;P.airT=0;P.y0=P.y;P.launch=p>.5;P.flT=.35+1.5*flyP()}
 function airTick(dt,mv){
   P.airT+=dt;P.vy-=(17-rk('leic')*1.9)*dt*kopfFall(dt)*(fernW(P.x)&&WELT?.schwer?WELT.schwer():1);flap(dt);dSchub(dt);schirm(dt);const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;
-  if(gl(nx,nz,P.y)-P.y>.7){P.vx*=-.3;P.vz*=-.3}else{P.x=nx;P.z=nz}const y0=P.y;P.y+=P.vy*dt;if(solidZ(P))aCollide(P,.42);if(P.kd&&skAirB())return;P.sp=hypot(P.vx,P.vz);
+  if(gl(nx,nz,P.y)-P.y>.7){P.vx*=-.3;P.vz*=-.3}else{P.x=nx;P.z=nz}const y0=P.y;P.y+=P.vy*dt;if(solidZ(P))aCollide(P,.42*min(1,P.gr||1));if(P.kd&&skAirB())return;P.sp=hypot(P.vx,P.vz);
   if(P.sp>1.5)P.yaw+=adiff(atan2(P.vx,P.vz),P.yaw)*min(1,dt*7);
   const wl=WL(P.x,P.y+.3,P.z),g=max(gl(P.x,P.z,max(P.y,y0)),wl-.2),hi=P.y-g;
   if(P.seg>now-.1){P.launch=false;P.tp=P.tr=0;P.pitch=adiff(P.pitch,0)*.9;P.roll=adiff(P.roll,0)*.9}else if(P.launch||hi>2.2||P.tp||P.tr){
@@ -12562,7 +12642,7 @@ const nArr=()=>{const n=S.nest;return[n.x,n.z,n.s,n.p==null?-1:round(min(99,(Dat
 const nearest=(a,f)=>{let b=null,d=1e9;for(const o of a){if(f&&!f(o))continue;const q=hypot(o.x-P.x,o.z-P.z);if(q<d){d=q;b=o}}return b};
 // Erste Male geben still etwas Erfahrung. Angezeigt oder angekündigt wird nichts.
 const DISC=[()=>S.s.peb>=3,()=>S.s.slap,()=>S.s.eat,()=>S.nest,()=>rk('fed'),()=>S.s.fish>=2,()=>S.s.ride,()=>S.s.trick,()=>S.s.n10,()=>S.s.race,()=>S.s.bau,()=>S.lvl>=5,()=>S.nest&&S.nest.p!=null,()=>S.fam||S.nest?.ch.length,()=>S.fam,
- ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K,...DISC_D];
+ ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K,...DISC_KL,...DISC_D];
 function discover(){if(!S.di){S.di=S.xp||S.lvl>1?DISC.flatMap((f,i)=>f()?[i]:[]):[]}DISC.forEach((f,i)=>{if(!S.di.includes(i)&&f()){S.di.push(i);gain(18);puff(P.x,P.y+1.2,P.z,8,2,3)}})}
 
 // ───────── Karte und Anzeige ─────────
@@ -12615,8 +12695,8 @@ function camera(dt){kopfTick(dt);
   if(P.sw&&now-dragT>1.1)camPit+=(.74-camPit)*(1-exp(-dt*3));const s=scl(),fast=P.mode===5||P.mode===6||P.mode===14||P.cu>now||P.mode>18&&P.mode<22||P.mode>27&&P.mode<31||P.mode===52||P.mode===53||P.mode===32||P.mode===41||P.mode===42||P.mode===34||P.mode===36||P.mode===38||P.mode>42||P.mode===3&&race&&race.on;
   if(now-dragT>1.1&&P.sp>1.2&&P.mode!==2&&P.mode!==7&&(I.y>-.35||fast)&&(fast||!gefangen()))camYaw+=adiff(P.mode===4?atan2(P.vx,P.vz):P.yaw,camYaw)*(1-exp(-dt*(fast?3.4:P.mode===4?1:.95)));
   const D=(P.gr||1)**.8*(P.mode>70?fernO(P.x)?.kam?.()||7:inKab(P.x)?4.500:P.mode>27?strD():P.mode===5||P.mode===4&&P.launch?8.4:P.mode===3?6.8:P.mode===6?12.5:P.mode===8?11:P.mode===12?9:P.mode===13?7.5:P.mode===14?9.5:P.mode===16?12:P.mode===19?7.4+P.sp*.07:P.mode===21?7.4:P.mode===20||P.mode===24?14:P.mode===18?8.5:P.mode>25?16+min(7,P.sp*.3):P.mode===25?14:P.kd?8.6:6)*(.62+.38*s),pt=P.mode===3?clamp(camPit-P.pitch*.35,-.5,1.2):P.mode===19||P.mode===21?clamp(camPit-P.pitch*.75-.03,-.3,1.25):camPit;camD=lerp(camD,D,dt*3);
-  const kh=kopfH(dt),dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+(1.1*s*(P.gr||1)+.25)*kh,P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+(sin(pt)*camD+.3)*kh,ct.z-cos(camYaw)*cos(pt)*camD);
-  const h=(inU(P.x,P.y,P.z)?UY:inS(P.x,P.y,P.z)?SY:H(cp.x,cp.z))+.5;if(cp.y<h)cp.y=h;const wet=(P.mode===3||P.mode===6)&&P.y<-1.15||!!(dr&&dr.sub&&dr.y<-1);if(wet||P.y<-12)cp.y=min(cp.y,-.35);else if(cp.y<.35)cp.y=.35;
+  const kh=kopfH(dt),dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+(1.1*s*(P.gr||1)+.25*min(1,P.gr||1))*kh,P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+(sin(pt)*camD+.3*min(1,P.gr||1))*kh,ct.z-cos(camYaw)*cos(pt)*camD);
+  const h=(inU(P.x,P.y,P.z)?UY:inS(P.x,P.y,P.z)?SY:H(cp.x,cp.z))+.5*min(1,P.gr||1);if(cp.y<h)cp.y=h;const wet=(P.mode===3||P.mode===6)&&P.y<-1.15||!!(dr&&dr.sub&&dr.y<-1);if(wet||P.y<-12)cp.y=min(cp.y,-.35);else if(cp.y<.35)cp.y=.35;
   if(solidZ(P)||P.y<-12)aCam(ct,cp);else if(!wet)camWall(ct,cp);if(!camInit){cam.position.copy(cp);camInit=true}cam.position.lerp(cp,1-exp(-dt*(P.mode===5?14:10)));if(cam.position.y>-.3&&cam.position.y<.3)cam.position.y=wet?-.3:.3;
   if(shake>0&&!calm){shake=max(0,shake-dt*1.6);cam.position.x+=(Math.random()-.5)*shake*.5;cam.position.y+=(Math.random()-.5)*shake*.3}
   cam.lookAt(ct);if(kDr)cam.rotateZ(kDr);if(P.ab&&!calm)cam.rotateZ(sin(now*.75)*.011+sin(now*.41)*.006);const f=62+(calm?0:clamp((P.sp-7)*1.1,0,18));if(abs(cam.fov-f)>.1){cam.fov=lerp(cam.fov,f,dt*4);cam.updateProjectionMatrix()}vCam2();
@@ -12759,7 +12839,7 @@ function step(dt){
     if(hatT>0)hatchTick(dt);else{player(dt);collect();buildTick();ctxTick(dt)}
     if(NET.host)hostTick(dt);
     const key=stage()+S.color+S.art+'|'+(S.wear|0)+(S.ring|0);if(key!==avKey){avKey=key;avatar&&avatar.removeFromParent();avatar=dress(makePenguin(stage(),S.color,S.art|0),S.wear|0,S.ring);scene.add(avatar)}
-    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.set(0,P.yaw,P.kz>now?PI:avatar.rotation.z*exp(-dt*9),'YXZ');if(avatar.rotation.z>.02&&!kopfO(P.mode))avatar.position.y+=.55*scl()*(P.gr||1)*(1-cos(avatar.rotation.z));posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl());avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl())}
+    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.set(0,P.yaw,P.kz>now?PI:avatar.rotation.z*exp(-dt*9),'YXZ');if(avatar.rotation.z>.02&&!kopfO(P.mode))avatar.position.y+=.55*scl()*(P.gr||1)*(1-cos(avatar.rotation.z));posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl()*min(1,P.gr||1));avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl()*min(1,P.gr||1))}
     if(P.safe>now&&P.mode!==4&&P.mode!==6)avatar.visible=avatar.visible&&(now*9%1)>.25;
     if(hatT<=0)bodyTick(dt);nestTick(dt);camera(dt);
   }else{ // Titelbild: dein Pinguin vor dem Sonnenuntergang
@@ -12772,7 +12852,7 @@ function step(dt){
   I.jp=I.dp=I.ap=0;
   if(play&&now>tH){tH=now+.12;discover();xmasHud();hud();drawMap();if(!$('menu').hidden)drawMenu()}
   if(play&&now>tN){tN=now+.075;const o=NET.out;
-    o.j=NET.joinT;const lp=P.ab?toL(P.x,P.z):[P.x,P.z];o.p=[r2(lp[0]),r2(P.y),r2(lp[1]),r2((P.ab?P.yaw-SH.yaw:P.yaw)%TAU),r2(P.pitch),r2(P.roll),hatT>0?0:P.mode,r2(P.sp),P.slaps,friend()?2:P.safe>now||race&&race.on?1:0,S.fi>0?1:0,floor(Date.now()/1000)%1000,P.pk>now||hatT>0?1:0,P.wg>now?1:0,P.ab?1:0,r2(camYaw%TAU),P.huN|0,P.gr>1.02?r2(P.gr):0];o.at=atlPack();o.hl=P.mode===13?[r2(I.x),r2(I.y)]:null;
+    o.j=NET.joinT;const lp=P.ab?toL(P.x,P.z):[P.x,P.z];o.p=[r2(lp[0]),r2(P.y),r2(lp[1]),r2((P.ab?P.yaw-SH.yaw:P.yaw)%TAU),r2(P.pitch),r2(P.roll),hatT>0?0:P.mode,r2(P.sp),P.slaps,friend()?2:P.safe>now||race&&race.on?1:0,S.fi>0?1:0,floor(Date.now()/1000)%1000,P.pk>now||hatT>0?1:0,P.wg>now?1:0,P.ab?1:0,r2(camYaw%TAU),P.huN|0,abs((P.gr||1)-1)>.02?r2(P.gr):0];o.at=atlPack();o.hl=P.mode===13?[r2(I.x),r2(I.y)]:null;
     o.m=[S.name,S.color,stage(),S.lvl,S.fam,S.wear|0,S.ring?1:0,rk('promi'),rk('schleich'),rk('ausflug')?1:0,S.art|0,P.kd||0,P.mode===0?S.gk|0:0,P.es.length,P.es.length?P.es.at(-1):0,S.s.slal||0,P.mode===20?P.pb+1:P.mode===18?100+P.gc*10+(P.gsl|0):0,...strM()];o.st=strPack();o.lz=P.zw|0;o.al=alpPack();o.fl=flPack();o.gs=sPack();o.um=uPack();o.av=vPack();o.ru=ruPack();o.vb=vbPack();o.wt=fernW(P.x)&&fernO(P.x)?.netz?.()||null;o.sb=P.sb||P.tl?[...(P.sb||[0,0,0]).slice(0,3),...(P.tl?[P.tl.x,P.tl.z,P.tl.c,P.tl.w]:[])]:null;o.bk=bergPack();o.pi=piPack();o.ci=cityPack();o.hk=heliPack();o.dr=P.mode===10&&P.dr&&!P.dr.sub?[r2(P.dr.x),r2(P.dr.y),r2(P.dr.z),r2(P.dr.yaw%TAU)]:null;o.ns=S.nest?nArr():null;o.sl=S.slides;o.rc=race&&race.on?[race.id,race.g,race.end?r2(race.end):0]:null;
     if(NET.host){o.n=packN();o.nn=nNest;o.sh=[r2(SH.x),r2(SH.z),Math.round((SH.yaw%TAU)*1e4)/1e4,r2(SH.v),round(max(0,SH.hold)),round(SH.steam),SH.i]}else{o.n=null;o.nn=null;o.sh=null}flush()}
   if(play){ortTick();if(now>tS){tS=now+12;if(dirty||S.nest||S.ort)save()}}
@@ -12806,4 +12886,4 @@ function start(d){
 await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({P,S_:()=>S,grSch:step,grBild:()=>{drawFrame();afterDraw()},grBlick:(y,p)=>{camYaw=y;if(p!==undefined)camPit=p;camInit=false},grKam:cam,grHim:himTick,landC:()=>landCtx(),aNear,kurve_:()=>P.le?adiff(sAt(P.le,P.ls+3)[3],sAt(P.le,P.ls)[3])/3:0,inS,inN,nWas,nWh,NW,NRM,NPU,NMO,NLA,NGAT,NHE,NKR,NPI,DIRM,mZ_:()=>mZiel(),GNUL,GROH,gVor,sFrei,inS_:inO,SRB,DRAP,geiS,sPack,SPFb:()=>SPF.map(o=>o.bis||0),remotes_:()=>remotes,NET_:NET,sBod,sDek,SEDt,SPF,SWE,SSTR,SLU,sKafig:SKAF,sSepp:SEPU,SKARI,SDOR,sOrt,gps:()=>({x:P.x-SX,z:P.z-SZ}),S_BA:SBA,GFZ,GBD,GUHR,GKIS,GBU,GNUL,GKAN,GML_:GML,GML,SPO,EVG,grEv,HAN:GFZ[0],RMP,rmpAt,bdAt,BDL,MKA,mGo,mN,mF_,SEPP,grCtx,slapGr,HGr,gFl,gruR,inGr,gPol,BRK,kipAt,hanAt,setCk:v=>{ckO=v-now},get now(){return now},FERN,finLos,LUE,KRA_,ROBO,ALLI,FIN,RADL,P_ORT,fernZ,vCtx2,ANZP,VE,VL,VBO,KONL,VZI,KEK,VHD,VKA,QUI,TEA,TE_,RIV,FIRE,VPAD,GRP,GRG,VG,WOLK,VX,VY,VZ,inV,vCtx,vStart,ziele,deckel,vGo,vF,vN,bossLos,bossHit,evS:(...a)=>act(...a),ck:()=>ck(),cuhr:()=>cU,cuVer:d=>{cU+=d},copSicht:()=>COPV.filter(v=>v.g.visible).length,bossSicht:()=>BOSG.visible,CN,CW,CAR,COPS,BOS,CKA,CY,CTA,ZAH,WERK,DONP,SKA,FLIPO,PEDK,BALF,WURF_,PRZ,PRY,SK,CRE,RAD,cStart,donRede,cityCtx,stern_,erwischt,SPRu:SPR,weiter_:()=>weiter(),get cm(){return CM},doSlap,WT,WUF,MELpi,LEU,SKF_:SKF,PB_:PB,pbCtx,pbWurf,zoneAn,HBg,BGX_:BGX,BGZ_:BGZ,kochen,ev:(e,b)=>onEvent(e,b),get uhr(){return now},imEss,GST,KOK,PIK,PALM,GRIL,WETT,imCtx,strCtx,GRpi,schritt,SCHR,FINA,KIN,FILM,shWeiter,shStart,get miT(){return miT},get spT(){return spT},MIs,KB_,mY,imK,shSlap,kinoSlap,shRing,imKi,I,EV,KUGN,GR,Y2,GPL,ZON,evAn,evOrt,pbLeu,pHau,leer_,reak,get gp(){return gp},HINT_:0,ava:()=>avatar,UG,cam,ZGL:ZGC,UL,KLO,SMU,KOH,UKA,uGo,uN,uF_,uC,uZiel,uCtx,slapU,U_,UX,UZ,UY,UH,UGL,uGl,ULU,uLuck,NUL,KUGL,UAKT,UKNO,UKAM,ZGC,SMO,HAUF,PROP,UBAU,breakProp,inU,uJagd,uSchreib,smParry,uHaft,FC,uMap,slapAlp,GEI,MUR_A,ZUEG,SW,GEIER,RIE,AKA,GROS,alGo,alN,alF,alZiel,zugAt,HAl,ALZ,GFELS,HORST,FSEE,RING,RIES,RODX,ECHOP,MURB,alpCtx,alpMap,LOKF,GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},get FLU(){return FLU},KAB,weltUfer,KP_,KFR,FEF,FEL,FEJ,feEin,feAnk,feNot,feHeim,feLad,feTur,feZ,passAuf,passStempel,jkGo,jkK,jkN,jkF,JKA,verpasst,wachs,beatRede:()=>beatRede(),get APE(){return APE},flEin,flGo,flPh,FLT,bandAuf,FKGP,FMO,FFMO,BEAT,FK2,FREI,F13,FWE,flCtx,HFl,inFl,LTP:()=>[FLt,FLk],ck,freeze(){requestAnimationFrame=()=>0},save,get WELT(){return WELT},weltLaden,weltWeg,WSTAT,SHARED,ASOL,AGR,water,KENNUNG,setQ_:()=>Q,context,frame,get now_(){return now}}));
-export{BUFL,BUG,CAUS,COLS,CY,D,DKA,EXT,FAB,FEF,FKOC,FZL,GLOW,HAAR,HAUT,HBAS,HFM,I,JKA,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,SPR,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,klSpeich,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vNah,verpasst,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele};
+export{$,BUFL,BUG,CAUS,COLS,CY,D,DKA,EXT,FAB,FEF,FKOC,FZL,GLOW,HAAR,HAUT,HBAS,HFM,I,JKA,KLEIN,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,SPR,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,kitzeln,klSpeich,klein,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,schrumpfe,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vNah,verpasst,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele};

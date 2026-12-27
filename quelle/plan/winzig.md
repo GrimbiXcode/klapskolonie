@@ -1,6 +1,6 @@
 # Tokoro, Ausbau «Winzig»
 
-**Status:** geplant, noch nicht gebaut. Gehört zur Insel aus `japan.md`. Karte: `winzig.png`, Prüfung: `node quelle/plan/winzig.mjs karte.svg` (liest Gelände, Bahn und Orte direkt aus `a_land.js`).
+**Status:** Etappe 1 und 2 gebaut (1.15.0), Etappe 3 offen. Anders als geplant: Das kalte Becken steht als gekachelter Ring auf dem Boden statt darin, in der Reihe am Rettich stehen acht Leute statt zwölf, und niemand trägt den winzigen Pinguin als Hut, man klettert selbst hinauf. Gehört zur Insel aus `japan.md`. Karte: `winzig.png`, Prüfung: `node quelle/plan/winzig.mjs karte.svg` (liest Gelände, Bahn und Orte direkt aus `a_land.js`).
 
 **Idee in einem Satz:** Auf Tokoro kann man bisher nur grösser werden. Neben der heissen Quelle liegt eine kalte, und wer hineinfällt, geht ein wie ein Wollpullover.
 
