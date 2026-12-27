@@ -54,6 +54,16 @@ Die Taste steht auf dem Startbildschirm, im Spiel unter der Karte (auf flachen B
 
 Am Computer fängt das Spiel die Maus und bewegt damit den Blick. Linke Maustaste klapst, rechte führt die Aktion aus. **Esc** öffnet das Menü mit den Optionen und gibt die Maus frei. Controller werden erkannt, sobald man eine Taste drückt, und bedienen auch Menü und Startbildschirm. Die ganze Belegung steht im Menü unter **Steuerung**.
 
+## Klapsbuch
+
+Ein kariertes Schulheft, in dem der Pinguin alles aufschreibt. Es öffnet sich mit **J**, mit dem Buch neben der Karte, im Menü oder am Controller mit einem Druck auf den linken Stick. Blättern: wischen, Pfeile, A/D oder LB/RB.
+
+- **Offen:** alle begonnenen Geschichten mit der nächsten Aufgabe, dem Stand, der Entfernung und der Himmelsrichtung. «Auf die Karte» setzt ein rotes Buchzeichen auf die kleine Karte, in jeder Gegend. Weit weg klebt es am Rand. Unter «Gehört» stehen höchstens zwei Gerüchte über Gegenden, die noch niemand gefunden hat.
+- **Geschichten:** pro abgeschlossenem Kapitel eine Notiz, dazu der Dialog zum Nachlesen. Kommende Kapitel bleiben leere Seiten.
+- **Erlebnisse:** 420 kleine Dinge, nach Gegend geordnet. Was fehlt, ist nur eine leere Zeile. Unentdeckte Gegenden stehen nicht im Buch.
+
+Alles entsteht aus dem vorhandenen Spielstand, auch bei alten Ständen. Neu gespeichert werden nur das Buchzeichen `S.bm` und die Abdrücke `S.bp`. Code: `quelle/buch.js`.
+
 ## Rucksack
 
 Wird im Skilltree gelernt und mit **T** (Controller: Steuerkreuz rechts, Handy: Knopf oben links) geöffnet. Neue Gegenstände kommen in `quelle/ruck.js` mit `ruDef(...)` dazu.

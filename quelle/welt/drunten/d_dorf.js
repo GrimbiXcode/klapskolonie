@@ -361,3 +361,5 @@ QTAKT.push(dt=>{if(!QLM||!qdKM)return;const e=qEreig(1);for(let i=QDB.length;i--
  if(qDa(...QDD_,140)){const w=now-qdDt.w,t=now-qdDt.t,q=w<1.200?sin(w*22)*.07*(1-w/1.200):0,h=t<6?abs(sin(t*7.500)):0,p=now-qdDt.p<6.500;qdDG.scale.set(1+q-h*.05,1-q+h*.08+.008*sin(now*1.500),1+q-h*.05);qdDG.position.y=QEB+h*1.100;qdDG.rotation.y=t<6?sin(t*3.750)*.35:0;qdPr.rotation.y+=dt*(p?26:1.200);qdDG.kurb.rotation.z=lerp(qdDG.kurb.rotation.z,-qdDt.k*TAU/2,1-exp(-dt*5));
   if(p&&qdPl(...QDD_)<9&&P.mode<5&&P.y<QEB+13){if(P.mode<2)toAir(0);if(P.mode===4){P.vy=lerp(P.vy,6.500,dt*5);if(Math.random()<.4)puff(P.x,P.y,P.z,1,1,1)}}}
 });
+// Wohin es in Kapitel 1, 2 und 8 geht. Rolf, der nächste freie Kasten, dann Gloria
+QZIEL.push(dot=>{const k=S.dk|0,f=drF(),r=6+sin(now*5);if(k===1)dot(QX+QDRO[0],QDRO[1],'#ffc22e',r,'#fff');else if(k===2&&!f){for(const o of QDK)if(!(o.v>now))dot(o.x,o.z,'#ffc22e',4,'#fff')}else if(k===2||k===8&&f){const[x,z]=qdA(6.500,-3.900);dot(QX+x,z,'#ffc22e',r,'#fff')}});

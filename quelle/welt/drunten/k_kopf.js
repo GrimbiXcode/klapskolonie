@@ -92,3 +92,5 @@ QTAKT.push(()=>{const t=now-qkMuT<5;for(const o of QLEUT)if(o.k==='gast'||o.k===
 
 // Kapitel 3 bis 5 melden hier, dass sie fertig sind. Die andern machen es dort, wo man sie spielt
 let qkFe=0;QTAKT.push(()=>{const n=S.dk|0;if(n<3||n>5){qkFe=0;return}if(!drF())qkFe=n;else if(qkFe===n){qkFe=0;setTimeout(()=>{if((S.dk|0)===n&&QLM){SFX.fanfare();toast(DKA[n].f,1)}},1400)}});
+// Kapitel 3 auf der Karte: unten die Kippstellen, oben die Türen, danach Uschis Pub
+QZIEL.push(dot=>{if((S.dk|0)!==3)return;const r=5+sin(now*5);if(drF())dot(QX+QPUB[0],QPUB[1],'#ffc22e',r,'#fff');else if(P.mode===87)QTUER.forEach(([a,b],i)=>{if(!qkTu.has(i))dot(QX+a,b,'#ffc22e',3.500,'#fff')});else for(const[a,b]of QKIP)dot(QX+a,b,'#ffc22e',4,'#fff')});

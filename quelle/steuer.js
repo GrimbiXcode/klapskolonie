@@ -30,8 +30,8 @@ const PADT={0:'jump',1:'dive',2:'slap',3:'act',4:'eat',5:'bld',6:'dive',7:'slap'
 const PAD={i:-1,x:0,y:0,alt:[],nt:0,typ:'xbox',da:false};let gerA='tast';
 const padArt=id=>/054c|playstation|dualsense|dualshock|^wireless controller/i.test(id)?'ps':/057e|nintendo|joy-con|pro controller/i.test(id)?'nin':'xbox';
 function geraet(g){if(g===gerA)return;gerA=g;document.body.classList.toggle('pad',g==='pad');for(const q of KBD)if(q.k in KBP)q.e.textContent=g==='pad'?(PADN[PAD.typ][KBP[q.k]]??KBP[q.k]):q.t;$('stg').textContent=stText()}
-const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen, rechts Rucksack.`}
-  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, M Karte, R Rennen, T Rucksack, Esc Menü.'};
+const stText=()=>{if(gerA==='pad'){const n=PADN[PAD.typ];return`Linker Stick laufen, rechter Stick umsehen. ${n[2]} klapsen, ${n[0]} springen, ${n[1]} Bauch oder tauchen, ${n[3]} Aktion, ${n[4]} fressen, ${n[5]} bauen. Steuerkreuz: oben Foto, unten Karte, links Rennen, rechts Rucksack. Linken Stick drücken: Klapsbuch.`}
+  return touch?'Links ziehen zum Laufen, rechts ziehen zum Umsehen.':'WASD laufen, Maus umsehen. Linke Maustaste oder F klapsen, rechte Maustaste oder E Aktion, Leertaste springen, Shift Bauch oder tauchen, Q fressen, B bauen, C Foto, K Skilltree, J Klapsbuch, M Karte, R Rennen, T Rucksack, Esc Menü.'};
 $('stg').textContent=stText();
 // Nur auf dem Handy: Hinweis auf den Computer, mit der Adresse dieses Servers
 if(touch&&min(screen.width,screen.height)<600&&location.host){const b=document.createElement('b');b.textContent=location.host;$('pc').append('Für den vollen Klapsspass: Spiel am Computer unter ',b);$('pc').hidden=false}
@@ -60,11 +60,12 @@ function padTick(dt){
     if(dx||dy){if(t>PAD.nt){PAD.nt=t+(PAD.nt?160:380);padFokus(dy?0:dx,dy)}}else PAD.nt=0;
     if(neu[0]){const a=document.activeElement,c=anyDlg()||$('start');if(a&&a.tagName==='BUTTON'&&c.contains(a))a.click();else if(!anyDlg())$('play').click();else padFokus(0,1)}
     if((neu[4]||neu[5])&&!$('skills').hidden)hiGeh(neu[5]?1:-1);
+    if(!$('buch').hidden){if(neu[4]||neu[5])bkBlatt(neu[5]?1:-1);if(neu[2]){bkKlaps();return}}
     if(neu[9]&&!play)$('play').click();else if((neu[1]||neu[9]||neu[8])&&anyDlg())dlgZu();return}
   PAD.x=lx;PAD.y=-ly;
   if(rx||ry){camYaw-=rx*abs(rx)**.5*2.9*blick*dt;camPit=clamp(camPit+ry*abs(ry)**.5*1.9*blick*dt,-.25,1.2);dragT=now}
   for(const i in PADT){if(neu[i])press(PADT[i]);if(los[i])release(PADT[i])}
-  if(neu[13])$('map').onclick();if(neu[14])rennTaste();if(neu[15])ruAuf();if(neu[8])openSkills();else if(neu[9])menuAuf();
+  if(neu[13])$('map').onclick();if(neu[14])rennTaste();if(neu[15])ruAuf();if(neu[8])openSkills();else if(neu[10])openBuch();else if(neu[9])menuAuf();
 }
 let hinT=0;function steuerTick(dt){
   padTick(dt);if(gefangen()&&anyDlg())lass();

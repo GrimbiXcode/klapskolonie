@@ -6,13 +6,13 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 let server = null;
-/** Startet Server und Spiel. o: handy, w (Raum für mehrere Spieler, sonst allein), stand (Teile des Spielstands), breit, hoch */
+/** Startet Server und Spiel. o: handy, w (Raum für mehrere Spieler, sonst allein), stand (Teile des Spielstands), breit, hoch, scharf (doppelt so viele Bildpunkte, für schirm) */
 export async function oeffne(o = {}) {
   if (!server) { Object.assign(process.env, { PORT: process.env.PORT || '0' }); server = await import('../server.js'); }
   const port = await server.bereit;
   let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { throw Error('Playwright fehlt. In Cloud-Sitzungen ist es global installiert, sonst: npm i -g playwright'); }
   const browser = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const ctx = await browser.newContext({ viewport: { width: o.breit || (o.handy ? 844 : 1280), height: o.hoch || (o.handy ? 390 : 720) }, hasTouch: !!o.handy, isMobile: !!o.handy });
+  const ctx = await browser.newContext({ viewport: { width: o.breit || (o.handy ? 844 : 1280), height: o.hoch || (o.handy ? 390 : 720) }, hasTouch: !!o.handy, isMobile: !!o.handy, deviceScaleFactor: o.scharf ? 2 : 1 });
   const seite = await ctx.newPage(), fehler = [];
   seite.setDefaultTimeout(180e3);
   seite.on('pageerror', e => fehler.push(e.stack || e.message));

@@ -165,6 +165,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
   <div id="tr">
     <canvas id="map" width="208" height="208" role="button" aria-label="Karte"></canvas>
     <button id="bsk" aria-label="Skilltree"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.700z"/></svg><b id="skn"></b></button>
+    <button id="bbu" aria-label="Klapsbuch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500C5 3.700 5.700 3 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500zM5 19.500C5 18.700 5.700 18 6.500 18H19M14 3v8l-2-1.600L10 11V3"/></svg></button>
     <button id="bme" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button id="vb1" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   </div>
@@ -224,6 +225,30 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #pass_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}#pass_ li{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;color:#6f6650;min-width:0}#pass_ li.da{color:#30283a;font-weight:800}#pass_ svg{width:100%;max-width:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pass_ li.neu svg{animation:stemp .45s cubic-bezier(.2,1.6,.5,1)}@keyframes stemp{from{scale:2.4;opacity:0}}
 @media (max-width:480px){#pasd{grid-template-columns:1fr}#pasd section:first-child{grid-template-columns:112px 1fr;column-gap:14px}#pasb{grid-row:1/4}#pasd section+section{border-left:0;border-top:2px dashed #d8cba8}}
 .dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
+/* Klapsbuch: ein kariertes Schulheft mit Registern, siehe quelle/buch.js */
+#buch{--df:#26263a;--ac:#b8331b;padding:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px));overflow:hidden}
+#buch>div{position:relative;max-width:620px;height:100%;max-height:900px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 48px;background:#1f5a63;border-radius:8px 16px 16px 8px;padding:8px 8px 4px 20px;box-shadow:inset 13px 0 0 -2px #17454c,0 14px 40px rgba(0,0,0,.45)}
+#bkr{display:flex;gap:4px;align-items:flex-end;min-width:0}.dlg #bkr button{flex:0 1 auto;min-width:0;min-height:44px;padding:4px clamp(7px,2.6vw,16px);border-radius:10px 10px 0 0;font-size:clamp(13px,3.9vw,16px);box-shadow:none}
+.dlg #bkr [data-s=o]{background:#f2c53d}.dlg #bkr [data-s=g]{background:#8ccabb}.dlg #bkr [data-s=e]{background:#f0a596}.dlg #bkr [aria-selected=false]{filter:brightness(.82)}.dlg #bkr [aria-selected=true]{min-height:48px}
+.dlg #bkb>.zu{color:#fff;margin:0}
+#bkp{grid-column:1/-1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:0 6px 6px 0;background:#fcf9ee;color:#26263a}#bkp *{touch-action:pan-y}
+#bkp>div{position:relative;min-height:100%;padding:20px 20px 24px 34px;overflow:hidden;background:linear-gradient(90deg,transparent 22px,#e79a8f 22px 23px,transparent 23px),repeating-linear-gradient(#0000 0 17px,#dbe5e6 17px 18px),repeating-linear-gradient(90deg,#0000 0 17px,#dbe5e6 17px 18px),#fcf9ee}
+#bkf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:14px}.dlg #bkf button{width:56px;height:44px;padding:0;display:grid;place-content:center;color:#fff}#bkf button:disabled{opacity:.3}#bkf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bkh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px!important;margin-bottom:16px!important}.dlg .bkh h2{flex:0 1 auto;font-size:28px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}.bkh small{margin-left:auto;font-weight:800;font-size:15px}
+.bkb{flex:none;display:block;width:30px;height:30px}.bkb svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bkp h3{margin:0 0 4px;font-size:20px;line-height:1.2;overflow-wrap:anywhere}#bkp p{margin:0 0 8px;font-size:16px;line-height:1.45;font-weight:700}#bkp p.gross{font-size:20px}#bkp .bki{font-style:italic;color:#2b4a86}#bkp .bkx{margin-top:16px;color:#5f5c54;font-size:15px}#bkp h3.bkg{margin-top:26px}
+.bka{margin:0 0 16px;padding:14px 14px 10px;background:#fffef8;border:1.5px solid #26263a;border-radius:3px 10px 4px 9px}.bka.an{background:#fff3c4}.bka small{display:block;font-weight:800;font-size:14px;color:#5a4a12}#bkp .bkw{font-weight:800;color:#a02c17}
+.bkk{margin:0 0 20px}.bkr_{display:flex;flex-wrap:wrap;gap:4px 8px}
+.dlg .bkm,.dlg .bkl_{min-height:44px;padding:6px 14px;font-size:15px;border:1.5px solid #26263a;box-shadow:none;border-radius:8px}.dlg .bkm.an{background:#b8331b;border-color:#b8331b;color:#fff}.dlg .bkl_{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+#bkp blockquote{margin:4px 0 0;padding:10px 14px 4px;background:#e8f0ea;border-radius:2px 12px 12px 12px}#bkp blockquote p{font-weight:600}#bkp cite{display:block;font-style:normal;font-weight:800;margin-bottom:4px}
+.bkn{display:flex;flex-wrap:wrap;gap:4px}.bkn i{width:16px;height:16px;border:1.5px solid #26263a;border-radius:3px;background:#fffef8}.bkn i.an{background:#26263a}
+.dlg .bkz{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;text-align:left;font-size:18px;border-radius:4px;box-shadow:none}.bkz b{font-weight:800;min-width:0;overflow-wrap:anywhere;hyphens:auto}.bkz u{flex:1;min-width:12px;height:8px;border-bottom:2.5px dotted #8d8a80;text-decoration:none}.bkz span{flex:none;font-size:15px}.bkz.fertig span{background:#26263a;color:#fcf9ee;padding:2px 8px;border-radius:5px}
+.bkst{position:absolute;right:14px;top:56px;rotate:-9deg;padding:3px 12px;border:3px solid #b8331b;border-radius:6px;color:#b8331b;font:400 20px/1.2 "Lilita One",sans-serif;opacity:.8;pointer-events:none}
+#bkp .bku{list-style:none;margin:0;padding:0}.bku li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;font-weight:700;line-height:1.35}.bku em{flex:none;font-style:normal;font-weight:800;font-size:14px;color:#5f5c54}
+.bko i{display:block;height:36px;border-bottom:2px solid #b9b5a6}
+.bkd{position:absolute;width:62px;height:62px;margin:-31px;color:#1f3f8f;opacity:.26;pointer-events:none}.bkd svg{width:100%;height:100%;fill:currentColor}
+#bbu.neu{animation:neu 1s ease-out 2}@media (prefers-reduced-motion:reduce){#bbu.neu{animation:none}}
+@media (max-height:560px){#tr #bbu{position:absolute;right:100%;top:14px}#buch>div{max-width:860px;grid-template:auto minmax(0,1fr) 44px/136px minmax(0,1fr) 48px;column-gap:0}#bkr{grid-area:1/1/3/2;flex-direction:column;align-items:stretch;justify-content:flex-start}.dlg #bkr button{border-radius:10px 0 0 10px;font-size:15px;padding:4px 10px;min-height:46px}#bkp{grid-area:1/2/4/3;border-radius:6px}#bkb>.zu{grid-area:1/3}#bkf{grid-area:3/1}.dlg #bkf button{width:36px}#bks{font-size:13px;text-align:center;line-height:1.1}}
 #menu{left:auto;width:min(380px,100%)}
 #menu ul{list-style:none;padding:0;margin:0 0 16px}
 #menu li{border-bottom:1px solid color-mix(in srgb,var(--df) 18%,transparent);padding:9px 0;display:flex;justify-content:space-between;gap:10px}
@@ -279,7 +304,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <p id="net1"></p>
   <ul id="plist"></ul>
   <div id="ges" hidden><b></b><span></span></div>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="passb" hidden>Reisepass</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="buk_">Klapsbuch</button><button id="passb" hidden>Reisepass</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
   <h3>Optionen</h3>
   <div class="row"><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button></div>
   <label id="blw">Tempo beim Umsehen<input type="range" id="blick" min="0.3" max="2.5" step="0.1"></label>
@@ -300,5 +325,11 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
 <div class="dlg" id="pass" hidden><div>
   <header><h2>Reisepass</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="pasd"><section><div id="pasb"></div><b id="pasn"></b><span id="pasg"></span><small>Gültig bis 2071. Augen: zwei.</small></section><section><div id="pasw" role="tablist" aria-label="Weltteil"></div><ul id="pass_"></ul><span id="pasz"></span></section></div>
+</div></div>
+<div class="dlg" id="buch" hidden aria-label="Klapsbuch"><div id="bkb">
+  <nav id="bkr" role="tablist" aria-label="Klapsbuch"><button role="tab" data-s="o">Offen</button><button role="tab" data-s="g">Ge­schichten</button><button role="tab" data-s="e">Erlebnisse</button></nav>
+  <button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="bkp"></div>
+  <footer id="bkf"><button id="bkl" aria-label="Zurückblättern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bks" role="status"></span><button id="bkv" aria-label="Weiterblättern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></footer>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>

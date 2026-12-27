@@ -44,6 +44,7 @@ Dateipaar: `xyr.js` mit Lage, Boden und Bahnen als **reine Daten**, `xy.js` mit 
 | `t.js` | `WMAX`, `MMAX` für neue Hüte und Modi |
 | `stabil.js` | `ORTM`: Modi, in denen der Ort nicht gespeichert wird |
 | `himmel.js` | `SBI`: Sternbild mit einem Platz pro Fähigkeit |
+| `buch.js` | Klapsbuch: Geschichte in `BKG`, eine Notiz pro Kapitel in `BKN`, ein Satz pro Zähler aus `DISC` in `BKE`, allenfalls ein Gerücht in `BKH`. Was fehlt, meldet `npm run pruefen`. Ein Weltteil markiert sein Ziel in `ziele(dot)` mit `#ffc22e`, sonst findet es das Buch nicht |
 | `server.js` | `nahDran` und `DROSSEL` für laufende Bewegungen; neue Servermodule im `Dockerfile` |
 
 Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git branch -r`). Zwei Sitzungen griffen schon zur selben Nummer.

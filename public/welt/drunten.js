@@ -1,4 +1,4 @@
-import{BUFL,BUG,CAUS,CY,DKA,EXT,FAB,FEF,FZL,GLOW,HAAR,HAUT,HBAS,I,LIMB,LOFT,M4,NET,P,PI,RBX,S,SFX,SHINY,SPH,SPR,T,TAU,V3,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,camYaw,capFi,ck,clamp,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,floor,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,kBox,kCyl,kFrame,kP,kRamp,kS,kette,klSpeich,lerp,mGrob,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele}from'/spiel.js?v=bdf2f905f4';
+import{BUFL,BUG,CAUS,CY,DKA,EXT,FAB,FEF,FZL,GLOW,HAAR,HAUT,HBAS,I,LIMB,LOFT,M4,NET,P,PI,RBX,S,SFX,SHINY,SPH,SPR,T,TAU,V3,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buD,buKl,buOrt,cam,camYaw,capFi,ck,clamp,confetti,cos,cyl,drF,drK,drN,drRede,drText,emuSchar,exp,fade,feEin,feJet,floor,gain,geld,gl,gradL,hdr,hiss,hitMe,hypot,inc,kBox,kCyl,kFrame,kP,kRamp,kS,kette,klSpeich,lerp,mGrob,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vox,wKam,wWeg,wachs,wahl,weltUfer,ziele}from'/spiel.js?v=6e1f823de0';
 // ───────── Anmeldestelle: Jede Datei der Insel meldet hier an, was sie kann. z_teil.js fragt der Reihe nach ab ─────────
 const QBAU=[],QATL=[],QTAKT=[],QCTX=[],QKLAPS=[],QMODI={},QKLM={},QKAM={},QEV={},QNETZ=[],QZIEL=[],QTREF=[],QWEG_=[],QANK=[];
 // QBAU: function*(g), gibt 0…1 ab. QATL: function*(), malt mit qFeld/qSchild in den Bildatlas. QTAKT: dt=>{}
@@ -553,6 +553,8 @@ QTAKT.push(dt=>{if(!QLM||!qdKM)return;const e=qEreig(1);for(let i=QDB.length;i--
  if(qDa(...QDD_,140)){const w=now-qdDt.w,t=now-qdDt.t,q=w<1.200?sin(w*22)*.07*(1-w/1.200):0,h=t<6?abs(sin(t*7.500)):0,p=now-qdDt.p<6.500;qdDG.scale.set(1+q-h*.05,1-q+h*.08+.008*sin(now*1.500),1+q-h*.05);qdDG.position.y=QEB+h*1.100;qdDG.rotation.y=t<6?sin(t*3.750)*.35:0;qdPr.rotation.y+=dt*(p?26:1.200);qdDG.kurb.rotation.z=lerp(qdDG.kurb.rotation.z,-qdDt.k*TAU/2,1-exp(-dt*5));
   if(p&&qdPl(...QDD_)<9&&P.mode<5&&P.y<QEB+13){if(P.mode<2)toAir(0);if(P.mode===4){P.vy=lerp(P.vy,6.500,dt*5);if(Math.random()<.4)puff(P.x,P.y,P.z,1,1,1)}}}
 });
+// Wohin es in Kapitel 1, 2 und 8 geht. Rolf, der nächste freie Kasten, dann Gloria
+QZIEL.push(dot=>{const k=S.dk|0,f=drF(),r=6+sin(now*5);if(k===1)dot(QX+QDRO[0],QDRO[1],'#ffc22e',r,'#fff');else if(k===2&&!f){for(const o of QDK)if(!(o.v>now))dot(o.x,o.z,'#ffc22e',4,'#fff')}else if(k===2||k===8&&f){const[x,z]=qdA(6.500,-3.900);dot(QX+x,z,'#ffc22e',r,'#fff')}});
 // ═════════ Tiere: Känguru-Bahnhof, Schafstation, Emu-Hauptquartier. Modus 88 Känguru, 89 Emu, Ereignisse 0 und 2 ═════════
 // Alles Bewegte rechnet aus ck(). Wer umgeworfen, geritten oder weggerollt wurde (o.los), läuft von seinem Ort an den berechneten Platz zurück
 const QVK=[],QVS=[],QVE=[],QVG=[],QVU={};                                 // Kängurus, Schafe, Emus, Gepäck, Zeichner
@@ -1275,6 +1277,8 @@ QTAKT.push(()=>{const t=now-qkMuT<5;for(const o of QLEUT)if(o.k==='gast'||o.k===
 
 // Kapitel 3 bis 5 melden hier, dass sie fertig sind. Die andern machen es dort, wo man sie spielt
 let qkFe=0;QTAKT.push(()=>{const n=S.dk|0;if(n<3||n>5){qkFe=0;return}if(!drF())qkFe=n;else if(qkFe===n){qkFe=0;setTimeout(()=>{if((S.dk|0)===n&&QLM){SFX.fanfare();toast(DKA[n].f,1)}},1400)}});
+// Kapitel 3 auf der Karte: unten die Kippstellen, oben die Türen, danach Uschis Pub
+QZIEL.push(dot=>{if((S.dk|0)!==3)return;const r=5+sin(now*5);if(drF())dot(QX+QPUB[0],QPUB[1],'#ffc22e',r,'#fff');else if(P.mode===87)QTUER.forEach(([a,b],i)=>{if(!qkTu.has(i))dot(QX+a,b,'#ffc22e',3.500,'#fff')});else for(const[a,b]of QKIP)dot(QX+a,b,'#ffc22e',4,'#fff')});
 // ───────── Was das Spiel vom Weltteil sieht ─────────
 function*qkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.next())yield a+(b-a)*(r.value||0)};
  qMat();yield*y(qLand(g),0,.25);yield*y(qPflanzen(g),.25,.35);yield*y(qAtlas(),.35,.42);

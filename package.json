@@ -1,6 +1,6 @@
 {
   "name": "klapskolonie",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "private": true,
   "type": "module",
   "main": "server.js",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node test/regeln.js",
-    "pruefen": "node test/namen.mjs",
+    "pruefen": "node test/namen.mjs && node test/buch.mjs",
     "bild": "node test/spiel.mjs",
     "test:konto": "node test/konto.js",
     "last": "node test/last.js",
