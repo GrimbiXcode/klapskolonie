@@ -87,7 +87,7 @@ function emuTick(dt){for(let i=EMRL.length;i--;){const e=EMRL[i],k=now-e.t;if(k>
 {const e=enterWater;enterWater=()=>{const n=rk('wellr'),v=hypot(P.vx,P.vz);if(n&&P.mode===1&&!P.kd&&v>(n>1?3.500:5.500)&&!inU(P.x,P.y,P.z)&&!inS(P.x,P.y,P.z)){P.y=WL(P.x,P.y+.3,P.z)-.1;P.vy=0;P.vx*=.9985;P.vz*=.9985;if(Math.random()<.6)puff(P.x,P.y+.1,P.z,3,3,1.500);if(!(P.wrT>now-.4)){inc('drflitz');SFX.splash()}P.wrT=now;return}e()}}
 // In der Luft Tauchtaste: kurz nach oben fallen. Gibt den Faktor für die Schwerkraft zurück (steht in airTick)
 function kopfFall(dt){const n=rk('kopfu');if(P.airT<.05)P.kfN=0;if(n&&I.dp&&!P.kfN&&P.airT>.1&&!P.kd&&!P.ab){P.kfN=1;P.kf=now+(n>1?2:1.200);SFX.drkipp();inc('drkopf')}
- if(!(P.kf>now))return 1;P.kz=now+.1;P.launch=false;P.tp=P.tr=0;P.pitch*=.8;P.vy=min(P.vy,9);return-.75}
+ if(!(P.kf>now))return 1;P.kz=now+.1;P.launch=false;P.tp=P.tr=0;P.pitch*=.8;return P.vy<9?-.75:0}      // Grenze über den Faktor: airTick liest P.vy, bevor diese Funktion läuft
 
 const evDr=onEvent;onEvent=(e,by)=>{const k=e[0];
  if(k==='dbu')BUFL.push({by,t:now,x:num(e[1],-565,WXE),y:num(e[2],-90,300)+.75*(e[6]===-1?-1:1),z:num(e[3],-560,1300),w:num(e[4],-9,9),R:num(e[5],4,34),o:e[6]===-1?-1:1});
