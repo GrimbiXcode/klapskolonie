@@ -1,4 +1,4 @@
-import{COLS,M4,P,PI,RBX,SHINY,SPH,T,act,addS,cos,cyl,hypot,lerp,max,merge,mesh,r2,setBebe,sin}from'/spiel.js?v=5cc55903e4';
+import{COLS,M4,P,PI,RBX,SHINY,SPH,T,act,addS,cos,cyl,hypot,lerp,max,merge,mesh,r2,setBebe,sin}from'/spiel.js?v=b64450516b';
 // Probeinsel: der kleinste Weltteil. Vorlage und Prüfstand fürs Laden und Abräumen, im Spiel nicht erreichbar
 const PIX=5200,PIR=190;
 const piHoch=(x,z)=>{const r=hypot(x-PIX,z);return r<150?6+sin(x*.05)*cos(z*.05):r<PIR?lerp(6+sin(x*.05)*cos(z*.05),-1,(r-150)/40):max(-20,-1-(r-PIR)*.2)};

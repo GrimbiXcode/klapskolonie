@@ -43,7 +43,7 @@ if (mit('stand')) {
   const neu = async () => { await s.seite.reload(); await s.seite.waitForFunction(() => window.LADE && !document.getElementById('play').disabled); await s.seite.click('#play'); await s.seite.waitForFunction(() => !document.getElementById('hud').hidden); return s.js(T => [T.P.x, T.P.z].map(Math.round)); };
   ok('weiter auf der Insel', (await neu())[0] === X);
   await s.js(T => { T.S.ort = [5200, 6, 100, 0]; localStorage.removeItem('kk-versuch'); T.save(); }); await s.seite.route('**/welt/probe.js*', r => r.fulfill({ status: 409, body: 'alt' }));
-  const g2 = await neu(); ok('sonst an Gate 2', g2[0] === -351 && g2[1] === 700, g2);
+  const g2 = await neu(); ok('sonst an Gate 2', g2[0] === -346 && g2[1] === 700, g2);
 }
 const echt = s.fehler.filter(f => !/409|ERR_FAILED/.test(f)); ok('keine Fehler im Spiel', !echt.length, echt.slice(0, 5));
 console.log(schlecht ? schlecht + ' fehlerhaft' : 'alles in Ordnung'); await s.zu(); ende(schlecht ? 1 : 0);

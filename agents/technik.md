@@ -50,7 +50,7 @@ Freie Nummern für Modus und Hut vorher suchen, auch auf offenen Branches (`git 
 
 ## Weltteile
 
-Quellen in `quelle/welt/<ziel>/*.js`, Lader in `quelle/welt.js`, kleinstes Vorbild ist `quelle/welt/probe/insel.js` (nur in Tests erreichbar). Eintrag in `WZIEL` mit eigenem Platz x über 2400, mindestens 1500 m vom nächsten entfernt. **Aus x allein folgt, wer wo ist.** Tokoro bekommt 3200, die Mitte liegt immer bei z 0.
+Quellen in `quelle/welt/<ziel>/*.js`, Lader in `quelle/welt.js`, kleinstes Vorbild ist `quelle/welt/probe/insel.js` (nur in Tests erreichbar). Eintrag in `WZIEL` mit eigenem Platz x über 2400, mindestens 1500 m vom nächsten entfernt. **Aus x allein folgt, wer wo ist.** Tokoro liegt bei 3200, die Mitte liegt immer bei z 0.
 
 Der Weltteil legt `const WELTTEIL={…}` an. Das Spiel fragt überall nur `WELT`, die obige Tabelle gilt für ihn also nicht:
 
@@ -63,6 +63,11 @@ Der Weltteil legt `const WELTTEIL={…}` an. Das Spiel fragt überall nur `WELT`
 | `netz()`, `ereignis([k, …], by)` | Anwesenheitsfeld `wt`, Empfang von `act('we', k, …)` |
 | `weg()` | eigene Uhren und Verweise lösen. Gruppe, feste Körper, Geometrien und Texturen räumt der Lader ab |
 
+Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, `treffer(l, x, y, z, R)` Ziele für Rundumklapse, `ankunft()` statt `weltUfer`.
+
+- **Fernflug** (`quelle/fern.js`, gehört zum Kern): Kabine bei x 8400, Pass, Kapiteltexte `JKA`. Die Kabine `KAB` beantwortet dieselben Fragen wie ein Weltteil. Darum fragt das Spiel `fernO(x)` und nicht `WELT` direkt. Ein neues Ziel braucht dort die Auswahl am Gate und eine Doppelseite im Pass.
+- **Grosse Weltteile** melden ihre Teile in einer Anmeldestelle an (`quelle/welt/tokoro/a_kern.js`: `TBAU`, `TTAKT`, `TCTX`, `TKLAPS`, `TMODI`, `TEV`, `TNETZ` …). So lassen sich Dateien unabhängig voneinander bauen, auch gleichzeitig.
+- **Viele Menschen:** `menge(gruppe, trachten, n)` zeichnet sie mit wenigen Aufrufen, in der Ferne mit grober Fassung.
 - `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
 - Namen aus dem Spiel einfach benutzen, `bauen.mjs` trägt die Importe ein. Sie sind **nur lesbar**: Für `shake` und Ähnliches Setzer in `welt.js` anlegen (`setBebe`). Eigene Namen dürfen im Spiel nicht vorkommen. Beides meldet schon das Bauen.
 - `weltLaden(k, sag)` gibt `''` oder einen Grund aus `WMELD` zurück. Drei Sekunden nach der Abreise räumt `weltTick` ab.

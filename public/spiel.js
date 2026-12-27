@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='5cc55903e4';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='b64450516b';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -11717,7 +11717,7 @@ function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden('tokoro',q=>{f.q=q
 function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«Tokoro ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
 function feHeim(t){P.fe=null;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
 function feAnk(){const f=P.fe;if(!f||f.weg||!f.da)return;f.weg=1;if(f.hin<0){act('fel',-1);inc('jkheim');gain(15);feHeim();confetti(P.x,P.y+2,P.z,20);return}
- fade(()=>{P.fe=null;if(!WELT){feHeim('Tokoro ist wieder weg. Zurück am Gate.');return}act('fel',1);WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
+ fade(()=>{P.fe=null;if(!WELT){feHeim('Tokoro ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
 function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
 
 const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl:()=>KABY,gradL:()=>[0,0],
@@ -11750,7 +11750,7 @@ const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl
     if(I.jp){P.mode=0;P.x+=KP_[s.q.n].c<2?1.250:s.q.c>4?-1.250:s.q.c<4?-1.350:1.350;P.ks=null}}
   else P.mode=0},
  takt:kabTick};
-const kabO=p=>({x:KABX+p.x,y:KABY-.2,z:p.z}),kabWag=()=>[...remotes.values()].find(r=>r.mode===73&&inKab(r.x));
+const NULLM=new T.Matrix4().makeScale(0,0,0),kabO=p=>({x:KABX+p.x,y:KABY-.2,z:p.z}),kabWag=()=>[...remotes.values()].find(r=>r.mode===73&&inKab(r.x));
 function kabAb(){P.mode=0;P.kw=null;P.x-=1;toAir(0);P.vy=3;P.vx=-2}
 function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.feX=0;const e=feZ(),t=feTur(),nul=feNull(),st=e-f.d;
  // Boarding, Start, Reise, Landung
@@ -11766,7 +11766,7 @@ function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.fe
  for(const p of KP_){const a=now-p.fl;if(p.weg>now&&a>1.200)continue;const y=env*(.55+.25*sin(p.ph*3))+(a<1.200?sin(a/1.200*PI)*1.500:0),o={x:KABX+p.x,y:KABY,z:p.z+.06,yaw:0,ph:p.ph,sp:0};KABM.put(p.v,o,{sit:1,uh:.0,gy:y,m:M4(0,0,0,env*.5*sin(p.ph)+(a<1.200?a/1.200*TAU:0),env*sin(now+p.ph),env*.5*cos(p.ph*2)),up:nul||a<1.500,schieb:now-(p.zuck||-9)<.2,ess:!nul&&p.i%4===1,buch:!nul&&p.i%4===2});if(a>4&&hypot(p.x+KABX-P.x,p.z-P.z)<3.200&&!red)red=p}
  const cab={x:KABX-KAG,y:KABY,z:11.900,yaw:PI,ph:1,sp:0};KABM.put(2,cab,{gy:env*.6,wink:st<0,up:nul,zeig:st>0&&st<6});KABM.fertig();
  if(red&&now>(P.fkT||0)&&P.mode<2){P.fkT=now+7+Math.random()*7;sag_(kabO(red),pick(FKS),1.900)}
- for(const q of KDI){const o=KI[q.a],i=L[q.a]++;if(i>11)continue;const s_=q.a===3?env*(q.q>.4?1:.1):env;o.setMatrixAt(i,M4(KABX+q.x+s_*sin(now*.9+q.ph)*.7,KABY+q.y+s_*(q.a===3?-.9*q.q:.5+q.q*.9),q.z+s_*cos(now*.7+q.ph)*.8,s_*now*.8*q.q,q.ph,s_*now*.6))}
+ for(const q of KDI){const o=KI[q.a],i=L[q.a]++;if(i>11)continue;const s_=q.a===3?env*(q.q>.4?1:.1):env;o.setMatrixAt(i,hypot(KABX+q.x-cam.position.x,q.z-cam.position.z)<1.300&&abs(cam.position.y-KABY-q.y)<1?NULLM:M4(KABX+q.x+s_*sin(now*.9+q.ph)*.7,KABY+q.y+s_*(q.a===3?-.9*q.q:.5+q.q*.9),q.z+s_*cos(now*.7+q.ph)*.8,s_*now*.8*q.q,q.ph,s_*now*.6))}
  for(let a=0;a<4;a++){KI[a].count=min(12,L[a]);KI[a].instanceMatrix.needsUpdate=true;if(KI[a].instanceColor)KI[a].instanceColor.needsUpdate=true}
  const r=kabWag();KW.position.set(KABX+KAG,KABY+env*.35,P.mode===73?P.z:r?r.z:-10.300);KW.rotation.z=env*.2;
 }
@@ -11988,7 +11988,7 @@ document.addEventListener('visibilitychange',lauf);addEventListener('pagehide',(
 // Jeder Weltteil hat seinen eigenen Platz auf der Karte (x > WELTX). So weiss man allein aus dem Ort, wer wo ist.
 const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
-const WTOR2=[-351,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
+const WTOR2=[-346,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
 const WSTAT={stueck:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
 let wLauf=null,wLeer=0;

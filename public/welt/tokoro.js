@@ -1,4 +1,4 @@
-import{CAUS,FAB,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,SFX,T,TAU,abs,act,addS,adiff,atan2,avatar,bau,cam,ck,clamp,cos,cyl,floor,fr,hdr,hypot,jkText,kBox,kCyl,kFrame,kP,kRamp,kS,kSol,lerp,max,merge,mesh,min,patch,peersL,puff,rng,round,sign,sin,sph,sqrt,sst,toast,weltUfer}from'/spiel.js?v=5cc55903e4';
+import{CAUS,FAB,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,SFX,T,TAU,abs,act,addS,adiff,atan2,avatar,bau,cam,ck,clamp,cos,cyl,floor,fr,hdr,hypot,jkText,kBox,kCyl,kFrame,kP,kRamp,kS,kSol,lerp,max,merge,mesh,min,patch,peersL,puff,rng,round,sign,sin,sph,sqrt,sst,toast,weltUfer}from'/spiel.js?v=b64450516b';
 // ───────── Anmeldestelle: Jede Datei der Insel meldet hier an, was sie kann. z_teil.js fragt der Reihe nach ab ─────────
 const TBAU=[],TTAKT=[],TCTX=[],TKLAPS=[],TMODI={},TKLM={},TKAM={},TEV={},TNETZ=[],TZIEL=[],TTREF=[],TWEG_=[],TANK=[];
 // TBAU: function*(g), gibt 0…1 ab. TTAKT: dt=>{}. TCTX: (x,z)=>{t oder l, f, h}|null (örtlich). TKLAPS: (x,z)=>true, wenn getroffen
@@ -55,7 +55,7 @@ function*tLand(g){
   float str_=smoothstep(4.6,2.4,hh_+n1_*1.6);vec3 sa_=vec3(.86,.76,.56)*(.86+.22*n2_);sa_=mix(sa_,vec3(.52,.44,.33),smoothstep(.7,-.1,hh_));a_=mix(a_,sa_,str_);
   float w_=99.;${W}
   vec2 pl_=q_+vec2(sin(floor(q_.y/1.1)*5.)*.4,0.);vec2 pf_=abs(fract(pl_/vec2(1.6,1.1))-.5);float fu_=smoothstep(.5,.44,max(pf_.x,pf_.y));vec3 st_=mix(vec3(.38,.36,.35),mix(vec3(.62,.59,.57),vec3(.76,.71,.66),fract(sin(dot(floor(pl_/vec2(1.6,1.1)),vec2(12.9,78.2)))*437.)),fu_)*(.85+.25*n2_);
-  a_=mix(a_,st_,smoothstep(2.7,2.5,w_+n2_*.35)*step(sl_,.3));
+  a_=mix(a_,st_,max(smoothstep(2.7,2.5,w_+n2_*.35),step(bx_(q_,vec4(0.,72.,4.9,42.)),0.))*step(sl_,.3));
   float r_=bx_(q_,vec4(-120.,62.,27.,22.));if(r_<1.){float fu2_=sin(q_.x*1.571);vec3 er_=mix(vec3(.25,.15,.09),vec3(.47,.31,.19),smoothstep(-.7,.8,fu2_))*(.75+.5*n2_);a_=mix(a_,er_,smoothstep(.4,-.4,r_+n2_));}
   float k_=bx_(q_,vec4(122.,-10.,46.,60.));if(k_<1.){vec3 as_=vec3(.33,.33,.35)*(.8+.4*n2_);vec2 r2_=abs(mod(q_-vec2(122.,-10.)+vec2(12.,12.),24.)-12.);as_=mix(as_,vec3(.92),step(min(abs(r2_.x-12.),abs(r2_.y-12.)),.16)*step(.5,fract((q_.x+q_.y)/3.)));a_=mix(a_,as_,smoothstep(.3,-.3,k_));}
   float m_=min(bx_(q_,vec4(48.,140.,17.,9.)),bx_(q_,vec4(36.,14.,18.,14.)));a_=mix(a_,mix(vec3(.50,.50,.52),vec3(.64,.62,.60),n2_)*(.94+.06*step(.03,min(fract(q_.x/4.),fract(q_.y/4.)))),smoothstep(.3,-.3,m_));
@@ -160,7 +160,7 @@ function*tBauten(g){
    const[x,y,z,w]=tNeben(st,-1.300,6.300),a=w+st.e*PI/2;let L=5,h=y;for(let i=0;i<6;i++){h=tHoch(TX+x+sin(a)*L,z+cos(a)*L);L=max(3,min(24,abs(y-h)*1.950))}kFrame(TX+x,0,z,a);kRamp(0,L/2,3.200,L+.3,y,h,'#b9bccb');
    // Rohrpost
    {const[X,Y,Z,W]=TROH[st.i];kFrame(TX+X,Y,Z,W);kBox(0,-.4,0,4.200,.4,3.200,'#c9ccd6',1);kP('cyl 18 1',M4(0,.3,-.8,1.050,0,0,1.050,3.200,1.050),'#d8322f');kP('cyl 18 1',M4(0,.36,-.7,1.050,0,0,.9,3.200,.9),'#1a1d2e');kP('tor 24 .16',M4(0,1.850,1.900,1.050,0,0,1.050),'#ffc22e');kBox(-1.500,0,-.6,.4,1.300,.5,'#8f95a8',1);kP('sph 8 6',M4(-1.500,1.500,-.6,0,0,0,.2),hdr(3,.5,.4))}},tM,g);
-  const p=tNeben(st,0,6),q=p[3]+(st.e>0?-PI/2:PI/2);tBild(st.k,p[0],p[1]+3,p[2],q,4.800,1.200);tBild(st.k,p[0],p[1]+3,p[2],q+PI,4.800,1.200);{const[X,Y,Z,W]=TROH[st.i];tBild('rohr',X-sin(W)*1.900,Y+2.900,Z-cos(W)*1.900,W+PI,2.800,.82);tBild('rohr',X-sin(W)*1.900,Y+2.900,Z-cos(W)*1.900,W,2.800,.82)}yield .45}
+  const p=tNeben(st,3.900,1.500),q=p[3]+(st.e>0?-PI/2:PI/2);tBild(st.k,p[0],p[1]+3.050,p[2],q,4.200,1.050);tBild(st.k,p[0],p[1]+3.050,p[2],q+PI,4.200,1.050);{const[X,Y,Z,W]=TROH[st.i];tBild('rohr',X-sin(W)*1.900,Y+2.900,Z-cos(W)*1.900,W+PI,2.800,.82);tBild('rohr',X-sin(W)*1.900,Y+2.900,Z-cos(W)*1.900,W,2.800,.82)}yield .45}
  // Fischmarkt
  F(48,EBN,140,0,()=>{for(let i=0;i<5;i++)for(const s of[-1,1])kBox(-15+i*7.500,0,s*7.500,.4,4.600,.4,THZ.h,1);tDach(33,17,4.600,3,'#3f6a86');for(const[x,z]of[[-11,-3.500],[-11,3],[-3,-3.500],[-3,3]]){kBox(x,0,z,5,.85,2.200,'#dfe9f2',1);kBox(x,.85,z,4.800,.1,2,'#f7fbff',0)}kBox(10,0,0,7,.7,8,THZ.h,1);kBox(12.400,.7,-2.500,1.200,1.100,.8,THZ.r,1);for(let i=0;i<4;i++)kBox(5.200,0,-5+i*3.200,.6,.5,2.200,THZ.h,1)});
  tBild('markt',48,EBN+5.500,148.750,0,9,1);tBild('no4',35,EBN+3.600,147.700,0,4,2);tBild('no4',57,EBN+3.600,147.700,0,4,2);tBild('h3',63.300,EBN+2.500,147.750,0,.8,3);yield .5;
@@ -172,6 +172,7 @@ function*tBauten(g){
  F(0,EBN,72,0,()=>{TLAD.forEach((l,i)=>{const[s,z]=tLadX(i),c=['#f1ebe0','#e6d6bd','#dfe4ea'][i%3];kBox(s*7.800,0,z,6.600,.16,13.600,'#b99a78',1);kBox(s*10.950,.16,z,.3,4.500,13.900,c,1);for(const e of[-1,1])kBox(s*7.800,.16,z+e*6.850,6.600,4.500,.3,c,1);kBox(s*7.700,4.650,z,7,.35,14,THZ.h,1);kBox(s*4.450,3.600,z,.24,1.050,13.700,THZ.h,0);
    kBox(s*8,.16,z-3.200,.9,.95,5.200,THZ.h,1);kP('box',M4(s*3.700,3.500,z,0,0,s*.32,1.900,.1,13.200),['#d8322f','#2f5fa8','#1fae9a','#ffc22e','#8a5bc0','#e0713c'][i%6]);kBox(s*10.600,1.100,z+3,.5,.06,5,'#d9b98a',0)});
   for(let i=0;i<13;i++){const z=-42+i*7;for(const s of[-1,1])kBox(s*4.300,5,z,.3,2.400,.3,THZ.h,0);kP('box',M4(-2.150,7.400,z,0,0,.36,4.800,.24,.3),THZ.h);kP('box',M4(2.150,7.400,z,0,0,-.36,4.800,.24,.3),THZ.h)}
+  for(let i=0;i<12;i++){const z=-38.500+i*7;if(i%3===1)continue;for(const s of[-1,1])kP('box',M4(s*2.150,7.560,z,0,0,-s*.36,4.900,.08,6.800),i%3?'#f3e2c0':'#e9c9c0')}for(let i=0;i<30;i++)kP('sph 10 7',M4((i%2?1:-1)*2.700,6.100+.12*sin(i*2),-40+i*2.750,0,0,0,.34,.44,.34),i%3?hdr(2.300,1.100,.7):hdr(2.300,1.900,1.300));
   for(const e of[-1,1]){for(const s of[-1,1])kBox(s*4.300,0,e*42.600,.6,8,.6,THZ.r,1);kBox(0,7.600,e*42.600,11.600,.6,.8,THZ.r,0);kBox(0,6.500,e*42.600,9.200,.34,.5,THZ.r,0)}
   // Riesenschüssel auf dem Dach der Nudelküche
   kCyl(-7.700,5,37,3.200,.3,'#d8322f',24,1);kP('cyl 28 1.220',M4(-7.700,5.300,37,PI,0,0,3.300,-.001,3.300),'#fff')});
@@ -206,7 +207,7 @@ function*tBauten(g){
   // Badeküche mit Rampe
   kFrame(TX-90,TER,-100,0);kBox(0,-.4,0,9,7.600,8,THZ.w,1);for(const a of[-1,1])for(const b of[-1,1])kBox(a*4.400,0,b*3.900,.4,7.200,.4,THZ.h,0);kBox(0,3.500,4.050,9,.2,.16,THZ.h,0);kBox(0,7.100,0,9.600,.2,8.600,THZ.h,1);kRamp(-1.500,11.900,3,15.500,0,7.300,THZ.h,PI);for(const s of[-1,1])kP('box',M4(-1.500+s*1.600,4.500,11.900,.44,0,0,.12,.14,17),THZ.r);
   kCyl(1.500,7.300,-1,1.900,1.700,'#30364d',22,1.100);kP('cyl 22 1',M4(1.500,8.850,-1,0,0,0,1.850,.1,1.850),'#ffe9a8');kCyl(-2.800,0,-4.600,.6,9.800,'#8b5a4a',12)},tM,g);
- tBild('kueche',-90,TER+5.500,-95.850,0,6.400,1.450);tBild('no1',-87.200,TER+2.600,-95.850,0,3.400,1.600);tBild('bank',-94.300,TER+1.900,-104,PI/2,2.600,.66);tBild('bade',-103.500,TER+2.300,-86.600,0,3.200,.8);tBild('bade',-103.500,TER+2.300,-86.700,PI,3.200,.8);tBild('eimer',-101,TER+1.600,-88.650,0,3,.46);tBild('eimer',-101,TER+1.600,-88.700,PI,3,.46);yield .88;
+ tBild('kueche',-87.600,TER+5.500,-95.850,0,4.400,1);tBild('no1',-87.200,TER+2.600,-95.850,0,3.400,1.600);tBild('bank',-94.300,TER+1.900,-104,PI/2,2.600,.66);tBild('bade',-103.500,TER+2.300,-86.600,0,3.200,.8);tBild('bade',-103.500,TER+2.300,-86.700,PI,3.200,.8);tBild('eimer',-101,TER+1.600,-88.650,0,3,.46);tBild('eimer',-101,TER+1.600,-88.700,PI,3,.46);yield .88;
  // Laternen entlang der Wege
  bau(()=>{for(const[a,b]of tLinie){const L=hypot(b[0]-a[0],b[1]-a[1]),w=atan2(b[0]-a[0],b[1]-a[1]);for(let d=6;d<L-3;d+=13){const s=(d/13|0)%2?1:-1,x=a[0]+(b[0]-a[0])*d/L+cos(w)*3.100*s,z=a[1]+(b[1]-a[1])*d/L-sin(w)*3.100*s;if(!tFreiO(x,z))continue;const h=tHoch(TX+x,z);kFrame(TX+x,h,z,w);kBox(0,-.4,0,.7,.7,.7,THZ.s,0);kBox(0,.3,0,.3,1,.3,THZ.s,1);kBox(0,1.300,0,.7,.12,.7,THZ.s,0);kP('box',M4(0,1.420,0,0,0,0,.44,.42,.44),hdr(2.200,1.250,.55));kP('cyl 4 .1',M4(0,1.840,0,0,PI/4,0,.7,.36,.7),THZ.s)}}},tM,g);yield .9;
  // Stempeltische
