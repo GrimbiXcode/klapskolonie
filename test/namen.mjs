@@ -27,9 +27,14 @@ const wo = {};
 for (const n of readdirSync(ort('quelle')).filter(n => n.endsWith('.js'))) {
   const t = readFileSync(ort('quelle/' + n), 'utf8');
   for (const x of t.matchAll(/(?:Object\.assign\((SFX|LBT|SK|DTU),|const (SFX|LBT|SK|DTU)=)(?=\{)/g)) for (const k of schluessel(t, x.index + x[0].length)) ((wo[(x[1] || x[2]) + '.' + k]) ??= []).push(n);
+  for (const x of t.matchAll(/\bSFX\.(\w+)=(?!=)/g)) ((wo['SFX.' + x[1]]) ??= []).push(n);
   for (const x of t.matchAll(/\bWEAR\[(\d+)\]=(?!=)/g)) ((wo['WEAR.' + x[1]]) ??= []).push(n);
 }
-// Altlasten vom 26.12.2026, im Spiel noch falsch (Geissen klingen wie der Rasenmäher). Wer eine behebt, nimmt sie hier heraus. Nichts Neues eintragen
-const BEKANNT = ['SFX.maeh', 'SFX.tick', 'SFX.sirene', 'SFX.furz', 'SFX.jodel'];
-for (const k in wo) if (wo[k].length > 1) { const alt = BEKANNT.includes(k); if (!alt) schlecht++; console.log(alt ? 'bekannt' : 'DOPPELT', k, 'in', wo[k].join(', ')); }
+for (const k in wo) if (wo[k].length > 1) { schlecht++; console.log('DOPPELT', k, 'in', wo[k].join(', ')); }
+// Ein Ton, den es nicht gibt, bleibt lautlos (sfxAt, sfx) oder wirft einen Fehler (SFX.x)
+for (const n of readdirSync(ort('quelle')).filter(n => n.endsWith('.js'))) {
+  const t = readFileSync(ort('quelle/' + n), 'utf8'), da = new Set();
+  for (const x of t.matchAll(/\bSFX\.(\w+)|\bsfx(?:At)?\(((?:[^,'()]*\?)?(?:pick\(\[)?'\w+'(?:[,:]'\w+')*)/g)) for (const k of x[1] ? [x[1]] : [...x[2].matchAll(/'(\w+)'/g)].map(m => m[1])) if (!wo['SFX.' + k]) da.add(k);
+  for (const k of da) { schlecht++; console.log('TON FEHLT', k, 'in', n); }
+}
 console.log(schlecht ? schlecht + ' Fehler' : `Namen in Ordnung (${Object.keys(wo).length} Schlüssel geprüft)`); process.exit(schlecht ? 1 : 0);

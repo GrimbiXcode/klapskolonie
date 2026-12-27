@@ -12,7 +12,7 @@ Object.assign(LBT,{luke:'Luke öffnen',akte:'Akte lesen',ulor:'In die Lore',knop
 Object.assign(SFX,{
  klopf:()=>{for(const a of[0,.16,.5])tone(120,70,.09,.35,'triangle',a,.002)},
  ho:()=>{const r=rnd(.8,1.5);for(const a of[0,.24,.48])vox([150*r,120*r],.17,.4,{fo:[[430,4,1],[850,5,.6]],type:'sawtooth',at:a,a:.02})},
- sirene:()=>{for(let i=0;i<4;i++){tone(520,880,.32,.1,'square',i*.7,.02);tone(880,520,.32,.1,'square',i*.7+.33,.02)}},
+ usirene:()=>{for(let i=0;i<4;i++){tone(520,880,.32,.1,'square',i*.7,.02);tone(880,520,.32,.1,'square',i*.7+.33,.02)}},
  kreide:()=>{hiss(3600,.07,.12,5);tone(1900+Math.random()*900,2300,.04,.04,'sine')},
  disco:()=>{for(let i=0;i<24;i++){tone(118,44,.13,.4,'sine',i*.48,.003);if(i%2)hiss(7000,.05,.12,1,7000,i*.48);tone([220,262,330,392][i%4],[220,262,330,392][i%4],.12,.08,'sawtooth',i*.48+.24,.005)}}});
 // Verkleidungen: Agent und Schmutzlis Kapuze
@@ -132,7 +132,7 @@ function uSchreib(){if(now<(P.kr_||0))return;P.kr_=now+.07;const t=SATZ[(S.s.uha
 
 // ───────── Der Knopf ─────────
 const KART=['DISCO!','Breit statt hoch!','Beschlagnahmte Bescherung!','ALARM!','Schwerkraft: abbestellt.','Nichts passiert.'];
-function knopf(n,my){if(now<U_.bis)return;n=num(n,0,5)|0;U_.art=n;U_.von=now;U_.bis=now+[12,14,9,12,12,4][n];SFX.klick();const da=inU(P.x,P.y,P.z);if(!da)return;toast(KART[n],1);if(n===0)SFX.disco();else if(n===3)SFX.sirene();else if(n!==5){SFX.up();shake=.3}else setTimeout(()=>{if(!inU(P.x,P.y,P.z)||P.mode>4)return;toast('DOCH!',1);SFX.slap();SFX.squawk();shake=.6;P.vy=12;P.vx=rnd(-5,5);P.vz=rnd(-5,5);P.y+=.1;toAir(0);P.launch=true},2600);
+function knopf(n,my){if(now<U_.bis)return;n=num(n,0,5)|0;U_.art=n;U_.von=now;U_.bis=now+[12,14,9,12,12,4][n];SFX.klick();const da=inU(P.x,P.y,P.z);if(!da)return;toast(KART[n],1);if(n===0)SFX.disco();else if(n===3)SFX.usirene();else if(n!==5){SFX.up();shake=.3}else setTimeout(()=>{if(!inU(P.x,P.y,P.z)||P.mode>4)return;toast('DOCH!',1);SFX.slap();SFX.squawk();shake=.6;P.vy=12;P.vx=rnd(-5,5);P.vz=rnd(-5,5);P.y+=.1;toAir(0);P.launch=true},2600);
  if(my){inc('uknopf');gain(10);if(n===2)for(let i=0;i<6;i++){const a=i/6*TAU;act('gdrop','u'+NET.me.slice(0,5)+(now*10|0)+i,r2(UX+cos(a)*(4+i%2*1.500)),r2(UZ+sin(a)*(4+i%2*1.500)+4),UY+.1)}}}
 
 // ───────── Lore ─────────

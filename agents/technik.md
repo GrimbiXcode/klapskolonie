@@ -5,7 +5,7 @@ Three.js ohne Bundler und ohne TypeScript. Zeilennummern wandern, darum hier nur
 ## Aufbau
 
 - `quelle/bauen.mjs` hängt alle Dateien der Liste `spiel` **in dieser Reihenfolge** zu einem einzigen Modul zusammen. `e.js` bleibt zuletzt.
-- **Ein gemeinsamer Namensraum.** Ein doppelter Name, und das Spiel startet nicht. Schlüssel in `SFX`, `LBT`, `SK`, `DTU` und `WEAR` überschreiben sich dagegen **lautlos**. Darum eigenes Präfix pro Gebiet (Grube `g…`, Klapsträger `v…`), auch für Zähler in `S.s` und Netz-Ereignisse. `npm run pruefen` findet beides, ausser Zähler und Ereignisse: diese mit `grep` suchen.
+- **Ein gemeinsamer Namensraum.** Ein doppelter Name, und das Spiel startet nicht. Schlüssel in `SFX`, `LBT`, `SK`, `DTU` und `WEAR` überschreiben sich dagegen **lautlos**. Darum eigenes Präfix pro Gebiet (Grube `g…`, Klapsträger `v…`), auch für Zähler in `S.s` und Netz-Ereignisse. `npm run pruefen` findet beides, dazu Töne, die es nicht gibt (sie bleiben stumm). Zähler und Ereignisse findet es nicht: diese mit `grep` suchen.
 - Der Code ist dicht, mit sehr langen Zeilen und kurzen deutschen Namen. Den Stil beibehalten. Kommentare auf Deutsch, dort wo etwas nicht offensichtlich ist.
 - Lesen mit `sed -n … | cut -c1-900`. Ändern mit einem Python-Skript und `assert s.count(alt) == 1` vor jedem Ersetzen.
 - Mathematik ist ohne `Math.` verfügbar (`sin`, `hypot`, `clamp`, `lerp`, `sst`). Ausnahmen wie `Math.atan` und `Math.random` ausschreiben.

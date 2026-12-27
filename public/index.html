@@ -76,7 +76,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.12.0</p><p id="pc" hidden></p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.12.1</p><p id="pc" hidden></p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -3849,6 +3849,10 @@ Object.assign(SFX,{
   dumpf:()=>{tone(145*rnd(.9,1.1),58,.16,.5,'sine',0,.002);hiss(620,.08,.3,.8,260)},
   // Rückmeldungen: leise, warm, gleiche Tonart
   up:()=>{[523,659,784,1047].forEach((f,i)=>MAL(f,i*.075,.13+.02*i,.8));tone(262,262,.9,.07,'triangle',0,.04)},
+  fanfare:()=>[[392,0,.13],[523,.14,.13],[659,.28,.13],[784,.42,.2],[659,.64,.12],[784,.78,.6]].forEach(([f,at,d])=>{tone(f*.97,f,d,.17,'sawtooth',at,.015);tone(f*1.5,f*1.5,d,.07,'square',at,.015)}),
+  boom:()=>{tone(130,32,.6,.5,'sine',0,.003);hiss(700,.4,.4,.7,90,0,.003,'lowpass');hiss(3500,.5,.12,1,1200,.08)},
+  boing:()=>{for(let i=0;i<6;i++)tone(i%2?210:330,i%2?330:210,.075,.24*.8**i,'triangle',i*.07);tone(150,420,.16,.2,'sine')},
+  robo:()=>[520,780,440,880,330].forEach((f,i)=>tone(f,f*(i%2?.8:1.15),.075,.13,'square',i*.09)),
   gate:()=>{MAL(784,0,.13,.5);MAL(1175,.075,.13,.7)},
   tick:()=>{fm(880,1.41,.5,.07,.22);hiss(2500,.015,.16,2)},
   no:()=>{fm(233,1.5,.5,.13,.17);fm(196,1.5,.5,.18,.17,.115)},
@@ -4487,7 +4491,7 @@ Object.assign(SFX,{
  muh:()=>{vox([170,205,190,140],1.15,.55,{fo:[[330,3,1],[720,5,.55]],type:'sawtooth',a:.12,vib:5})},
  geist:()=>{vox([260,420,300,210],1.3,.35,{fo:[[380,3,1],[800,4,.5]],type:'triangle',a:.2,vib:24,vr:5})},
  rollen:()=>{hiss(170,.5,.6,1,90)},
- jodel:()=>{vox([330,440,660,440,660,550],.9,.3,{fo:[[600,2,1],[1300,3,.5]],type:'triangle',a:.02})}});
+ ljodel:()=>{vox([330,440,660,440,660,550],.9,.3,{fo:[[600,2,1],[1300,3,.5]],type:'triangle',a:.02})}});
 const LBT={weiter:'Weiter',vonbord:'Absteigen',brettweg:'Brett loslassen',schuhe:'Schuhe ausziehen',flamingo:'Flamingo besteigen',post:'Flaschenpost lesen',jetski:'Jetski klauen',reden:'Mit Pasqual reden',feuer:'Feuer anzünden',brett:'Surfbrett',rolli:'Rollschuhe anziehen',haikost:'Haifischkostüm',glace:'Glace klauen',glklau:'Glace aus der Hand klauen',volley:'Volleyball spielen',tuch:'Badetuch klauen',burg:'Sandburg bauen',sperre:'Schild lesen',
  werfen:'Tuch über den Kopf werfen',auslegen:'Kurpraxis eröffnen',einpacken:'Tuch einpacken',melken:'Berta melken',kurt:'Auf Kurt reiten',absteigen:'Absteigen',polo:'Polonaise anführen',Muscheln:'Muscheln ans Nest',Badetuch:'Badetuch ins Nest'};
 // Sprechblasen
@@ -4589,7 +4593,7 @@ const TH_=[[-20,264],[50,263],[-86,262],[8,233]];let thT=0;
 function tuHilf(){if(S.s.tuh>1)return;inc('tuh');setTimeout(()=>toast('F: Tuchpeitsche',1),1300);setTimeout(()=>toast('Sprung halten: segeln'),2600);setTimeout(()=>toast('Shift: Gespenst · E: überwerfen oder auslegen'),3900)}
 // Leintuch mit Augenlöchern
 const GEIG=TUC.map(([a,b])=>{const P_=[[.02,1.66],[.26,1.6],[.42,1.42],[.5,1.15],[.56,.8],[.66,.4],[.78,.06]],g=new T.LatheGeometry(P_.map(([r,y])=>new T.Vector2(r,y)).reverse(),40),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),w=atan2(x,z),k=1+max(0,.9-y)*.16*sin(w*9);p.setXYZ(i,x*k,y+max(0,.4-y)*.35*sin(w*5+1),z*k)}g.computeVertexNormals();const L=[[g,q=>floor((q.y+3)*4.4)%2?a:b]];for(const s of[-1,1])L.push([SPH,'#14101c',M4(s*.17,1.27,.44,0,0,0,.09,.13,.05)]);L.push([SPH,'#14101c',M4(0,1.0,.53,0,0,0,.11,.07,.04)]);const o=merge(L);SHARED.add(o);return o});
-function segel(dt){if(!P.tu||!I.jump||P.kd||P.vy>2||P.mode!==4)return false;if(!(P.seg>now-.2)){SFX.whoosh();inc('ssegel')}P.seg=now;const g=max(gl(P.x,P.z,P.y),-.2),th=strand()&&TH_.some(q=>hypot(q[0]-P.x,q[1]-P.z)<5),sx=sin(camYaw)*I.y-cos(camYaw)*I.x,sz=cos(camYaw)*I.y+sin(camYaw)*I.x;P.vy=lerp(P.vy,th&&P.y-g<17?6.5:-1.35,1-exp(-dt*7))+17*dt*.6;const k=1-exp(-dt*2.4),V=8+rk('tuch');P.vx=lerp(P.vx,sx*V,k);P.vz=lerp(P.vz,sz*V,k);if(th&&now>(P.thT||0)){P.thT=now+9;toast('Aufwind!',1);SFX.jodel()}P.airT=0;return true}
+function segel(dt){if(!P.tu||!I.jump||P.kd||P.vy>2||P.mode!==4)return false;if(!(P.seg>now-.2)){SFX.whoosh();inc('ssegel')}P.seg=now;const g=max(gl(P.x,P.z,P.y),-.2),th=strand()&&TH_.some(q=>hypot(q[0]-P.x,q[1]-P.z)<5),sx=sin(camYaw)*I.y-cos(camYaw)*I.x,sz=cos(camYaw)*I.y+sin(camYaw)*I.x;P.vy=lerp(P.vy,th&&P.y-g<17?6.5:-1.35,1-exp(-dt*7))+17*dt*.6;const k=1-exp(-dt*2.4),V=8+rk('tuch');P.vx=lerp(P.vx,sx*V,k);P.vz=lerp(P.vz,sz*V,k);if(th&&now>(P.thT||0)){P.thT=now+9;toast('Aufwind!',1);SFX.ljodel()}P.airT=0;return true}
 function geist(dt,wx,wz,mv,wy){if(I.jp||I.dp&&now>P.vst){P.mode=0;P.sp=0;SFX.swing();return}P.y=gl(P.x,P.z,P.y);P.vy=0;if(!P.tu){P.vx=P.vz=P.sp=0;S.en=min(100,S.en+dt*9);P.hz=max(0,P.hz-dt*4);if(mv>.3){P.mode=0;SFX.swing()}return}
  const v=3.1*mv;P.vx=wx*v;P.vz=wz*v;P.sp=v;if(mv)P.yaw+=adiff(wy,P.yaw)*min(1,dt*7);const X=P.x,Z=P.z;P.x+=P.vx*dt;P.z+=P.vz*dt;aCollide(P,.45,1);if(HS(P.x,P.z)<.1||!inWorld(P.x,P.z)||!strand()){P.x=X;P.z=Z}
  if(v>.6&&now>(P.ghT||0)){const n=BP.filter(o=>o.k!=='k'&&!(o.fl>now)&&!(o.gh>now)&&!o.im&&hypot(o.x-P.x,o.z-P.z)<4.6).length;if(n){P.ghT=now+1.2;act('sgs',r2(P.x),r2(P.z));P.ghN=now-(P.ghL||-9)<9?(P.ghN|0)+n:n;P.ghL=now;toast(P.ghN>1?P.ghN+' Leute erschreckt':'Buh!',1);gain(n*5);inc('sgeist',n)}}}
@@ -4661,7 +4665,7 @@ function kugelTick(dt){const g=GB;if(g.st===0){g.x=GBH[0];g.z=GBH[1];g.r=1.45;g.
 
 // ───────── Polonaise ─────────
 const PO={an:0,by:null,n:-1,m:[]};{let k=0;for(const o of BP){o.pi=-1;if((o.k==='l'||o.k==='b')&&o.i%2===0)o.pi=k++,PO.m.push(o)}}
-function poloTick(dt){const t=ck(),n=floor(t/170)%9973,an=t%170<48&&HAIA.t<now&&FEST.t<now;if(an&&!PO.an&&play&&strand()){toast('Polonaise!',1);SFX.jodel()}if(n!==PO.n){PO.n=n;PO.by=null}PO.an=an;PO.t=t%170;if(!an)return;if(PO.by&&PO.by!==NET.me&&!remotes.has(PO.by))PO.by=null;if(now>(PO.mt||0)&&strand()){PO.mt=now+.27;const a=PO.m[0];PO.k=(PO.k||0)+1;TRO=330*2**(TRL[PO.k%16]/12);sfxAt('trommel',a.x,a.z,55,1.2)}
+function poloTick(dt){const t=ck(),n=floor(t/170)%9973,an=t%170<48&&HAIA.t<now&&FEST.t<now;if(an&&!PO.an&&play&&strand()){toast('Polonaise!',1);SFX.ljodel()}if(n!==PO.n){PO.n=n;PO.by=null}PO.an=an;PO.t=t%170;if(!an)return;if(PO.by&&PO.by!==NET.me&&!remotes.has(PO.by))PO.by=null;if(now>(PO.mt||0)&&strand()){PO.mt=now+.27;const a=PO.m[0];PO.k=(PO.k||0)+1;TRO=330*2**(TRL[PO.k%16]/12);sfxAt('trommel',a.x,a.z,55,1.2)}
  if(PO.by===NET.me&&now>(PO.pt||0)){PO.pt=now+4;gain(8);const m=PO.m.filter(o=>o.im).length;if(m>3&&!PO.w){PO.w=1;toast('Polonaise ins Meer!',1);gain(40);inc('spolo2')}}}
 function poloGeh(o,dt){let x,z,R=1.25;if(!o.pi){const q=PO.by===NET.me?P:PO.by&&remotes.get(PO.by);if(q&&q.z>195){x=q.x;z=q.z;R=1.6}else{const s=PO.t*2.7,n=PO.n%2?-1:1;x=n*(-58+s*.85);z=257+7*sin(s*.14);R=0}}else{let a=PO.m[o.pi-1];for(let i=o.pi-1;i>0&&(a.fl>now||a.kl);i--)a=PO.m[i-1];x=a.x;z=a.z}const d=hypot(x-o.x,z-o.z);if(d>R)geh(o,x,z,min(d>6?6.5:9,2.7+(d-R)*3),dt);else o.yaw+=adiff(atan2(x-o.x,z-o.z),o.yaw)*dt*6;if(HS(o.x,o.z)<-.4)o.im=1}
 
@@ -4715,7 +4719,7 @@ function imCtx(d){if(P.mode!==0)return null;
  for(const m of MELpi)if(m.t>now&&m.n<4&&d(m.x,m.z)<2.200)return{t:'melone',k:m.i,h:.25,f:()=>{act('im',2,m.i);P.hz=max(0,P.hz-30);imEss(18);inc('imel');kerne()}};
  for(const o of KOK)if(o.w&&now-o.t>.9&&now-o.t<45){const[x,z]=kokP(o);if(d(x,z)<1.500)return{t:'kokos',k:o.i,h:.5,f:()=>{act('im',4,o.i);P.hz=max(0,P.hz-60);imEss(25);inc('ikok');if(Math.random()<.3){SFX.oerk();toast('Darin wohnte jemand. Jetzt nicht mehr.')}}}}
  for(const k of PIK)if(k.t<now&&d(k.x,k.z)<2)return{t:'picknick',k:k.i,h:1,f:()=>{act('im',5,k.i);inc('ipik');fahnd(1,12);const r=Math.random(),b=BP.reduce((a,o)=>hypot(o.x-k.x,o.z-k.z)<hypot(a.x-k.x,a.z-k.z)?o:a);sag_(b,pick(['Mein Kartoffelsalat!','DIEB! Mit Flossen!','Das Ei war für Heidi!']));
-  if(r<.25){SFX.squawk();hitMe(-sin(P.yaw),-cos(P.yaw),9,'Der Korb');toast('Besetzt! Darin schlief ein Krebs.',1)}else if(r<.45){P.vy=13;P.y+=.1;toAir(0);P.launch=true;SFX.boom?.();puff(P.x,P.y,P.z,24,4,4);S.en=min(100,S.en+30);toast('Das war keine Cola. Das war die ganze Kiste Cola.',1)}else{imEss(50);toast(pick(['Kartoffelsalat. Lauwarm. Herrlich.','Ein Sandwich. Und noch eins. Und die Serviette.','Drei Eier, ein Stück Torte, ein Schlüsselbund.']))}}};
+  if(r<.25){SFX.squawk();hitMe(-sin(P.yaw),-cos(P.yaw),9,'Der Korb');toast('Besetzt! Darin schlief ein Krebs.',1)}else if(r<.45){P.vy=13;P.y+=.1;toAir(0);P.launch=true;SFX.boom();puff(P.x,P.y,P.z,24,4,4);S.en=min(100,S.en+30);toast('Das war keine Cola. Das war die ganze Kiste Cola.',1)}else{imEss(50);toast(pick(['Kartoffelsalat. Lauwarm. Herrlich.','Ein Sandwich. Und noch eins. Und die Serviette.','Drei Eier, ein Stück Torte, ein Schlüsselbund.']))}}};
  if(now>(WT.zu||0)&&(d(WETT[0]-1.100,WETT[1]+1.300)<1.900||d(WETT[0]-1.100,WETT[1]-1.500)<1.900))return{t:'wett',f:wettLos};return null}
 function wettLos(){P.x=WETT[0]-1.100;P.z=WETT[1]+1.300;P.y=PRY+.4;P.yaw=PI;P.vx=P.vz=0;Object.assign(WT,{on:1,a:0,b:0,t:now+13.500,st:now+1.500});sag_(WGE,'Ich esse seit 1987. Ohne Pause.');toast('Hämmere E! Zwölf Sekunden.',1);SFX.pfiff();inc('iwett')}
 function ruelpspi(){SFX.muh();SFX.dumpf();shake=.5;act('im',6,r2(P.x),r2(P.z));for(const o of BP){const dx=o.x-P.x,dz=o.z-P.z,l=hypot(dx,dz)||1;if(l<13&&!(o.fl>now)&&o.k!=='k'){act('srk',o.i,Math.random()<.5?2:5,r2(dx/l),r2(dz/l));kette('Rülps')}}}
@@ -4740,7 +4744,7 @@ function imTick(dt){const da=play&&strand();
  POM.visible=!!P.pom&&STF.visible;if(POM.visible)POM.position.set(P.x+sin(P.yaw)*.1,P.y+1.600*scl(),P.z+cos(P.yaw)*.1);
  if(P.glut>now&&Math.random()<dt*14)puff(P.x+sin(P.yaw)*.4,P.y+1.100*scl(),P.z+cos(P.yaw)*.4,1,.5,2,-1,1.300);
  if(WT.on){if(!da){WT.on=0}else{P.vx=P.vz=0;P.x=WETT[0]-1.100;P.z=WETT[1]+1.300;P.yaw=PI;if(now>WT.st)WT.b+=dt*(3.900+min(1.800,(S.s.iwin||0)*.35));if(now>WT.t)wettEnde()}}
- for(const o of KOK){const u=now-o.t;if(o.w&&u>45)o.w=0;if(o.w&&u>.8&&!o.hit){o.hit=1;const[x,z]=kokP(o);sfxAt('dumpf',x,z);puff(x,HS(x,z)+.2,z,10,2,2);if(da&&hypot(x-P.x,z-P.z)<.95&&P.mode===0){SFX.boing?.();P.mode=2;P.flatT=1.300;P.vy=2;P.y+=.1;shake=.4;inc('ikopf');toast('Autsch. Die Palme hat zurückgeklapst.',1)}else if(o.my)for(const b of BP)if(!(b.fl>now)&&b.k!=='k'&&hypot(b.x-x,b.z-z)<1.700){act('srk',b.i,3,1,0);kette('Kokosnuss');break}}}
+ for(const o of KOK){const u=now-o.t;if(o.w&&u>45)o.w=0;if(o.w&&u>.8&&!o.hit){o.hit=1;const[x,z]=kokP(o);sfxAt('dumpf',x,z);puff(x,HS(x,z)+.2,z,10,2,2);if(da&&hypot(x-P.x,z-P.z)<.95&&P.mode===0){SFX.boing();P.mode=2;P.flatT=1.300;P.vy=2;P.y+=.1;shake=.4;inc('ikopf');toast('Autsch. Die Palme hat zurückgeklapst.',1)}else if(o.my)for(const b of BP)if(!(b.fl>now)&&b.k!=='k'&&hypot(b.x-x,b.z-z)<1.700){act('srk',b.i,3,1,0);kette('Kokosnuss');break}}}
  for(const w of WUF){const u=(now-w.t)/2.600;if(!w.l&&w.t&&u>=1&&u<1.500){w.l=1;w.t=now;puff(w.x,w.y+.2,w.z,4,1,1);if(w.my){const b=BP.find(b=>!(b.fl>now)&&b.k!=='k'&&hypot(b.x-w.x,b.z-w.z)<3);if(b){act('srk',b.i,3,1,0);kette('Wurstregen')}}}if(w.l&&now-w.t>40)w.l=0}
  if(!STF.visible)return;const nah=(x,z,r=70)=>hypot(cam.position.x-x,cam.position.z-z)<r;
  {const k=wurstK();if(GLW.k!==k){GLW.k=k;for(let i=0;i<5;i++)GLW.setColorAt(i,col(k===1?'#ffffff':k?'#2a2020':'#ffd8d0'));GLW.instanceColor.needsUpdate=true}for(let i=0;i<5;i++)set_(GLW,i,GRIL[0]+.950+i*.18,PRY+1.500,GRIL[1],0,PI/2*0,sin(now*2+i)*.2,.85);GLW.instanceMatrix.needsUpdate=true;if(nah(...GRIL)&&Math.random()<dt*(k>1?9:2))puff(GRIL[0]+1.300,PRY+1.700,GRIL[1],1,.3,2,-1,k>1?1.600:.9)}
@@ -5289,7 +5293,7 @@ JUR.forEach((o,n)=>{o.eig=o=>{if(!(FINA.t>now))return null;const u=now-FINA.s;if
  if(n===0){const h=sst(2.6,4.5,u)*(1-sst(8.6,9.4,u));if(Math.random()<.4)puff(o.x,o.y+.3+h,o.z,1,.5,-1,1,.7);return{sit:2,y:h*.95+sin(now*2)*.05,up:1}}
  if(n===1){for(const s of[-1,1])if(Math.random()<.7)puff(o.x+cos(o.yaw)*s*.1,o.y+1.55,o.z-sin(o.yaw)*s*.1,1,1.6,2.2,0,.35);return{sit:2,cr:1}}
  o.yaw+=.33;return{sit:2,up:1,hop:abs(sin(now*8))*.2}}});
-const ev17=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e;if(k!=='lsh'){ev17(e,by);return}const i=num(a,0,9)|0;if(i===0)stich(KB_[num(b,0,3)|0][0]+.75,-3.1,c?2:1.25,c?1.9:1.2);else if(i===1){spT=now+6;if(imK())sag_(pick(LEU_S.filter(o=>o.k==='z')),pick(['Suppe war aber nicht bestellt!','Ich bin aus Zucker!','Gehört das zum Menü?']))}else if(i===3){miT=now;for(const m of MIs){m.h=0;m.v=0}if(imK()){sag_(KREW[5],'Er druckt! Er hört nicht auf!');SFX.robo?.()}}else if(i===9){FINA.s=now;FINA.t=now+10.2;KO_S.p0=KO_S.p1=now+90}};
+const ev17=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e;if(k!=='lsh'){ev17(e,by);return}const i=num(a,0,9)|0;if(i===0)stich(KB_[num(b,0,3)|0][0]+.75,-3.1,c?2:1.25,c?1.9:1.2);else if(i===1){spT=now+6;if(imK())sag_(pick(LEU_S.filter(o=>o.k==='z')),pick(['Suppe war aber nicht bestellt!','Ich bin aus Zucker!','Gehört das zum Menü?']))}else if(i===3){miT=now;for(const m of MIs){m.h=0;m.v=0}if(imK()){sag_(KREW[5],'Er druckt! Er hört nicht auf!');SFX.robo()}}else if(i===9){FINA.s=now;FINA.t=now+10.2;KO_S.p0=KO_S.p1=now+90}};
 
 // ───────── Kino: «Der weisse Klaps», Dauervorstellung ─────────
 const KIN=hTyp('kino'),FILM=(()=>{const c=document.createElement('canvas');c.width=640;c.height=300;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const w=min(12,KIN.b-4),m=new T.Mesh(new T.PlaneGeometry(w,2.75),new T.MeshBasicMaterial({map:tx})),[X,Z]=hsW(KIN,0,-KIN.t/2+.42);m.position.set(X,KIN.y+1.78,Z);m.rotation.y=KIN.w;HI[KIN.i].add(m);const k=mesh(merge([[RBX(w+.3,3,.08),'#10131f']]));k.position.set(X-sin(KIN.w)*.07,KIN.y+1.78,Z-cos(KIN.w)*.07);k.rotation.y=KIN.w;HI[KIN.i].add(k);return{x,tx,X,Z,w,t:0,r:-9,m}})();
@@ -5921,7 +5925,7 @@ Object.assign(LBT,{luke:'Luke öffnen',akte:'Akte lesen',ulor:'In die Lore',knop
 Object.assign(SFX,{
  klopf:()=>{for(const a of[0,.16,.5])tone(120,70,.09,.35,'triangle',a,.002)},
  ho:()=>{const r=rnd(.8,1.5);for(const a of[0,.24,.48])vox([150*r,120*r],.17,.4,{fo:[[430,4,1],[850,5,.6]],type:'sawtooth',at:a,a:.02})},
- sirene:()=>{for(let i=0;i<4;i++){tone(520,880,.32,.1,'square',i*.7,.02);tone(880,520,.32,.1,'square',i*.7+.33,.02)}},
+ usirene:()=>{for(let i=0;i<4;i++){tone(520,880,.32,.1,'square',i*.7,.02);tone(880,520,.32,.1,'square',i*.7+.33,.02)}},
  kreide:()=>{hiss(3600,.07,.12,5);tone(1900+Math.random()*900,2300,.04,.04,'sine')},
  disco:()=>{for(let i=0;i<24;i++){tone(118,44,.13,.4,'sine',i*.48,.003);if(i%2)hiss(7000,.05,.12,1,7000,i*.48);tone([220,262,330,392][i%4],[220,262,330,392][i%4],.12,.08,'sawtooth',i*.48+.24,.005)}}});
 // Verkleidungen: Agent und Schmutzlis Kapuze
@@ -6041,7 +6045,7 @@ function uSchreib(){if(now<(P.kr_||0))return;P.kr_=now+.07;const t=SATZ[(S.s.uha
 
 // ───────── Der Knopf ─────────
 const KART=['DISCO!','Breit statt hoch!','Beschlagnahmte Bescherung!','ALARM!','Schwerkraft: abbestellt.','Nichts passiert.'];
-function knopf(n,my){if(now<U_.bis)return;n=num(n,0,5)|0;U_.art=n;U_.von=now;U_.bis=now+[12,14,9,12,12,4][n];SFX.klick();const da=inU(P.x,P.y,P.z);if(!da)return;toast(KART[n],1);if(n===0)SFX.disco();else if(n===3)SFX.sirene();else if(n!==5){SFX.up();shake=.3}else setTimeout(()=>{if(!inU(P.x,P.y,P.z)||P.mode>4)return;toast('DOCH!',1);SFX.slap();SFX.squawk();shake=.6;P.vy=12;P.vx=rnd(-5,5);P.vz=rnd(-5,5);P.y+=.1;toAir(0);P.launch=true},2600);
+function knopf(n,my){if(now<U_.bis)return;n=num(n,0,5)|0;U_.art=n;U_.von=now;U_.bis=now+[12,14,9,12,12,4][n];SFX.klick();const da=inU(P.x,P.y,P.z);if(!da)return;toast(KART[n],1);if(n===0)SFX.disco();else if(n===3)SFX.usirene();else if(n!==5){SFX.up();shake=.3}else setTimeout(()=>{if(!inU(P.x,P.y,P.z)||P.mode>4)return;toast('DOCH!',1);SFX.slap();SFX.squawk();shake=.6;P.vy=12;P.vx=rnd(-5,5);P.vz=rnd(-5,5);P.y+=.1;toAir(0);P.launch=true},2600);
  if(my){inc('uknopf');gain(10);if(n===2)for(let i=0;i<6;i++){const a=i/6*TAU;act('gdrop','u'+NET.me.slice(0,5)+(now*10|0)+i,r2(UX+cos(a)*(4+i%2*1.500)),r2(UZ+sin(a)*(4+i%2*1.500)+4),UY+.1)}}}
 
 // ───────── Lore ─────────
@@ -6193,10 +6197,10 @@ Object.assign(SFX,{
  klack:()=>{tone(190,48,.16,.5,'square',0,.002);hiss(1800,.06,.4,1.500);tone(62,55,1.200,.22,'sawtooth',.12,.2)},
  quak:()=>{for(const a of[0,.17])vox([330,410,250],.15,.55,{fo:[[900,5,1],[2100,7,.7]],type:'sawtooth',at:a})},
  bimmel:()=>{[784,988,1175,988,1319].forEach((f,i)=>fm(f,3,1.200,.5,.12,i*.13))},
- maeh:()=>{for(let i=0;i<9;i++)tone(74+i%2*9,60,.07,.28,'sawtooth',i*.055,.002);hiss(2600,.5,.3,1,1500)},
+ cmaeh:()=>{for(let i=0;i<9;i++)tone(74+i%2*9,60,.07,.28,'sawtooth',i*.055,.002);hiss(2600,.5,.3,1,1500)},
  fore:()=>{hiss(4200,.09,.5,3);tone(980,240,.12,.3,'triangle',0,.002)},
  tatue:()=>{for(let i=0;i<3;i++){vox([420,430],.2,.3,{fo:[[800,5,1],[1500,7,.5]],type:'square',at:i*.46});vox([315,320],.2,.3,{fo:[[700,5,1],[1300,7,.5]],type:'square',at:i*.46+.23})}},
- furz:()=>{vox([210,320,180,360,140,260,90],2.400,.55,{fo:[[600,3,1],[1400,4,.7]],type:'sawtooth',vib:40,vr:19,br:.35,rauh:31})},
+ cfurz:()=>{vox([210,320,180,360,140,260,90],2.400,.55,{fo:[[600,3,1],[1400,4,.7]],type:'sawtooth',vib:40,vr:19,br:.35,rauh:31})},
  kasse:()=>{hiss(5200,.05,.3,4);fm(1568,2.700,1,.5,.16,.06);fm(2093,2.700,1,.6,.14,.15)}});
 // Kostüm: der weisse Anzug
 SHARED.add(WEAR[22]=merge([...[-1,1].flatMap(s=>[[RBX(.17,.11,.05),'#ff3d9a',M4(s*.105,1.170,.27,0,s*.25)],[TUB([[s*.18,1.180,.25],[s*.29,1.180,.05]],.012,5,6),'#fff'],[RBX(.13,.46,.05),'#fbfaff',M4(s*.13,.72,.375,-.12,s*.35,s*.30)],[sph(14,10),'#fbfaff',M4(s*.36,.93,.02,0,0,s*-.3,.17,.10,.19)]]),[RBX(.07,.30,.04),'#19d3d0',M4(0,.70,.415,-.12)],[CYL(.30,.32,.05,24),'#fbfaff',M4(0,1.330,-.03,-.15)],[CYL(.21,.24,.2,20),'#fbfaff',M4(0,1.440,-.05,-.15)],[CYL(.243,.247,.06,20),'#ff3d9a',M4(0,1.375,-.04,-.15)]]));
@@ -6395,10 +6399,10 @@ const ev19=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e;if(k!=='ci'){ev19(e,b
   if(my){P.mode=52;P.ca=o.i;P.x=o.x;P.z=o.z;P.y=o.y+CKD[o.k].s;P.yaw=o.yaw;camYaw=o.yaw;P.cv=o.v||0;P.vx=P.vz=P.vy=0;P.rol=P.bd=0;P.clu=0;P.cy_=0;P.tu=0;CW.hp=100;SFX.gate();SFX.hupe();RAD.t=0;RAD.d=now+20;if(fr){inc('cikap');gain(12);stern_(.8);toast(CKD[o.k].n+' · Klaps: '+CKD[o.k].w+' · Fressen: Radio')}}}
  else if(n===2){if(o&&(o.own===by||!o.own)){o.own=null;o.pk=now;o.x=num(c,-150,150);o.z=num(d,170,340);o.yaw=num(f,-9,9);o.v=0;o.y=max(glS(o.x,o.z,60>o.y?o.y+.6:60),HS(o.x,o.z));o.pt=o.rl=0}}
  else if(n===3){if(o){o.own=null;o.pk=0;o.v=0;o.c=o.c0;o.m.geometry=cGeo(o.k,o.c);puff(o.x,o.y+.8,o.z,26,4,5)}}
- else if(n===4){if(!o)return;const x=num(c,-150,150),z=num(d,170,340),w=num(f,-9,9),s=sin(w),q=cos(w),r=num(g,0,99)|0;if(o.k===0){sfxAt('quak',x,z);puff(x+s*2,o.y+.8,z+q*2,10,4,2)}else if(o.k===2){sfxAt('maeh',x,z);o.sp_=now;for(let i=0;i<3;i++)puff(x-s*1.500,o.y+.5,z-q*1.500,14,5,5)}else{sfxAt(o.k===1?'plopp':'fore',x,z);const v=o.k===1?24:38,a=o.k===1?(r%7-3)*.03:0;WURF_.push({k:o.k,x:x+s*1.600,y:o.y+(o.k===1?2.600:1.100),z:z+q*1.600,vx:sin(w+a)*v,vz:cos(w+a)*v,vy:o.k===1?1.500:3,t:now+1.600,my,c:r%3})}}
+ else if(n===4){if(!o)return;const x=num(c,-150,150),z=num(d,170,340),w=num(f,-9,9),s=sin(w),q=cos(w),r=num(g,0,99)|0;if(o.k===0){sfxAt('quak',x,z);puff(x+s*2,o.y+.8,z+q*2,10,4,2)}else if(o.k===2){sfxAt('cmaeh',x,z);o.sp_=now;for(let i=0;i<3;i++)puff(x-s*1.500,o.y+.5,z-q*1.500,14,5,5)}else{sfxAt(o.k===1?'plopp':'fore',x,z);const v=o.k===1?24:38,a=o.k===1?(r%7-3)*.03:0;WURF_.push({k:o.k,x:x+s*1.600,y:o.y+(o.k===1?2.600:1.100),z:z+q*1.600,vx:sin(w+a)*v,vz:cos(w+a)*v,vy:o.k===1?1.500:3,t:now+1.600,my,c:r%3})}}
  else if(n===5){const x=num(b,-150,150),z=num(c,170,340),X=num(d,-150,150),Z=num(f,170,340),t=max(.4,hypot(X-x,Z-z)/17);WURF_.push({k:9,x,y:4,z,vx:(X-x)/t,vz:(Z-z)/t,vy:(glS(X,Z,6)-4)/t+4.750*t,t:now+t+.1,my});sfxAt('swing',x,z)}
  else if(n===6){const q=CTA[num(b,0,5)|0];q.w=now+3.500;puff(q.x,q.y+1.200,q.z,10,3,3);sag_(q,pick(['Das ist mein MOVE!','DJ! Nochmal!','Ich spüre die Musik. Im Rücken.']))}
- else if(n===7){BALF.t=now;BALF.x=num(b,-150,150);BALF.z=num(c,170,340);sfxAt('furz',BALF.x,BALF.z,160,1.300)}
+ else if(n===7){BALF.t=now;BALF.x=num(b,-150,150);BALF.z=num(c,170,340);sfxAt('cfurz',BALF.x,BALF.z,160,1.300)}
  else if(n===8&&o){o.c=num(c,0,4)|0;o.m.geometry=cGeo(o.k,o.c);puff(o.x,o.y+1,o.z,40,3,5);sfxAt('spuel',o.x,o.z)}};
 
 // ───────── Abgleich ─────────
@@ -6665,7 +6669,7 @@ const ZIG=merge([[cyl(.85,.85,.12,28),'#f4f6ff'],[cyl(.6,.6,.13,26),'#e2263f'],[
 // ───────── Ereignisse an Bord ─────────
 const VE={art:-1,von:0,bis:0,nei:0,n:0,ts:0,next:0,anz:0},VENZ=9,VENA=['SCHIEFLAGE!','TRIEBWERK AUS!','HALBTAX-KONTROLLE!','SELBSTZERSTÖRUNG','FISCHREGEN!','DONNERHEIDI MUSS NIESEN!','DER KRAKE KLAMMERT!','WER BIN ICH?','SICHERHEITSÜBUNG'],VED=[13,7,55,21,16,17,60,50,22.500];
 const PSST=['Dieses Schiff wird in 20 Sekunden zerstört.','Dieses Schiff hat eine hässliche Form.','Dieses Schiff wurde von Praktikanten gebaut.','Niemand mag dieses Schiff.','Drei. Zwei. Eins.'];
-function vStart(n,saat,my){n=num(n,0,VENZ-1)|0;Object.assign(VE,{art:n,von:now,bis:now+VED[n],n:-1,saat:num(saat,0,1e6)|0});if(n===2)kontrolle();evNeu(n);if(!inV(P.x,P.y,P.z))return;toast(VENA[n],1);SFX.ansage();if(n===2||n===3)SFX.sirene();if(n===0&&P.mode===0)setBelly();if(n===1){SFX.no();shake=.5;if(P.mode<3){P.vy=5;P.y+=.1;toAir(0)}}inc('vev'+n)}
+function vStart(n,saat,my){n=num(n,0,VENZ-1)|0;Object.assign(VE,{art:n,von:now,bis:now+VED[n],n:-1,saat:num(saat,0,1e6)|0});if(n===2)kontrolle();evNeu(n);if(!inV(P.x,P.y,P.z))return;toast(VENA[n],1);SFX.ansage();if(n===2||n===3)SFX.usirene();if(n===0&&P.mode===0)setBelly();if(n===1){SFX.no();shake=.5;if(P.mode<3){P.vy=5;P.y+=.1;toAir(0)}}inc('vev'+n)}
 const BLZ=Array.from({length:3},()=>{const m=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial({color:hdr(3,3,5)}));m.visible=false;scene.add(m);return{m,t:0}}),BLKR=new T.Mesh(new T.RingGeometry(1.900,2.300,34).rotateX(-PI/2),new T.MeshBasicMaterial({color:hdr(4,.5,.3),side:T.DoubleSide}));BLKR.visible=false;VG.add(BLKR);let blzi=0;
 function blitz(x,y,z){const b=BLZ[blzi=(blzi+1)%3],p=[];for(let i=0;i<=8;i++)p.push(new V3(x+(i<8?rnd(-1.200,1.200):0),y+(8-i)*3.500,z+(i<8?rnd(-1.200,1.200):0)));b.m.geometry.dispose();b.m.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(p,false,'catmullrom',0),26,.09,5);b.m.visible=true;b.t=now+.28;sfxAt('donner',x,z,70);puff(x,y+.3,z,26,5,5);if(hypot(P.x-x,P.z-z)<30)shake=max(shake,.25)}
 const FIRE=Array.from({length:16},()=>{const m=new T.Mesh(FISHG,SHINY);m.scale.setScalar(1.300);m.visible=false;VG.add(m);return{m,on:0}});
@@ -8555,7 +8559,7 @@ function fernL(o,D2,dt,w){const mg=IMD[0]-(o.fb_?3:0);o.fb_=0;if(D2<mg*mg||imN>=
  A[j]=c;A[j+1]=0;A[j+2]=-n;A[j+3]=0;A[j+4]=0;A[j+5]=s;A[j+6]=0;A[j+7]=0;A[j+8]=n;A[j+9]=0;A[j+10]=c;A[j+11]=0;A[j+12]=o.x;A[j+13]=o.y+(w.hop||0);A[j+14]=o.z;A[j+15]=1;IMZ.setXYZ(imN,f*5+k,(o.g??o.i)%IMN,d<0?1:0);imN++;o.fb_=1;return true}
 function fernZu(){baumFern();IMS.count=imN;IMS.visible=imN>0;IMS.instanceMatrix.needsUpdate=IMZ.needsUpdate=true;imN=0}
 // ═════════ Stände: vier auf dem Markt, fünf auf der Chilbi. Jeder hat sein eigenes Spiel, Kundschaft und einen Verkäufer mit Nerven ═════════
-Object.assign(SFX,{blech:()=>{for(let i=0;i<5;i++)tone(rnd(700,1900),rnd(400,900),.12,.1,'square',i*.05,.002);hiss(3200,.25,.3,2,1200)},tick:()=>tone(1500,1200,.03,.1,'square',0,.001),bquak:()=>vox([420,300],.16,.4,{fo:[[1100,5,1]],type:'sawtooth',rauh:.5})});
+Object.assign(SFX,{blech:()=>{for(let i=0;i<5;i++)tone(rnd(700,1900),rnd(400,900),.12,.1,'square',i*.05,.002);hiss(3200,.25,.3,2,1200)},btick:()=>tone(1500,1200,.03,.1,'square',0,.001),bquak:()=>vox([420,300],.16,.4,{fo:[[1100,5,1]],type:'sawtooth',rauh:.5})});
 const BUD=[...MKZ.map(([x,z])=>[x,z,z>566?PI:0]),...[0,1,2,3,4].map(i=>[-166+i*8,714,PI])].map(([x,z,w],i)=>({i,x,z,w,y:LY,c:cos(w),um:0,ruf:3+i*2.3,sc:1})),bW=(s,x,z)=>[s.x+x*s.c,s.z+z*s.c];
 for(const s of BUD){s.v=LEU_S.find(o=>o.bud===s.i);s.sx=[0,0,0,0,-1.45,1.1,-1.3,-1.3,0][s.i];[s.v.x,s.v.z]=[s.v.hx,s.v.hz]=bW(s,s.sx,-.55)}
 bau(()=>{for(const s of BUD){kFrame(s.x,LY,s.z,s.w);const h=['#8a5a30','#c9a96e','#4a6f8a','#6b8a5a','#b8322f','#ff9fc8','#5a3a8a','#1f8fb0','#6b4526'][s.i];kBox(0,0,.55,3.9,.95,.75,h,2);kBox(0,.95,.55,4,.07,.85,'#fff6ea',0);if(s.i>3)kBox(0,0,-1.75,4,2.85,.12,mixc(h,'#ffffff',.35),2);for(const a of[-1.98,1.98]){kBox(a,0,1.05,.09,2.6,.09,'#fff6ea',0);kBox(a,0,-1.65,.09,2.95,.09,'#fff6ea',0)}pra(0,2.76,-.25,4.3,3,13);
@@ -8606,7 +8610,7 @@ function budCtx(d){
  // Fisch: für dich oder alle sieben Sekunden für die Kundschaft
  {const s=BUD[2];let u=-1,x=0,z=0;if(BST.ft){u=(now-BST.ft)/BST.fd;x=P.x;z=P.z;if(u>1.08||!budNah(s,4)){BST.ft=0;BST.fn=0;if(u>1.08){SFX.klatsch?.();hitMe(0,s.c,5,'Fisch ins Gesicht')}u=-1}}else if(!(s.um>now)){const t=ck()%7;if(t<1.1){u=t/1.1;const k=KUN[4];x=k.x;z=k.z}}FIQ.visible=n2&&u>=0&&u<1.05;if(FIQ.visible){const[a,b]=bW(s,0,-.3);FIQ.position.set(lerp(a,x,u),LY+lerp(1.6,1.1,u)+sin(min(1,u)*PI)*1.9,lerp(b,z,u));FIQ.rotation.set(0,atan2(cx-FIQ.position.x,cz-FIQ.position.z),u*11,'YXZ')}}
  // Glücksrad
- {const u=(now-BST.rt)/4;if(u<1){const a=BST.rz;BST.rz=lerp(BST.r0||0,BST.rv,1-(1-u)**3);if(floor(a/(PI/4))!==floor(BST.rz/(PI/4)))sfxAt('tick',BUD[6].x,BUD[6].z,30)}else if(BST.rt>0&&BST.rz!==BST.rv){BST.rz=BST.rv;if(BST.me){BST.me=0;const r=RADT[BST.ri];toast(r[0],BST.ri===0);if(P.mode<2&&budNah(BUD[6],8))r[1]()}}BRAD_.children[0].rotation.z=BST.rz}
+ {const u=(now-BST.rt)/4;if(u<1){const a=BST.rz;BST.rz=lerp(BST.r0||0,BST.rv,1-(1-u)**3);if(floor(a/(PI/4))!==floor(BST.rz/(PI/4)))sfxAt('btick',BUD[6].x,BUD[6].z,30)}else if(BST.rt>0&&BST.rz!==BST.rv){BST.rz=BST.rv;if(BST.me){BST.me=0;const r=RADT[BST.ri];toast(r[0],BST.ri===0);if(P.mode<2&&budNah(BUD[6],8))r[1]()}}BRAD_.children[0].rotation.z=BST.rz}
  // Enten
  {const s=BUD[7],da=hypot(s.x-cx,s.z-cz)<60;for(const e of ENT){e.x=entX(e.i);e.o.visible=da&&!(e.w>now)&&!(s.um>now);if(!e.o.visible)continue;const[x,z]=bW(s,e.x,.55);e.o.position.set(x,LY+1.27+sin(now*3+e.i)*.03,z);e.o.rotation.set(0,s.w,sin(now*2.4+e.i)*.1)}HAK.visible=da;const u=now-BST.en,[x,z]=bW(s,0,.6);HAK.position.set(x,LY+1.75-(u<.3?sin(u/.3*PI)*.35:0),z)}
  for(const k in GABE){const g=GABE[k];g.visible=play&&P.gab===k;if(g.visible){g.position.set(P.x+sin(P.yaw)*.45,P.y+1.15*scl()+sin(now*3)*.05,P.z+cos(P.yaw)*.45);zu(g)}}

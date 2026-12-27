@@ -14,10 +14,10 @@ Object.assign(SFX,{
  klack:()=>{tone(190,48,.16,.5,'square',0,.002);hiss(1800,.06,.4,1.500);tone(62,55,1.200,.22,'sawtooth',.12,.2)},
  quak:()=>{for(const a of[0,.17])vox([330,410,250],.15,.55,{fo:[[900,5,1],[2100,7,.7]],type:'sawtooth',at:a})},
  bimmel:()=>{[784,988,1175,988,1319].forEach((f,i)=>fm(f,3,1.200,.5,.12,i*.13))},
- maeh:()=>{for(let i=0;i<9;i++)tone(74+i%2*9,60,.07,.28,'sawtooth',i*.055,.002);hiss(2600,.5,.3,1,1500)},
+ cmaeh:()=>{for(let i=0;i<9;i++)tone(74+i%2*9,60,.07,.28,'sawtooth',i*.055,.002);hiss(2600,.5,.3,1,1500)},
  fore:()=>{hiss(4200,.09,.5,3);tone(980,240,.12,.3,'triangle',0,.002)},
  tatue:()=>{for(let i=0;i<3;i++){vox([420,430],.2,.3,{fo:[[800,5,1],[1500,7,.5]],type:'square',at:i*.46});vox([315,320],.2,.3,{fo:[[700,5,1],[1300,7,.5]],type:'square',at:i*.46+.23})}},
- furz:()=>{vox([210,320,180,360,140,260,90],2.400,.55,{fo:[[600,3,1],[1400,4,.7]],type:'sawtooth',vib:40,vr:19,br:.35,rauh:31})},
+ cfurz:()=>{vox([210,320,180,360,140,260,90],2.400,.55,{fo:[[600,3,1],[1400,4,.7]],type:'sawtooth',vib:40,vr:19,br:.35,rauh:31})},
  kasse:()=>{hiss(5200,.05,.3,4);fm(1568,2.700,1,.5,.16,.06);fm(2093,2.700,1,.6,.14,.15)}});
 // Kostüm: der weisse Anzug
 SHARED.add(WEAR[22]=merge([...[-1,1].flatMap(s=>[[RBX(.17,.11,.05),'#ff3d9a',M4(s*.105,1.170,.27,0,s*.25)],[TUB([[s*.18,1.180,.25],[s*.29,1.180,.05]],.012,5,6),'#fff'],[RBX(.13,.46,.05),'#fbfaff',M4(s*.13,.72,.375,-.12,s*.35,s*.30)],[sph(14,10),'#fbfaff',M4(s*.36,.93,.02,0,0,s*-.3,.17,.10,.19)]]),[RBX(.07,.30,.04),'#19d3d0',M4(0,.70,.415,-.12)],[CYL(.30,.32,.05,24),'#fbfaff',M4(0,1.330,-.03,-.15)],[CYL(.21,.24,.2,20),'#fbfaff',M4(0,1.440,-.05,-.15)],[CYL(.243,.247,.06,20),'#ff3d9a',M4(0,1.375,-.04,-.15)]]));
@@ -216,10 +216,10 @@ const ev19=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,g]=e;if(k!=='ci'){ev19(e,b
   if(my){P.mode=52;P.ca=o.i;P.x=o.x;P.z=o.z;P.y=o.y+CKD[o.k].s;P.yaw=o.yaw;camYaw=o.yaw;P.cv=o.v||0;P.vx=P.vz=P.vy=0;P.rol=P.bd=0;P.clu=0;P.cy_=0;P.tu=0;CW.hp=100;SFX.gate();SFX.hupe();RAD.t=0;RAD.d=now+20;if(fr){inc('cikap');gain(12);stern_(.8);toast(CKD[o.k].n+' · Klaps: '+CKD[o.k].w+' · Fressen: Radio')}}}
  else if(n===2){if(o&&(o.own===by||!o.own)){o.own=null;o.pk=now;o.x=num(c,-150,150);o.z=num(d,170,340);o.yaw=num(f,-9,9);o.v=0;o.y=max(glS(o.x,o.z,60>o.y?o.y+.6:60),HS(o.x,o.z));o.pt=o.rl=0}}
  else if(n===3){if(o){o.own=null;o.pk=0;o.v=0;o.c=o.c0;o.m.geometry=cGeo(o.k,o.c);puff(o.x,o.y+.8,o.z,26,4,5)}}
- else if(n===4){if(!o)return;const x=num(c,-150,150),z=num(d,170,340),w=num(f,-9,9),s=sin(w),q=cos(w),r=num(g,0,99)|0;if(o.k===0){sfxAt('quak',x,z);puff(x+s*2,o.y+.8,z+q*2,10,4,2)}else if(o.k===2){sfxAt('maeh',x,z);o.sp_=now;for(let i=0;i<3;i++)puff(x-s*1.500,o.y+.5,z-q*1.500,14,5,5)}else{sfxAt(o.k===1?'plopp':'fore',x,z);const v=o.k===1?24:38,a=o.k===1?(r%7-3)*.03:0;WURF_.push({k:o.k,x:x+s*1.600,y:o.y+(o.k===1?2.600:1.100),z:z+q*1.600,vx:sin(w+a)*v,vz:cos(w+a)*v,vy:o.k===1?1.500:3,t:now+1.600,my,c:r%3})}}
+ else if(n===4){if(!o)return;const x=num(c,-150,150),z=num(d,170,340),w=num(f,-9,9),s=sin(w),q=cos(w),r=num(g,0,99)|0;if(o.k===0){sfxAt('quak',x,z);puff(x+s*2,o.y+.8,z+q*2,10,4,2)}else if(o.k===2){sfxAt('cmaeh',x,z);o.sp_=now;for(let i=0;i<3;i++)puff(x-s*1.500,o.y+.5,z-q*1.500,14,5,5)}else{sfxAt(o.k===1?'plopp':'fore',x,z);const v=o.k===1?24:38,a=o.k===1?(r%7-3)*.03:0;WURF_.push({k:o.k,x:x+s*1.600,y:o.y+(o.k===1?2.600:1.100),z:z+q*1.600,vx:sin(w+a)*v,vz:cos(w+a)*v,vy:o.k===1?1.500:3,t:now+1.600,my,c:r%3})}}
  else if(n===5){const x=num(b,-150,150),z=num(c,170,340),X=num(d,-150,150),Z=num(f,170,340),t=max(.4,hypot(X-x,Z-z)/17);WURF_.push({k:9,x,y:4,z,vx:(X-x)/t,vz:(Z-z)/t,vy:(glS(X,Z,6)-4)/t+4.750*t,t:now+t+.1,my});sfxAt('swing',x,z)}
  else if(n===6){const q=CTA[num(b,0,5)|0];q.w=now+3.500;puff(q.x,q.y+1.200,q.z,10,3,3);sag_(q,pick(['Das ist mein MOVE!','DJ! Nochmal!','Ich spüre die Musik. Im Rücken.']))}
- else if(n===7){BALF.t=now;BALF.x=num(b,-150,150);BALF.z=num(c,170,340);sfxAt('furz',BALF.x,BALF.z,160,1.300)}
+ else if(n===7){BALF.t=now;BALF.x=num(b,-150,150);BALF.z=num(c,170,340);sfxAt('cfurz',BALF.x,BALF.z,160,1.300)}
  else if(n===8&&o){o.c=num(c,0,4)|0;o.m.geometry=cGeo(o.k,o.c);puff(o.x,o.y+1,o.z,40,3,5);sfxAt('spuel',o.x,o.z)}};
 
 // ───────── Abgleich ─────────
