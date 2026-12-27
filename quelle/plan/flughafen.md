@@ -1,6 +1,6 @@
 # Flughafen Klapswil: das Tor zur Welt
 
-Stand: Etappe 1 ist gebaut (Version 1.12.0). Etappe 2 mit Japan ist der nächste Schritt. Die Entscheidungen stehen am Schluss.
+Stand: Etappe 1 ist gebaut (Version 1.12.0). Etappe 2 mit Japan ist der nächste Schritt und hat einen eigenen Plan: `japan.md`. Die Entscheidungen stehen am Schluss.
 
 ![Karte](flughafen.png)
 
@@ -164,6 +164,8 @@ Offen, sobald Klapswil offen ist (`S.s.auf`), wie die Grube.
 
 # Etappe 2: Fernflug und Weltteile
 
+> Der genaue Plan für Fernflug und Japan steht in `japan.md`. Bei Abweichungen gilt jener.
+
 ## Kabine
 
 Der Fernflug spielt in einer Kabine über den Wolken. Alle Passagiere sitzen zusammen darin. Dabei lädt das Ziel, der Flug dauert deshalb so lange wie nötig, mindestens 45 Sekunden.
@@ -183,7 +185,7 @@ Jedes Ziel braucht eine Mechanik, die es sonst nirgends gibt, und einen einzelne
 
 | Ziel | Der Pinguin-Auftritt | Eigene Mechanik | Weitere Ideen |
 |---|---|---|---|
-| **Japan** | Im Onsen in den Bergen ist es heiss. Sie halten es für einen Defekt und bleiben, bis jemand kommt | **Riesenpinguin:** Im Kostüm wächst man auf 30 m und stapft durch eine Modellstadt aus Karton | Schnellzug, der auf die Sekunde fährt und Zuspätkommende per Druckluft nachschickt. Kapselhotel. Automaten, die alles verkaufen, auch andere Automaten |
+| **Japan** | Ein einziger, der zu lange im heissen Bad sass | **Quellwasser und Riesenpinguin:** Was ins Bad fällt, wächst. Im Kostüm wird man 18 m gross und stapft durch eine Kartonstadt | Siehe `japan.md` |
 | **Australien** | Zwergpinguine wohnen wirklich dort und kommen jeden Abend in einer Parade aus dem Meer | **Kopfüber:** In manchen Gegenden zeigt die Schwerkraft nach oben | Reisen im Känguru-Beutel. Emus, die einen Krieg gewonnen haben und das gern erzählen. Bumerang-Klaps, der zurückkommt |
 | **Dubai** | In der Skihalle leben echte Pinguine. Sie wissen nicht, dass draussen Wüste ist | **Hitze:** Draussen läuft eine Leiste ab, Schatten und Klimaanlagen kühlen. Sand ist Schnee, der brennt | Ausbruch aus der Skihalle. Lift in den 160. Stock, der unterwegs abstimmen lässt. Dünen auf dem Bauch |
 | Später | | | Island, New York, Ägypten. Und Thun: 40 Minuten Zug, 11 Stunden Flug |
