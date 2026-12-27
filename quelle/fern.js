@@ -157,14 +157,14 @@ function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.fe
 }
 
 // ───────── Wachsen, Pünktlich, Taschenautomat ─────────
-const wachs=(g,d)=>{if(g>=(P.grZ||1)||!(P.grT>now)){if(!(P.gr>1.05))SFX.wachs();P.grZ=g;P.grT=now+d}else P.grT=max(P.grT,now+d*.5)};
-{const e=SFX.eat;SFX['eat']=()=>{e();if(play&&!strip&&rk('quell'))wachs(1.15+.2*rk('quell'),6+5*rk('quell'))}}
+const wachs=(g,d)=>{if(P.klT>now){kleinAus();return}if(g>=(P.grZ||1)||!(P.grT>now)){if(!(P.gr>1.05))SFX.wachs();P.grZ=g;P.grT=now+d}else P.grT=max(P.grT,now+d*.5)};
+{const e=SFX.eat;SFX['eat']=()=>{e();if(play&&!strip&&rk('quell')&&!(P.klT>now))wachs(1.15+.2*rk('quell'),6+5*rk('quell'))}}
 function verpasst(t){if(now<(P.puC||0))return;P.puC=now+12;inc('jkspaet');if(rk('puenk')){P.puB=now+6;P.puN=rk('puenk')>1?1:0;SFX.whoosh();toast(P.puN?'Verpasst! Renn! Springen in der Luft: Druckluft':'Verpasst! Renn!',1)}else if(t)toast(t)}
 let kaT=0;
 {const z=ziele;ziele=(x,y,...r)=>{const l=z(x,y,...r);if(fernW(x))fernO(x)?.treffer?.(l,x,y,...r);return l}}
 function fernTick(dt){
  // Grösse: eigene und jene der Mitspieler
- const z=play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*4));if(z===1&&P.gr<1.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar)avatar.scale.setScalar(P.gr*(avatar.u.gs??=avatar.scale.x));
+ const z=play&&P.klT>now?KLEIN:play&&P.grT>now?P.grZ:1,g0=P.gr||1;P.gr=lerp(g0,z,1-exp(-dt*(z<1?7:4)));if(z===1&&abs(P.gr-1)<.02){if(P.grZ>1){P.grZ=1;SFX.schrumpf()}P.gr=1}if(avatar){const k=P.gr*(avatar.u.gs??=avatar.scale.x);P.pla>now?avatar.scale.set(k*1.5,k*.1,k*1.5):avatar.scale.setScalar(k)};
  for(const r of remotes.values())if(r.o){r.gr=lerp(r.gr||1,r.grN||1,1-exp(-dt*4));r.o.scale.setScalar(r.gr*(r.o.u.gs??=r.o.scale.x))}
  if(play){
   for(const t of TRA){const f=t.v>1.500;if(f&&t.st_&&P.mode===0&&abs(P.y-LY)<2&&hypot(t.x-P.x,t.z-P.z)<11)verpasst();t.st_=!f}
@@ -216,10 +216,16 @@ const JKA=[
  {t:'Nochmals, bitte',n:60,k:'jkdram',w:'Okawari',a:['Das war perfekt. Nochmals, bitte.','Diesmal von unten. Ein Film braucht auch Leute, die wegrennen. Bitte mit Gefühl.'],h:'Klein in der Kartonstadt: vor dem Riesen wegrennen, theatralisch fallen, Kartonpanzer fahren. Das gibt Dramatik.',f:'So viel Gefühl. Zurück zu Okawari oder zur Regieassistenz am Tor.'},
  {t:'Der Berg',n:3,k:'jkberg',w:'Okawari',a:['Der Film braucht einen Berg. Wir haben einen. Er steht im Bad.','Klopfen Sie ihn bitte ab. Nur ob er stabil ist.'],h:'Den Berg im Grossen Becken oben im Badedorf dreimal klapsen.',f:'Der Berg hat ein Auge. Rede mit ihm.'},
  {t:'Schnitt!',n:3,k:'jkbauch',w:'Onkel Urs',a:['Ich bin der Urs. Wer sind Sie? Ist das Mittagessen schon vorbei?','Mir ist übrigens das Badetuch hinuntergefallen. Ungefähr 1966.'],h:'Urs sucht sein Badetuch in der Kartonstadt. Als Riese dreimal Bauch gegen Bauch: Tauchtaste. Eiswürfel halten ihn auf.',f:'Schnitt!'},
- {t:'Elf Jahre, ein Film',h:'Tokoro gehört dir. Im Kino von Klapswil läuft der Film, und in der Post hängt eine Karte verkehrt herum.'}];
+ {t:'Elf Jahre, ein Film',h:'Tokoro gehört dir. Im Kino von Klapswil läuft der Film. Und Okawari im Filmstudio hat schon wieder eine Idee.'},
+ {t:'Der kleine Film',n:1,k:'jkklein',w:'Okawari',a:['Der Film war ein Erfolg. Darum drehen wir die Fortsetzung.','Das Budget ist geschrumpft. Die Kulissen sind geschrumpft. Es fehlt nur noch die Besetzung.','Oben im Bad gibt es ein kaltes Becken. Bitte nicht zu lange einwirken lassen.'],h:'Mit dem Zug zum Badedorf. Neben dem Grossen Becken liegt ein kaltes. Hineinspringen.',f:'Du bist 20 cm gross. Okawari sucht dich schon. Er steht vielleicht auf dir.'},
+ {t:'Grosses Kino',n:8,k:'jkkitz',w:'Okawari',a:['Wunderbar. Ich sehe Sie kaum.','Die erste Szene heisst: Niemand bemerkt den Helden. Das können Sie bereits.'],h:'Winzig neben jemandem klapsen. Das kitzelt nur. Er klapst sich dann selbst.',f:'Acht Leute haben sich geklapst. Die Polizei sucht niemanden. Zurück zu Okawari.'},
+ {t:'Schichtwechsel',n:3,k:'jkschicht',w:'Okawari',a:['Für die zweite Szene brauchen wir ein Hochhaus. Von innen.','Der letzte Automat in der Gasse summt manchmal. Ich glaube, er summt ein Lied.','Der Münzschlitz ist offen. Für Sie jedenfalls.'],h:'Winzig in den Münzschlitz des letzten Automaten. Oben drei leuchtende Knöpfe bedienen.',f:'Drei Kunden zufrieden. Einer wollte Suppe und hat jetzt Socken. Herr Kozeni im Automaten hat noch etwas.'},
+ {t:'Noch kleiner',n:3,k:'jkpause',w:'Herr Kozeni',a:['Unser Pausenautomat klemmt. Das ist noch nie passiert.','Bitte schauen Sie hinein. Nur mit einem Auge. Die da drinnen sind schüchtern.'],h:'Im Automaten, mittlerer Stock: den Pausenautomaten dreimal klapsen.',f:'Und Schnitt!'},
+ {t:'Alle Schauspieler waren echt',h:'Die Fortsetzung läuft im Kino von Klapswil. Die Leinwand ist so gross wie eine Briefmarke.'}];
 const jkK=()=>JKA[S.jk|0]||JKA[0],jkN=()=>{const k=jkK();return !k.n?0:(S.jk|0)===1?(S.pt|0)&1:clamp((S.s[k.k]||0)-(S.jb|0),0,k.n)},jkF=()=>!!jkK().n&&jkN()>=jkK().n;
-const jkText=()=>{const k=jkK(),n=S.jk|0;return['Tokoro'+(k.n?', Kapitel '+n:'')+': '+k.t,jkF()?k.f:k.h+(k.n>1?' '+jkN()+' von '+k.n+'.':'')]};
-function jkGo(n){const lohn=[0,30,60,90,140,160,180,120,300][S.jk|0]||0;if(S.jk)gain(lohn);S.jk=n;const k=JKA[n];S.jb=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.jk===n)toast(k.h)},1000);if(n===5){geld(40);S.pts++;inc('jkende');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(26);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Bademantel',1),2300)}
- if(n===9){geld(60);S.pts+=2;inc('jkfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(27);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Monsterkapuze',1),2300)}}
+const jkText=()=>{const k=jkK(),n=S.jk|0;return['Tokoro'+(k.n?', Kapitel '+(n>9?n-1:n):'')+': '+k.t,jkF()?k.f:k.h+(k.n>1?' '+jkN()+' von '+k.n+'.':'')]};
+function jkGo(n){const lohn=[0,30,60,90,140,160,180,120,300,0,120,140,160,300][S.jk|0]||0;if(S.jk)gain(lohn);S.jk=n;const k=JKA[n];S.jb=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.jk===n)toast(k.h)},1000);if(n===5){geld(40);S.pts++;inc('jkende');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(26);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Bademantel',1),2300)}
+ if(n===9){geld(60);S.pts+=2;inc('jkfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(27);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und die Monsterkapuze',1),2300)}
+ if(n===14){geld(60);S.pts+=2;inc('jkklfilm');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(30);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und ein Fingerhut',1),2300)}}
 {const b=beatRede;beatRede=()=>{if((S.fk|0)>4&&(S.jk|0)<1){P.yaw=atan2(BEAT.x-P.x,BEAT.z-P.z);SFX.blaett();rede('Beat Boarding',JKA[1].a,()=>jkGo(1));return}if((S.jk|0)===1&&!jkF()){P.yaw=atan2(BEAT.x-P.x,BEAT.z-P.z);rede('Beat Boarding',['Gate 2. Das zweite von links. Oder von rechts, je nachdem, wie Sie zu Ihrem Leben stehen.']);return}b()}}
 const DISC_J=['jkflug','jkraus','jkschweb','jkwagen','jksitz','jkheim','jkst0','jkrohr','jkdach','jkbad','jkquell','jkfisch','jkschirm','jknudel','jkauto','jkkreis','jkkapsel','jksocke','jkthun','jkbluet','jkumzug','jkgedr','jkentsch','jkende'].map(k=>()=>S.s[k]);
