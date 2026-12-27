@@ -83,7 +83,7 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 
 ## Tasten
 
-- **Nie Strg, Alt oder die Windows-Taste belegen.** Strg + W (Laufen) schliesst den Tab, und keine Seite kann das verhindern. Der Benutzer bekam so mitten im Spiel die Frage «Seite verlassen». Die Nachfrage (`beforeunload` in `steuer.js`) bleibt als letzte Sicherung.
+- **Nie Strg, Alt oder die Windows-Taste belegen.** Strg + W (Laufen) schliesst den Tab, und im Fenster kann das keine Seite verhindern. Nur im Vollbild greift die Tastensperre (`SPERR` in `e.js`), neue Tasten dort eintragen. Der Benutzer bekam so mitten im Spiel die Frage «Seite verlassen». Die Nachfrage (`beforeunload` in `steuer.js`) bleibt als letzte Sicherung.
 - **Shift nur als Zweitbelegung.** Fünfmal Shift öffnet bei Windows die Einrastfunktion. Haupttaste für Bauch und Tauchen ist X, Texte nennen X.
 - Belegung in `KM` (`e.js`), Hilfetext in `stText()` (`steuer.js`).
 
