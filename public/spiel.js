@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='ab2a95cf85';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='e3b00c7ad0';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -11726,12 +11726,19 @@ function feEin(hin,z=WELT?.k||'tokoro'){if(P.fe)return;const zi=max(0,FZL.indexO
  P.fe={hin,z:FZL[zi],zi,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
  if(hin>0)feLad();inc('jkflug')}
 function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden(f.z,q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
-// Klappt das Laden nicht, gibt es immer zwei Auswege
-function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
-function feHeim(t){P.fe=null;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
+// Klappt das Laden nicht, gibt es immer zwei Auswege. Bei einer neuen Fassung auf dem Server hilft nur Neuladen, nochmals versuchen brächte ewig dieselbe Meldung
+function feFehler(r){SFX.gong();const heim_=['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')];
+ if(r==='alt'){wahl('Durchsage von Moni','«Das Flugzeug wurde umgebaut, während du eingestiegen bist.» Einmal neu laden, dann geht der Flug nach '+feN()+' weiter.',[['Neu laden und abheben',feNeu],heim_]);return}
+ wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],heim_])}
+// Neu laden, nur auf Knopfdruck. Vorher nachfragen, ob der Server da ist, sonst stünde man vor einer leeren Seite. feWeiter() steigt danach wieder ein
+async function feNeu(){const f=P.fe;if(!f)return;f.err='';toast('Flugzeug wird gewechselt …');let ok=false;try{ok=(await fetch('/',{cache:'no-store',signal:AbortSignal.timeout?.(8e3)})).ok}catch(e){}
+ if(P.fe!==f)return;if(!ok){f.err='netz';feFehler('netz');return}
+ const[x,z]=WTOR2;S.ort=[x,r2(gl(x,z,20)),z,0];LSS('kk-flug',f.z+' '+Date.now());save();ZUR.weg=1;location.reload()}
+function feWeiter(){const[z,t]=(LSS('kk-flug')||'').split(' ');LSS('kk-flug',null);if(FZL.includes(z)&&abs(Date.now()-t)<6e5)feEin(1,z)}
+function feHeim(t){P.fe=null;P.feX=1;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
 function feAnk(){const f=P.fe;if(!f||f.weg||!f.da)return;f.weg=1;if(f.hin<0){act('fel',-1);inc('jkheim');gain(15);feHeim();confetti(P.x,P.y+2,P.z,20);return}
  fade(()=>{const n=feN();P.fe=null;if(!WELT){feHeim(n+' ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
-function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
+function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;P.feX=1;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
 
 const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl:()=>KABY,gradL:()=>[0,0],
  grenze(o){const x=clamp(o.x,KABX-4.650,KABX+4.650),z=clamp(o.z,-13.700,13.700);if(x===o.x&&z===o.z)return false;o.x=x;o.z=z;return true},
@@ -11765,14 +11772,17 @@ const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl
  takt:kabTick};
 const NULLM=new T.Matrix4().makeScale(0,0,0),kabO=p=>({x:KABX+p.x,y:KABY-.2,z:p.z}),kabWag=()=>[...remotes.values()].find(r=>r.mode===73&&inKab(r.x));
 function kabAb(){P.mode=0;P.kw=null;P.x-=1;toAir(0);P.vy=3;P.vx=-2}
-function kabTick(dt){const f=P.fe;if(!f){if(!P.feX){P.feX=1;feHeim()}return}P.feX=0;const e=feZ(),t=feTur(),nul=feNull(),st=e-f.d;
+function kabTick(dt){const f=P.fe;if(!f){if(!P.feX)feHeim();return}P.feX=0;   // feX: die Heimreise läuft schon, die Blende braucht einen Moment
+ if(f.err&&!anyDlg()){feHeim('Zurück am Gate. Das Buffet war gut.');return}                 // Meldung mit Esc geschlossen: heim, sonst sässe man ohne Ziel fest
+ const e=feZ(),t=feTur(),nul=feNull(),st=e-f.d;
  // Boarding, Start, Reise, Landung
  if(!f.los&&st>0){f.los=1;SFX.turbine();toast('Start! Bitte alles festhalten, was dir gehört.',1);if(P.mode<2){P.vz=-5;P.mode=1}}
  if(st>0&&st<8){setBebe(.12);if(P.mode===1)P.vz-=dt*3}KABU.kfl.value=clamp((st-5)/4,0,1);KABU.kfs.value+=dt*(st>0?min(1.500,st*.12):0);
  const n=st>FEW?floor((st-FEW)/15):-1;if(t>8.500&&f.wn!==n){f.wn=n;SFX.gong();toast('«Turbulenzen. Bitte loslassen.»',1)}
  if(nul&&(P.mode<2||P.mode===4)){P.mode=71;P.vy=1.200;SFX.wupp();inc('jkschweb')}
  if(P.nul_&&!nul){SFX.dumpf();setBebe(.35);SFX.crash()}P.nul_=nul;
- if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
+ if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>25&&P.mode===73&&!nul){SFX.gong();toast('«Wagen verstauen. Wir landen jetzt.»',1);kabAb()}   // sonst flöge man mit dem Wagen ewig weiter
+ if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
  const s=f.err?'KEIN ZIEL':st<0?'BOARDING '+ceil(-st):f.rf?'LANDUNG, SOBALD ES PASST':f.da?'ZIEL IST DA. SCHLAFEN ERLAUBT.':'ZIEL WIRD GEBAUT '+round(f.q*100)+' %';if(f.an!==s){f.an=s;for(const m of[KANZ,KST]){const{k,x,tx}=m.userData;x.fillStyle='#14182b';x.fillRect(0,0,k.width,k.height);x.fillStyle='#ffc22e';x.fillText(s,256,k.height*.54,490);tx.needsUpdate=true}}
  // Reisende und alles, was nicht festgeschraubt ist
  const env=nul?sin((t-11)/4*PI):0,L=[0,0,0,0];KABM.neu();let red=null;
@@ -12255,7 +12265,7 @@ function boTick(dt){
  for(const q of S.bof)if(boFertig(q)&&!q.ok){q.ok=1;if(!q.still){SFX.klopf();toast(q[0]==='me'?'Von unten: «Der Herr wäre dann so weit.»':'Klopf. Unten ist etwas fertig.')}}}
 {const f=fernTick;fernTick=dt=>{f(dt);boTick(dt)}}
 const DISC_BO=['boklopf','boaus','boklaps','botausch','bozahl','bodieb','bomensch','borein','bobesuch','botramp','bobett','bozugross','bozueg','boende','boreku','bofest','bowasch','boumzug','boschwi'].map(k=>()=>S.s[k]);
-if(window.__test)Object.assign(window.__test,{boT:{act,ich:()=>NET.me,geh:(x,z)=>{P.x=BOFX+x;P.z=boZ(P.bo.s)+z},slap:()=>slapHit(),weiter,SPR,LEU_S,ziele,BO,BOF,BOKA,BOAL,BODL,BOPL,BOMO,BOU,boKlopf,boSturz,boRein,boRaus,boStart,boGib,boNimm,boPack,boNutz,boStand,boZ,boWeiter,boDieb,boFang,ctx:()=>context(),BOFX,BOY}});
+if(window.__test)Object.assign(window.__test,{boT:{himTick,act,ich:()=>NET.me,geh:(x,z)=>{P.x=BOFX+x;P.z=boZ(P.bo.s)+z},slap:()=>slapHit(),weiter,SPR,LEU_S,ziele,BO,BOF,BOKA,BOAL,BODL,BOPL,BOMO,BOU,boKlopf,boSturz,boRein,boRaus,boStart,boGib,boNimm,boPack,boNutz,boStand,boZ,boWeiter,boDieb,boFang,ctx:()=>context(),BOFX,BOY}});
 // ═════════ Drunten: Kapitel, Pass und Fähigkeiten des Astes «Drunten». Alles, was auch ausserhalb der Insel gilt ═════════
 // Die Insel selbst liegt in welt/drunten/. Hier: Kopfstand der Kamera (P.kz), Bumerang (buWurf), Emu, Wellenreiten, Hüte 28 und 29
 {const b=BR.length;Object.assign(SK,{
@@ -12375,7 +12385,7 @@ const SBI={
  Berg:[220,'M2 88L30 40L42 56L62 14L98 88ZM50 38L57 44L62 36L68 46L75 40M22 54L30 60L37 50M62 14V2L74 7L62 11M62 36C56 46 76 50 66 60C54 70 84 74 70 88',[[4,86],[15,63],[28,40],[42,56],[52,35],[62,11],[78,47],[94,82]]],
  Strand:[35,'M44 94C48 72 50 56 56 38M52 94C56 74 57 56 60 40M58 38C44 22 26 22 14 34C30 30 44 34 58 38M58 38C50 16 36 8 22 10C40 16 50 26 58 38M58 38C66 16 82 10 94 18C78 20 66 28 58 38M58 38C76 28 92 36 96 50C84 40 70 38 58 38M54 43a4 4 0 1 0 8 0a4 4 0 1 0-8 0M6 94C30 86 70 86 94 94',[[14,91],[46,87],[53,62],[58,39],[15,33],[24,10],[92,18],[95,49]]],
  Stadt:[20,'M8 92V54L24 40L40 54V92M40 92V22L54 6L68 22V92M68 92V46H92V92M4 92H96M18 64H30V76H18ZM50 30H58V40H50ZM50 50H58V60H50ZM76 56H84V64H76ZM76 72H84V80H76ZM48 92V76H60V92',[[8,90],[9,55],[25,39],[54,6],[69,45],[92,46]]],
- Rucksack:[110,'M22 40C22 22 34 16 50 16C66 16 78 22 78 40V84C78 92 72 94 66 94H34C28 94 22 92 22 84ZM40 16C40 4 60 4 60 16M22 46C36 56 64 56 78 46M50 52V62M46 58H54M32 68H68V86H32ZM22 56C12 56 10 62 12 80H22M78 56C88 56 90 62 88 80H78',[[34,93],[12,68],[23,34],[50,7],[78,36],[50,86],[90,68]]],
+ Rucksack:[110,'M22 40C22 22 34 16 50 16C66 16 78 22 78 40V84C78 92 72 94 66 94H34C28 94 22 92 22 84ZM40 16C40 4 60 4 60 16M22 46C36 56 64 56 78 46M50 52V62M46 58H54M32 68H68V86H32ZM22 56C12 56 10 62 12 80H22M78 56C88 56 90 62 88 80H78',[[34,93],[12,68],[23,34],[50,7],[78,36],[60,87],[92,66]]],
  Alp:[85,'M34 30C26 24 22 14 26 6C34 8 40 16 42 26M66 30C74 24 78 14 74 6C66 8 60 16 58 26M34 30C40 24 60 24 66 30L64 56C70 62 72 76 64 84C56 92 44 92 36 84C28 76 30 62 36 56ZM34 34C22 30 12 36 8 46C20 50 30 46 35 40M66 34C78 30 88 36 92 46C80 50 70 46 65 40M36 62C44 58 56 58 64 62M43 72V75M57 72V75M42 42V45M58 42V45',[[50,90],[33,66],[9,46],[26,7],[74,7]]],
  Amt:[0,'M14 78C16 48 30 20 56 14C74 12 86 26 88 46M78 78C76 60 72 44 62 36C74 34 82 40 83 48M10 78C5 78 5 92 12 92H80C87 92 87 78 80 78ZM78 54a8 8 0 1 0 16 0a8 8 0 1 0-16 0',[[9,85],[16,62],[32,31],[59,14],[86,54]]],
  'Klaps City':[315,'M42 52C26 50 14 60 10 72C28 78 52 80 64 68C70 60 64 54 56 52C66 44 76 36 74 22C72 10 56 8 52 18C50 24 54 28 58 26M52 18L44 22L46 32L54 26M42 76V96H36M50 75L58 84L50 96H44M20 68C32 70 44 68 52 60',[[41,95],[43,76],[11,71],[62,49],[72,17]]],
@@ -13251,7 +13261,7 @@ function begin(quiet){
   audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;zurSchutz();$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
   if(S.nest&&H(S.nest.x,S.nest.z)<.4){S.nest.x=NEST0[0]+3;S.nest.z=NEST0[1]+16}
   if(ortZurueck()){camYaw=P.yaw;camInit=false}else if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
-  rebuildMine();save();lauf();if(wGrundT){toast(wGrundT,1);wGrundT=''}
+  rebuildMine();save();lauf();if(wGrundT){toast(wGrundT,1);wGrundT=''}feWeiter();
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;

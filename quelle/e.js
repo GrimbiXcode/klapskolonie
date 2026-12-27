@@ -357,7 +357,7 @@ function begin(quiet){
   audioOn();S.name=cleanN($('nm').value||S.name||pick(NAMES));play=true;zurSchutz();$('start').hidden=true;$('hud').hidden=false;document.activeElement?.blur?.();
   if(S.nest&&H(S.nest.x,S.nest.z)<.4){S.nest.x=NEST0[0]+3;S.nest.z=NEST0[1]+16}
   if(ortZurueck()){camYaw=P.yaw;camInit=false}else if(S.xp||S.lvl>1||S.nest){if(S.nest){P.x=S.nest.x+1.9;P.z=S.nest.z+1.9;P.y=H(P.x,P.z);P.yaw=atan2(-1,-1)}else beach();camYaw=P.yaw;camInit=false;}else hatch();
-  rebuildMine();save();lauf();if(wGrundT){toast(wGrundT,1);wGrundT=''}
+  rebuildMine();save();lauf();if(wGrundT){toast(wGrundT,1);wGrundT=''}feWeiter();
 }
 // Das erste Bild im Spiel dauert: vorher den Ladebildschirm zeichnen lassen
 let bilder=0,gehtLos=false;

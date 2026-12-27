@@ -256,4 +256,4 @@ function boTick(dt){
  for(const q of S.bof)if(boFertig(q)&&!q.ok){q.ok=1;if(!q.still){SFX.klopf();toast(q[0]==='me'?'Von unten: «Der Herr wäre dann so weit.»':'Klopf. Unten ist etwas fertig.')}}}
 {const f=fernTick;fernTick=dt=>{f(dt);boTick(dt)}}
 const DISC_BO=['boklopf','boaus','boklaps','botausch','bozahl','bodieb','bomensch','borein','bobesuch','botramp','bobett','bozugross','bozueg','boende','boreku','bofest','bowasch','boumzug','boschwi'].map(k=>()=>S.s[k]);
-if(window.__test)Object.assign(window.__test,{boT:{act,ich:()=>NET.me,geh:(x,z)=>{P.x=BOFX+x;P.z=boZ(P.bo.s)+z},slap:()=>slapHit(),weiter,SPR,LEU_S,ziele,BO,BOF,BOKA,BOAL,BODL,BOPL,BOMO,BOU,boKlopf,boSturz,boRein,boRaus,boStart,boGib,boNimm,boPack,boNutz,boStand,boZ,boWeiter,boDieb,boFang,ctx:()=>context(),BOFX,BOY}});
+if(window.__test)Object.assign(window.__test,{boT:{himTick,act,ich:()=>NET.me,geh:(x,z)=>{P.x=BOFX+x;P.z=boZ(P.bo.s)+z},slap:()=>slapHit(),weiter,SPR,LEU_S,ziele,BO,BOF,BOKA,BOAL,BODL,BOPL,BOMO,BOU,boKlopf,boSturz,boRein,boRaus,boStart,boGib,boNimm,boPack,boNutz,boStand,boZ,boWeiter,boDieb,boFang,ctx:()=>context(),BOFX,BOY}});
