@@ -3,8 +3,8 @@ const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
 const swimV=()=>(6.6+rk('torp')*1.1)*(S.wear===8?1.05+.06*rk('hai'):1)*boost(),_t=new V3(),_q=new V3();
 function setBelly(){P.mode=1;const v=hypot(P.vx,P.vz)+2.4;P.vx=sin(P.yaw)*v;P.vz=cos(P.yaw)*v;SFX.swing()}
 function player(dt){
-  const m=min(1,hypot(I.x,I.y)),fx=sin(camYaw),fz=cos(camYaw);let wx=0,wz=0;
-  if(m>.12){wx=fx*I.y-fz*I.x;wz=fz*I.y+fx*I.x;const l=hypot(wx,wz)||1;wx/=l;wz/=l}
+  const m=min(1,hypot(I.x,I.y)),fx=sin(camYaw),fz=cos(camYaw);let wx=0,wz=0;const kx=I.x*kopfK();
+  if(m>.12){wx=fx*I.y-fz*kx;wz=fz*I.y+fx*kx;const l=hypot(wx,wz)||1;wx/=l;wz/=l}
   const mv=m>.12?m:0,wy=atan2(wx,wz),tired=S.en<=0?.6:1;
   if(P.slapAt&&now>=P.slapAt){P.slapAt=0;slapHit();russ()}
   if(S.en<15&&now>(P.huT||0)){P.huT=now+45;SFX.knurr()}
@@ -47,7 +47,7 @@ function player(dt){
 }
 function toAir(p){P.mode=4;P.pitch=p;P.roll=0;P.tp=P.tr=0;P.airT=0;P.y0=P.y;P.launch=p>.5;P.flT=.35+1.5*flyP()}
 function airTick(dt,mv){
-  P.airT+=dt;P.vy-=(17-rk('leic')*1.9)*dt;flap(dt);dSchub(dt);schirm(dt);const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;
+  P.airT+=dt;P.vy-=(17-rk('leic')*1.9)*dt*kopfFall(dt)*(fernW(P.x)&&WELT?.schwer?WELT.schwer():1);flap(dt);dSchub(dt);schirm(dt);const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;
   if(gl(nx,nz,P.y)-P.y>.7){P.vx*=-.3;P.vz*=-.3}else{P.x=nx;P.z=nz}const y0=P.y;P.y+=P.vy*dt;if(solidZ(P))aCollide(P,.42);if(P.kd&&skAirB())return;P.sp=hypot(P.vx,P.vz);
   if(P.sp>1.5)P.yaw+=adiff(atan2(P.vx,P.vz),P.yaw)*min(1,dt*7);
   const wl=WL(P.x,P.y+.3,P.z),g=max(gl(P.x,P.z,max(P.y,y0)),wl-.2),hi=P.y-g;
@@ -122,6 +122,7 @@ function slapHit(){
     if(best){let dx=best.o.x-P.x,dz=best.o.z-P.z;const l=hypot(dx,dz)||1;dx=dx/l*.6+fx*.4;dz=dz/l*.6+fz*.4;const pw=(8.5+rk('klaps')*2.3)*[.8,1,1.1][stage()];
       fxSlap(best.o);act('slap',best.id,r2(dx),r2(dz),r2(pw));inc('slap');shake=max(shake,.18);const c=best.o;if(now>(c.xpT||0)){c.xpT=now+12;gain(7)}dirty=true}
     else if(fernW(P.x)&&fernO(P.x)?.klaps?.()){}else if(slapN()||slapS()||slapGr()||slapFl()||slapV()||slapU()||slapSpur()||slapAlp()||slapAtl()||slapLand()||slapStr()||slapBerg()||deckel()){}else if(slapProp()||portKl()){}
+    else if(buKl()){}
     else if(rk('schnee')&&P.mode!==3)throwBall(P.x+sin(P.yaw)*.6,P.y+.9*scl(),P.z+cos(P.yaw)*.6,sin(P.yaw)*(13+rk('schnee')*2),3.6,cos(P.yaw)*(13+rk('schnee')*2));
     else if(orca.st!==5&&hypot(orca.x-P.x,orca.y-P.y,orca.z-P.z)<4.5){SFX.slap();SFX.no()}
 }
@@ -168,7 +169,7 @@ const nArr=()=>{const n=S.nest;return[n.x,n.z,n.s,n.p==null?-1:round(min(99,(Dat
 const nearest=(a,f)=>{let b=null,d=1e9;for(const o of a){if(f&&!f(o))continue;const q=hypot(o.x-P.x,o.z-P.z);if(q<d){d=q;b=o}}return b};
 // Erste Male geben still etwas Erfahrung. Angezeigt oder angekündigt wird nichts.
 const DISC=[()=>S.s.peb>=3,()=>S.s.slap,()=>S.s.eat,()=>S.nest,()=>rk('fed'),()=>S.s.fish>=2,()=>S.s.ride,()=>S.s.trick,()=>S.s.n10,()=>S.s.race,()=>S.s.bau,()=>S.lvl>=5,()=>S.nest&&S.nest.p!=null,()=>S.fam||S.nest?.ch.length,()=>S.fam,
- ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K];
+ ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K,...DISC_D];
 function discover(){if(!S.di){S.di=S.xp||S.lvl>1?DISC.flatMap((f,i)=>f()?[i]:[]):[]}DISC.forEach((f,i)=>{if(!S.di.includes(i)&&f()){S.di.push(i);gain(18);puff(P.x,P.y+1.2,P.z,8,2,3)}})}
 
 // ───────── Karte und Anzeige ─────────
@@ -217,15 +218,15 @@ function ctxTick(dt){
 
 // ───────── Kamera ─────────
 const cp=new V3(),ct=new V3();let camInit=false;
-function camera(dt){
+function camera(dt){kopfTick(dt);
   if(P.sw&&now-dragT>1.1)camPit+=(.74-camPit)*(1-exp(-dt*3));const s=scl(),fast=P.mode===5||P.mode===6||P.mode===14||P.cu>now||P.mode>18&&P.mode<22||P.mode>27&&P.mode<31||P.mode===52||P.mode===53||P.mode===32||P.mode===41||P.mode===42||P.mode===34||P.mode===36||P.mode===38||P.mode>42||P.mode===3&&race&&race.on;
   if(now-dragT>1.1&&P.sp>1.2&&P.mode!==2&&P.mode!==7&&(I.y>-.35||fast)&&(fast||!gefangen()))camYaw+=adiff(P.mode===4?atan2(P.vx,P.vz):P.yaw,camYaw)*(1-exp(-dt*(fast?3.4:P.mode===4?1:.95)));
   const D=(P.gr||1)**.8*(P.mode>70?fernO(P.x)?.kam?.()||7:inKab(P.x)?4.500:P.mode>27?strD():P.mode===5||P.mode===4&&P.launch?8.4:P.mode===3?6.8:P.mode===6?12.5:P.mode===8?11:P.mode===12?9:P.mode===13?7.5:P.mode===14?9.5:P.mode===16?12:P.mode===19?7.4+P.sp*.07:P.mode===21?7.4:P.mode===20||P.mode===24?14:P.mode===18?8.5:P.mode>25?16+min(7,P.sp*.3):P.mode===25?14:P.kd?8.6:6)*(.62+.38*s),pt=P.mode===3?clamp(camPit-P.pitch*.35,-.5,1.2):P.mode===19||P.mode===21?clamp(camPit-P.pitch*.75-.03,-.3,1.25):camPit;camD=lerp(camD,D,dt*3);
-  const dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+1.1*s*(P.gr||1)+.25,P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+sin(pt)*camD+.3,ct.z-cos(camYaw)*cos(pt)*camD);
+  const dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+(1.1*s*(P.gr||1)+.25)*cos(kDr),P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+(sin(pt)*camD+.3)*cos(kDr),ct.z-cos(camYaw)*cos(pt)*camD);
   const h=(inU(P.x,P.y,P.z)?UY:inS(P.x,P.y,P.z)?SY:H(cp.x,cp.z))+.5;if(cp.y<h)cp.y=h;const wet=(P.mode===3||P.mode===6)&&P.y<-1.15||!!(dr&&dr.sub&&dr.y<-1);if(wet||P.y<-12)cp.y=min(cp.y,-.35);else if(cp.y<.35)cp.y=.35;
   if(solidZ(P)||P.y<-12)aCam(ct,cp);else if(!wet)camWall(ct,cp);if(!camInit){cam.position.copy(cp);camInit=true}cam.position.lerp(cp,1-exp(-dt*(P.mode===5?14:10)));if(cam.position.y>-.3&&cam.position.y<.3)cam.position.y=wet?-.3:.3;
   if(shake>0&&!calm){shake=max(0,shake-dt*1.6);cam.position.x+=(Math.random()-.5)*shake*.5;cam.position.y+=(Math.random()-.5)*shake*.3}
-  cam.lookAt(ct);if(P.ab&&!calm)cam.rotateZ(sin(now*.75)*.011+sin(now*.41)*.006);const f=62+(calm?0:clamp((P.sp-7)*1.1,0,18));if(abs(cam.fov-f)>.1){cam.fov=lerp(cam.fov,f,dt*4);cam.updateProjectionMatrix()}vCam2();
+  cam.lookAt(ct);if(kDr)cam.rotateZ(kDr);if(P.ab&&!calm)cam.rotateZ(sin(now*.75)*.011+sin(now*.41)*.006);const f=62+(calm?0:clamp((P.sp-7)*1.1,0,18));if(abs(cam.fov-f)>.1){cam.fov=lerp(cam.fov,f,dt*4);cam.updateProjectionMatrix()}vCam2();
 }
 let wetK=0;
 let ambK=0;function ambience(dt){
@@ -252,7 +253,7 @@ cv.addEventListener('pointerdown',e=>{if(!play)return;audioOn();if(gefangen())re
   else if(!drg)drg={id:e.pointerId,x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointermove',e=>{
   if(stk&&e.pointerId===stk.id){let x=(e.clientX-stk.x)/48,y=(e.clientY-stk.y)/48;const l=hypot(x,y);if(l>1){x/=l;y/=l}I.x=x;I.y=-y;STK.firstElementChild.style.transform=`translate(${x*32}px,${y*32}px)`}
-  else if(drg&&e.pointerId===drg.id){camYaw-=(e.clientX-drg.x)*.0062;camPit=clamp(camPit+(e.clientY-drg.y)*.0045,-.25,1.2);drg.x=e.clientX;drg.y=e.clientY;dragT=now}});
+  else if(drg&&e.pointerId===drg.id){camYaw-=(e.clientX-drg.x)*.0062*kopfK();camPit=clamp(camPit+(e.clientY-drg.y)*.0045,-.25,1.2);drg.x=e.clientX;drg.y=e.clientY;dragT=now}});
 const pup=e=>{if(stk&&e.pointerId===stk.id){stk=null;I.x=I.y=0;STK.firstElementChild.style.transform='';STK.style.cssText='';STK.className=''}if(drg&&e.pointerId===drg.id)drg=null};
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);cv.addEventListener('contextmenu',e=>e.preventDefault());
 function readKeys(){if(stk)return;const k=(a,b)=>(keys[a]||keys[b])?1:0;I.x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');I.y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');if(PAD.x||PAD.y){I.x=PAD.x;I.y=PAD.y}}
@@ -264,7 +265,7 @@ let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).s
 $('bsk').onclick=openSkills;
 $('bme').onclick=()=>{open_('menu');$('rsx').hidden=$('kdelx').hidden=true;drawMenu()};
 function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei;$('nver').hidden=!K.neu}$('passb').hidden=!S.s.fhpass;
-  drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(fernW(P.x)){const t=fernO(P.x)?.text?.();g.hidden=!t;if(t){g.children[0].textContent=t[0];g.children[1].textContent=t[1]}}else if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inFl(P.x,P.z)||P.mode===62){const[a,b]=(S.fk|0)>4?jkText():flText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
+  drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(fernW(P.x)){const t=fernO(P.x)?.text?.();g.hidden=!t;if(t){g.children[0].textContent=t[0];g.children[1].textContent=t[1]}}else if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inFl(P.x,P.z)||P.mode===62){const[a,b]=(S.fk|0)>4?S.dk&&(!S.jk||S.jk===9)?drText():jkText():flText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
   const l=[{name:S.name+' (du)',lvl:S.lvl,fam:S.fam},...remotes.values()].sort((a,b)=>b.fam-a.fam||b.lvl-a.lvl);
   $('plist').replaceChildren(...l.map(r=>{const e=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span');a.textContent=r.name;b.textContent='Stufe '+r.lvl+(r.fam?', '+r.fam+(r.fam>1?' Familien':' Familie'):'');e.append(a,b);return e}));
 }
@@ -365,7 +366,7 @@ function step(dt){
     if(hatT>0)hatchTick(dt);else{player(dt);collect();buildTick();ctxTick(dt)}
     if(NET.host)hostTick(dt);
     const key=stage()+S.color+S.art+'|'+(S.wear|0)+(S.ring|0);if(key!==avKey){avKey=key;avatar&&avatar.removeFromParent();avatar=dress(makePenguin(stage(),S.color,S.art|0),S.wear|0,S.ring);scene.add(avatar)}
-    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.y=P.yaw;posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl());avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl())}
+    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.set(0,P.yaw,P.kz>now?PI:avatar.rotation.z*exp(-dt*9),'YXZ');posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl());avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl())}
     if(P.safe>now&&P.mode!==4&&P.mode!==6)avatar.visible=avatar.visible&&(now*9%1)>.25;
     if(hatT<=0)bodyTick(dt);nestTick(dt);camera(dt);
   }else{ // Titelbild: dein Pinguin vor dem Sonnenuntergang

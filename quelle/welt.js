@@ -1,13 +1,15 @@
 // ═════════ Weltteile: werden erst für die Reise geladen, gebaut und nach der Abreise wieder abgeräumt ═════════
 // Die Quellen eines Weltteils liegen in quelle/welt/<ziel>/. Er gibt mit WELTTEIL ab, was er kann; das Spiel fragt überall nur WELT (siehe agents/technik.md).
 // Jeder Weltteil hat seinen eigenen Platz auf der Karte (x > WELTX). So weiss man allein aus dem Ort, wer wo ist.
-const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
+const WZIEL={tokoro:{n:'Tokoro',x:3200},drunten:{n:'Drunten',x:6750},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
 const WTOR2=[-346,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
 const WSTAT={stueck:0,wo:0,bild:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
 let wLauf=null,wLeer=0,wWo=0;                                           // wWo: wie weit das Laden ist, damit man das längste Stück findet
 const setBebe=v=>{shake=max(shake,v)};                                  // Weltteile dürfen Werte des Spiels nur lesen, darum Setzer
+const wKam=(yaw,pit)=>{if(yaw!==undefined)camYaw=yaw;if(pit!==undefined)camPit=pit;camInit=false};      // Kamera neu ansetzen, zum Beispiel nach einem Sprung an einen andern Ort
+const bauFrei=(f,m,g)=>{const a=addS;addS=o=>o;try{return bau(f,m,g)}finally{addS=a}};                // wie bau, aber ohne feste Körper: für Teile, die sich bewegen oder gedreht werden
 const wPause=()=>new Promise(r=>{let z=0;const f=()=>{if(!z){z=1;clearTimeout(u);r()}},u=setTimeout(f,document.hidden?0:120);requestAnimationFrame(()=>setTimeout(f))});
 // Lässt nach je MS Millisekunden ein Bild durch
 function wTakter(){let t=performance.now();const da=()=>{const d=performance.now()-t;if(wWo===1.3)WSTAT.bild=max(WSTAT.bild,d);else if(d>WSTAT.stueck){WSTAT.stueck=d;WSTAT.wo=wWo}return d};

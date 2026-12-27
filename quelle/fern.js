@@ -7,7 +7,7 @@
  kauto:{b,n:'Kleiner Automat',m:2,g:'M6 2h12v20H6zM8.500 5h7v7h-7zM8.500 16h7v3h-7zM8.500 8.500h7'}})}
 BR.push('Tokoro');ORTZ.tokoro='M4 9h16M6 4h12M7 4v16M17 4v16M12 4v5';
 SK.quell.o=SK.puenk.o=SK.kauto.o='tokoro';SK.quell.q=()=>S.s.jkbad||0;SK.puenk.q=()=>S.s.jkrohr||S.s.jkspaet||0;SK.kauto.q=()=>S.s.jkauto||0;
-Object.assign(LBT,{feein:'Nach Tokoro fliegen',feheim:'Heimfliegen',fesitz:'Hinsetzen',feschl:'Schlafen',fewag:'Auf den Wagen',fecock:'Sind wir schon da?',feklo:'Anklopfen',fetom:'Tomatensaft nehmen',festeh:'Aufstehen'});
+Object.assign(LBT,{feein:'Abfliegen',feheim:'Heimfliegen',fesitz:'Hinsetzen',feschl:'Schlafen',fewag:'Auf den Wagen',fecock:'Sind wir schon da?',feklo:'Anklopfen',fetom:'Tomatensaft nehmen',festeh:'Aufstehen'});
 Object.assign(SFX,{
  automat:()=>{tone(180,90,.1,.3,'square');for(let i=0;i<4;i++)tone(900-i*120,700-i*110,.05,.16,'square',.12+i*.07,.003);hiss(400,.12,.6,1,200,.42)},
  stemp:()=>{hiss(300,.09,.9,1,120);tone(120,60,.12,.5,'triangle',0,.002);hiss(2400,.05,.3,2,1200,.16)},
@@ -45,7 +45,7 @@ SHARED.add(FESG);
 const feJet=()=>{const g=flJet('KLAPS AIR',1);g.removeFromParent();g.add(mesh(FESG,SHINY));const d=mesh(FEDG,SHINY);g.add(d);return g},
  FEDG=merge([[LOFT([[-8.6,2.6,.5,2.75,3],[-5,3.05,1.500,3.250,3],[5,3.05,1.500,3.250,3],[6.7,2.7,.9,2.95,3]],22),p=>p.y>3.55?'#d8322f':'#f4f6fa'],...[-1,1].flatMap(s=>Array.from({length:9},(_,i)=>[RBX(.06,.34,.5),'#26303f',M4(s*1.500,3.150,-5+i*1.1,0,0,s*.06)]))]);
 SHARED.add(FEDG);
-const FEJ=feJet();scene.add(FEJ);const FEA=[-526,700],FEG=[-363,700],FEF={t:0,d:20,hin:0},FEL={t:-99};
+const FEJ=feJet();scene.add(FEJ);const FEA=[-526,700],FEG=[-363,700],FEF={t:0,d:20,hin:0,z:0},FEL={t:-99};
 // Lage am Flughafen: wartet im Wasser an der Slipanlage, holt am Gate ab und startet wieder übers Meer
 function feJetLage(){const c=ck()-FEF.t,l=now-FEL.t,y=x=>max(.55,HFl(x,700)+.62);let x=FEA[0],w=PI/2,h=null,v=0,p=0;
  if(l<11){const k=1-(1-l/11)**2;x=lerp(-1150,FEA[0],k);h=max(.55,lerp(95,.55,min(1,l/8.500)));p=l<8.500?.06:0;v=30*(1-k)}
@@ -93,26 +93,27 @@ const KWG=merge([[RBX(.62,.95,1.1),'#c7cedd',M4(0,.62,0)],[RBX(.66,.06,1.16),'#f
 
 // Was alle gleich sehen: aus dem Beginn des Flugs und der gemeinsamen Uhr
 const feZ=()=>P.fe?ck()-P.fe.t:0,feTur=()=>{const e=feZ()-(P.fe?.d||0)-FEW;return P.fe&&e>0?e%15:-1},feNull=()=>feTur()>=11,feReif=()=>P.fe&&P.fe.da&&feZ()>P.fe.d+FEW;
-function feEin(hin){if(P.fe)return;const c=ck(),mit=FEF.hin===hin&&c-FEF.t<FEF.d&&c>=FEF.t-5,t=mit?FEF.t:r2(c),d=mit?FEF.d:remotes.size?20:7;if(!mit)act('fef',t,hin,d);
- P.fe={hin,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
+const FZL=['tokoro','drunten'],feN=()=>WZIEL[P.fe?.z]?.n||'Tokoro';   // Ziele ab Gate 2. Der Platz in der Liste geht über das Netz: nur hinten anfügen
+function feEin(hin,z=WELT?.k||'tokoro'){if(P.fe)return;const zi=max(0,FZL.indexOf(z)),c=ck(),mit=FEF.hin===hin&&FEF.z===zi&&c-FEF.t<FEF.d&&c>=FEF.t-5,t=mit?FEF.t:r2(c),d=mit?FEF.d:remotes.size?20:7;if(!mit)act('fef',t,hin,d,zi);
+ P.fe={hin,z:FZL[zi],zi,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
  if(hin>0)feLad();inc('jkflug')}
-function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden('tokoro',q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
+function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden(f.z,q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
 // Klappt das Laden nicht, gibt es immer zwei Auswege
-function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«Tokoro ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
+function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
 function feHeim(t){P.fe=null;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
 function feAnk(){const f=P.fe;if(!f||f.weg||!f.da)return;f.weg=1;if(f.hin<0){act('fel',-1);inc('jkheim');gain(15);feHeim();confetti(P.x,P.y+2,P.z,20);return}
- fade(()=>{P.fe=null;if(!WELT){feHeim('Tokoro ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
+ fade(()=>{const n=feN();P.fe=null;if(!WELT){feHeim(n+' ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
 function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
 
 const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl:()=>KABY,gradL:()=>[0,0],
  grenze(o){const x=clamp(o.x,KABX-4.650,KABX+4.650),z=clamp(o.z,-13.700,13.700);if(x===o.x&&z===o.z)return false;o.x=x;o.z=z;return true},
  kam:()=>P.mode===74?3.600:P.mode===73?4.600:4.500,
  get bild(){return KAB.b_??=(()=>{const k=document.createElement('canvas');k.width=k.height=208;const x=k.getContext('2d');x.fillStyle='#7fb4e8';x.fillRect(0,0,208,208);x.fillStyle='#fff';x.beginPath();x.ellipse(104,104,27,76,0,0,TAU);x.fill();x.fillRect(4,92,200,26);x.fillRect(74,24,60,12);x.fillStyle='#d8322f';x.fillRect(4,114,200,4);return k})()},
- text(){const f=P.fe;return['Klaps Air, '+(f?.hin<0?'heimwärts':'nach Tokoro'),!f?'':f.err?WMELD[f.err]:!f.da?'Das Ziel wird gerade gebaut. '+round(f.q*100)+' von 100.':'Setz dich hin und halte Aktion, dann verschläfst du den Rest.']},
- netz:()=>P.fe?['kab',P.fe.t,P.fe.hin,P.mode===73?1:0,P.fe.d]:null,
+ text(){const f=P.fe;return['Klaps Air, '+(f?.hin<0?'heimwärts':'nach '+feN()),!f?'':f.err?WMELD[f.err]:!f.da?'Das Ziel wird gerade gebaut. '+round(f.q*100)+' von 100.':'Setz dich hin und halte Aktion, dann verschläfst du den Rest.']},
+ netz:()=>P.fe?['kab',P.fe.t,P.fe.hin,P.mode===73?1:0,P.fe.d,P.fe.zi]:null,
  ziele(dot){},
  ctx(){const f=P.fe;if(!f)return null;const x=P.x-KABX,z=P.z;if(P.mode===73)return{t:'absp',f:kabAb};
-  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=100;SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. Tokoro wird gerade gebaut.')}}};
+  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=100;SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. '+feN()+' wird gerade gebaut.')}}};
   if(P.mode>1)return null;if(abs(x)<1.300&&z>12.300)return{t:'fecock',f:()=>{if(feReif()){SFX.gong();toast('«Wenn Sie darauf bestehen.»',1);feAnk()}else{SFX.gate();toast(pick(['«Nein.»','«Ich lese. Seite 4. Es geht um Landungen.»','«Wir sind schon da. Nur noch nicht dort.»']))}}};
   if(x<-2.600&&z<-10.900)return{t:'feklo',f:()=>{SFX.gate();toast(pick(['«Besetzt!»','«Immer noch besetzt.»','«Ich habe Meilen gesammelt. Hier drin.»']))}};
   if(x>1.200&&z<-11.500)return P.ftm>now?null:{t:'fetom',f:()=>{P.ftm=now+6;S.en=min(100,S.en+25);dirty=true;SFX.dose_();SFX.eat();inc('jksaft');gain(3);toast(pick(['Tomatensaft. Schmeckt nur über den Wolken.','Der Saft trinkt zurück.','Rot. Immerhin.']))}};
@@ -175,13 +176,13 @@ function fernTick(dt){
  const nah=FLt.visible;FEJ.visible=nah||ck()-FEF.t<60&&cam.position.x<0;if(FEJ.visible){const o=feJetLage();FEJ.position.set(o.x,o.y+(o.y<.7?sin(now*1.200)*.08:0),o.z);FEJ.rotation.set(-o.p*-1,o.w,0);for(const m of FEJ.f)m.rotation.z+=dt*(1+o.v);if(o.v>5&&o.y<1)puff(o.x,.2,o.z,3,4,3)
   if(play&&o.v>5&&(P.mode<3||P.mode===4)&&!(P.safe>now)&&abs(P.x-o.x)<9&&abs(P.z-o.z)<3&&abs(P.y-o.y)<4){hitMe(0,sign(P.z-o.z)||1,14,'KA 7');inc('fhueber')}}
  FESI.visible=!!S.s.fhrund;FEPS.visible=(S.pt|0)===255;
- for(const r of remotes.values()){const p=r.x>KABA-900&&peersL().find(p=>p.peer===r.id),a=p&&p.presence.wt;if(Array.isArray(a)&&a[0]==='kab'){const t=num(a[1],0,1e11),h=num(a[2],-1,1);if(t>FEF.t+1&&ck()-t<60){FEF.t=t;FEF.hin=h;FEF.d=num(a[4],5,30,20)}}}
+ for(const r of remotes.values()){const p=r.x>KABA-900&&peersL().find(p=>p.peer===r.id),a=p&&p.presence.wt;if(Array.isArray(a)&&a[0]==='kab'){const t=num(a[1],0,1e11),h=num(a[2],-1,1);if(t>FEF.t+1&&ck()-t<60){FEF.t=t;FEF.hin=h;FEF.d=num(a[4],5,30,20);FEF.z=num(a[5],0,FZL.length-1,0)|0}}}
  if(KG)KG.visible=inKab(cam.position.x);if(play&&inKab(P.x)){kabBau();kabTick(dt)}
 }
-const FESI=flSch('Gate 2: TOKORO',3.900,.5,-347.63,FLY+FU+3.4,700,-PI/2,'#d8322f','#fff',.62),FESJ=flSch('↑ Gate 2: TOKORO (heisst «Ort»)',5,.6,FTMX-11.660,FLY+FU+3.200,FTZ,PI/2,'#d8322f','#fff',.6);FESI.position.x-=.05;
+const FESI=flSch('Gate 2: TOKORO, DRUNTEN',3.900,.5,-347.63,FLY+FU+3.4,700,-PI/2,'#d8322f','#fff',.62),FESJ=flSch('↑ Gate 2: TOKORO, DRUNTEN',5,.6,FTMX-11.660,FLY+FU+3.200,FTZ,PI/2,'#d8322f','#fff',.6);FESI.position.x-=.05;
 const FEPS=flSch('Einmal ganz Tokoro. Gestempelt.',7,.7,FTMX+11.500,FLY+FU+3.900,FTZ+22,-PI/2,'#1fae9a','#fff',.62);
-const evFe=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e,my=by===NET.me;
- if(k==='fef'){const h=num(b,-1,1)<0?-1:1,t=num(a,ck()-30,ck()+5,ck());if(FEF.hin===h&&ck()-FEF.t<FEF.d)return;FEF.t=t;FEF.hin=h;FEF.d=num(c,5,30,20);if(h>0&&!FK2.own){FK2.x=-398;FK2.z=790;FK2.yaw=PI*.9}if(play&&!my&&!inKab(P.x)){if(h>0&&!fernW(P.x)&&S.s.fhrund){SFX.gong();toast('Fernflug nach Tokoro: Boarding an Gate 2. Abflug in '+round(FEF.d)+' s',1)}else if(h<0&&fernW(P.x)){SFX.gong();toast('Heimflug: Boarding am Steg. Abflug in '+round(FEF.d)+' s',1)}}}
+const evFe=onEvent;onEvent=(e,by)=>{const[k,a,b,c,z_]=e,my=by===NET.me;
+ if(k==='fef'){const zi=num(z_,0,FZL.length-1,0)|0,zn=WZIEL[FZL[zi]].n;const h=num(b,-1,1)<0?-1:1,t=num(a,ck()-30,ck()+5,ck());if(FEF.hin===h&&FEF.z===zi&&ck()-FEF.t<FEF.d)return;FEF.z=zi;FEF.t=t;FEF.hin=h;FEF.d=num(c,5,30,20);if(h>0&&!FK2.own){FK2.x=-398;FK2.z=790;FK2.yaw=PI*.9}if(play&&!my&&!inKab(P.x)){if(h>0&&!fernW(P.x)&&S.s.fhrund){SFX.gong();toast('Fernflug nach '+zn+': Boarding an Gate 2. Abflug in '+round(FEF.d)+' s',1)}else if(h<0&&fernW(P.x)&&WELT?.k===FZL[zi]){SFX.gong();toast('Heimflug: Boarding am Steg. Abflug in '+round(FEF.d)+' s',1)}}}
  else if(k==='fel'){if(num(a,-1,1)<0)FEL.t=now;else WELT?.jetDa?.()}
  else if(k==='fepk'){const p=KP_[num(a,0,29)|0];if(now-p.fl<3)return;p.fl=now;if(!play||!inKab(P.x))return;SFX.slap();SFX.squawk();puff(KABX+p.x,KABY+1.300,p.z,10,3,3);sag_(kabO(p),pick(FKK),1.900)}
  else evFe(e,by)};
@@ -192,11 +193,14 @@ function wahl(t,x,l){open_('wahl');setT('waht',t);setT('wahx',x);const b=$('wahb
 // ───────── Pass ─────────
 const PASN_=['Steg','Bahnhof Hafen','Bahnhof Bad','Bahnhof Studio','Kiesgarten','Rettichfeld','Kapselhotel','Geheim'],PASF=['#d8322f','#2f5fa8','#1fae9a','#8a5bc0','#6b5a3a','#5a8f3a','#e0713c','#d6197a'],
  PASZ=['M20 44V24h24v20M14 44h36M26 24v-6h12v6','M18 40V20h28v20zM18 30h28M24 46l-4 6M40 46l4 6M32 20v10','M22 48c-6-8 6-10 0-18M32 48c-6-8 6-10 0-18M42 48c-6-8 6-10 0-18','M16 24h32v22H16zM16 24l6-8h26l-6 8M28 24l6-8','M14 24c8-5 28-5 36 0M14 32c8-5 28-5 36 0M14 40c8-5 28-5 36 0M14 48c8-5 28-5 36 0','M26 24c-2 12 2 22 6 30 4-8 8-18 6-30zM32 24V12M32 22L22 12M32 22l10-10','M18 14h28v38H18zM18 26h28M18 39h28M30 20h4M30 32h4M30 45h4','M26 12h12v20l12 8c4 6-2 12-10 10L26 40z'];
-let paN=-1;
-function passStempel(i){if((S.pt|0)>>i&1){SFX.stemp();toast('Dieser Stempel ist schon im Pass. Doppelt gilt nicht.');return false}S.pt=(S.pt|0)|1<<i;paN=i;dirty=true;SFX.stemp();gain(25);inc('jkst'+i);let n=0;for(let k=0;k<8;k++)n+=S.pt>>k&1;toast('Stempel «'+PASN_[i]+'»: '+n+' von 8',1);
- if(S.pt===255){S.pts++;SFX.fanfare();confetti(P.x,P.y+2,P.z,80);setTimeout(()=>toast('Pass voll! Ein Fähigkeitspunkt. In Klapswil hängt jetzt ein Schild.',1),1800)}return true}
-function passAuf(){open_('pass');const n=S.name||'Pinguin',v=S.pt|0;$('pasb').replaceChildren();const b=album[0]&&S.s.fhpass?new Image():null;if(b){b.src=LSS('kk-pass')||album[0];b.alt='Passfoto';$('pasb').append(b)}else $('pasb').textContent='Foto fehlt';setT('pasn',n);setT('pasg','Klapskolonie, Pinguin, Stufe '+S.lvl);
- $('pass_').innerHTML=PASN_.map((o,i)=>{const d=v>>i&1,r=[-9,7,-4,11,-12,5,9,-7][i];return`<li class="${d?'da':''}${d&&i===paN?' neu':''}"><svg viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate(${d?r:0}deg);color:${d?PASF[i]:'#b9ad94'}"><circle cx="32" cy="32" r="29"${d?'':' stroke-dasharray="4 5"'}/>${d?`<circle cx="32" cy="32" r="25" stroke-width="1"/><path d="${PASZ[i]}"/>`:''}</svg><span>${d||i<7?o:'???'}</span></li>`}).join('');paN=-1;let k=0;for(let i=0;i<8;i++)k+=v>>i&1;setT('pasz',k+' von 8 Stempeln')}
+// Eine Doppelseite je Weltteil: f Feld im Spielstand, o Orte, c Farben, z Zeichnungen (64 × 64)
+const PAZ={tokoro:{f:'pt',n:'Tokoro',o:PASN_,c:PASF,z:PASZ,lohn:'Pass voll! Ein Fähigkeitspunkt. In Klapswil hängt jetzt ein Schild.'}};let paN=-1,paS='tokoro';
+function passStempel(i,w='tokoro'){const q=PAZ[w],v=S[q.f]|0;paS=w;if(v>>i&1){SFX.stemp();toast('Dieser Stempel ist schon im Pass. Doppelt gilt nicht.');return false}S[q.f]=v|1<<i;paN=i;dirty=true;SFX.stemp();gain(25);inc((w==='tokoro'?'jkst':'st'+w)+i);let n=0;for(let k=0;k<8;k++)n+=S[q.f]>>k&1;toast('Stempel «'+q.o[i]+'»: '+n+' von 8',1);
+ if(S[q.f]===255){S.pts++;SFX.fanfare();confetti(P.x,P.y+2,P.z,80);setTimeout(()=>toast(q.lohn,1),1800)}return true}
+function passAuf(){if(WELT&&fernW(P.x)&&PAZ[WELT.k]&&paN<0)paS=WELT.k;open_('pass');const n=S.name||'Pinguin';$('pasb').replaceChildren();const b=album[0]&&S.s.fhpass?new Image():null;if(b){b.src=LSS('kk-pass')||album[0];b.alt='Passfoto';$('pasb').append(b)}else $('pasb').textContent='Foto fehlt';setT('pasn',n);setT('pasg','Klapskolonie, Pinguin, Stufe '+S.lvl);
+ $('pasw').replaceChildren(...Object.keys(PAZ).map(k=>{const e=document.createElement('button');e.textContent=PAZ[k].n;e.setAttribute('role','tab');e.onclick=()=>{paS=k;passSeite()};return e}));passSeite()}
+function passSeite(){const q=PAZ[paS],v=S[q.f]|0;[...$('pasw').children].forEach((e,i)=>e.setAttribute('aria-selected',Object.keys(PAZ)[i]===paS));
+ $('pass_').innerHTML=q.o.map((o,i)=>{const d=v>>i&1,r=[-9,7,-4,11,-12,5,9,-7][i];return`<li class="${d?'da':''}${d&&i===paN?' neu':''}"><svg viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate(${d?r:0}deg);color:${d?q.c[i]:'#b9ad94'}"><circle cx="32" cy="32" r="29"${d?'':' stroke-dasharray="4 5"'}/>${d?`<circle cx="32" cy="32" r="25" stroke-width="1"/><path d="${q.z[i]}"/>`:''}</svg><span>${d||i<7?o:'???'}</span></li>`}).join('');paN=-1;let k=0;for(let i=0;i<8;i++)k+=v>>i&1;setT('pasz',k+' von 8 Stempeln')}
 $('passb').onclick=passAuf;
 {const f=flFoto;flFoto=()=>{if(now<fpT)return;f();setTimeout(()=>{if(album[0])LSS('kk-pass',album[0])},700)}}
 

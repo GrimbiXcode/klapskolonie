@@ -1,4 +1,4 @@
-if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='4695427f3f';
+if(window.KK_DA)throw Error('Das Spiel läuft schon');window.KK_DA=1;const KENNUNG='9df90624d3';
 let THREE;try{THREE=await import('/three.module.min.js')}catch(e){document.getElementById('play').textContent='3D-Bibliothek nicht erreichbar. Bitte neu laden.';throw e}
 await Promise.race([document.fonts.load('34px "Lilita One"').catch(()=>0),new Promise(r=>setTimeout(r,2500))]);
 // ───────── Grundlagen ─────────
@@ -96,11 +96,11 @@ if(!pLies().length){ // vor 1.11 gab es nur einen Stand; war er im Konto, heisst
   try{localStorage.setItem(PLK,JSON.stringify(PL));if(m){localStorage.setItem(PLM+'alt',m);localStorage.removeItem('klapskolonie-konto')}}catch(e){}}
 let pAkt=PL[0];try{const a=localStorage.getItem(PLA);pAkt=PL.find(p=>p.id===a)||pAkt}catch(e){}
 let KEY=pAkt.k,S=fresh();
-function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,9)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.zb=S.zb?1:0;S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,27)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
+function adopt(o){if(o&&o.v===1&&typeof o.name==='string'){S=Object.assign(fresh(),JSON.parse(JSON.stringify(o)));S.art=num(S.art,0,6)|0;S.ort=Array.isArray(S.ort)&&S.ort.length===4&&S.ort.every(Number.isFinite)?S.ort:null;S.gk=num(S.gk,0,3)|0;S.fk=num(S.fk,0,5)|0;S.fb=num(S.fb,0,1e6)|0;S.jk=num(S.jk,0,9)|0;S.jb=num(S.jb,0,1e6)|0;S.pt=num(S.pt,0,255)|0;S.dk=num(S.dk,0,9)|0;S.db=num(S.db,0,1e6)|0;S.dt=num(S.dt,0,255)|0;S.zb=S.zb?1:0;S.zn=(Array.isArray(S.zn)?S.zn:[]).filter(k=>/^(fi|e[0-7])$/.test(k)).slice(0,8);S.ka=num(S.ka,0,10)|0;S.mu=num(S.mu,0,99)|0;S.wear=num(S.wear,0,29)|0;S.mk=num(S.mk,0,12)|0;S.nb=num(S.nb,0,63)|0;S.mb=num(S.mb,0,1e6)|0;S.vk=num(S.vk,0,15)|0;S.vb=num(S.vb,0,1e6)|0;S.vm=num(S.vm,0,63)|0;S.uk=num(S.uk,0,7)|0;S.ub=num(S.ub,0,1e6)|0;S.ak=num(S.ak,0,8)|0;S.ab=num(S.ab,0,1e6)|0;S.la=num(S.la,0,10)|0;S.lb=num(S.lb,0,1e6)|0;{const q=Array.isArray(S.spu)?S.spu:[];S.spu=[num(q[0],0,6)|0,num(q[1],0,31)|0,num(q[2],0,1e9),num(q[3],0,1e9),num(q[4],0,1)]}S.ru=(Array.isArray(S.ru)?S.ru:[]).filter(q=>Array.isArray(q)&&typeof q[0]==='string').slice(0,10).map(q=>[q[0].slice(0,3),num(q[1],1,30,1)|0]);return true}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const rk=k=>S.sk[k]|0,need=l=>30+l*25,stage=()=>S.lvl>=5?2:S.lvl>=3?1:0;
 const STN=['Küken','Jungvogel','Erwachsen'];
-const NSM=98,capSt=()=>3+rk('dieb')*2,peCap=()=>3+rk('perle')*2,capFi=()=>2+rk('schna')*2,inc=(k,n=1)=>S.s[k]=(S.s[k]||0)+n;
+const NSM=98,capSt=()=>3+rk('dieb')*2+rk('beute')*2,peCap=()=>3+rk('perle')*2,capFi=()=>2+rk('schna')*2+rk('beute')*2,inc=(k,n=1)=>S.s[k]=(S.s[k]||0)+n;
 
 // ───────── Ton ─────────
 let AC=null,mute=false,master,noiseB,busS,busA,revS,lpM,strip=null,SPX=0;
@@ -989,7 +989,7 @@ function makePenguin(st,color,art=0){
 }
 // Modi: 0 stehen/gehen, 1 Bauch, 2 geklapst, 3 schwimmen, 4 Luft, 5 Rutsche
 function posePenguin(o,mode,sp,pitch,roll,dt,tm){
-  if(mode===83){mode=abs(pitch)>.25?4:0;sp*=.18} // Riese auf Tokoro: geht wie ein Pinguin, nur langsamer im Takt
+  if(mode===86)mode=0;else if(mode===87||mode===92)mode=4;else if(mode===83){mode=abs(pitch)>.25?4:0;sp*=.18} // Riese auf Tokoro: geht wie ein Pinguin, nur langsamer im Takt
   const u=o.u,b=u.b,ly=mode===1||mode===2||mode===3||mode===5||mode===61;
   const tx=ly?PI/2:mode===6?.28-pitch*.8:0;if(mode===7||u.bx)packPose(o,mode,tm);u.pit=mode===4?pitch:adiff(u.pit,0)+adiff(tx+(mode===3||mode===5||mode===1?-pitch:0),u.pit)*(1-exp(-dt*12));
   u.tilt.rotation.set(u.pit,0,0);b.rotation.y=roll;u.my=lerp(u.my,mode===3?.45:ly?.4:.62,1-exp(-dt*14));u.tilt.position.y=u.my;
@@ -1503,7 +1503,7 @@ function syncRemotes(dt){
     if(a[8]!==r.sc){r.sc=a[8];r.o.u.slap=.3}
     // In der Gondel zählt Kabine und Platz: Die eigene Position käme immer etwas zu spät und schwebte hinter der Kabine her
     r.gc=-1;if(r.mode===18&&Number.isInteger(m[16])&&m[16]>99&&m[16]<100+GNC*10){r.gc=floor((m[16]-100)/10);r.gsl=m[16]%10;[r.x,r.y,r.z]=gSitz(gCab(r.gc),r.gsl)}
-    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.y=r.yaw;posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
+    r.o.position.set(r.x,r.y,r.z);r.lb.visible=r.o.visible=!(r.weg=wWeg(r));if(r.weg)r.o.position.y=-900;r.o.rotation.set(0,r.yaw,lerp(r.o.rotation.z,r.mode===86||r.mode===87?PI:0,min(1,dt*9)),'YXZ');posePenguin(r.o,r.mode,r.sp,r.pitch,r.roll,dt,now);r.o.u.s.visible=a[10]===1;if(!r.weg)blob(r.x,r.y,r.z,.6*SCALE[st]);trail(r,r.x,r.y,r.z,r.yaw,r.mode,r.sp,SCALE[st]);
     if(r.mode===2&&r.sp>4)puff(r.x,r.y+.1,r.z,1,1,1.4);
     r.lb.position.set(r.x,r.y+SCALE[st]*1.35+.55,r.z);
     const n=q.presence.ns;
@@ -3844,7 +3844,7 @@ const KRBG=merge([[sph(20,12),'#e8482f',M4(0,.13,0,0,0,0,.24,.11,.17)],...[-1,1]
   [LOFT([[0,.075,.46,0,2.2],[.2,.062,.34,-.05,2.2],[.42,.045,.2,-.13,2.2],[.6,.02,.05,-.2,2]],14),B,M4(0,.80,-.40,PI,0,0)],[LOFT([[0,.12,.14,0],[.24,.05,.34,.0],[.4,.02,.52,.02]],12),B,M4(0,.14,-.36,PI-.2,0,0)]]);
  WEAR[9]=merge([[LOFT([[-.52,.34,.02,0],[-.3,.9,.03,.03],[.1,1.0,.03,.04],[.5,.42,.02,0]],24),'#efcf8d',M4(0,1.28,-.02,-.1)],[new T.SphereGeometry(.27,24,12,0,TAU,0,PI/2),'#efcf8d',M4(0,1.27,-.03,-.1,0,0,1,.95,1)],[cyl(.275,.28,.06,24),'#e8364f',M4(0,1.31,-.03,-.1)],...[-1,1].map(s=>[sph(14,10),'#14101c',M4(s*.125,1.135,.235,0,s*.35,0,.095,.075,.035)]),[cyl(.012,.012,.12,6),'#14101c',M4(0,1.15,.265,0,0,PI/2)]]);
  SHARED.add(WEAR[8]);SHARED.add(WEAR[9])}
-const WMAX=27,MMAX=90;
+const WMAX=29,MMAX=99;
 // Jetski, Flamingo, Rollschuhe
 const JETG=c=>merge([[LOFT([[-1.35,.8,.34,.22,3.4],[-.9,1.02,.46,.24,3.4],[.1,1.02,.5,.26,3.2],[.9,.74,.44,.34,2.6],[1.45,.2,.2,.5,2]],24),p=>p.y<.18?'#f4f6ff':c],[LOFT([[-1.15,.4,.2,.62,3],[-.5,.42,.3,.64,3],[.2,.34,.26,.62,3]],16),'#232b47'],[LOFT([[.1,.5,.3,.62,3],[.5,.56,.5,.7,3],[1.0,.3,.26,.6,2.4]],16),p=>p.y>.8?'#f4f6ff':c],[cyl(.028,.028,.86,8),'#232b47',M4(0,1.08,.3,0,0,PI/2)],[LIMB([[0,.7,.6],[0,.95,.42],[0,1.08,.3]],[.07,.05,.045],8),'#232b47'],[LOFT([[0,.46,.04,0],[.26,.3,.02,.1]],12),'#a6dcff',M4(0,.98,.62,-.75)],[RBX(.5,.16,.3),'#232b47',M4(0,.14,-1.4)]]);
 const JSG=['#e8364f','#ffb81c','#19b3b0'].map(JETG);JSG.forEach(g=>SHARED.add(g));
@@ -7607,7 +7607,7 @@ function flCtx(){const m=P.mode;if(m>61&&m<67)return m===62?{t:'fhraus',f:()=>fl
  if(hypot(P.x+255,P.z-714)<3.200)return{t:'fhbus',k:1,f:()=>flBus(-174,729,PI/2)};
  if(flD(...FSCHA,o)<2.300)return{t:'fhbeat',f:beatRede};if(flD(...FBND,o)<1.900)return{t:'fhband',f:bandAuf};if(flD(...FPHO,o)<2.200)return now<fpT?null:{t:'fhfoto',f:flFoto};
  if(flD(-349.500,660,o)<4||flPh()==='board'&&hypot(P.x-FLGA[0],P.z-FLGA[1])<9){const q=flPh();if(q!=='flug')return{t:'fhein',f:flEin};return{t:'fhgate',f:flSpr(['Der Rundflug ist gerade unterwegs. Er kommt zurück. Meistens.'])}}
- if(S.s.fhrund&&flD(-349.500,700,o)<4.500)return{t:'feein',f:()=>feEin(1)};if(flD(-349.500,700,o)<4)return{t:'fhgate',k:2,f:flSpr(['Gate 2 öffnet nach dem ersten Rundflug. Wer nicht übt, darf nicht weit.'])};
+ if(S.s.fhrund&&flD(-349.500,700,o)<4.500)return{t:'feein',f:feWahl};if(flD(-349.500,700,o)<4)return{t:'fhgate',k:2,f:flSpr(['Gate 2 öffnet nach dem ersten Rundflug. Wer nicht übt, darf nicht weit.'])};
  if(flD(-303.300,740,o)<3||flD(-346,740,o)<3)return{t:'fhgate',k:3,f:flSpr(['Gate 3 ist aufgemalt. Sehr schön aufgemalt.'])};
  if(flD(FFMO.x,FFMO.z,FLY+20)<2.900)return{t:'fhmoew',f:moeRede};
  if(flD(...FWI)<2.600)return FK2.own&&FK2.own!==NET.me?null:{t:'fhkell',f:()=>{act('fhkw');P.mode=63;P.vx=P.vz=0;camYaw=atan2(FK2.x-P.x,FK2.z-P.z);SFX.gate();if((S.s.fhkell|0)<3)toast('Wink das Flugzeug auf die gelbe Linie bei Gate 2. Steuern winkt, E heisst Stopp.');inc('fhkell')}};
@@ -8318,7 +8318,7 @@ function bildAtlas(N=1024,vorn=0){const k=document.createElement('canvas');k.wid
 const FANZ=(()=>{const k=document.createElement('canvas');k.width=1024;k.height=512;const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(9,4.500),new T.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:'#fff',emissiveIntensity:.55,roughness:.6}));m.scale.setScalar(.88);m.position.set(FTMX-7.600,FLY+FU+3.100,FTZ-31.700);FLk.add(m);return{k,x:k.getContext('2d'),tx,s:'',m}})();
 const FZEI=[['Rundflug','1',''],['Tokio','2','nie'],['Dubai','3','aufgemalt'],['Sydney','3','kopfüber'],['Zürich','-','nicht gefunden'],['Rundflug','1','ausgebucht'],['Rundflug','1','sehr beliebt']];
 function flAnz(){const ph=flPh(),r=ph==='gate'?'bereit':ph==='board'?'Boarding '+max(0,ceil(FLB-(ck()-FLU.t0)))+' s':'gestartet',q=(S.fk|0)>4?floor(ck()*2)%40:-1,s=r+q+(APE.k===0?'g':'');if(s===FANZ.s)return;FANZ.s=s;const{x,k,tx}=FANZ;x.fillStyle='#14182b';x.fillRect(0,0,1024,512);x.font='44px "Lilita One",sans-serif';x.textBaseline='middle';x.fillStyle='#ffc22e';x.fillText('Abflug',36,42);x.fillText('Gate',480,42);x.fillText('Status',640,42);
- FZEI.forEach((z,i)=>{const y=106+i*58;x.fillStyle=i%2?'#1b2140':'#222a50';x.fillRect(24,y-26,976,52);x.fillStyle='#fff';let n=z[0];if(i===1&&q>=0)n=q<8?'TOK'.slice(0,1+floor(q/3)):q<12?'T#K?RO':'TOKORO';x.fillText(n,36,y+2);x.fillText(i||APE.k!==0?z[1]:APE.t<19?'3':'1',500,y+2);x.fillStyle=i?'#ff9a6a':'#7df0a0';x.fillText(i?i===1&&q>=0?'bereit':z[2]:r,640,y+2,340)});tx.needsUpdate=true}
+ FZEI.forEach((z,i)=>{const y=106+i*58;x.fillStyle=i%2?'#1b2140':'#222a50';x.fillRect(24,y-26,976,52);x.fillStyle='#fff';let n=z[0];if(i===1&&q>=0)n=q<8?'TOK'.slice(0,1+floor(q/3)):q<12?'T#K?RO':'TOKORO';if(i===3&&q>=0)n=q%8<7?'DRUNTEN':'NETNURD';x.fillText(n,36,y+2);x.fillText(i===3&&q>=0?'2':i||APE.k!==0?z[1]:APE.t<19?'3':'1',500,y+2);x.fillStyle=i?'#ff9a6a':'#7df0a0';x.fillText(i?(i===1||i===3)&&q>=0?'bereit':z[2]:r,640,y+2,340)});tx.needsUpdate=true}
 const FKIO=[FTMX+8,FTZ-45],FFUN=[FTMX+6,FTZ+48],FZOL=[FTMX+0,FTZ-12],FMIK=[FTMX-9.600,FTZ-20],FSTU=[];
 bau(()=>{const W='#f4f6fa',N='#1d2a52',R='#d8322f',G='#8f99b3',H_='#a9733f',Y='#ffc22e';kFrame(FTMX,FLY,FTZ,0);const o=FU;
  // Schalter
@@ -11625,7 +11625,7 @@ addEventListener('beforeunload',e=>{if(play&&!ZUR.weg){save();e.preventDefault()
  kauto:{b,n:'Kleiner Automat',m:2,g:'M6 2h12v20H6zM8.500 5h7v7h-7zM8.500 16h7v3h-7zM8.500 8.500h7'}})}
 BR.push('Tokoro');ORTZ.tokoro='M4 9h16M6 4h12M7 4v16M17 4v16M12 4v5';
 SK.quell.o=SK.puenk.o=SK.kauto.o='tokoro';SK.quell.q=()=>S.s.jkbad||0;SK.puenk.q=()=>S.s.jkrohr||S.s.jkspaet||0;SK.kauto.q=()=>S.s.jkauto||0;
-Object.assign(LBT,{feein:'Nach Tokoro fliegen',feheim:'Heimfliegen',fesitz:'Hinsetzen',feschl:'Schlafen',fewag:'Auf den Wagen',fecock:'Sind wir schon da?',feklo:'Anklopfen',fetom:'Tomatensaft nehmen',festeh:'Aufstehen'});
+Object.assign(LBT,{feein:'Abfliegen',feheim:'Heimfliegen',fesitz:'Hinsetzen',feschl:'Schlafen',fewag:'Auf den Wagen',fecock:'Sind wir schon da?',feklo:'Anklopfen',fetom:'Tomatensaft nehmen',festeh:'Aufstehen'});
 Object.assign(SFX,{
  automat:()=>{tone(180,90,.1,.3,'square');for(let i=0;i<4;i++)tone(900-i*120,700-i*110,.05,.16,'square',.12+i*.07,.003);hiss(400,.12,.6,1,200,.42)},
  stemp:()=>{hiss(300,.09,.9,1,120);tone(120,60,.12,.5,'triangle',0,.002);hiss(2400,.05,.3,2,1200,.16)},
@@ -11663,7 +11663,7 @@ SHARED.add(FESG);
 const feJet=()=>{const g=flJet('KLAPS AIR',1);g.removeFromParent();g.add(mesh(FESG,SHINY));const d=mesh(FEDG,SHINY);g.add(d);return g},
  FEDG=merge([[LOFT([[-8.6,2.6,.5,2.75,3],[-5,3.05,1.500,3.250,3],[5,3.05,1.500,3.250,3],[6.7,2.7,.9,2.95,3]],22),p=>p.y>3.55?'#d8322f':'#f4f6fa'],...[-1,1].flatMap(s=>Array.from({length:9},(_,i)=>[RBX(.06,.34,.5),'#26303f',M4(s*1.500,3.150,-5+i*1.1,0,0,s*.06)]))]);
 SHARED.add(FEDG);
-const FEJ=feJet();scene.add(FEJ);const FEA=[-526,700],FEG=[-363,700],FEF={t:0,d:20,hin:0},FEL={t:-99};
+const FEJ=feJet();scene.add(FEJ);const FEA=[-526,700],FEG=[-363,700],FEF={t:0,d:20,hin:0,z:0},FEL={t:-99};
 // Lage am Flughafen: wartet im Wasser an der Slipanlage, holt am Gate ab und startet wieder übers Meer
 function feJetLage(){const c=ck()-FEF.t,l=now-FEL.t,y=x=>max(.55,HFl(x,700)+.62);let x=FEA[0],w=PI/2,h=null,v=0,p=0;
  if(l<11){const k=1-(1-l/11)**2;x=lerp(-1150,FEA[0],k);h=max(.55,lerp(95,.55,min(1,l/8.500)));p=l<8.500?.06:0;v=30*(1-k)}
@@ -11711,26 +11711,27 @@ const KWG=merge([[RBX(.62,.95,1.1),'#c7cedd',M4(0,.62,0)],[RBX(.66,.06,1.16),'#f
 
 // Was alle gleich sehen: aus dem Beginn des Flugs und der gemeinsamen Uhr
 const feZ=()=>P.fe?ck()-P.fe.t:0,feTur=()=>{const e=feZ()-(P.fe?.d||0)-FEW;return P.fe&&e>0?e%15:-1},feNull=()=>feTur()>=11,feReif=()=>P.fe&&P.fe.da&&feZ()>P.fe.d+FEW;
-function feEin(hin){if(P.fe)return;const c=ck(),mit=FEF.hin===hin&&c-FEF.t<FEF.d&&c>=FEF.t-5,t=mit?FEF.t:r2(c),d=mit?FEF.d:remotes.size?20:7;if(!mit)act('fef',t,hin,d);
- P.fe={hin,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
+const FZL=['tokoro','drunten'],feN=()=>WZIEL[P.fe?.z]?.n||'Tokoro';   // Ziele ab Gate 2. Der Platz in der Liste geht über das Netz: nur hinten anfügen
+function feEin(hin,z=WELT?.k||'tokoro'){if(P.fe)return;const zi=max(0,FZL.indexOf(z)),c=ck(),mit=FEF.hin===hin&&FEF.z===zi&&c-FEF.t<FEF.d&&c>=FEF.t-5,t=mit?FEF.t:r2(c),d=mit?FEF.d:remotes.size?20:7;if(!mit)act('fef',t,hin,d,zi);
+ P.fe={hin,z:FZL[zi],zi,t,d,da:hin<0,q:hin<0?1:0,err:'',tm:0,wn:-1};SFX.gate();fade(()=>{kabBau();P.x=KABX+(hin>0?-KAG:KAG);P.z=9.800+rnd(-.6,.6);P.y=KABY;P.vx=P.vy=P.vz=P.sp=P.pitch=P.roll=0;P.mode=0;P.ride=null;P.bat=0;P.okx=undefined;P.yaw=camYaw=PI;camPit=.3;camInit=false;P.safe=now+2;toast(hin>0?'Willkommen an Bord. Ziel: Irgendwo.':'Willkommen an Bord. Heimwärts.',1)});
  if(hin>0)feLad();inc('jkflug')}
-function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden('tokoro',q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
+function feLad(){const f=P.fe;if(!f)return;f.err='';weltLaden(f.z,q=>{f.q=q}).then(r=>{if(P.fe!==f)return;if(!r){f.da=1;f.q=1;return}f.err=r;feFehler(r)})}
 // Klappt das Laden nicht, gibt es immer zwei Auswege
-function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«Tokoro ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
+function feFehler(r){SFX.gong();wahl('Durchsage von Moni','«'+feN()+' ist gerade nicht da.» '+WMELD[r],[['Nochmals versuchen',feLad],['Heimfliegen',()=>feHeim('Zurück am Gate. Das Buffet war gut.')]])}
 function feHeim(t){P.fe=null;fade(()=>{const[x,z]=WTOR2;Object.assign(P,{x,z,y:gl(x,z,20),vx:0,vy:0,vz:0,sp:0,pitch:0,roll:0,mode:0,yaw:PI/2,okx:undefined});P.safe=now+2;camYaw=PI/2;camInit=false;SFX.gong();toast(t||'Klapswil. Tut uns leid.',1)})}
 function feAnk(){const f=P.fe;if(!f||f.weg||!f.da)return;f.weg=1;if(f.hin<0){act('fel',-1);inc('jkheim');gain(15);feHeim();confetti(P.x,P.y+2,P.z,20);return}
- fade(()=>{P.fe=null;if(!WELT){feHeim('Tokoro ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
+ fade(()=>{const n=feN();P.fe=null;if(!WELT){feHeim(n+' ist wieder weg. Zurück am Gate.');return}act('fel',1);P.x=WELT.x;WELT.ankunft?WELT.ankunft():weltUfer();camInit=false})}
 function feNot(){const x=P.x,z=P.z;SFX.crash();SFX.wupp();P.fe=null;inc('jkraus');gain(20);fade(()=>{Object.assign(P,{x:-522,z:640,y:70,vx:4,vy:2,vz:3,sp:0,mode:0,pitch:0,roll:0,okx:undefined});toAir(0);P.bat=1;P.safe=now+1;camYaw=2;camInit=false;toast('Du bist jetzt draussen. Sprungtaste halten: Badetuch.',1)})}
 
 const KAB={k:'kab',n:'Kabine',x:KABX,w:44,ufer:[KABX-KAG,9.500,PI],H:()=>KABY,gl:()=>KABY,gradL:()=>[0,0],
  grenze(o){const x=clamp(o.x,KABX-4.650,KABX+4.650),z=clamp(o.z,-13.700,13.700);if(x===o.x&&z===o.z)return false;o.x=x;o.z=z;return true},
  kam:()=>P.mode===74?3.600:P.mode===73?4.600:4.500,
  get bild(){return KAB.b_??=(()=>{const k=document.createElement('canvas');k.width=k.height=208;const x=k.getContext('2d');x.fillStyle='#7fb4e8';x.fillRect(0,0,208,208);x.fillStyle='#fff';x.beginPath();x.ellipse(104,104,27,76,0,0,TAU);x.fill();x.fillRect(4,92,200,26);x.fillRect(74,24,60,12);x.fillStyle='#d8322f';x.fillRect(4,114,200,4);return k})()},
- text(){const f=P.fe;return['Klaps Air, '+(f?.hin<0?'heimwärts':'nach Tokoro'),!f?'':f.err?WMELD[f.err]:!f.da?'Das Ziel wird gerade gebaut. '+round(f.q*100)+' von 100.':'Setz dich hin und halte Aktion, dann verschläfst du den Rest.']},
- netz:()=>P.fe?['kab',P.fe.t,P.fe.hin,P.mode===73?1:0,P.fe.d]:null,
+ text(){const f=P.fe;return['Klaps Air, '+(f?.hin<0?'heimwärts':'nach '+feN()),!f?'':f.err?WMELD[f.err]:!f.da?'Das Ziel wird gerade gebaut. '+round(f.q*100)+' von 100.':'Setz dich hin und halte Aktion, dann verschläfst du den Rest.']},
+ netz:()=>P.fe?['kab',P.fe.t,P.fe.hin,P.mode===73?1:0,P.fe.d,P.fe.zi]:null,
  ziele(dot){},
  ctx(){const f=P.fe;if(!f)return null;const x=P.x-KABX,z=P.z;if(P.mode===73)return{t:'absp',f:kabAb};
-  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=100;SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. Tokoro wird gerade gebaut.')}}};
+  if(P.mode===74)return{t:'feschl',h:.8,f:()=>{if(feReif()){inc('jkschlaf');S.en=100;SFX.schnarch?.();toast('Du verschläfst den Rest. Wie alle.',1);feAnk()}else{SFX.no();toast(f.da?'Beim Start schläft niemand.':'Noch nicht. '+feN()+' wird gerade gebaut.')}}};
   if(P.mode>1)return null;if(abs(x)<1.300&&z>12.300)return{t:'fecock',f:()=>{if(feReif()){SFX.gong();toast('«Wenn Sie darauf bestehen.»',1);feAnk()}else{SFX.gate();toast(pick(['«Nein.»','«Ich lese. Seite 4. Es geht um Landungen.»','«Wir sind schon da. Nur noch nicht dort.»']))}}};
   if(x<-2.600&&z<-10.900)return{t:'feklo',f:()=>{SFX.gate();toast(pick(['«Besetzt!»','«Immer noch besetzt.»','«Ich habe Meilen gesammelt. Hier drin.»']))}};
   if(x>1.200&&z<-11.500)return P.ftm>now?null:{t:'fetom',f:()=>{P.ftm=now+6;S.en=min(100,S.en+25);dirty=true;SFX.dose_();SFX.eat();inc('jksaft');gain(3);toast(pick(['Tomatensaft. Schmeckt nur über den Wolken.','Der Saft trinkt zurück.','Rot. Immerhin.']))}};
@@ -11793,13 +11794,13 @@ function fernTick(dt){
  const nah=FLt.visible;FEJ.visible=nah||ck()-FEF.t<60&&cam.position.x<0;if(FEJ.visible){const o=feJetLage();FEJ.position.set(o.x,o.y+(o.y<.7?sin(now*1.200)*.08:0),o.z);FEJ.rotation.set(-o.p*-1,o.w,0);for(const m of FEJ.f)m.rotation.z+=dt*(1+o.v);if(o.v>5&&o.y<1)puff(o.x,.2,o.z,3,4,3)
   if(play&&o.v>5&&(P.mode<3||P.mode===4)&&!(P.safe>now)&&abs(P.x-o.x)<9&&abs(P.z-o.z)<3&&abs(P.y-o.y)<4){hitMe(0,sign(P.z-o.z)||1,14,'KA 7');inc('fhueber')}}
  FESI.visible=!!S.s.fhrund;FEPS.visible=(S.pt|0)===255;
- for(const r of remotes.values()){const p=r.x>KABA-900&&peersL().find(p=>p.peer===r.id),a=p&&p.presence.wt;if(Array.isArray(a)&&a[0]==='kab'){const t=num(a[1],0,1e11),h=num(a[2],-1,1);if(t>FEF.t+1&&ck()-t<60){FEF.t=t;FEF.hin=h;FEF.d=num(a[4],5,30,20)}}}
+ for(const r of remotes.values()){const p=r.x>KABA-900&&peersL().find(p=>p.peer===r.id),a=p&&p.presence.wt;if(Array.isArray(a)&&a[0]==='kab'){const t=num(a[1],0,1e11),h=num(a[2],-1,1);if(t>FEF.t+1&&ck()-t<60){FEF.t=t;FEF.hin=h;FEF.d=num(a[4],5,30,20);FEF.z=num(a[5],0,FZL.length-1,0)|0}}}
  if(KG)KG.visible=inKab(cam.position.x);if(play&&inKab(P.x)){kabBau();kabTick(dt)}
 }
-const FESI=flSch('Gate 2: TOKORO',3.900,.5,-347.63,FLY+FU+3.4,700,-PI/2,'#d8322f','#fff',.62),FESJ=flSch('↑ Gate 2: TOKORO (heisst «Ort»)',5,.6,FTMX-11.660,FLY+FU+3.200,FTZ,PI/2,'#d8322f','#fff',.6);FESI.position.x-=.05;
+const FESI=flSch('Gate 2: TOKORO, DRUNTEN',3.900,.5,-347.63,FLY+FU+3.4,700,-PI/2,'#d8322f','#fff',.62),FESJ=flSch('↑ Gate 2: TOKORO, DRUNTEN',5,.6,FTMX-11.660,FLY+FU+3.200,FTZ,PI/2,'#d8322f','#fff',.6);FESI.position.x-=.05;
 const FEPS=flSch('Einmal ganz Tokoro. Gestempelt.',7,.7,FTMX+11.500,FLY+FU+3.900,FTZ+22,-PI/2,'#1fae9a','#fff',.62);
-const evFe=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e,my=by===NET.me;
- if(k==='fef'){const h=num(b,-1,1)<0?-1:1,t=num(a,ck()-30,ck()+5,ck());if(FEF.hin===h&&ck()-FEF.t<FEF.d)return;FEF.t=t;FEF.hin=h;FEF.d=num(c,5,30,20);if(h>0&&!FK2.own){FK2.x=-398;FK2.z=790;FK2.yaw=PI*.9}if(play&&!my&&!inKab(P.x)){if(h>0&&!fernW(P.x)&&S.s.fhrund){SFX.gong();toast('Fernflug nach Tokoro: Boarding an Gate 2. Abflug in '+round(FEF.d)+' s',1)}else if(h<0&&fernW(P.x)){SFX.gong();toast('Heimflug: Boarding am Steg. Abflug in '+round(FEF.d)+' s',1)}}}
+const evFe=onEvent;onEvent=(e,by)=>{const[k,a,b,c,z_]=e,my=by===NET.me;
+ if(k==='fef'){const zi=num(z_,0,FZL.length-1,0)|0,zn=WZIEL[FZL[zi]].n;const h=num(b,-1,1)<0?-1:1,t=num(a,ck()-30,ck()+5,ck());if(FEF.hin===h&&FEF.z===zi&&ck()-FEF.t<FEF.d)return;FEF.z=zi;FEF.t=t;FEF.hin=h;FEF.d=num(c,5,30,20);if(h>0&&!FK2.own){FK2.x=-398;FK2.z=790;FK2.yaw=PI*.9}if(play&&!my&&!inKab(P.x)){if(h>0&&!fernW(P.x)&&S.s.fhrund){SFX.gong();toast('Fernflug nach '+zn+': Boarding an Gate 2. Abflug in '+round(FEF.d)+' s',1)}else if(h<0&&fernW(P.x)&&WELT?.k===FZL[zi]){SFX.gong();toast('Heimflug: Boarding am Steg. Abflug in '+round(FEF.d)+' s',1)}}}
  else if(k==='fel'){if(num(a,-1,1)<0)FEL.t=now;else WELT?.jetDa?.()}
  else if(k==='fepk'){const p=KP_[num(a,0,29)|0];if(now-p.fl<3)return;p.fl=now;if(!play||!inKab(P.x))return;SFX.slap();SFX.squawk();puff(KABX+p.x,KABY+1.300,p.z,10,3,3);sag_(kabO(p),pick(FKK),1.900)}
  else evFe(e,by)};
@@ -11810,11 +11811,14 @@ function wahl(t,x,l){open_('wahl');setT('waht',t);setT('wahx',x);const b=$('wahb
 // ───────── Pass ─────────
 const PASN_=['Steg','Bahnhof Hafen','Bahnhof Bad','Bahnhof Studio','Kiesgarten','Rettichfeld','Kapselhotel','Geheim'],PASF=['#d8322f','#2f5fa8','#1fae9a','#8a5bc0','#6b5a3a','#5a8f3a','#e0713c','#d6197a'],
  PASZ=['M20 44V24h24v20M14 44h36M26 24v-6h12v6','M18 40V20h28v20zM18 30h28M24 46l-4 6M40 46l4 6M32 20v10','M22 48c-6-8 6-10 0-18M32 48c-6-8 6-10 0-18M42 48c-6-8 6-10 0-18','M16 24h32v22H16zM16 24l6-8h26l-6 8M28 24l6-8','M14 24c8-5 28-5 36 0M14 32c8-5 28-5 36 0M14 40c8-5 28-5 36 0M14 48c8-5 28-5 36 0','M26 24c-2 12 2 22 6 30 4-8 8-18 6-30zM32 24V12M32 22L22 12M32 22l10-10','M18 14h28v38H18zM18 26h28M18 39h28M30 20h4M30 32h4M30 45h4','M26 12h12v20l12 8c4 6-2 12-10 10L26 40z'];
-let paN=-1;
-function passStempel(i){if((S.pt|0)>>i&1){SFX.stemp();toast('Dieser Stempel ist schon im Pass. Doppelt gilt nicht.');return false}S.pt=(S.pt|0)|1<<i;paN=i;dirty=true;SFX.stemp();gain(25);inc('jkst'+i);let n=0;for(let k=0;k<8;k++)n+=S.pt>>k&1;toast('Stempel «'+PASN_[i]+'»: '+n+' von 8',1);
- if(S.pt===255){S.pts++;SFX.fanfare();confetti(P.x,P.y+2,P.z,80);setTimeout(()=>toast('Pass voll! Ein Fähigkeitspunkt. In Klapswil hängt jetzt ein Schild.',1),1800)}return true}
-function passAuf(){open_('pass');const n=S.name||'Pinguin',v=S.pt|0;$('pasb').replaceChildren();const b=album[0]&&S.s.fhpass?new Image():null;if(b){b.src=LSS('kk-pass')||album[0];b.alt='Passfoto';$('pasb').append(b)}else $('pasb').textContent='Foto fehlt';setT('pasn',n);setT('pasg','Klapskolonie, Pinguin, Stufe '+S.lvl);
- $('pass_').innerHTML=PASN_.map((o,i)=>{const d=v>>i&1,r=[-9,7,-4,11,-12,5,9,-7][i];return`<li class="${d?'da':''}${d&&i===paN?' neu':''}"><svg viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate(${d?r:0}deg);color:${d?PASF[i]:'#b9ad94'}"><circle cx="32" cy="32" r="29"${d?'':' stroke-dasharray="4 5"'}/>${d?`<circle cx="32" cy="32" r="25" stroke-width="1"/><path d="${PASZ[i]}"/>`:''}</svg><span>${d||i<7?o:'???'}</span></li>`}).join('');paN=-1;let k=0;for(let i=0;i<8;i++)k+=v>>i&1;setT('pasz',k+' von 8 Stempeln')}
+// Eine Doppelseite je Weltteil: f Feld im Spielstand, o Orte, c Farben, z Zeichnungen (64 × 64)
+const PAZ={tokoro:{f:'pt',n:'Tokoro',o:PASN_,c:PASF,z:PASZ,lohn:'Pass voll! Ein Fähigkeitspunkt. In Klapswil hängt jetzt ein Schild.'}};let paN=-1,paS='tokoro';
+function passStempel(i,w='tokoro'){const q=PAZ[w],v=S[q.f]|0;paS=w;if(v>>i&1){SFX.stemp();toast('Dieser Stempel ist schon im Pass. Doppelt gilt nicht.');return false}S[q.f]=v|1<<i;paN=i;dirty=true;SFX.stemp();gain(25);inc((w==='tokoro'?'jkst':'st'+w)+i);let n=0;for(let k=0;k<8;k++)n+=S[q.f]>>k&1;toast('Stempel «'+q.o[i]+'»: '+n+' von 8',1);
+ if(S[q.f]===255){S.pts++;SFX.fanfare();confetti(P.x,P.y+2,P.z,80);setTimeout(()=>toast(q.lohn,1),1800)}return true}
+function passAuf(){if(WELT&&fernW(P.x)&&PAZ[WELT.k]&&paN<0)paS=WELT.k;open_('pass');const n=S.name||'Pinguin';$('pasb').replaceChildren();const b=album[0]&&S.s.fhpass?new Image():null;if(b){b.src=LSS('kk-pass')||album[0];b.alt='Passfoto';$('pasb').append(b)}else $('pasb').textContent='Foto fehlt';setT('pasn',n);setT('pasg','Klapskolonie, Pinguin, Stufe '+S.lvl);
+ $('pasw').replaceChildren(...Object.keys(PAZ).map(k=>{const e=document.createElement('button');e.textContent=PAZ[k].n;e.setAttribute('role','tab');e.onclick=()=>{paS=k;passSeite()};return e}));passSeite()}
+function passSeite(){const q=PAZ[paS],v=S[q.f]|0;[...$('pasw').children].forEach((e,i)=>e.setAttribute('aria-selected',Object.keys(PAZ)[i]===paS));
+ $('pass_').innerHTML=q.o.map((o,i)=>{const d=v>>i&1,r=[-9,7,-4,11,-12,5,9,-7][i];return`<li class="${d?'da':''}${d&&i===paN?' neu':''}"><svg viewBox="0 0 64 64" aria-hidden="true" style="transform:rotate(${d?r:0}deg);color:${d?q.c[i]:'#b9ad94'}"><circle cx="32" cy="32" r="29"${d?'':' stroke-dasharray="4 5"'}/>${d?`<circle cx="32" cy="32" r="25" stroke-width="1"/><path d="${q.z[i]}"/>`:''}</svg><span>${d||i<7?o:'???'}</span></li>`}).join('');paN=-1;let k=0;for(let i=0;i<8;i++)k+=v>>i&1;setT('pasz',k+' von 8 Stempeln')}
 $('passb').onclick=passAuf;
 {const f=flFoto;flFoto=()=>{if(now<fpT)return;f();setTimeout(()=>{if(album[0])LSS('kk-pass',album[0])},700)}}
 
@@ -11903,6 +11907,110 @@ DTU['jkkarte']=()=>{if(now-KLKA.t<2.400)return;KLKA.t=now;SFX.blaett();inc('jkka
 const klSpeich=()=>{dirty=true};                                       // für Weltteile, die Werte des Spiels nur lesen dürfen
 const DISC_K=['jkhaus','jkkost','jkbrull','jkstrasse','jkpanz','jkkopf','jkdram','jktennis','jkrolle','jkberg','jkbauch','jkeis','jkersatz','jkschn','jkzwei','jkstapf','jkkarte','jkfilm'].map(k=>()=>S.s[k]);
 if(window.__test)Object.assign(window.__test,{KLKA,KLZ,klFilm:()=>FILM,klHit:(...a)=>hitMe(...a)});
+// ═════════ Drunten: Kapitel, Pass und Fähigkeiten des Astes «Drunten». Alles, was auch ausserhalb der Insel gilt ═════════
+// Die Insel selbst liegt in welt/drunten/. Hier: Kopfstand der Kamera (P.kz), Bumerang (buWurf), Emu, Wellenreiten, Hüte 28 und 29
+{const b=BR.length;Object.assign(SK,{
+ bumer:{b,n:'Bumerang',m:2,q:()=>S.s.drbum||0,g:'M3 5c9-3 17 3 18 14l-4 1c-1-7-6-11-13-11zM7 6l1 3M18 15l3-1'},
+ beute:{b,n:'Beutel',m:2,q:()=>S.s.drhops||0,g:'M4 9c1 8 3 12 8 12s7-4 8-12M4 9c5 3 11 3 16 0M9 9V5M15 9V5M9 5l-1-3M15 5l1-3M12 6v3'},
+ kopfu:{b,n:'Kopf\u00adüber',m:2,q:()=>S.s.drdecke||0,g:'M3 3h18M9 3v5M15 3v5M8 8h8v6H8zM12 14a3 3 0 1 0 .1 0M12 24v-2'},
+ emuru:{b,n:'Emu-Ruf',m:2,q:()=>S.s.dremu||0,g:'M8 21v-6M13 21v-6M4 12c3-5 11-5 13-1 0 5-10 6-13 1zM16 11c2-3 0-6 2-8M18 3a1.500 1.500 0 1 0 .1 0M19 4l3 1'},
+ wellr:{b,n:'Wellen\u00adreiter',m:2,q:()=>S.s.drsurf||0,g:'M2 18c5 0 5-3 8-3s4 3 7 3 3-1 5-2M3 12C6 4 14 3 18 8c-4-1-6 1-5 4M7 13l9-3'}});
+ for(const k of['bumer','beute','kopfu','emuru','wellr'])SK[k].o='drunten'}
+BR.push('Drunten');ORTZ.drunten='M12 3v14M7 12l5 5 5-5M4 21h16';
+Object.assign(SFX,{
+ drbum:()=>{for(let i=0;i<9;i++)hiss(500+i%2*300,.06,.28,1.500,300,i*.085,.01)},
+ drfang:()=>{tone(300,200,.06,.5,'triangle',0,.001);hiss(1600,.05,.5,1.500,500);tone(700,1050,.12,.2,'sine',.05,.01)},
+ drkipp:()=>{tone(130,640,.7,.3,'sine',0,.05);tone(195,960,.6,.14,'triangle',.08,.05);hiss(300,.7,.25,.8,1800,0,.1)},
+ drkippab:()=>{tone(640,130,.7,.3,'sine',0,.03);hiss(1800,.6,.2,.8,300,0,.05)},
+ dremu:()=>{for(let i=0;i<3;i++)tone(92,62,.16,.6,'sine',i*.2,.01);tone(46,40,.6,.3,'triangle',0,.02)},
+ drhops:()=>{tone(110,330,.16,.35,'sine',0,.005);hiss(240,.1,.5,1,90)},
+ drgross:()=>{tone(130,620,.3,.4,'sine',0,.005);tone(260,1240,.22,.12,'triangle',.02,.005);hiss(260,.12,.6,1,90)},
+ drschraub:()=>{tone(70,52,.9,.5,'sawtooth',0,.05);tone(420,360,.7,.12,'square',.05,.05);hiss(900,.8,.35,3,400,0,.05)},
+ drwelle:()=>{hiss(300,1.800,.8,.6,1100,0,.5);tone(60,44,1.400,.35,'sine',0,.3)}});
+SHARED.add(WEAR[28]=merge([ // Korkenhut
+ [cyl(.6,.62,.04,26),'#b98a4e',M4(0,1.330,-.02)],[LOFT([[0,.62,.62,0],[.2,.56,.56,0],[.3,.36,.36,0]],20).rotateX(-PI/2),'#c99a5c',M4(0,1.340,-.02)],[cyl(.318,.318,.08,24),'#6b4630',M4(0,1.400,-.02)],
+ ...Array.from({length:10},(_,i)=>{const a=i/10*TAU,x=sin(a)*.58,z=-.02+cos(a)*.58,l=.16+i%3*.05;return[[cyl(.006,.006,l,4),'#efe2c4',M4(x,1.310-l/2,z)],[cyl(.03,.036,.075,8),i%2?'#d9b98a':'#c9a06a',M4(x,1.290-l,z)]]}).flat()]));
+SHARED.add(WEAR[29]=merge([ // Kipphelm: gelb, mit Pfeilen in beide Richtungen und einem zweiten Helm obendrauf, falls man umkippt
+ [new T.SphereGeometry(.4,26,14,0,TAU,0,PI*.5),p=>abs(p.x)<.05?'#1d2433':'#ffc22e',M4(0,1.220,-.02)],[cyl(.5,.5,.035,26),'#ffc22e',M4(0,1.225,.03)],[cyl(.1,.1,.12,12),'#8f99b3',M4(0,1.660,-.02)],
+ [new T.SphereGeometry(.3,22,12,0,TAU,PI*.5,PI*.5),p=>abs(p.x)<.04?'#1d2433':'#d8322f',M4(0,2.020,-.02)],[cyl(.38,.38,.03,24),'#d8322f',M4(0,2.020,-.02)],
+ ...[0,PI].flatMap(a=>[[RBX(.05,.16,.02),'#1d2433',M4(sin(a)*.4,1.350,-.02+cos(a)*.385,0,a)],[new T.ConeGeometry(.07,.09,3),'#1d2433',M4(sin(a)*.4,a?1.250:1.450,-.02+cos(a)*.385,a?PI:0,a)]])]));
+
+// ───────── Kapitel. Das erste gibt Moni an Gate 2, wenn man zum ersten Mal Drunten wählt ─────────
+const DKA=[
+ {t:'Unzustellbar',h:'Gate 2 im Terminal. Moni hat Post für Drunten.'},
+ {t:'Unzustellbar',n:1,k:'drbrief',w:'Kapitänin Moni',a:['Sie fliegen nach Drunten? Dann nehmen Sie den mit.','Der Brief kommt seit acht Jahren zurück. Ich habe ihn schon zu Weihnachten bekommen. Zweimal.','Bitte in die Hand geben. Nicht werfen. Auf keinen Fall werfen.'],h:'Im Dorf Drunten bei der Post den Brief an Rolf Retour abgeben. Vom Steg geradeaus.',f:'Der Brief ist da. Rolf kann es nicht glauben.'},
+ {t:'Kundentreue',n:5,k:'drpost',w:'Rolf Retour',a:['Ein Brief! Mit Marke! Moment.','…','Sehen Sie? Er kommt zurück. Das nenne ich Kundentreue.','Ich stelle per Bumerang zu. Dreissig Jahre. Es ist noch nie etwas angekommen, aber auch nie etwas verloren gegangen.','Versuchen Sie es. Vielleicht liegt es an mir.'],h:'Bumerang am Ständer vor der Post nehmen und die roten Briefkästen im Dorf treffen.',f:'Fünfmal zugestellt! Im Amt für Schwerkraft will Gloria Lot dich sprechen.'},
+ {t:'Der Antrag',n:4,k:'drtuer',w:'Gloria Lot',a:['Bitte setzen Sie sich. Und halten Sie sich fest. Nein, fester.','Der Brief ist für Oberdrunten. Das liegt über uns. Sozusagen unter der Decke.','Ich gehe da nicht hinauf. Mir ist schon hier unten zu weit oben.'],h:'In der Schlucht auf eine gelbe Kippstelle stehen. Oben an vier Türen klopfen.',f:'Uschi Unterdach nimmt den Brief. Ihr Pub hängt gleich neben dem Himmelsloch.'},
+ {t:'Eilsendung',n:10,k:'drsatz',w:'Uschi Unterdach',a:['Endlich! Die Rechnung vom Installateur!','Hier steht: Insel montiert, bitte nachziehen. Gezeichnet: unleserlich, sehr klein.','Nachziehen? Das muss Brigadier Federer-Stoss wissen. Nehmen Sie das Känguru. Zu Fuss kommt man bei dem nicht an.'],h:'Beim Känguru-Bahnhof einsteigen. Springen genau beim Aufkommen gibt einen grossen Satz.',f:'Zehn grosse Sätze. Der Brigadier empfängt dich im Emu-Hauptquartier.'},
+ {t:'Der Krieg',n:5,k:'drfahne',w:'Dolmetscher',a:['Das ist Brigadier Federer-Stoss. Er sagt, sie haben 1932 gewonnen.','Er sagt es nochmals.','Er sagt, wer über Schrauben reden will, reitet zuerst die Front ab. Es tut mir leid.'],h:'Beim Emu-Hauptquartier auf ein Emu steigen und die fünf Fahnen abreiten.',f:'Die Front ist abgeritten. Der Brigadier sagt, Kurt Welle am Strand habe die Kleinen gesehen.'},
+ {t:'Rettung an Land',n:3,k:'drsurf',w:'Kurt Welle',a:['Halt! Nicht bewegen! Sie stehen an Land, ich rette Sie!','Die Kleinen mit dem Schraubenschlüssel? Die kommen aus dem Meer. Da kann ich nicht hin. Da ist Wasser.','Bringen Sie mich hinaus. Ich schreie nur ein wenig.'],h:'Am Strand auf Brett, Grill oder Kurt steigen und drei Wellen bis zum Sand reiten.',f:'Kurt hat das Meer gesehen. In der Pinguinbucht steht jemand sehr Kleines.'},
+ {t:'Die Kleinen',n:5,k:'drzwerg',w:'Ein Zwergpinguin',a:['Sechs.','Wir sind sechs. Hier ist einer.','Der Schlüssel ist schwer.'],h:'Fünf fehlen: einer im Beutel am Känguru-Bahnhof, einer im Pub, einer im Grill, einer unter einem Schaf, einer auf der Wolke über dem Himmelsloch.',f:'Alle sechs. Sie gehen zur Schraube auf dem Hügel.'},
+ {t:'Linksgewinde',n:4,k:'drdreh',w:'Die Sechs',a:['Drehen.','Links.','Festhalten.'],h:'Auf dem Hügel im Nordosten die Stange am Schraubenkopf packen und im Kreis schieben.',f:'Die Insel ist angezogen. Gloria Lot steht ganz gerade im Amt.'},
+ {t:'Alle andern',w:'Gloria Lot',a:['Mir ist nicht mehr schwindlig. Wieso ist mir nicht mehr schwindlig?','Zwergpinguine: «Drunten ist richtig. Schon immer.» «Alle andern hängen falsch.»','Hier fehlt übrigens eine Unterlagscheibe. Aus Gold. Die Rechnung ging nach Dubai.'],h:'Drunten hängt richtig. Dreh in der Post von Klapswil die Karte um.'}];
+const drK=()=>DKA[S.dk|0]||DKA[0],drN=()=>{const k=drK();return k.n?clamp((S.s[k.k]||0)-(S.db|0),0,k.n):0},drF=()=>!!drK().n&&drN()>=drK().n;
+const drText=()=>{const k=drK(),n=S.dk|0;return['Drunten'+(k.n?', Kapitel '+n:'')+': '+k.t,drF()?k.f:k.h+(k.n>1?' '+drN()+' von '+k.n+'.':'')]};
+function drGo(n){const lohn=[0,30,70,90,140,160,180,160,300][S.dk|0]||0;if(S.dk)gain(lohn);S.dk=n;const k=DKA[n];S.db=k.k?S.s[k.k]||0:0;dirty=true;toast(k.t,1);setTimeout(()=>{if(S.dk===n)toast(k.h)},1000);
+ if(n===5){geld(40);S.pts++;inc('drhalb');confetti(P.x,P.y+2,P.z,90);SFX.fanfare();ziehAn(28);setTimeout(()=>toast('40 Stäbli, ein Fähigkeitspunkt und ein Korkenhut',1),2300)}
+ if(n===9){geld(60);S.pts+=2;inc('drende');confetti(P.x,P.y+2,P.z,140);SFX.fanfare();ziehAn(29);setTimeout(()=>toast('60 Stäbli, zwei Fähigkeitspunkte und der Kipphelm',1),2300)}}
+/** Wer Kapitel n vergibt, ruft dies im Gespräch auf: Ist n dran (das vorige fertig), erzählt er es und gibt true zurück */
+const drRede=n=>{if((S.dk|0)!==n-1||n>1&&!drF())return false;const k=DKA[n];SFX.blaett();rede(k.w,k.a,()=>{if((S.dk|0)===n-1)drGo(n)});return true};
+PAZ.drunten={f:'dt',n:'Drunten',o:['Steg','Post','Oberdrunten','Pub','Strand','Schafstation','Emu-Hauptquartier','Geheim'],c:['#d8642e','#d8322f','#8a5bc0','#b98a4e','#1f8fd6','#5a8f3a','#6b4630','#1fae9a'],lohn:'Drunten ganz gestempelt! Ein Fähigkeitspunkt.',
+ z:['M20 44V24h24v20M14 44h36M26 24v-6h12v6','M16 22h32v22H16zM16 22l16 13 16-13','M14 16h36M22 16v12h20V16M28 28v6M36 28v6M32 40l-5-5h10z','M22 18h18v28H22zM40 24h7v14h-7M22 26h18M27 14c2-3 8-3 10 0','M12 42c8 0 8-5 14-5s7 5 13 5 7-3 13-4M16 32c4-14 20-16 28-6-7-1-10 2-9 7','M20 34a7 7 0 0 1 6-10 9 9 0 0 1 16 4 6 6 0 0 1 0 12H24a5 5 0 0 1-4-6zM26 40v8M38 40v8M44 28l5 2','M26 50V38M34 50V38M18 32c5-9 18-9 22-2 0 9-17 11-22 2zM39 30c3-5 0-11 3-15M42 15l6 2','M18 38a8 8 0 0 1 6-13 10 10 0 0 1 19 3 7 7 0 0 1 1 13H22a5 5 0 0 1-4-3zM32 46v8M28 50l4-4 4 4']};
+
+// ───────── Kopfstand: Bild und Steuerung drehen sich gemeinsam. Wer kopfüber steht, setzt jeden Schritt P.kz=now+.1 ─────────
+let kDr=0,kDrF=0;
+function kopfTick(dt){const z=P.kz>now?PI:0;if(calm){if(abs(kDr-z)>.01&&!kDrF){kDrF=1;fade(()=>{kDr=P.kz>now?PI:0;camInit=false;kDrF=0})}return}kDr=lerp(kDr,z,1-exp(-dt*4.200));if(abs(kDr-z)<.004)kDr=z}
+const kopfK=()=>kDr>PI/2?-1:1;                                         // Vorzeichen für links und rechts
+
+// ───────── Bumerang ─────────
+// Bahn: Schleife aus dem Startpunkt hinaus und zurück. Trifft hin und zurück. Fangen: Klaps kurz vor der Rückkehr
+const BUG=merge([[new T.TubeGeometry(new T.QuadraticBezierCurve3(new V3(-.42,0,-.2),new V3(0,0,.42),new V3(.42,0,-.2)),14,.06,6),p=>abs(p.x)>.3?'#fff3d0':abs(p.x)>.2?'#d8322f':'#a8683a',M4(0,0,0,0,0,0,1,.45,1)]]);SHARED.add(BUG);
+const BUFL=[],buD=1.250;let buI=null;
+const buOrt=(b,k)=>{const f=sin(k*PI)*b.R,s=sin(k*TAU)*b.R*.3,z=b.by===NET.me?P:remotes.get(b.by)||b,q=k*k;return[lerp(b.x,z.x,q)+sin(b.w)*f+cos(b.w)*s,lerp(b.y,(z.y||0)+.75,q)+sin(k*PI)*.35*b.o,lerp(b.z,z.z,q)+cos(b.w)*f-sin(b.w)*s]};
+/** Wirft einen Bumerang R Meter weit. o: −1 an der Decke. dann(o) wird für jeden Treffer gerufen */
+function buWurf(R,dann){if(P.bu)return false;P.bu={t:now,R,w:P.yaw,hit:new Set(),dann};act('dbu',r2(P.x),r2(P.y),r2(P.z),r2(P.yaw),R,P.kz>now?-1:1);SFX.drbum();inc('drwurf');return true}
+function buKl(){if(P.bu){if(!P.bu.f&&now-P.bu.t>buD-.5){P.bu.f=1;return true}return false}const n=P.buL?max(1,rk('bumer')):rk('bumer');if(!n||P.mode!==0&&P.mode!==86)return false;return buWurf((n>1?16:P.buL?13:10)*((P.buS|0)>2?2:1))}
+function buTick(dt){
+ buI??=(()=>{const o=new T.InstancedMesh(BUG,SHINY,8);o.frustumCulled=false;o.count=0;scene.add(o);return o})();let n=0;
+ for(let i=BUFL.length;i--;){const b=BUFL[i],k=(now-b.t)/buD;if(k>=1){BUFL.splice(i,1);continue}const[x,y,z]=buOrt(b,k);if(n<8)buI.setMatrixAt(n++,M4(x,y,z,.25,-now*22,0,1.250));
+  const m=P.bu;if(b.by===NET.me&&m){for(const q of ziele(x,y-.6,z,1.700,P)){const s=(k<.5?'h':'z')+(q.o.i??'')+round(q.x)+round(q.z);if(m.hit.has(q.o)&&k<.5||m.hit.has(s))continue;m.hit.add(q.o);m.hit.add(s);q.hit(sin(b.w)*(k<.5?1:-1),cos(b.w)*(k<.5?1:-1));gain(3);inc('drbutr')}m.dann?.(x,y,z,k)}}
+ buI.count=n;if(n)buI.instanceMatrix.needsUpdate=true;
+ const m=P.bu;if(m&&now-m.t>=buD){P.bu=null;if(m.f||!P.buL&&rk('bumer')>1){P.buS=(P.buS|0)+1;SFX.drfang();inc('drfang');gain(4);if(P.buS===3)toast('Dreimal gefangen: doppelt so weit!',1)}else if(P.mode===0||P.mode===86){P.buS=0;inc('drselbst');SFX.slap();if(P.mode===0){P.safe=min(P.safe,now);hitMe(-sin(m.w),-cos(m.w),6,'Dein Bumerang')}else{SFX.squawk();puff(P.x,P.y-.7,P.z,12,3,3);toast('Dein Bumerang!')}}else P.buS=0}}
+
+// ───────── Emu: Geometrie für die Insel und den Emu-Ruf. Schaut nach +z, 2 m hoch ─────────
+const EMUR=merge([[LOFT([[-.75,.06,.06,1.060],[-.5,.5,.44,1.080],[0,.72,.66,1.050],[.4,.5,.5,1.100],[.62,.16,.18,1.240]],16),p=>{const s=sin(p.x*23+p.z*9)*sin(p.y*17+p.z*14);return s>.35?'#8a6a4c':s<-.45?'#3f2d20':'#5f4632'}],
+ [LIMB([[0,1.180,.5],[0,1.500,.72],[0,1.860,.7]],[.13,.075,.07],8),p=>p.y>1.450?'#5d7f9c':'#4a3728'],[sph(12,9),'#2e2620',M4(0,1.930,.74,0,0,0,.11,.1,.135)],[new T.ConeGeometry(.045,.19,7),'#3a3230',M4(0,1.900,.93,PI/2)],
+ ...[-1,1].map(s=>[sph(8,6),'#ff9a2e',M4(s*.085,1.960,.8,0,0,0,.034)]),...[-1,1].map(s=>[sph(6,5),'#141018',M4(s*.112,1.962,.812,0,0,0,.017)]),...[0,1,2,3,4].map(i=>[new T.ConeGeometry(.012,.16,4),'#2e2620',M4((i-2)*.03,2.060,.7-abs(i-2)*.01,-.3,0,(2-i)*.25)])]),
+ EMUB=merge([[cyl(.075,.045,.5,7),'#5f4632',M4(0,-.22,.02,.15)],[cyl(.035,.03,.52,6),'#7a6a58',M4(0,-.66,-.02,-.08)],...[-1,0,1].map(i=>[new T.ConeGeometry(.03,.2,5),'#7a6a58',M4(i*.05,-.92,.09,PI/2,0,0)])]);SHARED.add(EMUR);SHARED.add(EMUB);
+/** Herde aus drei Zeichenaufrufen: neu(), put({x,y,z,yaw,sp,ph,sc},{nick,m}), fertig() */
+function emuSchar(g,n){const mk=(q,k)=>{const o=new T.InstancedMesh(q,FAB,k);o.frustumCulled=false;o.castShadow=true;o.count=0;g.add(o);return o},a=mk(EMUR,n),b=mk(EMUB,n*2),A=new T.Matrix4(),B=new T.Matrix4();let i=0;
+ return{neu(){i=0},put(o,w={}){if(i>=n||(o.x-cam.position.x)**2+(o.z-cam.position.z)**2>4e4)return;const k=min(1,(o.sp||0)/2),s=sin(now*(3+(o.sp||0)*1.300)+(o.ph||0));A.copy(M4(o.x,o.y+abs(s)*.09*k,o.z,0,o.yaw,0,o.sc||1));if(w.m)A.multiply(w.m);a.setMatrixAt(i,B.copy(A).multiply(M4(0,0,0,(w.nick||0)+.05*sin(now*2+(o.ph||0)),0,s*.05*k)));
+  for(const e of[-1,1])b.setMatrixAt(i*2+(e>0?1:0),B.copy(A).multiply(M4(e*.16,.94,0,e*s*.85*k)));i++},fertig(){a.count=i;b.count=i*2;a.visible=b.visible=i>0;if(i)a.instanceMatrix.needsUpdate=b.instanceMatrix.needsUpdate=true}}}
+let emuH=null;const EMRL=[];                                            // Emu-Ruf: rennt quer durch und nimmt alle mit
+{const h=hitMe;hitMe=(dx,dz,pw,who)=>{const v=P.safe;h(dx,dz,pw,who);const n=rk('emuru');if(P.safe===v||P.mode!==2||!n||now<(P.emC||0)||who==='Dein Bumerang')return;P.emC=now+(n>1?20:40);act('demr',r2(P.x),r2(P.z),r2(atan2(-dx,-dz)))}}
+function emuTick(dt){for(let i=EMRL.length;i--;){const e=EMRL[i],k=now-e.t;if(k>2.600){EMRL.splice(i,1);continue}const s=(k-1.100)*15,x=e.x+sin(e.w)*s,z=e.z+cos(e.w)*s;e.px=x;e.pz=z;if(Math.random()<.4)puff(x,gl(x,z,P.y+2)+.1,z,2,2,1);
+  if(e.my&&k>.6)for(const q of ziele(x,gl(x,z,P.y+2),z,2.200,P)){if(e.h.has(q.o))continue;e.h.add(q.o);q.hit(sin(e.w),cos(e.w));gain(4)}}
+ if(EMRL.length||emuH){emuH??=emuSchar(scene,6);emuH.neu();for(const e of EMRL)emuH.put({x:e.px,y:gl(e.px,e.pz,P.y+3),z:e.pz,yaw:e.w,sp:9,ph:e.t});emuH.fertig()}}
+
+// ───────── Beutel, Wellenreiter, Kopfüber ─────────
+{const e=enterWater;enterWater=()=>{const n=rk('wellr'),v=hypot(P.vx,P.vz);if(n&&P.mode===1&&!P.kd&&v>(n>1?3.500:5.500)&&!inU(P.x,P.y,P.z)&&!inS(P.x,P.y,P.z)){P.y=WL(P.x,P.y+.3,P.z)-.1;P.vy=0;P.vx*=.9985;P.vz*=.9985;if(Math.random()<.6)puff(P.x,P.y+.1,P.z,3,3,1.500);if(!(P.wrT>now-.4)){inc('drflitz');SFX.splash()}P.wrT=now;return}e()}}
+// In der Luft Tauchtaste: kurz nach oben fallen. Gibt den Faktor für die Schwerkraft zurück (steht in airTick)
+function kopfFall(dt){const n=rk('kopfu');if(P.airT<.05)P.kfN=0;if(n&&I.dp&&!P.kfN&&P.airT>.1&&!P.kd&&!P.ab){P.kfN=1;P.kf=now+(n>1?2:1.200);SFX.drkipp();inc('drkopf')}
+ if(!(P.kf>now))return 1;P.kz=now+.1;P.launch=false;P.tp=P.tr=0;P.pitch*=.8;P.vy=min(P.vy,9);return-.75}
+
+const evDr=onEvent;onEvent=(e,by)=>{const k=e[0];
+ if(k==='dbu')BUFL.push({by,t:now,x:num(e[1],-565,WXE),y:num(e[2],-90,300)+.75*(e[6]===-1?-1:1),z:num(e[3],-560,1300),w:num(e[4],-9,9),R:num(e[5],4,34),o:e[6]===-1?-1:1});
+ else if(k==='demr'){const x=num(e[1],-565,WXE),z=num(e[2],-560,1300);EMRL.push({x,z,px:x,pz:z,w:num(e[3],-9,9),t:now,my:by===NET.me,h:new Set()});sfxAt('dremu',x,z,40)}
+ else evDr(e,by)};
+{const f=fernTick;fernTick=dt=>{f(dt);buTick(dt);emuTick(dt);if(play){if(P.buL&&!fernW(P.x))P.buL=0;if(P.kzB>now&&!fernW(P.x))P.kz=now+.1}}}
+
+// ───────── Die Karte in der Post: Nach der Geschichte lässt sie sich umdrehen. Dann steht Klapswil auf dem Kopf ─────────
+{const f=DTU['jkkarte'];DTU['jkkarte']=()=>{if(!S.s.drende){f();return}if(P.kzB>now)return;SFX.drkipp();inc('drkarte');P.kzB=now+9;KLKA.o.rotation.z=PI;toast('Die Karte bleibt. Dafür hängt jetzt Klapswil verkehrt.',1);setTimeout(()=>toast('Oder richtig. Je nachdem, wen man fragt.'),4e3)}}
+
+// ───────── Gate 2: Wohin? Alle gebauten Ziele sind nach dem Rundflug offen ─────────
+function feWahl(){wahl('Gate 2: Wohin?','Moni schaut auf. «Ich fliege beides. Eines davon kopfüber.»',[['Tokoro',()=>feEin(1,'tokoro')],['Drunten',()=>{if((S.dk|0)<1){rede('Kapitänin Moni',DKA[1].a,()=>{if((S.dk|0)<1)drGo(1);feEin(1,'drunten')});return}feEin(1,'drunten')}],['Hierbleiben',()=>{}]])}
+const DISC_D=['drbrief','drpost','drwurf','drfang','drselbst','drdecke','drhimmel','drtuer','drhops','drsatz','drbeut','dremu','drfahne','drsurf','drgrill','drkurt','drkegel','drzwerg','drpar','drdreh','drwurst','drding','drkopf','drflitz','drkarte','drende'].map(k=>()=>S.s[k]);
+if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({drGo,drK,drN,drF,DKA,drText,buWurf,buKl,BUFL,EMRL,feWahl,get kDr(){return kDr}}));
 // ═════════ Skilltree als Sternenhimmel: ein Sternbild pro Gebiet, jede Fähigkeit ein Stern ═════════
 // SBI[Gebiet]=[Farbton, Zeichnung (100 × 100), Sterne in der Reihenfolge der Fähigkeiten].
 // Fehlt ein Gebiet hier oder hat es mehr Fähigkeiten als Sterne, verteilt hiPl die Sterne selbst entlang der Linie.
@@ -11922,7 +12030,8 @@ const SBI={
  'Klaps City':[315,'M42 52C26 50 14 60 10 72C28 78 52 80 64 68C70 60 64 54 56 52C66 44 76 36 74 22C72 10 56 8 52 18C50 24 54 28 58 26M52 18L44 22L46 32L54 26M42 76V96H36M50 75L58 84L50 96H44M20 68C32 70 44 68 52 60',[[41,95],[43,76],[11,71],[62,49],[72,17]]],
  Helden:[265,'M50 6L86 18V46C86 70 70 86 50 96C30 86 14 70 14 46V18ZM50 16L78 25V46C78 65 66 78 50 86C34 78 22 65 22 46V25ZM50 30L55 42L68 43L58 52L61 65L50 58L39 65L42 52L32 43L45 42Z',[[50,95],[25,77],[14,49],[14,18],[50,6],[86,18],[86,49]]],
  Grube:[45,'M20 94L62 36M27 98L68 41M20 94L27 98M30 26C46 14 72 20 90 48C78 38 68 34 62 36L54 30C46 26 38 24 30 26ZM10 44H26V64H10ZM14 44V38H22V44M18 50V58M56 96L64 80L78 78L92 96ZM64 80L72 96L78 78',[[23,95],[43,66],[64,38],[31,25],[90,48],[78,84]]],
- Tokoro:[350,'M8 22C30 28 70 28 92 22L88 32C68 36 32 36 12 32ZM16 44H84V52H16ZM26 33L22 94H32L34 35M74 33L78 94H68L66 35M46 35H54V44H46Z',[[27,92],[27,34],[50,28],[73,34],[73,92]]]};
+ Tokoro:[350,'M8 22C30 28 70 28 92 22L88 32C68 36 32 36 12 32ZM16 44H84V52H16ZM26 33L22 94H32L34 35M74 33L78 94H68L66 35M46 35H54V44H46Z',[[27,92],[27,34],[50,28],[73,34],[73,92]]],
+ Drunten:[25,'M50 92C46 82 38 78 28 80C16 82 8 70 10 58C12 44 22 34 34 30C40 20 46 22 48 32C54 34 58 32 60 22C64 34 70 42 80 48C92 56 92 72 82 80C72 88 58 82 50 92ZM46 8V18M40 13L46 8L52 13',[[50,91],[12,62],[34,31],[60,23],[86,62]]]};
 const HIF=[230,'M50 44C40 20 20 14 4 18C8 44 26 58 50 58C74 58 92 44 96 18C80 14 60 20 50 44M50 58V84M38 92L50 84L62 92M18 24C24 36 34 46 46 50M82 24C76 36 66 46 54 50',[[50,51]]];
 const hiPl=(L,n)=>{if(n<=L.length)return L.slice(0,n);const l=[0];for(let i=1;i<L.length;i++)l[i]=l[i-1]+hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return Array.from({length:n},(_,j)=>{const s=l.at(-1)*j/(n-1);let i=1;while(i<L.length-1&&l[i]<s)i++;const k=(s-l[i-1])/(l[i]-l[i-1]);return[lerp(L[i-1][0],L[i][0],k),lerp(L[i-1][1],L[i][1],k)]})};
 let sel='fuss';const canL=k=>S.pts>0&&kennt(k)&&rk(k)<SK[k].m&&(k==='flug'?allMax():!SK[k].r||rk(SK[k].r)>0);
@@ -12059,13 +12168,15 @@ document.addEventListener('visibilitychange',lauf);addEventListener('pagehide',(
 // ═════════ Weltteile: werden erst für die Reise geladen, gebaut und nach der Abreise wieder abgeräumt ═════════
 // Die Quellen eines Weltteils liegen in quelle/welt/<ziel>/. Er gibt mit WELTTEIL ab, was er kann; das Spiel fragt überall nur WELT (siehe agents/technik.md).
 // Jeder Weltteil hat seinen eigenen Platz auf der Karte (x > WELTX). So weiss man allein aus dem Ort, wer wo ist.
-const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
+const WZIEL={tokoro:{n:'Tokoro',x:3200},drunten:{n:'Drunten',x:6750},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
 const WTOR2=[-346,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
 const WSTAT={stueck:0,wo:0,bild:0,pausen:0,ms:0};                                   // längstes Stück am Hauptthread, für Messungen
 let wLauf=null,wLeer=0,wWo=0;                                           // wWo: wie weit das Laden ist, damit man das längste Stück findet
 const setBebe=v=>{shake=max(shake,v)};                                  // Weltteile dürfen Werte des Spiels nur lesen, darum Setzer
+const wKam=(yaw,pit)=>{if(yaw!==undefined)camYaw=yaw;if(pit!==undefined)camPit=pit;camInit=false};      // Kamera neu ansetzen, zum Beispiel nach einem Sprung an einen andern Ort
+const bauFrei=(f,m,g)=>{const a=addS;addS=o=>o;try{return bau(f,m,g)}finally{addS=a}};                // wie bau, aber ohne feste Körper: für Teile, die sich bewegen oder gedreht werden
 const wPause=()=>new Promise(r=>{let z=0;const f=()=>{if(!z){z=1;clearTimeout(u);r()}},u=setTimeout(f,document.hidden?0:120);requestAnimationFrame(()=>setTimeout(f))});
 // Lässt nach je MS Millisekunden ein Bild durch
 function wTakter(){let t=performance.now();const da=()=>{const d=performance.now()-t;if(wWo===1.3)WSTAT.bild=max(WSTAT.bild,d);else if(d>WSTAT.stueck){WSTAT.stueck=d;WSTAT.wo=wWo}return d};
@@ -12283,8 +12394,8 @@ const maxAir=()=>14+rk('lung')*9,scl=()=>SCALE[stage()];
 const swimV=()=>(6.6+rk('torp')*1.1)*(S.wear===8?1.05+.06*rk('hai'):1)*boost(),_t=new V3(),_q=new V3();
 function setBelly(){P.mode=1;const v=hypot(P.vx,P.vz)+2.4;P.vx=sin(P.yaw)*v;P.vz=cos(P.yaw)*v;SFX.swing()}
 function player(dt){
-  const m=min(1,hypot(I.x,I.y)),fx=sin(camYaw),fz=cos(camYaw);let wx=0,wz=0;
-  if(m>.12){wx=fx*I.y-fz*I.x;wz=fz*I.y+fx*I.x;const l=hypot(wx,wz)||1;wx/=l;wz/=l}
+  const m=min(1,hypot(I.x,I.y)),fx=sin(camYaw),fz=cos(camYaw);let wx=0,wz=0;const kx=I.x*kopfK();
+  if(m>.12){wx=fx*I.y-fz*kx;wz=fz*I.y+fx*kx;const l=hypot(wx,wz)||1;wx/=l;wz/=l}
   const mv=m>.12?m:0,wy=atan2(wx,wz),tired=S.en<=0?.6:1;
   if(P.slapAt&&now>=P.slapAt){P.slapAt=0;slapHit();russ()}
   if(S.en<15&&now>(P.huT||0)){P.huT=now+45;SFX.knurr()}
@@ -12327,7 +12438,7 @@ function player(dt){
 }
 function toAir(p){P.mode=4;P.pitch=p;P.roll=0;P.tp=P.tr=0;P.airT=0;P.y0=P.y;P.launch=p>.5;P.flT=.35+1.5*flyP()}
 function airTick(dt,mv){
-  P.airT+=dt;P.vy-=(17-rk('leic')*1.9)*dt;flap(dt);dSchub(dt);schirm(dt);const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;
+  P.airT+=dt;P.vy-=(17-rk('leic')*1.9)*dt*kopfFall(dt)*(fernW(P.x)&&WELT?.schwer?WELT.schwer():1);flap(dt);dSchub(dt);schirm(dt);const nx=P.x+P.vx*dt,nz=P.z+P.vz*dt;
   if(gl(nx,nz,P.y)-P.y>.7){P.vx*=-.3;P.vz*=-.3}else{P.x=nx;P.z=nz}const y0=P.y;P.y+=P.vy*dt;if(solidZ(P))aCollide(P,.42);if(P.kd&&skAirB())return;P.sp=hypot(P.vx,P.vz);
   if(P.sp>1.5)P.yaw+=adiff(atan2(P.vx,P.vz),P.yaw)*min(1,dt*7);
   const wl=WL(P.x,P.y+.3,P.z),g=max(gl(P.x,P.z,max(P.y,y0)),wl-.2),hi=P.y-g;
@@ -12402,6 +12513,7 @@ function slapHit(){
     if(best){let dx=best.o.x-P.x,dz=best.o.z-P.z;const l=hypot(dx,dz)||1;dx=dx/l*.6+fx*.4;dz=dz/l*.6+fz*.4;const pw=(8.5+rk('klaps')*2.3)*[.8,1,1.1][stage()];
       fxSlap(best.o);act('slap',best.id,r2(dx),r2(dz),r2(pw));inc('slap');shake=max(shake,.18);const c=best.o;if(now>(c.xpT||0)){c.xpT=now+12;gain(7)}dirty=true}
     else if(fernW(P.x)&&fernO(P.x)?.klaps?.()){}else if(slapN()||slapS()||slapGr()||slapFl()||slapV()||slapU()||slapSpur()||slapAlp()||slapAtl()||slapLand()||slapStr()||slapBerg()||deckel()){}else if(slapProp()||portKl()){}
+    else if(buKl()){}
     else if(rk('schnee')&&P.mode!==3)throwBall(P.x+sin(P.yaw)*.6,P.y+.9*scl(),P.z+cos(P.yaw)*.6,sin(P.yaw)*(13+rk('schnee')*2),3.6,cos(P.yaw)*(13+rk('schnee')*2));
     else if(orca.st!==5&&hypot(orca.x-P.x,orca.y-P.y,orca.z-P.z)<4.5){SFX.slap();SFX.no()}
 }
@@ -12448,7 +12560,7 @@ const nArr=()=>{const n=S.nest;return[n.x,n.z,n.s,n.p==null?-1:round(min(99,(Dat
 const nearest=(a,f)=>{let b=null,d=1e9;for(const o of a){if(f&&!f(o))continue;const q=hypot(o.x-P.x,o.z-P.z);if(q<d){d=q;b=o}}return b};
 // Erste Male geben still etwas Erfahrung. Angezeigt oder angekündigt wird nichts.
 const DISC=[()=>S.s.peb>=3,()=>S.s.slap,()=>S.s.eat,()=>S.nest,()=>rk('fed'),()=>S.s.fish>=2,()=>S.s.ride,()=>S.s.trick,()=>S.s.n10,()=>S.s.race,()=>S.s.bau,()=>S.lvl>=5,()=>S.nest&&S.nest.p!=null,()=>S.fam||S.nest?.ch.length,()=>S.fam,
- ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K];
+ ()=>S.s.fab,()=>S.s.chaos,()=>S.s.gift,()=>S.s.gbau,()=>S.s.ofr,()=>S.s.orit,()=>S.s.full,()=>S.s.pack,()=>S.s.steal,()=>S.s.foto,()=>S.s.pet,()=>S.s.ding,()=>S.s.ballon,()=>S.s.rfull,()=>S.s.heb,()=>S.s.kaffee,()=>S.s.knips,()=>S.s.drohne,()=>S.s.ball,()=>S.s.bord,()=>S.s.dampf,()=>S.s.ruder,()=>S.s.horn,()=>S.s.hut,()=>S.s.robo,()=>S.s.boot,()=>S.s.sfull,()=>S.s.rempl,()=>S.s.bogen,()=>S.s.atl0,()=>S.s.strom,()=>S.s.pferd,()=>S.s.ringe,()=>S.s.glocke,()=>S.s.perle,()=>S.s.koenig,()=>S.s.stein,()=>S.s.greif,()=>S.s.kitzel,()=>S.s.scherbe,()=>S.s.herz,()=>S.s.qualle,()=>S.s.blase,()=>S.s.brunnen,()=>S.s.vase,()=>S.s.bild,()=>S.s.ren,()=>S.s.berg,()=>S.s.ski,()=>S.s.schl,()=>S.s.gondel,()=>S.s.gipfel,()=>S.s.gsprung,()=>S.s.klau,()=>S.s.schmaus,()=>S.s.treff,()=>S.s.schlacht,()=>S.s.abw,()=>S.s.kaper,()=>S.s.schlepp,()=>S.s.holz,()=>S.s.rail,()=>S.s.pipe,()=>S.s.luft>4,()=>S.s.slal,()=>S.s.alp,()=>S.s.lawine,()=>S.s.barry,()=>S.s.surf,()=>S.s.yeti,()=>S.s.yfr,()=>S.s.vmax>95,()=>S.s.heli,()=>S.s.hgip,()=>S.s.hbomb,()=>S.s.hspr,()=>pRad.br>now&&inR(P.x,P.z),...['strand','post','pasq','stuch','sruck','sgla','sgkl','sroll','slauf','kegel','sburg','sburg5','szer','musch','nmusch','ntuch','brett','swell0','stunnel','sluft','sjet','sboje','sjsp','sflam','haik','shai','svb','ssieg','schmett','sfang','sfrei','starn','sbrettl','mowkl','kneif','hirn','sfest','sperre','sende','lauf','lkuh','lmant','lklo','lkue','lkoch','lrad','lzwg','lglo','ltram','lriese','lputsch','lkan','lpak','lziv','lruelp','lklav','lurfl','lwasch','lende','ruein','rgrab','rfund','rgeysir','rzug','rdach','rsaug','rschirm','rkipp','rklau','rkrebs','rsuppe','rstadt','rmus','sgut','saufb','ssaus','stour','smit'].map(k=>()=>S.s[k]),...DISC_A,...DISC_U,...DISC_P,...DISC_V,...DISC_W,...DISC_G,...DISC_T,...DISC_S,...DISC_N,...DISC_F,...DISC_J,...DISC_K,...DISC_D];
 function discover(){if(!S.di){S.di=S.xp||S.lvl>1?DISC.flatMap((f,i)=>f()?[i]:[]):[]}DISC.forEach((f,i)=>{if(!S.di.includes(i)&&f()){S.di.push(i);gain(18);puff(P.x,P.y+1.2,P.z,8,2,3)}})}
 
 // ───────── Karte und Anzeige ─────────
@@ -12497,15 +12609,15 @@ function ctxTick(dt){
 
 // ───────── Kamera ─────────
 const cp=new V3(),ct=new V3();let camInit=false;
-function camera(dt){
+function camera(dt){kopfTick(dt);
   if(P.sw&&now-dragT>1.1)camPit+=(.74-camPit)*(1-exp(-dt*3));const s=scl(),fast=P.mode===5||P.mode===6||P.mode===14||P.cu>now||P.mode>18&&P.mode<22||P.mode>27&&P.mode<31||P.mode===52||P.mode===53||P.mode===32||P.mode===41||P.mode===42||P.mode===34||P.mode===36||P.mode===38||P.mode>42||P.mode===3&&race&&race.on;
   if(now-dragT>1.1&&P.sp>1.2&&P.mode!==2&&P.mode!==7&&(I.y>-.35||fast)&&(fast||!gefangen()))camYaw+=adiff(P.mode===4?atan2(P.vx,P.vz):P.yaw,camYaw)*(1-exp(-dt*(fast?3.4:P.mode===4?1:.95)));
   const D=(P.gr||1)**.8*(P.mode>70?fernO(P.x)?.kam?.()||7:inKab(P.x)?4.500:P.mode>27?strD():P.mode===5||P.mode===4&&P.launch?8.4:P.mode===3?6.8:P.mode===6?12.5:P.mode===8?11:P.mode===12?9:P.mode===13?7.5:P.mode===14?9.5:P.mode===16?12:P.mode===19?7.4+P.sp*.07:P.mode===21?7.4:P.mode===20||P.mode===24?14:P.mode===18?8.5:P.mode>25?16+min(7,P.sp*.3):P.mode===25?14:P.kd?8.6:6)*(.62+.38*s),pt=P.mode===3?clamp(camPit-P.pitch*.35,-.5,1.2):P.mode===19||P.mode===21?clamp(camPit-P.pitch*.75-.03,-.3,1.25):camPit;camD=lerp(camD,D,dt*3);
-  const dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+1.1*s*(P.gr||1)+.25,P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+sin(pt)*camD+.3,ct.z-cos(camYaw)*cos(pt)*camD);
+  const dr=P.mode===10&&P.dr;if(dr){ct.set(dr.x,dr.y+.5,dr.z);camD=lerp(camD,8,dt*3);if(now-dragT>1.1&&hypot(dr.vx,dr.vz)>2&&I.y>-.35)camYaw+=adiff(dr.yaw,camYaw)*(1-exp(-dt*1.1))}else ct.set(P.x,P.y+(1.1*s*(P.gr||1)+.25)*cos(kDr),P.z);cp.set(ct.x-sin(camYaw)*cos(pt)*camD,ct.y+(sin(pt)*camD+.3)*cos(kDr),ct.z-cos(camYaw)*cos(pt)*camD);
   const h=(inU(P.x,P.y,P.z)?UY:inS(P.x,P.y,P.z)?SY:H(cp.x,cp.z))+.5;if(cp.y<h)cp.y=h;const wet=(P.mode===3||P.mode===6)&&P.y<-1.15||!!(dr&&dr.sub&&dr.y<-1);if(wet||P.y<-12)cp.y=min(cp.y,-.35);else if(cp.y<.35)cp.y=.35;
   if(solidZ(P)||P.y<-12)aCam(ct,cp);else if(!wet)camWall(ct,cp);if(!camInit){cam.position.copy(cp);camInit=true}cam.position.lerp(cp,1-exp(-dt*(P.mode===5?14:10)));if(cam.position.y>-.3&&cam.position.y<.3)cam.position.y=wet?-.3:.3;
   if(shake>0&&!calm){shake=max(0,shake-dt*1.6);cam.position.x+=(Math.random()-.5)*shake*.5;cam.position.y+=(Math.random()-.5)*shake*.3}
-  cam.lookAt(ct);if(P.ab&&!calm)cam.rotateZ(sin(now*.75)*.011+sin(now*.41)*.006);const f=62+(calm?0:clamp((P.sp-7)*1.1,0,18));if(abs(cam.fov-f)>.1){cam.fov=lerp(cam.fov,f,dt*4);cam.updateProjectionMatrix()}vCam2();
+  cam.lookAt(ct);if(kDr)cam.rotateZ(kDr);if(P.ab&&!calm)cam.rotateZ(sin(now*.75)*.011+sin(now*.41)*.006);const f=62+(calm?0:clamp((P.sp-7)*1.1,0,18));if(abs(cam.fov-f)>.1){cam.fov=lerp(cam.fov,f,dt*4);cam.updateProjectionMatrix()}vCam2();
 }
 let wetK=0;
 let ambK=0;function ambience(dt){
@@ -12532,7 +12644,7 @@ cv.addEventListener('pointerdown',e=>{if(!play)return;audioOn();if(gefangen())re
   else if(!drg)drg={id:e.pointerId,x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointermove',e=>{
   if(stk&&e.pointerId===stk.id){let x=(e.clientX-stk.x)/48,y=(e.clientY-stk.y)/48;const l=hypot(x,y);if(l>1){x/=l;y/=l}I.x=x;I.y=-y;STK.firstElementChild.style.transform=`translate(${x*32}px,${y*32}px)`}
-  else if(drg&&e.pointerId===drg.id){camYaw-=(e.clientX-drg.x)*.0062;camPit=clamp(camPit+(e.clientY-drg.y)*.0045,-.25,1.2);drg.x=e.clientX;drg.y=e.clientY;dragT=now}});
+  else if(drg&&e.pointerId===drg.id){camYaw-=(e.clientX-drg.x)*.0062*kopfK();camPit=clamp(camPit+(e.clientY-drg.y)*.0045,-.25,1.2);drg.x=e.clientX;drg.y=e.clientY;dragT=now}});
 const pup=e=>{if(stk&&e.pointerId===stk.id){stk=null;I.x=I.y=0;STK.firstElementChild.style.transform='';STK.style.cssText='';STK.className=''}if(drg&&e.pointerId===drg.id)drg=null};
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);cv.addEventListener('contextmenu',e=>e.preventDefault());
 function readKeys(){if(stk)return;const k=(a,b)=>(keys[a]||keys[b])?1:0;I.x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');I.y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');if(PAD.x||PAD.y){I.x=PAD.x;I.y=PAD.y}}
@@ -12544,7 +12656,7 @@ let hkT=0,hkV=false;const hotK=()=>{if(now>hkT){hkT=now+.5;hkV=Object.keys(SK).s
 $('bsk').onclick=openSkills;
 $('bme').onclick=()=>{open_('menu');$('rsx').hidden=$('kdelx').hidden=true;drawMenu()};
 function drawMenu(){const K=KO_();if(K){$('frnd').hidden=!NET.live;$('rwahl').hidden=false;$('wchs').hidden=!K.frei;$('nver').hidden=!K.neu}$('passb').hidden=!S.s.fhpass;
-  drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(fernW(P.x)){const t=fernO(P.x)?.text?.();g.hidden=!t;if(t){g.children[0].textContent=t[0];g.children[1].textContent=t[1]}}else if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inFl(P.x,P.z)||P.mode===62){const[a,b]=(S.fk|0)>4?jkText():flText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
+  drawAlbum();setT('net1',netTxt());{const g=$('ges'),k=KAP[S.ka|0];if(fernW(P.x)){const t=fernO(P.x)?.text?.();g.hidden=!t;if(t){g.children[0].textContent=t[0];g.children[1].textContent=t[1]}}else if(inV(P.x,P.y,P.z)||P.mode===55||P.mode===57){const[a,b]=vText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inU(P.x,P.y,P.z)){const[a,b]=uText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inFl(P.x,P.z)||P.mode===62){const[a,b]=(S.fk|0)>4?S.dk&&(!S.jk||S.jk===9)?drText():jkText():flText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(inGr(P.x,P.z)){const[a,b]=grText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else if(S.s.auf&&(P.z>LZW||(S.ka|0)>9)){if((S.la|0)>9){const[a,b]=alText();g.hidden=false;g.children[0].textContent=a;g.children[1].textContent=b}else{const k=laK();g.hidden=false;g.children[0].textContent='Klapswil, Kapitel '+((S.la|0)+1)+': '+k.t;g.children[1].textContent=laF_S()?'Geschafft. Jetzt zu '+PIN[k.w].n+'.':k.h+(k.n>1?' '+laN()+' von '+k.n+'.':'')}}else{g.hidden=!S.s.post&&!S.s.pasq;g.children[0].textContent='Bad Klaps, Kapitel '+((S.ka|0)+1)+': '+k.t;g.children[1].textContent=(S.ka|0)===0?S.s.strand?'Jemand hat die Zeichnung gemalt. Such ihn am Strand.':flaOk()?'Im Süden glitzert etwas.':'Eine Zeichnung: ein Pinguin, eine Sonne und etwas Rosafarbenes.':kaF()?'Geschafft. Pasqual wartet auf dich.':k.h+(k.n>1?' '+kaN()+' von '+k.n+'.':'')}}
   const l=[{name:S.name+' (du)',lvl:S.lvl,fam:S.fam},...remotes.values()].sort((a,b)=>b.fam-a.fam||b.lvl-a.lvl);
   $('plist').replaceChildren(...l.map(r=>{const e=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span');a.textContent=r.name;b.textContent='Stufe '+r.lvl+(r.fam?', '+r.fam+(r.fam>1?' Familien':' Familie'):'');e.append(a,b);return e}));
 }
@@ -12645,7 +12757,7 @@ function step(dt){
     if(hatT>0)hatchTick(dt);else{player(dt);collect();buildTick();ctxTick(dt)}
     if(NET.host)hostTick(dt);
     const key=stage()+S.color+S.art+'|'+(S.wear|0)+(S.ring|0);if(key!==avKey){avKey=key;avatar&&avatar.removeFromParent();avatar=dress(makePenguin(stage(),S.color,S.art|0),S.wear|0,S.ring);scene.add(avatar)}
-    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.y=P.yaw;posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl());avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl())}
+    avatar.visible=hatT<=0;avatar.position.set(P.x,P.y,P.z);avatar.rotation.set(0,P.yaw,P.kz>now?PI:avatar.rotation.z*exp(-dt*9),'YXZ');posePenguin(avatar,P.mode,P.sp,P.pitch,P.roll,dt,now);avatar.u.s.visible=S.fi>0;if(hatT<=0){if(P.mode!==6)blob(P.x,P.y,P.z,.6*scl());avatar.u.wig=P.wg||0;trail(P,P.x,P.y,P.z,P.yaw,P.mode,P.sp,scl())}
     if(P.safe>now&&P.mode!==4&&P.mode!==6)avatar.visible=avatar.visible&&(now*9%1)>.25;
     if(hatT<=0)bodyTick(dt);nestTick(dt);camera(dt);
   }else{ // Titelbild: dein Pinguin vor dem Sonnenuntergang
@@ -12692,4 +12804,4 @@ function start(d){
 await kontoStart();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,on:play}));hot?.ready?hot.ready(start):start(hot?.data);
 if(window.__test)Object.defineProperties(window.__test,Object.getOwnPropertyDescriptors({P,S_:()=>S,grSch:step,grBild:()=>{drawFrame();afterDraw()},grBlick:(y,p)=>{camYaw=y;if(p!==undefined)camPit=p;camInit=false},grKam:cam,grHim:himTick,landC:()=>landCtx(),aNear,kurve_:()=>P.le?adiff(sAt(P.le,P.ls+3)[3],sAt(P.le,P.ls)[3])/3:0,inS,inN,nWas,nWh,NW,NRM,NPU,NMO,NLA,NGAT,NHE,NKR,NPI,DIRM,mZ_:()=>mZiel(),GNUL,GROH,gVor,sFrei,inS_:inO,SRB,DRAP,geiS,sPack,SPFb:()=>SPF.map(o=>o.bis||0),remotes_:()=>remotes,NET_:NET,sBod,sDek,SEDt,SPF,SWE,SSTR,SLU,sKafig:SKAF,sSepp:SEPU,SKARI,SDOR,sOrt,gps:()=>({x:P.x-SX,z:P.z-SZ}),S_BA:SBA,GFZ,GBD,GUHR,GKIS,GBU,GNUL,GKAN,GML_:GML,GML,SPO,EVG,grEv,HAN:GFZ[0],RMP,rmpAt,bdAt,BDL,MKA,mGo,mN,mF_,SEPP,grCtx,slapGr,HGr,gFl,gruR,inGr,gPol,BRK,kipAt,hanAt,setCk:v=>{ckO=v-now},get now(){return now},FERN,finLos,LUE,KRA_,ROBO,ALLI,FIN,RADL,P_ORT,fernZ,vCtx2,ANZP,VE,VL,VBO,KONL,VZI,KEK,VHD,VKA,QUI,TEA,TE_,RIV,FIRE,VPAD,GRP,GRG,VG,WOLK,VX,VY,VZ,inV,vCtx,vStart,ziele,deckel,vGo,vF,vN,bossLos,bossHit,evS:(...a)=>act(...a),ck:()=>ck(),cuhr:()=>cU,cuVer:d=>{cU+=d},copSicht:()=>COPV.filter(v=>v.g.visible).length,bossSicht:()=>BOSG.visible,CN,CW,CAR,COPS,BOS,CKA,CY,CTA,ZAH,WERK,DONP,SKA,FLIPO,PEDK,BALF,WURF_,PRZ,PRY,SK,CRE,RAD,cStart,donRede,cityCtx,stern_,erwischt,SPRu:SPR,weiter_:()=>weiter(),get cm(){return CM},doSlap,WT,WUF,MELpi,LEU,SKF_:SKF,PB_:PB,pbCtx,pbWurf,zoneAn,HBg,BGX_:BGX,BGZ_:BGZ,kochen,ev:(e,b)=>onEvent(e,b),get uhr(){return now},imEss,GST,KOK,PIK,PALM,GRIL,WETT,imCtx,strCtx,GRpi,schritt,SCHR,FINA,KIN,FILM,shWeiter,shStart,get miT(){return miT},get spT(){return spT},MIs,KB_,mY,imK,shSlap,kinoSlap,shRing,imKi,I,EV,KUGN,GR,Y2,GPL,ZON,evAn,evOrt,pbLeu,pHau,leer_,reak,get gp(){return gp},HINT_:0,ava:()=>avatar,UG,cam,ZGL:ZGC,UL,KLO,SMU,KOH,UKA,uGo,uN,uF_,uC,uZiel,uCtx,slapU,U_,UX,UZ,UY,UH,UGL,uGl,ULU,uLuck,NUL,KUGL,UAKT,UKNO,UKAM,ZGC,SMO,HAUF,PROP,UBAU,breakProp,inU,uJagd,uSchreib,smParry,uHaft,FC,uMap,slapAlp,GEI,MUR_A,ZUEG,SW,GEIER,RIE,AKA,GROS,alGo,alN,alF,alZiel,zugAt,HAl,ALZ,GFELS,HORST,FSEE,RING,RIES,RODX,ECHOP,MURB,alpCtx,alpMap,LOKF,GUTL,gain,LF,LFO,LFX,LFZ,TOU,TOW,HOG,flaOk,touKlau,touN,ck,vonBord,RU,ruPut,ruTake,ruCnt,ruRaus,ruKoerper,ruRein,ruCtx,ruAuf,LOOT,WZO,SEIL,graben,grabOk,saug,kippen,ruWirf,ruGib,LEU_S,HAUS,DING,PIN,KUE,ZW,TRA,LKA,KO_S,KREW,TW_K,hsW,hsL,WAT,KT,LAG,LAF,ZEL,landZiel,laN,laF_S,DTU,HI,lkap,STF,BP,BE,KU,GB,PO,treff,folgeW,slapHit,LBT,kurSt:()=>KUR,ring:()=>ringS(),GD,TUX,TAF,JS,WBAL,VBN,VO,HAIA,FEST,KAP,PASO,PASQ,SBU,MUL,KRB,MOE,moA,SPR,FLAO,FLPO,FLAM,HS,zU,wvAt,wvH,wvB,wvBr,WVT,WVC,WVZ,WVD,inL,inWorld,strCtx,context,rede,weiter,kapitel,kaN,kaF,pasRede,enterWater,beach,strUfer,hitMe,PRY,PRZ,STR,LIEG,rk,plyr,sandWig,vbHit,fahnd,gesucht,nimmGl,LXR,LZE,doSlap,explore,drawMap,HL,SKF,BMB,heliCtx,hGr,kennt,SK,toW,findTick,SFX,sfxAt,klang,klangTick,audioOn,get AC(){return AC},set AC(v){AC=v;for(const k in klang)delete klang[k]},LEU,GEH,STH,PST,GUT,RLS,KICK,FOO,GST,KO,PB,EP,LAW,YT,TRE,SLG,SL0,SL1,SKF,RCK,KAN,gCab,gutAt,HBg,bw,rw,gl,ck,bergCtx,mountG,offG,GTT,gLine,GL,fackel,get ckO(){return ckO},set ckO(v){ckO=v},get schl(){return schl},get sl(){return sl},mkP:(d,s,c,w,r)=>dress(makePenguin(s,c,d),w|0,r),posePenguin,setSt(v){STY=v;resize();sLab()},AT,AX,AZ,CH,APL,ASOL,stream,CUR,VENT,PLN,CLAM,VAS,GUA,ARM,KR,KPIT,KNG,MZ,mzW,mzC,MZP,BELLP,bSeq,horses,RGS,HRT,APOS,JEL,BUB,wal,dry,aIn,aFloor,HA,atR,shO,UPG,ATG,FOUNT,aP,setA,get rgI(){return rgI},get chL(){return chLoaded},get atK(){return atK},ITM,FLP,fish,drawFrame,afterDraw,SK,shoot,sb,DPOS,openSkills,get album(){return album},RES,RS,pRad,RP0,rBroken,inLab,PROP,HELP,SH,CREW,SNO,SB,FLO,SPTS,STOPS,toL,toW,sgl,sBroken,SP0,FC,FB,PLAT,RAMP,gl,way,deer,LV,inB,giftsW,orca,nBroken,get av(){return avatar},setQ(v){Q=v;gfxSet=''+v;resize()},P,I,NET,NPC,remotes,step,ren,scene,cam,H,GA,get S(){return S},set S(v){S=v},fixedS,buildSlide,act,nNest,begin,get race(){return race},startRide,allSlides,gain,rebuildMine,camera,coast,setCam(a,b){camYaw=a;camPit=b;dragT=1e9;camInit=false},get FLU(){return FLU},KAB,weltUfer,KP_,KFR,FEF,FEL,FEJ,feEin,feAnk,feNot,feHeim,feLad,feTur,feZ,passAuf,passStempel,jkGo,jkK,jkN,jkF,JKA,verpasst,wachs,beatRede:()=>beatRede(),get APE(){return APE},flEin,flGo,flPh,FLT,bandAuf,FKGP,FMO,FFMO,BEAT,FK2,FREI,F13,FWE,flCtx,HFl,inFl,LTP:()=>[FLt,FLk],ck,freeze(){requestAnimationFrame=()=>0},save,get WELT(){return WELT},weltLaden,weltWeg,WSTAT,SHARED,ASOL,AGR,water,KENNUNG,setQ_:()=>Q,context,frame,get now_(){return now}}));
-export{CAUS,COLS,CY,D,FAB,FEF,FKOC,HAAR,HAUT,HBAS,HFM,I,JKA,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,klSpeich,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,toAir,toast,tone,vNah,verpasst,vox,wachs,weltUfer,ziele};
+export{CAUS,COLS,CY,D,FAB,FEF,FKOC,FZL,HAAR,HAUT,HBAS,HFM,I,JKA,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,bauFrei,boost,buKl,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,drText,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,klSpeich,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rk,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,stage,toAir,toast,tone,vNah,verpasst,vox,wKam,wachs,weltUfer,ziele};

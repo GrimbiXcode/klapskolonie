@@ -3,7 +3,7 @@ import { oeffne, ende } from './spiel.mjs';
 let schlecht = 0; const ok = (t, c, z) => { if (!c) schlecht++; console.log(c ? 'ok    ' : 'FEHLER', t, z === undefined ? '' : JSON.stringify(z)); };
 const teil = process.argv[2], mit = n => !teil || teil === n;
 const ZIEL = process.argv[3] || 'probe';
-const s = await oeffne(teil === 'stand' ? { breit: 480, hoch: 270 } : {}), X = ZIEL === 'probe' ? 5200 : 3200, cdp = await s.seite.context().newCDPSession(s.seite);
+const s = await oeffne(teil === 'stand' ? { breit: 480, hoch: 270 } : {}), X = { probe: 5200, drunten: 6750 }[ZIEL] || 3200, cdp = await s.seite.context().newCDPSession(s.seite);
 await s.js(() => { window.requestAnimationFrame = f => setTimeout(f, 0); }); // das Bild steht still, die Pausen beim Laden sollen trotzdem kurz sein
 const mb = async () => { await cdp.send('HeapProfiler.collectGarbage'); return Math.round((await cdp.send('Runtime.getHeapUsage')).usedSize / 1e5) / 10; };
 const lage = () => s.js(T => { const i = T.ren.info.memory; T.grBild(); return { geo: i.geometries, tex: i.textures, prog: T.ren.info.programs.length, fest: T.ASOL.length, raster: T.AGR.size }; });

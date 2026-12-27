@@ -271,7 +271,7 @@ function flCtx(){const m=P.mode;if(m>61&&m<67)return m===62?{t:'fhraus',f:()=>fl
  if(hypot(P.x+255,P.z-714)<3.200)return{t:'fhbus',k:1,f:()=>flBus(-174,729,PI/2)};
  if(flD(...FSCHA,o)<2.300)return{t:'fhbeat',f:beatRede};if(flD(...FBND,o)<1.900)return{t:'fhband',f:bandAuf};if(flD(...FPHO,o)<2.200)return now<fpT?null:{t:'fhfoto',f:flFoto};
  if(flD(-349.500,660,o)<4||flPh()==='board'&&hypot(P.x-FLGA[0],P.z-FLGA[1])<9){const q=flPh();if(q!=='flug')return{t:'fhein',f:flEin};return{t:'fhgate',f:flSpr(['Der Rundflug ist gerade unterwegs. Er kommt zurück. Meistens.'])}}
- if(S.s.fhrund&&flD(-349.500,700,o)<4.500)return{t:'feein',f:()=>feEin(1)};if(flD(-349.500,700,o)<4)return{t:'fhgate',k:2,f:flSpr(['Gate 2 öffnet nach dem ersten Rundflug. Wer nicht übt, darf nicht weit.'])};
+ if(S.s.fhrund&&flD(-349.500,700,o)<4.500)return{t:'feein',f:feWahl};if(flD(-349.500,700,o)<4)return{t:'fhgate',k:2,f:flSpr(['Gate 2 öffnet nach dem ersten Rundflug. Wer nicht übt, darf nicht weit.'])};
  if(flD(-303.300,740,o)<3||flD(-346,740,o)<3)return{t:'fhgate',k:3,f:flSpr(['Gate 3 ist aufgemalt. Sehr schön aufgemalt.'])};
  if(flD(FFMO.x,FFMO.z,FLY+20)<2.900)return{t:'fhmoew',f:moeRede};
  if(flD(...FWI)<2.600)return FK2.own&&FK2.own!==NET.me?null:{t:'fhkell',f:()=>{act('fhkw');P.mode=63;P.vx=P.vz=0;camYaw=atan2(FK2.x-P.x,FK2.z-P.z);SFX.gate();if((S.s.fhkell|0)<3)toast('Wink das Flugzeug auf die gelbe Linie bei Gate 2. Steuern winkt, E heisst Stopp.');inc('fhkell')}};

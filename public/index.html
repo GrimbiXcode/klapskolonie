@@ -220,6 +220,7 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 #trapp>div{max-width:400px}#trs{margin:0 0 14px;font-weight:800;color:#7dff3a}#trapp h3{margin:0 0 8px;font-size:24px}#trx{min-height:4.4em;margin:0 0 12px;line-height:1.45;font-size:17px}#trf{position:relative;height:210px}
 #pasd{display:grid;grid-template-columns:1fr 1.7fr;background:#f6efdc;color:#30283a;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#pasd section{padding:16px;display:grid;gap:6px;align-content:start}#pasd section+section{border-left:2px dashed #d8cba8}#pasd h3{margin:0;color:inherit}
 #pasb{width:112px;aspect-ratio:1;background:#dcd0b2;display:grid;place-content:center;font-size:13px;overflow:hidden;border-radius:4px}#pasb img{width:112px;height:112px;object-fit:cover}#pasn{font-size:20px;overflow-wrap:anywhere}
+#pasw{display:flex;gap:6px;margin-bottom:10px}#pasw button{flex:1;min-height:44px;padding:4px 8px;font-size:16px;background:#e6dbbe;color:#6f6650;box-shadow:none}#pasw button[aria-selected=true]{background:#30283a;color:#fff6e2}
 #pass_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}#pass_ li{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;color:#6f6650;min-width:0}#pass_ li.da{color:#30283a;font-weight:800}#pass_ svg{width:100%;max-width:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pass_ li.neu svg{animation:stemp .45s cubic-bezier(.2,1.6,.5,1)}@keyframes stemp{from{scale:2.4;opacity:0}}
 @media (max-width:480px){#pasd{grid-template-columns:1fr}#pasd section:first-child{grid-template-columns:112px 1fr;column-gap:14px}#pasb{grid-row:1/4}#pasd section+section{border-left:0;border-top:2px dashed #d8cba8}}
 .dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
@@ -298,7 +299,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
 <div class="dlg" id="wahl" hidden><div><header><h2 id="waht"></h2></header><p id="wahx"></p><div class="row" id="wahb"></div></div></div>
 <div class="dlg" id="pass" hidden><div>
   <header><h2>Reisepass</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div id="pasd"><section><div id="pasb"></div><b id="pasn"></b><span id="pasg"></span><small>Gültig bis 2071. Augen: zwei.</small></section><section><h3>Tokoro</h3><ul id="pass_"></ul><span id="pasz"></span></section></div>
+  <div id="pasd"><section><div id="pasb"></div><b id="pasn"></b><span id="pasg"></span><small>Gültig bis 2071. Augen: zwei.</small></section><section><div id="pasw" role="tablist" aria-label="Weltteil"></div><ul id="pass_"></ul><span id="pasz"></span></section></div>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>
 <script>
@@ -350,6 +351,6 @@ addEventListener('online',()=>{if(!ws){warte=0;auf()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ws&&K.grund!=='anderswo')auf()});
 })();
 </script>
-<script type="module" src="/spiel.js?v=4695427f3f" onerror="LADE.fehler()"></script>
+<script type="module" src="/spiel.js?v=9df90624d3" onerror="LADE.fehler()"></script>
 </body>
 </html>
