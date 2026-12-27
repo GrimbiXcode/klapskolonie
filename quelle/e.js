@@ -202,6 +202,8 @@ function hud(){
   const arc=(i,k)=>$(i).style.strokeDashoffset=100-clamp(k,0,1)*100;arc('hx',S.xp/need(S.lvl));arc('he',S.en/magen());$('ring').classList.toggle('low',S.en<22);
   const w=(P.mode===3||P.mode===6||P.mode===17||P.mode===61)&&P.air<maxAir()-.2;$('ha').style.display=w?'block':'none';$('ha').style.stroke=w?'':'#ff6a3a';if(w)arc('ha',P.air/maxAir());else if(P.hz>30){$('ha').style.display='block';arc('ha',P.hz/100)}
   const it=(i,n,c)=>{const b=$(i),v=n>=c?n+'/'+c:String(n);if(b.textContent!==v){b.textContent=v;b.at=now}b.hidden=!n;b.parentNode.classList.toggle('dim',now-(b.at||0)>4)};for(const[i,k]of[['hs','st'],['hf','fi'],['hg','gi'],['hp','pe'],['hm','mu']])it(i,ruSum(k),(S[k]|0)>=RUA[k]()?ruSum(k):1e9);
+  // Stäbli: sichtbar, sobald man je welche hatte, auch bei 0
+  {const b=$('hst'),n=S.city?floor(num(S.city.g,0,1e7)):0,t=fmt(n);if(n&&b.hidden)b.hidden=false;if(b.textContent!==t){const a=b.n;b.textContent=t;b.n=n;if(a!==undefined&&!b.hidden)pulse('hst',n<a?'vl':'pl')}}
   {const f=atFrei()+S.pts;setT('skn',f?String(f):'');$('bsk').classList.toggle('hot',atOffen()||S.pts>0&&hotK())}
   const wet=P.mode===3||P.mode===6;$('be').hidden=P.mode!==83&&S.fi<1&&!raubZ()&&!S.zn.length&&!P.es.length&&!P.gl&&P.mode!==52;$('bb').hidden=P.mode===3?!rk('blase')||P.y>-1.2:!rk('bau')||wet||P.mode>5||fernW(P.x);$('bf').hidden=!canShot();$('bb').classList.toggle('on',!!build);{const q=$('bb').querySelector('path'),d=P.mode===3?SK.blase.g:SK.bau.g;if(q&&q.getAttribute('d')!==d)q.setAttribute('d',d)}
   const od=orca.st===4&&orca.tg===NET.me;$('danger').style.opacity=od?.35+.25*sin(now*7):0;if(od&&now>(P.bt||0)){P.bt=now+.8;SFX.beat();if(now>(P.ot||0)){P.ot=now+12;0}}
