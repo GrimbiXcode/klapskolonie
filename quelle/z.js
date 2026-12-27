@@ -159,7 +159,9 @@ function strModes(dt,wx,wz,mv,wy){const m=P.mode;if(m===28)surfTick(dt,wx,wz,mv,
 const VBB=HS(VBX,VBZ),VBL=mesh(merge([[sph(26,18),p=>floor((atan2(p.y,p.x)/TAU+1)*6)%2?'#ffd23d':'#1f6fbf',M4(0,0,0,0,0,0,.27)]]),SHINY),VRI=new T.Mesh(new T.RingGeometry(.55,.75,32).rotateX(-PI/2),new T.MeshBasicMaterial({color:'#ff3b4e',transparent:true,opacity:.9,depthWrite:false})),VO=[4,5].map((k,i)=>{const r=rigB(BADH[k]);STF.add(r.g);return{i,r,sc:1,x:VBX+4,z:VBZ-2+i*4,y:0,yaw:-PI/2,sp:0,ph:i,ar:0}}),VBN={on:0,own:null,x:VBX,y:0,z:VBZ,vx:0,vy:0,vz:0,a:0,b:0,s:0,t:0,sch:0,lx:0,lz:0,lt:0};
 VRI.renderOrder=2;STF.add(VBL,VRI);const vbT=textP('0 : 0',2.2,.9,'#1c2442','#fff',.72);vbT.position.set(VBX,VBB+3.35,VBZ+4.7);vbT.rotation.y=PI;STF.add(vbT);{const u=vbT.clone();u.rotation.y=0;STF.add(u)}
 let vbS='';const vbZ=()=>{const s=VBN.a+' : '+VBN.b;if(s===vbS)return;vbS=s;const{k,x,tx}=vbT.userData;x.fillStyle='#1c2442';x.fillRect(0,0,k.width,k.height);x.fillStyle='#fff';x.fillText(s,256,k.height*.54,490);tx.needsUpdate=true};
-function vbSch(tx,tz,T_){const B=VBN;let y1=VBB+.25;for(let i=0;i<8;i++){const vx=(tx-B.x)/T_,vy=(y1-B.y)/T_+4.5*T_,tn=(VBX-B.x)/vx,yn=B.y+vy*tn-4.5*tn*tn;B.vx=vx;B.vz=(tz-B.z)/T_;B.vy=vy;if(tn<=0||yn>VBB+2.75)break;T_+=.12}B.lx=tx;B.lz=tz;B.lt=now+T_;SFX.plopp()}
+// Das Feld ist nicht eben (bis 21 cm): Zielkreis Punkt für Punkt auf den Sand legen, sonst versinkt er in der Ecke
+function vbRing(x,z,k){const p=VRI.geometry.attributes.position,y=HS(x,z);for(let i=0;i<p.count;i++)p.setY(i,HS(x+p.getX(i)*k,z+p.getZ(i)*k)-y);p.needsUpdate=true;VRI.position.set(x,y+.07,z);VRI.scale.set(k,1,k)}
+function vbSch(tx,tz,T_){const B=VBN;let y1=HS(tx,tz)+.25;for(let i=0;i<8;i++){const vx=(tx-B.x)/T_,vy=(y1-B.y)/T_+4.5*T_,tn=(VBX-B.x)/vx,yn=B.y+vy*tn-4.5*tn*tn;B.vx=vx;B.vz=(tz-B.z)/T_;B.vy=vy;if(tn<=0||yn>VBB+2.75)break;T_+=.12}B.lx=tx;B.lz=tz;B.lt=now+T_;SFX.plopp()}
 function vbHit(q,ax,luft){const B=VBN;if(B.s!==1&&B.s!==0||B.s===1&&B.x>VBX+.3)return false;const d=hypot(q.x-B.x,q.z-B.z);if(B.s===0&&B.sv!==0||B.s===1&&(d>2.15||B.y-q.y>3||B.y-q.y<-.5))return false;if(B.s===1&&B.vx>0)return false;const sm=luft&&B.y>VBB+1.5;B.s=1;B.sch=sm?1:0;vbSch(VBX+2+Math.random()*5.2,clamp(VBZ+ax*3.2+(Math.random()-.5)*1.6,VBZ-3.6,VBZ+3.6),(sm?.72:1.55)*(1-rk('schme')*.09));if(sm){SFX.slap();shake=max(shake,.15);inc('schmett')}return true}
 function vbStart(){Object.assign(VBN,{on:1,own:NET.me,a:0,b:0,s:0,sv:0,t:now+.2});inc('svb');gain(8);SFX.pfiff();toast('Klapsen schlägt auf. Bis fünf.')}
 function vbPunkt(w){const B=VBN;B[w?'b':'a']++;B.s=2;B.sv=w;B.t=now+1.7;SFX[w?'no':'gate']();if(!w){gain(8);confetti(B.x,VBB+1,B.z,10)}toast(B.a+' : '+B.b,1);
@@ -169,13 +171,13 @@ function vbTick(dt){const B=VBN;let ow=B.own===NET.me&&B.on;
   else if(B.s===0){if(B.sv===0){B.x=P.x+sin(P.yaw)*.8;B.z=P.z+cos(P.yaw)*.8;B.y=P.y+1.25*scl()+.25+abs(sin(now*4))*.25;B.vx=B.vy=B.vz=0;if(P.x>VBX-.6)P.x=VBX-.6}else{const o=VO[0];B.x=o.x-.5;B.z=o.z;B.y=VBB+1.9;if(now>B.t){B.s=1;B.sch=0;vbSch(VBX-2.5-Math.random()*4.5,VBZ+(Math.random()-.5)*6,1.75);o.ar=now+.4}}}
   else if(B.s===1){B.vy-=9*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.z+=B.vz*dt;if(P.x>VBX-.5&&P.x<VBX+9&&abs(P.z-VBZ)<5)P.x=VBX-.5;
    if(B.vx>0){let n=VO[0];if(hypot(VO[1].x-B.lx,VO[1].z-B.lz)<hypot(n.x-B.lx,n.z-B.lz))n=VO[1];if(B.w0!==B.lt){B.w0=B.lt;B.ok=Math.random()>(B.sch?.55:.16+B.a*.02)}const d=geh(n,B.lx+.35,B.lz,B.sch?3.1:4.3,dt);if(B.ok&&d<.9&&B.y<VBB+1.35&&B.vy<0&&!(n.fl>now)){n.ar=now+.4;B.sch=0;vbSch(VBX-1.6-Math.random()*5.8,VBZ+(Math.random()-.5)*7,max(1.25,1.8-(B.a+B.b)*.05));B.ok=0}}
-   if(B.y<VBB+.2)vbPunkt(B.x>VBX?0:1)}
+   if(B.y<HS(B.x,B.z)+.2)vbPunkt(B.x>VBX?0:1)}
   else if(now>B.t){B.s=0;B.t=now+1.1}
   if(B.s!==1||B.vx<=0)for(const o of VO)geh(o,VBX+3.4+o.i*1.2,VBZ-2+o.i*4,2.6,dt)}
  else if(!B.on||B.own!==NET.me){let v=null,id=null;for(const p of peers())if(Array.isArray(p.presence.vb)){v=p.presence.vb;id=p.peer;break}
   if(v){B.own=id;B.on=2;if(v!==B.vl){B.vl=v;B.x=num(v[0],-90,-30);B.y=num(v[1],0,30);B.z=num(v[2],230,280);B.vx=num(v[3],-40,40);B.vy=num(v[4],-40,40);B.vz=num(v[5],-40,40);B.a=num(v[6],0,9)|0;B.b=num(v[7],0,9)|0;B.s=num(v[8],0,2)|0;VO.forEach((o,i)=>{o.nx=num(v[9+i*2],-90,-30);o.nz=num(v[10+i*2],230,280)});B.lx=num(v[13],-90,-30);B.lz=num(v[14],230,280)}else if(B.s===1){B.vy-=9*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.z+=B.vz*dt}for(const o of VO)geh(o,o.nx??o.x,o.nz??o.z,4.3,dt)}
   else if(B.on===2){B.on=0;B.own=null}if(!B.on){B.x=VBX-3;B.y=VBB+.27;B.z=VBZ;if(now>B.t)B.a=B.b=0;for(const o of VO){geh(o,VBX+3.4+o.i*1.2,VBZ-2+o.i*4,2,dt)}}}
- vbZ();VBL.position.set(B.x,B.y,B.z);VBL.rotation.x+=dt*(B.s===1?9:0);VRI.visible=B.on&&B.s===1&&B.vx<0;VRI.position.set(B.lx,VBB+.09,B.lz);VRI.scale.setScalar(1+.15*sin(now*12));if(B.on)blob(B.x,VBB,B.z,.3);
+ vbZ();VBL.position.set(B.x,B.y,B.z);VBL.rotation.x+=dt*(B.s===1?9:0);VRI.visible=B.on&&B.s===1&&B.vx<0;if(VRI.visible)vbRing(B.lx,B.lz,1+.15*sin(now*12));if(B.on)blob(B.x,HS(B.x,B.z),B.z,.3);
  for(const o of VO){o.y=HS(o.x,o.z);const v=(o.x-cam.position.x)**2+(o.z-cam.position.z)**2<14000;o.r.g.visible=v;if(!v)continue;if(!o.sp)o.yaw+=adiff(-PI/2,o.yaw)*dt*6;rigP(o,dt,{up:o.ar>now,lie:o.fl>now});if(!o.sp&&o.ar<now&&!(o.fl>now)){o.r.p[0].rotation.x=o.r.p[1].rotation.x=-.8+.1*sin(now*3+o.i)}blob(o.x,o.y,o.z,.45);o.sp=0}}
 
 // ───────── Klapsen, Aktionen ─────────
