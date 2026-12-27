@@ -1,5 +1,5 @@
 // ═════════ Fähigkeiten: Schneebälle, Kaffee, Foto, Drohne, Familienausflug, Flugversuche ═════════
-const wired=()=>(P.kof||0)>now,boost=()=>wired()?1.42:1;
+const wired=()=>(P.kof||0)>now,boost=()=>(wired()?1.42:1)*(P.puB>now?1.600:1);
 // Flugversuche: Jeder Punkt halbiert, was noch fehlt. Ganz oben kommt man nie an.
 const flyP=()=>1-.5**rk('flug'),allMax=()=>Object.keys(SK).every(k=>k==='flug'||rk(k)>=SK[k].m);
 function flap(dt){ // in der Luft mit gehaltener Sprungtaste

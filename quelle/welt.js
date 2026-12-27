@@ -1,7 +1,7 @@
 // ═════════ Weltteile: werden erst für die Reise geladen, gebaut und nach der Abreise wieder abgeräumt ═════════
 // Die Quellen eines Weltteils liegen in quelle/welt/<ziel>/. Er gibt mit WELTTEIL ab, was er kann; das Spiel fragt überall nur WELT (siehe agents/technik.md).
 // Jeder Weltteil hat seinen eigenen Platz auf der Karte (x > WELTX). So weiss man allein aus dem Ort, wer wo ist.
-const WZIEL={probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
+const WZIEL={tokoro:{n:'Tokoro',x:3200},probe:{n:'Probeinsel',x:5200,test:1}};                       // test: nur in Tests erreichbar
 const WMELD={alt:'Flug annulliert. Bitte Seite neu laden.',netz:'Flug verspätet. Oben ist kein Netz.',bau:'Flug annulliert. Das Ziel ist noch nicht fertig.'};
 const WTOR2=[-351,700];                                                 // Gate 2: hierhin zurück, wenn ein Ziel nicht zu erreichen ist
 const weltVon=x=>Object.keys(WZIEL).find(k=>abs(WZIEL[k].x-x)<WELTR&&(!WZIEL[k].test||window.__test));
@@ -63,13 +63,13 @@ function wRaeum(w){
   w.g.traverse(o=>{if(o.isInstancedMesh)o.dispose();je(o,q=>{if(!da.has(q)){da.add(q);GZEIT.delete(q);STAB.delete(q);q.dispose()}})});
 }
 function weltTick(dt){
-  if(WELT){const da=play&&fernW(P.x);WELT.g.visible=da||fernW(cam.position.x);if(da){WELT.war=true;wLeer=0;WELT.takt?.(dt)}else if((wLeer+=dt)>(WELT.war?3:120))weltWeg()}
-  else if(play&&fernW(P.x)){heim();camInit=false}
-  const x=WELT&&fernW(cam.position.x)?WELT.x:0;if(water.position.x!==x)water.position.x=x;
+  if(WELT){const da=play&&fernW(P.x)&&!inKab(P.x);WELT.g.visible=(da||fernW(cam.position.x))&&!inKab(cam.position.x);if(P.fe&&P.fe.hin>0)wLeer=0;if(da){WELT.war=true;wLeer=0;WELT.takt?.(dt)}else if((wLeer+=dt)>(WELT.war?3:120))weltWeg()}
+  else if(play&&fernW(P.x)&&!inKab(P.x)){heim();camInit=false}
+  const x=WELT&&fernW(cam.position.x)&&!inKab(cam.position.x)?WELT.x:0;if(water.position.x!==x)water.position.x=x;
 }
 /** Innerhalb des Weltteils halten. Er kann mit grenze(o) selbst bestimmen, sonst gilt ein Kreis */
-function weltGrenze(o){if(!WELT)return false;if(WELT.grenze)return WELT.grenze(o);const R=WELT.w/2-15,d=hypot(o.x-WELT.x,o.z);if(d<R)return false;o.x=WELT.x+(o.x-WELT.x)*R/d;o.z*=R/d;return true}
-function weltUfer(){const[x,z,yaw]=WELT.ufer;P.x=x;P.z=z;P.y=gl(x,z,400);P.yaw=yaw||0;P.vx=P.vy=P.vz=P.sp=0;P.mode=0;P.pitch=P.roll=0;P.ride=P.sw=P.rl=null;P.kd=P.ab=P.bd=P.rol=0;P.safe=now+3;camInit=false}
+function weltGrenze(o){const K=fernO(o.x);if(!K)return false;if(K.grenze)return K.grenze(o);const R=WELT.w/2-15,d=hypot(o.x-WELT.x,o.z);if(d<R)return false;o.x=WELT.x+(o.x-WELT.x)*R/d;o.z*=R/d;return true}
+function weltUfer(){const[x,z,yaw]=fernO(P.x).ufer;P.x=x;P.z=z;P.y=gl(x,z,400);P.yaw=yaw||0;P.vx=P.vy=P.vz=P.sp=0;P.mode=0;P.pitch=P.roll=0;P.ride=P.sw=P.rl=null;P.kd=P.ab=P.bd=P.rol=0;P.safe=now+3;camInit=false}
 // Wer an einem anderen Ort ist, wird nicht gezeichnet
 const wWeg=r=>abs(r.x-P.x)>1500;
 const evW=onEvent;onEvent=(e,by)=>{if(e[0]==='we'){WELT?.ereignis?.(e.slice(1),by);return}evW(e,by)};

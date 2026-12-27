@@ -298,7 +298,7 @@ function teamTick(dt){const t=now-TE_.t;if(TE_.kr>now){kreisB(dt);return}if(t>10
 // ───────── Klapsen, Taste E, Ereignisse ─────────
 const vNah=(o,R,H_=2.600)=>{const dx=o.x-P.x,dz=o.z-P.z,d=hypot(dx,dz);return d<R&&abs(o.y-P.y)<H_&&(d<1||(dx*sin(P.yaw)+dz*cos(P.yaw))/d>.15)};
 function vSlap0(){if(P.mode===59){sWeiche();return true}if(P.mode===56)return true;if(P.mode===57){strahl();return true}if(P.mode!==55)return false;if(P.slapCd>0)return true;P.slapCd=.32;SFX.ente();const s=sin(P.yaw),c=cos(P.yaw),v=P.jv+13;act('ven',r2(P.x+s*2.400),r2(P.y+.4),r2(P.z+c*2.400),r2(s*v),r2(P.vy*.4-2),r2(c*v));return true}
-function slapWut(){if(P.wut>now||P.tk>now){const n=welle(P.wut>now?5:4.200,8,P.tk>now?'Blitzklaps':'HAU DRAUF');if(P.tk>now){blitz(P.x+sin(P.yaw)*2,P.y,P.z+cos(P.yaw)*2)}if(n)return true}return false}
+function slapWut(){if((P.gr||1)>1.500&&(rk('quell')>2||P.grB>now)&&!(P.wut>now||P.tk>now)&&welle(2.200*P.gr,8,'Rundumklaps'))return true;if(P.wut>now||P.tk>now){const n=welle(P.wut>now?5:4.200,8,P.tk>now?'Blitzklaps':'HAU DRAUF');if(P.tk>now){blitz(P.x+sin(P.yaw)*2,P.y,P.z+cos(P.yaw)*2)}if(n)return true}return false}
 function slapV(){
  if(inV(P.x,P.y,P.z)){if(bossHit()||slapV2())return true;const l=o=>{const x=o.x-P.x,z=o.z-P.z,d=hypot(x,z)||1;return[r2(x/d),r2(z/d)]};
  for(const o of KONL)if(o.st===1&&now-o.t0>2.200&&vNah(o,2.700)){act('vks',o.i,...l(o));return true}

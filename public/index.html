@@ -218,6 +218,10 @@ body.pad #hud kbd{display:block}body.pad #stick{display:none}body.pad :is(#start
 .rf i{position:absolute;right:5px;top:5px;min-width:20px;padding:2px 5px;border-radius:10px;background:var(--df);color:var(--ds);font:800 12px/1.3 Nunito,sans-serif;text-align:center}
 #rdet{min-height:112px;margin-top:14px}#rdet p{margin:0 0 10px;line-height:1.4}#rdet p b{display:block;font-size:17px}#ruckd .row{display:flex;flex-wrap:wrap;gap:8px}#ruckd .rk{margin-top:6px;padding-top:12px;border-top:1.5px solid color-mix(in srgb,var(--df) 25%,transparent)}
 #trapp>div{max-width:400px}#trs{margin:0 0 14px;font-weight:800;color:#7dff3a}#trapp h3{margin:0 0 8px;font-size:24px}#trx{min-height:4.4em;margin:0 0 12px;line-height:1.45;font-size:17px}#trf{position:relative;height:210px}
+#pasd{display:grid;grid-template-columns:1fr 1.7fr;background:#f6efdc;color:#30283a;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#pasd section{padding:16px;display:grid;gap:6px;align-content:start}#pasd section+section{border-left:2px dashed #d8cba8}#pasd h3{margin:0;color:inherit}
+#pasb{width:112px;aspect-ratio:1;background:#dcd0b2;display:grid;place-content:center;font-size:13px;overflow:hidden;border-radius:4px}#pasb img{width:112px;height:112px;object-fit:cover}#pasn{font-size:20px;overflow-wrap:anywhere}
+#pass_{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}#pass_ li{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.15;text-align:center;color:#6f6650;min-width:0}#pass_ li.da{color:#30283a;font-weight:800}#pass_ svg{width:100%;max-width:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pass_ li.neu svg{animation:stemp .45s cubic-bezier(.2,1.6,.5,1)}@keyframes stemp{from{scale:2.4;opacity:0}}
+@media (max-width:480px){#pasd{grid-template-columns:1fr}#pasd section:first-child{grid-template-columns:112px 1fr;column-gap:14px}#pasb{grid-row:1/4}#pasd section+section{border-left:0;border-top:2px dashed #d8cba8}}
 .dlg #trf button{position:absolute;width:47%;min-height:52px;padding:8px 10px;line-height:1.15}.dlg #trf #trno{border:1.5px solid color-mix(in srgb,var(--df) 40%,transparent)}#trm{min-height:3em;margin:14px 0 0;line-height:1.4;font-weight:800}
 #menu{left:auto;width:min(380px,100%)}
 #menu ul{list-style:none;padding:0;margin:0 0 16px}
@@ -274,7 +278,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <p id="net1"></p>
   <ul id="plist"></ul>
   <div id="ges" hidden><b></b><span></span></div>
-  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
+  <div class="row"><claude-share hidden><button class="go">Freunde einladen</button></claude-share><button class="go" id="frnd" hidden>Freunde holen</button><button class="go" id="wchs" hidden>Zu deinen Freunden</button><button class="go" id="nver" hidden>Neue Version laden</button><button id="passb" hidden>Reisepass</button><button id="home">Nach Hause</button><button id="rwahl" hidden>Zur Raumwahl</button></div>
   <h3>Optionen</h3>
   <div class="row"><button id="stil"></button><button id="gfx"></button><button id="snd">Ton aus</button><button id="vb2" hidden>Vollbild</button></div>
   <label id="blw">Tempo beim Umsehen<input type="range" id="blick" min="0.3" max="2.5" step="0.1"></label>
@@ -290,6 +294,11 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <ul id="pll"></ul>
   <p id="plinf" role="status"></p>
   <button class="go" id="plneu">Neuer Spielstand</button>
+</div></div>
+<div class="dlg" id="wahl" hidden><div><header><h2 id="waht"></h2></header><p id="wahx"></p><div class="row" id="wahb"></div></div></div>
+<div class="dlg" id="pass" hidden><div>
+  <header><h2>Reisepass</h2><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="pasd"><section><div id="pasb"></div><b id="pasn"></b><span id="pasg"></span><small>Gültig bis 2071. Augen: zwei.</small></section><section><h3>Tokoro</h3><ul id="pass_"></ul><span id="pasz"></span></section></div>
 </div></div>
 <div class="dlg" id="win" hidden><div><h2>Familie komplett!</h2><button class="go" data-x>Weiterspielen</button></div></div>
 <script>
@@ -341,6 +350,6 @@ addEventListener('online',()=>{if(!ws){warte=0;auf()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ws&&K.grund!=='anderswo')auf()});
 })();
 </script>
-<script type="module" src="/spiel.js?v=c89c9a65d5" onerror="LADE.fehler()"></script>
+<script type="module" src="/spiel.js?v=5cc55903e4" onerror="LADE.fehler()"></script>
 </body>
 </html>
