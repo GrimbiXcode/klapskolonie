@@ -78,7 +78,8 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 - `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
 - Namen aus dem Spiel einfach benutzen, `bauen.mjs` trägt die Importe ein. Sie sind **nur lesbar**: Für `shake` und Ähnliches Setzer in `welt.js` anlegen (`setBebe`). Eigene Namen dürfen im Spiel nicht vorkommen. Beides meldet schon das Bauen.
 - `weltLaden(k, sag)` gibt `''` oder einen Grund aus `WMELD` zurück. Drei Sekunden nach der Abreise räumt `weltTick` ab.
-- Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt.
+- Jede Adresse trägt die Kennung der Fassung. Eine fremde Kennung beantwortet der Server mit 409, sonst liefe das Spiel doppelt. Nach jedem Ausliefern trifft das alle offenen Fenster: Der Fernflug bietet dann «Neu laden und abheben» an (`feNeu`, `feWeiter`).
+- **Keine Meldung darf in eine Sackgasse führen** (B). Jeder Knopf muss etwas ändern, und nach Esc muss es weitergehen.
 - Bereichsprüfungen im Spiel (`inG`, `inL`, `inA`) enden bei `WELTX`. Neue Prüfungen wie `P.x > 165` ebenso begrenzen, sonst gilt der Weltteil als Skiberg. Mitspieler drüben haben `r.weg`.
 
 ## Tasten
