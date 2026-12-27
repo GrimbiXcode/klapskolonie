@@ -220,6 +220,8 @@ node quelle/bauen.mjs      # nach Änderungen in quelle/ das Spiel neu zusammens
 
 Ein Sternenhimmel mit einem Sternbild pro Gebiet (`quelle/himmel.js`). Wischen, Pfeile, Mausrad oder A/D blättern, W/S wechselt den Stern. Am Controller blättern LB und RB. Solange er offen ist, wird die Spielwelt nicht gezeichnet.
 
+Unter dem Himmel steht, was die gewählte Fähigkeit tut, was man schon hat und was der nächste Punkt bringt. Die Texte liegen in `quelle/sterne.js` (`SKT`). Unentdeckte bleiben ein Fragezeichen.
+
 Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Figur bekommt es mit einem Eintrag in `SBI`: Farbton, Zeichnung (100 × 100) und die Plätze der Sterne in der Reihenfolge der Fähigkeiten. Lange Namen brauchen eine Trennstelle (`\u00ad`), sonst passen sie auf dem Handy nicht.
 
 ## Laden

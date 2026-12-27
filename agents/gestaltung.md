@@ -55,6 +55,7 @@
 - Jedes Gebiet hat einen eigenen Ast und ein Sternbild: zwei pro kleine Etappe, fünf bis acht für ein grosses Gebiet, je ein bis drei Stufen.
 - **Sie wirken möglichst überall,** nicht nur im eigenen Gebiet: länger gleiten, Treffer abhalten, Maulwurfsgang.
 - Sichtbar erst nach dem ersten Kontakt mit der Sache. Die Bedingung `q` an ein Ereignis hängen, das man **ohne** die Fähigkeit erreicht. Sonst bleibt sie für immer versteckt.
+- **Jede Fähigkeit ist beschrieben (B).** Ohne Texte machte der Skilltree zu wenig Spass. In `SKT` (`quelle/sterne.js`): ein Satz, was sie tut, mit trockener Pointe, dazu pro Stufe die wirkliche Wirkung, wo möglich mit Zahl. Unentdeckte verraten nichts.
 - Stufe 1 ist sofort spürbar, die letzte Stufe verändert das Spiel.
 
 ## Texte und Humor

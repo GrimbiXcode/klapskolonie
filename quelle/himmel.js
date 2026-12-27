@@ -39,7 +39,12 @@ function drawSkills(){
  document.querySelectorAll('.nd').forEach(b=>{const k=b.dataset.k,s=SK[k],kn=kennt(k),lk=!kn||(k==='flug'?!allMax():s.r&&!rk(s.r));b.className='nd'+(rk(k)?' has':'')+(canL(k)?' can':'')+(lk&&!rk(k)?' lock':'')+(kn?'':' fremd');b.querySelector('path').setAttribute('d',kn?s.g:ORTZ[s.o]);b.lastElementChild.textContent=kn?s.n:'';b.setAttribute('aria-label',kn?hiKl(s.n)+(k==='flug'?'':', Stufe '+rk(k)+' von '+s.m):'Unbekannte Fähigkeit');b.setAttribute('aria-pressed',k===sel)});
  hiPkt.forEach((b,j)=>{const s=HI_S[j];b.className=s.l.some(canL)?'can':'';b.setAttribute('aria-current',i===j);b.setAttribute('aria-label',hiBek(s)?s.n:'Unbekanntes Sternbild')});
  setT('dn',kn?hiKl(q.n):'?');
- setT('ds_',!kn?'Noch nicht entdeckt':sel==='flug'?(allMax()?'Stufe '+r:'Erst alle anderen Fähigkeiten ganz lernen'):r>=q.m?'Ganz gelernt':q.r&&!rk(q.r)?'Zuerst: '+(kennt(q.r)?hiKl(SK[q.r].n):'?'):'Stufe '+r+' von '+q.m);
+ const fl=sel==='flug',max_=!fl&&r>=q.m,T_=SKT[sel]||[''],zu=kn&&!max_&&(fl?!allMax():q.r&&!rk(q.r));
+ setT('dr',!kn?'':fl?'Stufe '+r:max_?'Ganz gelernt':'Stufe '+r+' von '+q.m);
+ setT('ds_',kn?T_[0]:'Noch nicht entdeckt');
+ setT('dz',zu?fl?'Erst alle anderen Fähigkeiten ganz lernen':'Zuerst: '+(kennt(q.r)?hiKl(SK[q.r].n):'?'):'');
+ // Was man hat und was der nächste Punkt bringt. Beim Fliegen gilt der letzte Text für alle weiteren Stufen
+ const st=n=>T_[min(n,T_.length-1)]||'';setT('dj',kn&&r&&!fl?'Jetzt: '+st(r):'');setT('dw',kn&&!max_?'Stufe '+(r+1)+': '+st(r+1):'');
  $('learn').disabled=!canL(sel)}
 const hiWahl=(k,fok)=>{sel=k;const i=hiSeite(k);HIM.z+=((i-hiRund(HIM.z)+HIAZ*1.5)%HIAZ)-HIAZ/2;drawSkills();hiLage();if(fok)document.querySelector(`.nd[data-k="${k}"]`).focus({preventScroll:true})};
 // Blättern: auf der neuen Seite den ersten lernbaren Stern wählen, sonst den letzten gelernten
@@ -63,7 +68,7 @@ $('tree').addEventListener('focusin',e=>{const b=e.target.closest('.nd');if(b&&b
 addEventListener('resize',()=>{if(!$('skills').hidden){hiMass();hiLage()}});
 // ───────── Zeichnen ─────────
 const hiLw=(w,h)=>{const c=document.createElement('canvas');c.width=max(1,round(w));c.height=max(1,round(h));return[c,c.getContext('2d')]};
-function hiMass(){const c=$('hic'),W=innerWidth,H=innerHeight,q=min(devicePixelRatio||1,touch?1.5:2),fl=H<=480,sm=W<600,o=fl?44:62,u=fl?72:sm?178:142;HIM.W=W;HIM.H=H;HIM.q=q;c.width=round(W*q);c.height=round(H*q);
+function hiMass(){const c=$('hic'),W=innerWidth,H=innerHeight,q=min(devicePixelRatio||1,touch?1.5:2),fl=H<=480,sm=W<600,o=fl?44:62,u=fl?112:sm?238:206;HIM.W=W;HIM.H=H;HIM.q=q;c.width=round(W*q);c.height=round(H*q);
  const fr=H-o-u-(fl?46:sm?84:70);HIM.G=min(W*(sm?.8:.62),fr,680);HIM.V=clamp(fr/HIM.G,1,sm?1.45:1);HIM.cy=o+(H-o-u)/2-(fl?0:8);HIM.D=max(HIM.G*1.35,min(W*.62,HIM.G*1.8),W<600?W*.98:0);const s=clamp(HIM.G*.105,fl||H<700?40:44,54);$('skills').style.setProperty('--s',s+'px');HIM.s=s;$('skills').classList.toggle('eng',fl);$('skills').classList.toggle('schmal',sm);
  HI_S.forEach((p,i)=>{for(const b of hiSek[i].children){const[x,y]=p.p[b.dataset.k];b.style.left=(x-50)/100*HIM.G+'px';b.style.top=(y-50)/100*HIM.G*HIM.V+'px'}});HIM.fig=[];
  // Himmel mit Abendrot, Sternen und Eisbergen am Horizont

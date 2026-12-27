@@ -6,7 +6,7 @@ Eine CI gibt es nicht. Was hier nicht geprüft wird, merkt erst der Benutzer.
 
 ```
 npm run bauen        # quelle/ → public/index.html, spiel.js, welt/
-npm run pruefen      # Syntax, doppelte Namen, überschriebene Schlüssel, fehlende Töne, Lücken im Klapsbuch (Sekunden)
+npm run pruefen      # Syntax, doppelte Namen, überschriebene Schlüssel, fehlende Töne, Lücken im Klapsbuch und im Skilltree (Sekunden)
 npm test             # Server, Räume, Version
 npm run bild -- 6 560 --yaw=0 --aus=/pfad/bild.jpg   # Bild aus dem laufenden Spiel (rund 40 s)
 ```
