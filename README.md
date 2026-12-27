@@ -109,7 +109,8 @@ Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug
 - **Fernflug:** Kabine mit Turbulenzen, in denen alles schwebt, Servierwagen und Notausgang. Dazu der Reisepass mit acht Stempeln.
 - **Insel:** Punkt-Express samt Dach, Rohrpost für Verspätete, Nudelrinne, Grosses Becken, Automatengasse, Kiesgarten, Kapselhotel, Rettichfeld und zwölf Läden.
 - **Kartonstadt:** Im Kostüm und nach einem Bad ist man 18 m gross. Klapsen fegt Häuser weg, Tauchen klatscht, Essen brüllt. Wer klein bleibt, rennt weg, fährt Kartonpanzer oder steigt dem Riesen auf den Kopf.
-- **Geschichte:** acht Kapitel, sechs Ereignisse und fünf Fähigkeiten. Bewohnt wird die Insel von Menschen. Der einzige Pinguin ist Onkel Urs, und den halten alle für einen Berg.
+- **Winzig:** Neben der heissen Quelle liegt eine kalte. Wer hineinfällt, ist zwei Minuten lang 20 cm gross, reitet auf Schuhen, lenkt Menschen vom Hut aus und passt durch den Münzschlitz. Im letzten Automaten arbeiten Leute im Schichtbetrieb. Dazu das stille Örtchen mit 40 Knöpfen und die Rettichernte mit Rodeo ins Meer. Plan und Karte: `quelle/plan/winzig.md`.
+- **Geschichte:** zwölf Kapitel, sieben Ereignisse und sieben Fähigkeiten. Bewohnt wird die Insel von Menschen. Der einzige Pinguin ist Onkel Urs, und den halten alle für einen Berg.
 
 Plan und Karte: `quelle/plan/japan.md`. Code: `quelle/fern.js` (Flug, Pass, Kapitel), `quelle/klappe.js` und `quelle/welt/tokoro/`.
 

@@ -161,7 +161,7 @@ function krakTick(dt,pl){
   const ang=ARM.some(A=>now-A.t0<2.6);kCol2.copy(KRC[calmK?AT.aw>0?3:2:ang?1:0]);krS.material.color.lerp(kCol2,min(1,dt*3));krS.scale.set(1+sin(now*1.5)*.02,1+sin(now*(la?16:1.5))*(la?.06:.03),1);krB.rotation.y+=adiff(hypot(P.x-KPIT[0],P.z-KPIT[1])<40&&P.y<-30?atan2(P.x-KPIT[0],P.z-KPIT[1]):sin(now*.1)*1.5,krB.rotation.y)*min(1,dt*1.5);
   krE.forEach((g,i)=>{const bl=((now*.23+i*.02)%1)<.03;g.scale.y=la?.25:bl?.1:1;g.pu.rotation.set(clamp((krB.position.y+4.4-P.y)*.04,-.5,.5),0,0)});if(la&&Math.random()<.5)puff(KPIT[0],KY+9,KPIT[1],3,6,5,-4,2.5);
   ARM.forEach((A,k)=>{armPose(A,k);const kt=A.kt>now;for(let i=0;i<ASEG;i++){const p=A.p[i],n=A.p[min(ASEG-1,i+1)],b=A.p[max(0,i-1)],r=lerp(1.25,.17,(i/(ASEG-1))**.8);D.position.copy(p);D.up.set(0,1,0);D.lookAt(_t.set(p.x+n.x-b.x,p.y+n.y-b.y,p.z+n.z-b.z));D.scale.set(r,r,max(r*1.25,n.distanceTo(b)*.42));D.updateMatrix();armM.setMatrixAt(k*ASEG+i,D.matrix);kCol2.copy(krS.material.color);if(kt)kCol2.lerp(KRC[2],.8).multiplyScalar(1.3+.4*sin(now*8-i));armM.setColorAt(k*ASEG+i,kCol2)}
-    if(play&&P.mode===3&&!(P.safe>now)&&now-A.t0>.95&&now-A.t0<1.3&&!A.ck&&hypot(A.x-P.x,A.y-P.y-.4,A.z-P.z)<2.3){A.ck=1;P.mode=16;P.gr=k;P.gT=now+2.4;SFX.squawk();act('greif',k);dropA();inc('greif');dirty=true}});
+    if(play&&P.mode===3&&!(P.safe>now)&&now-A.t0>.95&&now-A.t0<1.3&&!A.ck&&hypot(A.x-P.x,A.y-P.y-.4,A.z-P.z)<2.3){A.ck=1;P.mode=16;P.grA=k;P.gT=now+2.4;SFX.squawk();act('greif',k);dropA();inc('greif');dirty=true}});
   D.up.set(0,1,0);armM.instanceMatrix.needsUpdate=true;armM.instanceColor.needsUpdate=true}
 
 // ───────── Quallen, Sternenwal, Schwärme ─────────
@@ -210,7 +210,7 @@ function atlModes(dt,wx,wz,mv,wy){
   P.sp=0;P.vx=P.vz=0;P.fr=max(0,P.fr-dt*.7);
   if(P.mode===15){const p=PLN[P.pn];P.x=p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=0;P.air=maxAir()}
   else if(P.mode===17){const c=CLAM[P.cm];P.x=c.x;P.z=c.z;P.y=c.y+.35;P.pitch=0}
-  else if(P.mode===16){const A=ARM[P.gr],o=A.tip;P.x=o.x;P.y=o.y-.6;P.z=o.z;P.yaw+=dt*4;P.sp=5;if(now>P.gT){P.mode=3;const a=atan2(P.x-KPIT[0],P.z-KPIT[1])+.4;P.vx=sin(a)*19;P.vz=cos(a)*19;P.vy=17;P.wurf=now+1.2;P.safe=now+4;SFX.whoosh();puff(P.x,P.y,P.z,30,5,4,-3);shake=.4}}
+  else if(P.mode===16){const A=ARM[P.grA|0],o=A.tip;P.x=o.x;P.y=o.y-.6;P.z=o.z;P.yaw+=dt*4;P.sp=5;if(now>P.gT){P.mode=3;const a=atan2(P.x-KPIT[0],P.z-KPIT[1])+.4;P.vx=sin(a)*19;P.vz=cos(a)*19;P.vy=17;P.wurf=now+1.2;P.safe=now+4;SFX.whoosh();puff(P.x,P.y,P.z,30,5,4,-3);shake=.4}}
 }
 function atlCtx(){
   if(P.mode===14)return{t:'ab',f:dismountH};if(!inA(P.x,P.z))return null;

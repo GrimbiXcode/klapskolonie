@@ -93,13 +93,13 @@ const tlNah=(R,f)=>{let b=null,m=R;for(const o of TLEUT){if(o.weg>now||abs(o.y-P
 
 // ───────── Gespräche ─────────
 // Bei wem das nächste Kapitel wartet. Der geht auch während der Verspätung vor
-const tlWart=()=>jkF()?['','Jikan','Yuge','Okawari','Okawari'][S.jk|0]||'':'';
+const tlWart=()=>(S.jk|0)===9?'Okawari':jkF()?['','Jikan','Yuge','Okawari','Okawari','','','','','','Okawari','Okawari','Kozeni'][S.jk|0]||'':'';
 const tlBlick=o=>{P.yaw=atan2(o.x-P.x,o.z-P.z);o.red=now+6};
-function tlRede(o){tlBlick(o);if(o===TLOKA&&typeof trOkawari==='function'&&trOkawari())return;const n=S.jk|0,F=jkF(),g=(k,l)=>rede(k,l);
+function tlRede(o){tlBlick(o);if(o===TLOKA&&typeof trOkawari==='function'&&trOkawari()||o.rede?.())return;const n=S.jk|0,F=jkF(),g=(k,l)=>rede(k,l);
  const neu=k=>rede(o.name,JKA[k].a,()=>{if((S.jk|0)===k-1)jkGo(k)});
  if(o.k==='Jikan'){if(n<1){g('Jikan',(S.fk|0)<5?['Sie sind früh. Etwa vier Kapitel.','Beat Boarding in Klapswil hat noch zu tun mit Ihnen. Danach fährt mein Zug für Sie. Er fährt auch sonst.']:['Haben Sie schon mit Beat Boarding geredet? In Klapswil, am Schalter.','Er hat etwas herausgefunden. Es hat ihn mitgenommen.']);return}
   if(n===1){if(F)neu(2);else g('Jikan',['Zuerst der Stempel. Auf dem Steg steht der Tisch. Klapsen genügt.','Ohne Stempel waren Sie nie hier. Rein amtlich.']);return}if(n===2){g('Jikan',F?['Eingeholt. Mit dem Rohr. Ich habe geweint. Pünktlich.','Oben im Badedorf wartet Yuge. Ziehen Sie sich warm an, sie friert.']:['Warten, bis der Zug weg ist. Dann ins Rohr. Dann zielen.','Der Zug hält acht Sekunden. Keine neun. Ich zähle mit.']);return}}
- if(o.k==='Yuge'){if(n===2&&F){neu(3);return}if(n===3){g('Yuge',F?['Alles aufgequollen. Schön haben Sie das gemacht. Mir ist trotzdem kalt.','Das Studio hat nach Ihnen gefragt. Okawari. Sie wollte wissen, wie gross Sie werden.']:['Eimer nehmen, am Becken füllen, ausschütten. Fünfmal.','Bitte nicht auf mich. Ich trockne so schlecht.']);return}if(n<3){g('Yuge',['Kommen Sie wegen des Wassers? Alle kommen wegen des Wassers.','Nehmen Sie das nächste Mal den Zug. Jikan am Hafen weiss, wann. Er weiss nur das.']);return}}
+ if(o.k==='Yuge'){if(n===10&&!F){g('Yuge',['Ich habe es allen gesagt. Mein zweiter Mann hat nicht gehört.','Er wohnt jetzt im ersten.']);return}if(n===2&&F){neu(3);return}if(n===3){g('Yuge',F?['Alles aufgequollen. Schön haben Sie das gemacht. Mir ist trotzdem kalt.','Das Studio hat nach Ihnen gefragt. Okawari. Sie wollte wissen, wie gross Sie werden.']:['Eimer nehmen, am Becken füllen, ausschütten. Fünfmal.','Bitte nicht auf mich. Ich trockne so schlecht.']);return}if(n<3){g('Yuge',['Kommen Sie wegen des Wassers? Alle kommen wegen des Wassers.','Nehmen Sie das nächste Mal den Zug. Jikan am Hafen weiss, wann. Er weiss nur das.']);return}}
  if(o.k==='Okawari'){if(n===3&&F){neu(4);return}if(n===4){if(F)neu(5);else g('Okawari',['Der letzte Automat in der Gasse. Fünf Stäbli. Er verkauft Automaten!','Mit dem Zug hinauf, auf der Nudel herunter. Ich weiss, ich sagte ohne Nudel. Sie werden sehen.']);return}if(n<4){g('Okawari',['Sie! Bleiben Sie so! Nein, doch nicht.','Zu trocken. Zu klein. Reden Sie mit Yuge im Badedorf und kommen Sie grösser wieder.']);return}}
  g(o.name,[pick((TLS[o.k]||TLS.reis)[0])])}
 TCTX.push(()=>{if(P.mode>1)return null;
@@ -171,7 +171,7 @@ TTAKT.push(dt=>{if(!TLM)return;if(!tlSpat){tlSpat=1;TCTX.push(tlSpaet)}const t=c
  TLM.neu();let h=0,gb=0;const wart=tlWart();
  for(const o of TLEUT){
   if(o.p)tlWeg(o,t);else if(o.kr){const a=t*o.sp/o.kr[2]+o.ph0,R=o.kr[2]+.7*sin(a*3+o.i);o.sx=o.kr[0]+cos(a)*R;o.sz=o.kr[1]+sin(a)*R;o.sw=atan2(-sin(a),cos(a));o.ss=o.sp}
-  const w={...o.w},q=now-o.fl;let x=TX+o.sx,z=o.sz,yaw=o.sw,sp=o.ss,gy=0;const da=(x-cam.position.x)**2+(z-cam.position.z)**2<32400,sy=o.sy??(da?gl(x,z,tHoch(x,z)+.6):o.y);let y=sy;
+  if(o.tu)o.tu(o,t);const w={...o.w},q=now-o.fl;let x=TX+o.sx,z=o.sz,yaw=o.sw,sp=o.ss,gy=0;const da=(x-cam.position.x)**2+(z-cam.position.z)**2<32400,sy=o.sy??(da?gl(x,z,tHoch(x,z)+.6):o.y);let y=sy;
   if(o.weg>now){o.x=x;o.z=z;o.y=y;continue}
   if(q<2.900){ // fliegen und liegen bleiben
    const k=min(1,q/1.350);x=o.fx+o.ox*k;z=o.fz+o.oz*k;y=lerp(o.fy,o.gy,k);yaw=o.yaw;w.sit=w.hark=w.zeig=w.buch=w.ess=w.tuck=w.wink=w.up=0;w.panik=k<1;sp=0;
@@ -182,7 +182,7 @@ TTAKT.push(dt=>{if(!TLM)return;if(!tlSpat){tlSpat=1;TCTX.push(tlSpaet)}const t=c
    else{gy=sin(k*PI)*2.800;w.m=M4(0,.9,0,-k*TAU*2).multiply(M4(0,-.9,0))}
    if(k>=1&&o.st!==1&&o.st!==4){const l=1-sst(2.200,2.850,q);w.m=M4(0,.22*l,0,-PI/2*l);w.panik=q<1.900}
    if(k>=1&&!o.auf){o.auf=1;sfxAt('dumpf',x,z,40);puff(x,y+.2,z,8,2,1)}
-  }else{o.auf=0;if(o.nass>now){ // Hut über den Augen: blind umherlaufen und Leute rammen
+  }else if(o.reit>now){o.auf=0;x=o.rx;z=o.rz;y=o.ry;yaw=o.rw;sp=o.rv;o.ox=x-TX-o.sx;o.oz=z-o.sz;w.sit=w.hark=w.zeig=w.buch=w.ess=w.tuck=w.up=0;w.panik=sp>3.500}else{o.auf=0;if(o.nass>now){ // Hut über den Augen: blind umherlaufen und Leute rammen
     if(!o.bl){o.bl=1;o.bw=o.ph;o.ox=o.x-x;o.oz=o.z-z;o.by=o.y}o.bw+=sin(now*1.300+o.ph)*dt*2.200;const X=o.x+sin(o.bw)*3*dt,Z=o.z+cos(o.bw)*3*dt,g_=gl(X,Z,o.by+.3);if(aIn(X,o.by+.9,Z,.4)||g_<1||abs(g_-o.by)>.8||hypot(X-TX-o.sx,Z-o.sz)>11){o.bw+=2.300;if(Math.random()<.3)sfxAt('dumpf',o.x,o.z,25)}else{o.ox=X-x;o.oz=Z-z;o.by=g_}x+=o.ox;z+=o.oz;y=o.by;yaw=o.bw;sp=3;w.sit=w.hark=w.buch=w.ess=w.zeig=w.tuck=0;w.panik=1;
     for(const p of TLEUT)if(p!==o&&tlFrei(p)&&!(p.nass>now)&&p.k!=='kind'&&hypot(p.x-x,p.z-z)<.9&&abs(p.y-y)<1){tlFall(p,sin(o.bw),cos(o.bw),4);sfxAt('squawk',p.x,p.z,35);sag_(p,pick(['Der Hut hat Vorfahrt?','Schauen Sie doch! Ach so.','Grosser Hut. Kein Mensch.']))}
    }else{if(o.bl){o.bl=0;sfxAt('schrumpf',o.x,o.z,40)}
@@ -204,5 +204,5 @@ TTAKT.push(dt=>{if(!TLM)return;if(!tlSpat){tlSpat=1;TCTX.push(tlSpaet)}const t=c
 
 // ───────── Karte ─────────
 const tlWer=n=>{const o=TLEUT.find(o=>o.k===n);return o?[o.x-TX,o.z]:[0,0]},
- tlZielP=()=>{const n=S.jk|0,F=jkF();return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:null};
+ tlZielP=()=>{const n=S.jk|0,F=jkF();return n===1?F?tlWer('Jikan'):[TSTP[0][0],TSTP[0][2]]:n===2?F?tlWer('Yuge'):[TROH[0][0],TROH[0][2]]:n===3?F?tlWer('Okawari'):[BEK[0]+11,BEK[1]+14]:n===4?F?tlWer('Okawari'):P.toA?[-90,-90]:[-34,42]:n===9||n>9&&n<12&&F?tlWer('Okawari'):n===10?[-73,-107]:n===12&&!F||n===12||n===13?[-29.100,41.450]:null};
 TZIEL.push(dot=>{TSTP.forEach(([x,,z],i)=>{if(!((S.pt|0)>>i&1)&&i<7)dot(TX+x,z,'#fff6ea',3.500,'#d8322f')});if(tEreig(2))dot(TX+TLMK[0],TLMK[1],'#5d9fe8',6+2*sin(now*7),'#fff');const z=tlZielP();if(z)dot(TX+z[0],z[1],'#ffc22e',7+1.500*sin(now*6),'#fff')});

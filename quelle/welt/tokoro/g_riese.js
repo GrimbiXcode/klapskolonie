@@ -223,7 +223,7 @@ const trNaechst=()=>{let b=null,d=1e9;for(const g of TRGL)if(g.id!=='u'){const e
 // ───────── Ereignis 5: Klappe! Gedreht wird, wo die meisten stehen ─────────
 const TRKL={da:0,x:0,z:0,n:null,r:0,p:0,f:0};
 const trRolle=(id,n)=>{let h=n*7+3;for(const c of String(id))h=(h*31+c.charCodeAt(0))%9973;return h%8};
-function trKlappe(dt){const e=tEreig(5);for(const s of TRSI)s.visible=false;if(!e){TRKL.da=0;return}const l=[P,...[...remotes.values()].filter(r=>!r.weg&&fernW(r.x))];
+function trKlappe(dt){const e=tEreig(5);for(const s of TRSI)s.visible=false;if(!e||tdX()>500){TRKL.da=0;return}const l=[P,...[...remotes.values()].filter(r=>!r.weg&&fernW(r.x))];
  if(e.t<2||!TRKL.da){let b=P,m=-1;for(const p of l){let n=0;for(const q of l)if(hypot(p.x-q.x,p.z-q.z)<22)n++;if(n>m||n===m&&p.x+p.z<b.x+b.z){m=n;b=p}}TRKL.x=b.x-TX;TRKL.z=b.z;TRKL.da=1}
  if(TRKL.n!==e.n+'|'+floor(ck()-e.t)&&P.mode<5){TRKL.n=e.n+'|'+floor(ck()-e.t);TRKL.r=trRolle(NET.me||'ich',floor(ck()/120));TRKL.p=0;TRKL.f=0;TRKL.kl=P.slaps;SFX.trklapp();const r=TRRO[TRKL.r];setTimeout(()=>toast('Deine Rolle: '+r[0]+'. '+TRRT[r[1]]),1500)}
  let i=0;for(const p of l){if(i>7)break;const r=p===P?TRKL.r:trRolle(p.id,floor(ck()/120)),s=TRSI.find((s,j)=>j===r&&!s.visible)||TRSI.find(s=>!s.visible);if(!s||p.mode===83||p.mode===85)continue;i++;s.visible=true;s.position.set(p.x+cos(p.yaw||0)*-.5,p.y+1.900,p.z+sin(p.yaw||0)*.5);s.rotation.y=atan2(cam.position.x-p.x,cam.position.z-p.z);s.rotation.z=sin(now*3+i)*.06}
@@ -231,7 +231,8 @@ function trKlappe(dt){const e=tEreig(5);for(const s of TRSI)s.visible=false;if(!
 
 // ───────── Gespräche ─────────
 /** Kapitel 5 bis 8. Gibt true zurück, wenn das Gespräch damit erledigt ist. Ruft Okawari auf und die Regieassistentin am Tor */
-function trOkawari(w='Okawari'){const n=S.jk|0;if(n<5||n>8)return false;const v=w==='Okawari'?[]:['Okawari lässt ausrichten:'];
+function trOkawari(w='Okawari'){const n=S.jk|0;if(n>8&&n<13){const F=n===9||jkF();if(F&&n<12){SFX.blaett();rede(w,[...(w==='Okawari'?[]:['Okawari lässt ausrichten:']),...JKA[n+1].a],()=>{if((S.jk|0)===n)jkGo(n+1)});return true}rede(w,[n===10?'Das kalte Becken liegt oben im Badedorf, neben dem Berg. Hineinspringen. Nicht nachdenken.':n===11?'Winzig sein, daneben stehen, klapsen. Noch '+(8-jkN())+' Leute. Mich dürfen Sie auch.':F?'Das war sehr gut. Ich habe nichts gesehen. Reden Sie im Automaten mit Herrn Kozeni.':'Der letzte Automat in der Gasse. Winzig durch den Münzschlitz. Oben leuchten die Knöpfe.']);return true}
+ if(n<5||n>8)return false;const v=w==='Okawari'?[]:['Okawari lässt ausrichten:'];
  if(n<7&&jkF()){SFX.blaett();rede(w,[...v,...JKA[n+1].a],()=>{if((S.jk|0)===n)jkGo(n+1)});return true}
  rede(w,n===5?[pick(['Sie sind noch so klein. Zuerst das Kostüm, dann das Wasser, dann der Trockner.','Traurig schauen. Dann hindurchgehen. Noch '+(12-jkN())+' Häuser.'])]:n===6?[pick(['Mehr Gefühl! Rennen Sie, als hätten Sie den Herd angelassen.','Fallen Sie. Aber schön. Noch '+(60-jkN())+' Punkte.'])]:n===7?[jkF()?'Der Berg redet? Dann reden Sie doch zurück. Ich kann nicht mit Bergen.':'Der Berg steht im Grossen Becken, oben im Badedorf. Dreimal klopfen.']:['Er sucht sein Badetuch in meiner Stadt! Bauch gegen Bauch, bitte. Und niemand sagt es ihm.']);return true}
 // ───────── Taste E ─────────
