@@ -65,9 +65,9 @@ function wRaeum(w){
   w.g.traverse(o=>{if(o.isInstancedMesh)o.dispose();je(o,q=>{if(!da.has(q)){da.add(q);GZEIT.delete(q);STAB.delete(q);q.dispose()}})});
 }
 function weltTick(dt){
-  if(WELT){const da=play&&fernW(P.x)&&!inKab(P.x);WELT.g.visible=(da||fernW(cam.position.x))&&!inKab(cam.position.x);if(P.fe&&P.fe.hin>0)wLeer=0;if(da){WELT.war=true;wLeer=0;WELT.takt?.(dt)}else if((wLeer+=dt)>(WELT.war?3:120))weltWeg()}
-  else if(play&&fernW(P.x)&&!inKab(P.x)){heim();camInit=false}
-  const x=WELT&&fernW(cam.position.x)&&!inKab(cam.position.x)?WELT.x:0;if(water.position.x!==x)water.position.x=x;
+  if(WELT){const da=play&&fernW(P.x)&&!nebenR(P.x);WELT.g.visible=(da||fernW(cam.position.x))&&!nebenR(cam.position.x);if(P.fe&&P.fe.hin>0)wLeer=0;if(da){WELT.war=true;wLeer=0;WELT.takt?.(dt)}else if((wLeer+=dt)>(WELT.war?3:120))weltWeg()}
+  else if(play&&fernW(P.x)&&!nebenR(P.x)){heim();camInit=false}
+  const x=WELT&&fernW(cam.position.x)&&!nebenR(cam.position.x)?WELT.x:0;if(water.position.x!==x)water.position.x=x;
 }
 /** Innerhalb des Weltteils halten. Er kann mit grenze(o) selbst bestimmen, sonst gilt ein Kreis */
 function weltGrenze(o){const K=fernO(o.x);if(!K)return false;if(K.grenze)return K.grenze(o);const R=WELT.rand||WELT.w/2-15,d=hypot(o.x-WELT.x,o.z);if(d<R)return false;o.x=WELT.x+(o.x-WELT.x)*R/d;o.z*=R/d;return true}
