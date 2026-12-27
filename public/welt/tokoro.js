@@ -1,4 +1,4 @@
-import{CAUS,CY,D,FAB,FEF,FKOC,HAAR,HAUT,HBAS,HFM,I,JKA,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,klSpeich,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,toAir,toast,tone,vNah,verpasst,vox,wachs,weltUfer,ziele}from'/spiel.js?v=9c6e657c92';
+import{CAUS,CY,D,FAB,FEF,FKOC,HAAR,HAUT,HBAS,HFM,I,JKA,LIMB,LOFT,M4,NET,P,PASF,PI,RBX,S,SFX,SHARED,SHINY,SPH,T,TAU,TRACHT,V3,WELT,aCollide,aIn,abs,act,addS,adiff,atan2,avatar,bau,cam,camPit,camYaw,capFi,ck,clamp,col,confetti,cos,cyl,exp,fade,feEin,feJet,fernW,flHut,floor,fr,gain,geld,gl,hdr,hiss,hitMe,hypot,inc,jkF,jkGo,jkK,jkN,jkText,kBox,kCyl,kFrame,kGeo,kP,kRamp,kS,kSol,kette,klSpeich,lerp,leutG,mGrob,makePenguin,max,menge,merge,mesh,min,now,num,passStempel,patch,peersL,pick,play,posePenguin,puff,r2,rede,remotes,rnd,rng,round,sag_,scl,setBebe,sfxAt,sign,sin,sph,sqrt,sst,toAir,toast,tone,vNah,verpasst,vox,wachs,weltUfer,ziele}from'/spiel.js?v=4695427f3f';
 // ───────── Anmeldestelle: Jede Datei der Insel meldet hier an, was sie kann. z_teil.js fragt der Reihe nach ab ─────────
 const TBAU=[],TTAKT=[],TCTX=[],TKLAPS=[],TMODI={},TKLM={},TKAM={},TEV={},TNETZ=[],TZIEL=[],TTREF=[],TWEG_=[],TANK=[];
 // TBAU: function*(g), gibt 0…1 ab. TTAKT: dt=>{}. TCTX: (x,z)=>{t oder l, f, h}|null (örtlich). TKLAPS: (x,z)=>true, wenn getroffen
@@ -345,7 +345,7 @@ function*tzBauNudel(g){
 }
 const tzAuf=(s,u)=>{P.tn={s,u,v:max(5,min(12,P.sp)),h:0,vh:0,t:0};P.mode=78;P.vx=P.vy=P.vz=0;P.roll=0;P.okx=undefined;SFX.tznudel();if((S.s.tznud|0)<2)toast('Links und rechts lehnen, springen, klapsen zum Beissen');inc('tznud')};
 TCTX.push((x,z)=>P.mode<2&&tNah(-86.500,-96.300,33.500)<4.200?{t:'tznu',l:'Auf die Nudel',f:()=>tBogen(()=>tzNP(1,0,.2),.6,1.500,()=>tzAuf(1,0))}:null);
-TMODI[78]=dt=>{const n=P.tn;if(!n){P.mode=0;return}n.t+=dt;const q=tNudel(n.s),zv=9+q[4]*6+(I.dive?3.500:0)+min(0,I.y)*3;n.v=lerp(n.v,zv,1-exp(-dt*1.500));n.s+=n.v*dt;n.u+=(I.x*2.100+q[5]*n.v*n.v*.36-n.u*.5)*dt;
+TMODI[78]=dt=>{const n=P.tn;if(!n){P.mode=0;return}n.t+=dt;const q=tNudel(n.s),zv=9+q[4]*6+(I.dive?3.500:0)+min(0,I.y)*3;n.v=lerp(n.v,zv,1-exp(-dt*1.500));n.s+=n.v*dt;n.u+=(I.x*2.100+q[5]*n.v*n.v*.55-n.u*.5)*dt;
  if(n.h>0||n.vh>0){n.vh-=15*dt;n.h+=n.vh*dt;if(n.h<=0){n.h=n.vh=0;SFX.tznudel();puff(P.x,P.y+.1,P.z,8,2,2)}}else if(I.jp){n.vh=5.600;SFX.jump()}
  const p=tzNP(n.s,n.u,.12+n.h);P.x=TX+p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=1.250+q[4]*.6;P.roll=-n.u*.35;P.sp=n.v;if(Math.random()<dt*14)puff(P.x,P.y,P.z,1,1.200,1.500);
  if(now>(n.k||0)){n.k=now+.7;SFX.tznudel()}
@@ -1182,7 +1182,7 @@ function*tkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.nex
  const q=tAlt();yield .99;const m=new T.Mesh(q,tAtMat(1));m.receiveShadow=true;g.add(m);yield 1;
 }
 const tErst=(L,...a)=>{for(const f of L){const r=f(...a);if(r)return r}return null};
-const WELTTEIL={w:468,tEvTest,TLEUT,get TLOKA(){return TLOKA},TSTP,TROH,TDBERG,ufer:[TX,222,PI],H:tHoch,bau:tkBau,text:()=>jkText(),
+const WELTTEIL={w:468,tEvTest,TLEUT,get TLOKA(){return TLOKA},TSTP,TROH,TDBERG,get TRUR(){return TRUR},ufer:[TX,222,PI],H:tHoch,bau:tkBau,text:()=>jkText(),
  takt(dt){for(const f of TTAKT)f(dt)},ctx:()=>P.mode<2||TCTX.immer?.[P.mode]?tErst(TCTX,P.x-TX,P.z):null,
  klaps:()=>!!tErst(TKLAPS,P.x-TX,P.z),klapsM(){if(P.slapCd>0)return;P.slapCd=.3;P.slaps++;if(avatar)avatar.u.slap=.3;SFX.swing();TKLM[P.mode]?.()},
  modi(dt,wx,wz,mv,wy){const f=TMODI[P.mode];if(f)f(dt,wx,wz,mv,wy);else P.mode=0},kam:()=>TKAM[P.mode]?.()||7,

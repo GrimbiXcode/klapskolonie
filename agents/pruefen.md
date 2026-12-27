@@ -15,7 +15,9 @@ npm run bild -- 6 560 --yaw=0 --aus=/pfad/bild.jpg   # Bild aus dem laufenden Sp
 
 ## Abläufe durchspielen
 
-`node test/welt.mjs` prüft Laden, Abräumen und Speicher der Weltteile im echten Spiel. Nach Änderungen an `welt.js` oder an einem Weltteil laufen lassen. Schneller geht es in drei Teilen nebeneinander: `reisen`, `spielen`, `stand`.
+`node test/welt.mjs` prüft Laden, Abräumen und Speicher der Weltteile im echten Spiel. Nach Änderungen an `welt.js` oder an einem Weltteil laufen lassen. Schneller geht es in drei Teilen nebeneinander: `reisen`, `spielen`, `stand`. `reisen tokoro` prüft den grossen Weltteil.
+
+Steuern im Test nur mit echten Tasten (`dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW'}))`). Was man direkt in `I.x` oder `I.y` schreibt, überschreibt `readKeys` sofort wieder, und der Test misst dann eine Fahrt ohne Lenken.
 
 `test/spiel.mjs` ist der Baukasten für eigene Skripte (im Scratchpad, mit vollem Pfad importieren):
 

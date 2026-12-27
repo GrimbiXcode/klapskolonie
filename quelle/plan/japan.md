@@ -1,6 +1,6 @@
 # Fernflug und Tokoro: der erste Weltteil
 
-Stand: Plan angenommen (drei Schritte, ein einziger Pinguin, Tokoro statt Tokio). **2a ist gebaut (1.12.2)**, 2b und 2c noch nicht. Rahmen und Regeln für alle Weltteile: `flughafen.md`.
+Stand: Plan angenommen (drei Schritte, ein einziger Pinguin, Tokoro statt Tokio). **2a ist gebaut (1.12.2), 2b und 2c ebenso (1.13.0).** Auf der Insel leben 79 statt rund 60 Menschen. Rahmen und Regeln für alle Weltteile: `flughafen.md`.
 
 ![Karte](japan.png)
 

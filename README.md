@@ -104,6 +104,15 @@ Der Heimathafen von Klaps Air, auf einem Damm im Meer westlich von Klapswil und 
 
 Ein Rundflug beginnt mit dem Ereignis `fhbo` und der Startzeit. Danach rechnet `flAt()` den Ort des Flugzeugs allein aus der gemeinsamen Uhr. Das Anwesenheitsfeld `fl` (`flPack`) trägt die Startzeit für später Dazukommende, dazu den Platz an Bord, die Zahl der Anhänger und das eingewiesene Flugzeug. Die Ereignisse (`apEv`) folgen ebenfalls der Uhr. Modus 62 ist der Rundflug, 63 das Einweisen, 64 der Gepäckschlepper, 65 die Mitfahrt auf einem Anhänger, 66 das Gepäckband.
 
+## Tokoro
+Der erste Weltteil, zu erreichen mit dem Fernflug ab Gate 2, sobald der Rundflug geschafft ist. Tokoro ist Japanisch und heisst «Ort». Das Quellwasser der Insel lässt alles aufquellen, und niemand findet das besonders.
+- **Fernflug:** Kabine mit Turbulenzen, in denen alles schwebt, Servierwagen und Notausgang. Dazu der Reisepass mit acht Stempeln.
+- **Insel:** Punkt-Express samt Dach, Rohrpost für Verspätete, Nudelrinne, Grosses Becken, Automatengasse, Kiesgarten, Kapselhotel, Rettichfeld und zwölf Läden.
+- **Kartonstadt:** Im Kostüm und nach einem Bad ist man 18 m gross. Klapsen fegt Häuser weg, Tauchen klatscht, Essen brüllt. Wer klein bleibt, rennt weg, fährt Kartonpanzer oder steigt dem Riesen auf den Kopf.
+- **Geschichte:** acht Kapitel, sechs Ereignisse und fünf Fähigkeiten. Bewohnt wird die Insel von Menschen. Der einzige Pinguin ist Onkel Urs, und den halten alle für einen Berg.
+
+Plan und Karte: `quelle/plan/japan.md`. Code: `quelle/fern.js` (Flug, Pass, Kapitel), `quelle/klappe.js` und `quelle/welt/tokoro/`.
+
 ## Der Klapsträger
 Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 
@@ -195,7 +204,7 @@ Ein neues Gebiet in `BR` erscheint von selbst mit einer Notform. Eine eigene Fig
 
 `vorbereiten()` in `quelle/schlank.js` übersetzt vor dem Startbild nur die Shader, die die Startkamera sieht. Die übrigen folgen danach mit `vorbereitenRest()` portionsweise im Hintergrund. Beim Messen bis zum Verschwinden des Ladeschirms warten, nicht nur bis der Startknopf frei ist.
 
-Die Seite `public/index.html` enthält nur Startbildschirm und Menüs und lädt das Spiel aus `public/spiel.js`. Weltteile wie Tokoro (geplant) liegen in `public/welt/` und kommen erst auf der Reise dazu (`quelle/welt.js`). Nach der Abreise gibt das Spiel ihren Speicher wieder frei. Alle Adressen tragen eine Kennung der Fassung. Wer nach einem Update noch ein altes Fenster offen hat, liest beim Abflug «Flug annulliert. Bitte Seite neu laden.»
+Die Seite `public/index.html` enthält nur Startbildschirm und Menüs und lädt das Spiel aus `public/spiel.js`. Weltteile wie Tokoro liegen in `public/welt/` und kommen erst auf der Reise dazu (`quelle/welt.js`). Nach der Abreise gibt das Spiel ihren Speicher wieder frei. Alle Adressen tragen eine Kennung der Fassung. Wer nach einem Update noch ein altes Fenster offen hat, liest beim Abflug «Flug annulliert. Bitte Seite neu laden.»
 
 ## Stabilität und Speicherstand
 

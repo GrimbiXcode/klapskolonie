@@ -5,7 +5,7 @@ function*tkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.nex
  const q=tAlt();yield .99;const m=new T.Mesh(q,tAtMat(1));m.receiveShadow=true;g.add(m);yield 1;
 }
 const tErst=(L,...a)=>{for(const f of L){const r=f(...a);if(r)return r}return null};
-const WELTTEIL={w:468,tEvTest,TLEUT,get TLOKA(){return TLOKA},TSTP,TROH,TDBERG,ufer:[TX,222,PI],H:tHoch,bau:tkBau,text:()=>jkText(),
+const WELTTEIL={w:468,tEvTest,TLEUT,get TLOKA(){return TLOKA},TSTP,TROH,TDBERG,get TRUR(){return TRUR},ufer:[TX,222,PI],H:tHoch,bau:tkBau,text:()=>jkText(),
  takt(dt){for(const f of TTAKT)f(dt)},ctx:()=>P.mode<2||TCTX.immer?.[P.mode]?tErst(TCTX,P.x-TX,P.z):null,
  klaps:()=>!!tErst(TKLAPS,P.x-TX,P.z),klapsM(){if(P.slapCd>0)return;P.slapCd=.3;P.slaps++;if(avatar)avatar.u.slap=.3;SFX.swing();TKLM[P.mode]?.()},
  modi(dt,wx,wz,mv,wy){const f=TMODI[P.mode];if(f)f(dt,wx,wz,mv,wy);else P.mode=0},kam:()=>TKAM[P.mode]?.()||7,
