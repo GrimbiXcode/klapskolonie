@@ -42,9 +42,9 @@ function*qLand(g){
   L.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const l=new T.Path();l.absarc(QDE.lx,0,QDE.lr,0,TAU,true);s.holes.push(l);
   const q=new T.ExtrudeGeometry(s,{depth:QDE.y1-QDE.y0,bevelEnabled:false,curveSegments:30});q.rotateX(PI/2);q.translate(QX,QDE.y1+.02,QDE.z);const c=new Float32Array(q.attributes.position.count*3).fill(1);q.setAttribute('color',new T.BufferAttribute(c,3));q.deleteAttribute('uv');const o=new T.Mesh(q,M);o.receiveShadow=o.castShadow=true;g.add(o)}yield .85;
  // Feste Körper des Deckels, damit niemand durchspringt und die Kamera draussen bleibt
- for(const[a,b,c,d]of[[-120,-72,-86,-34],[-58,-10,-86,-34],[-72,-58,-86,-67],[-72,-58,-53,-34]])addS({t:2,x:QX+(a+b)/2,z:(c+d)/2,hx:(b-a)/2,hz:(d-c)/2,y0:QDE.y0,y1:QDE.y1,c:1,s:0});
+ for(const[a,b,c,d]of[[-120,-72,-86,-34],[-58,-10,-86,-34],[-72,-58,-86,-67],[-72,-58,-53,-34]])addS({t:0,x:QX+(a+b)/2,z:(c+d)/2,hx:(b-a)/2,hz:(d-c)/2,y0:QDE.y0,y1:QDE.y1,c:1,s:0});
  // Wolke
- {const r=rng(66),L=[];for(let i=0;i<26;i++){const a=r()*TAU,d=sqrt(r())*7;L.push([new T.IcosahedronGeometry(1.600+r()*1.800,2),p=>p.y<-.4?'#cfdcf0':'#ffffff',M4(cos(a)*d,-1.700-r()*.8,sin(a)*d,0,0,0,1.300,.62,1.300)])}L.push([cyl(8.600,7.500,.6,26),'#ffffff',M4(0,-.32,0)]);const o=mesh(merge(L),FAB);o.position.set(QX+QWO.x,QWO.y,QWO.z);g.add(o)}yield 1;
+ {const r=rng(66),L=[];for(let i=0;i<26;i++){const a=r()*TAU,d=sqrt(r())*7;L.push([new T.IcosahedronGeometry(1.600+r()*1.800,2),p=>p.y<-.4?'#cfdcf0':'#ffffff',M4(cos(a)*d,-1.700-r()*.8,sin(a)*d,0,0,0,1.300,.62,1.300)])}L.push([cyl(8.600,7.500,.6,26),'#ffffff',M4(0,-.32,0)]);for(let i=0;i<L.length;i+=9){const o=mesh(merge(L.slice(i,i+9)),FAB);o.position.set(QX+QWO.x,QWO.y,QWO.z);g.add(o);yield .9+i*.003}}yield 1;
 }
 // ───────── Bewuchs: Eukalyptus, Flaschenbaum, Grasbüschel, Büsche, Steine, Termitenhügel ─────────
 const QORT=[['Dorf',0,92,34,66],['Amt',-50,132,28,18],['Bahnhof',38,56,22,16],['Ding',44,90,16,16],['Schafe',-130,50,56,46],['Emu',125,-15,86,70],['Schraube',110,-120,36,36],['Bucht',-124,124,20,16],['Grill',78,146,18,12],['Turm',128,132,16,16]];
@@ -60,5 +60,5 @@ function*qPflanzen(g){const r=rng(6750),L=[[],[],[],[],[],[]];let v=0;
  while(v++<2600&&L.reduce((a,l)=>a+l.length,0)<760){const a=r()*TAU,d=sqrt(r())*203,x=cos(a)*d,z=sin(a)*d,h=qHoch(QX+x,z);if(v%150===0)yield .1;if(h<3||!qFrei(x,z))continue;const s=abs(qHoch(QX+x+1.500,z)-h)/1.500+abs(qHoch(QX+x,z+1.500)-h)/1.500;if(s>.6)continue;const q=r(),k=q<.5?2:q<.66?3:q<.74?4:q<.79?5:q<.83?1:0;
   L[k].push({x:QX+x,z,s:k===2?1+r()*.9:k===4?.5+r()*1.400:.8+r()*.6,w:r()*6});if(k<2||k===5)addS({t:1,x:QX+x,z,r:k===1?.95:k===5?.8:.4,y0:h-1,y1:h+(k===5?2.200:3.600),th:1})}
  for(let k=0;k<6;k++){const q=QBAUM[k]();yield .2+k*.12;const F=new Map(),m=new T.Matrix4();for(const p of L[k]){const f=floor((p.x-QX)/80)+','+floor(p.z/80);(F.get(f)||F.set(f,[]).get(f)).push(p)}
-  for(const l of F.values()){const o=new T.InstancedMesh(q,FAB,l.length);o.castShadow=k<2||k===5;o.receiveShadow=true;l.forEach((p,i)=>o.setMatrixAt(i,m.copy(M4(p.x,qHoch(p.x,p.z)-.1,p.z,0,p.w,0,p.s))));o.computeBoundingSphere();g.add(o)}yield .28+k*.12}
+  for(const l of F.values()){const o=new T.InstancedMesh(q,FAB,l.length);o.castShadow=k<2||k===5;o.receiveShadow=true;l.forEach((p,i)=>o.setMatrixAt(i,m.copy(M4(p.x,qHoch(p.x,p.z)-.1,p.z,0,p.w,0,p.s))));o.computeBoundingSphere();g.add(o);yield .24+k*.12}}
 }

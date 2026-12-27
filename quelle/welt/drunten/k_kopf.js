@@ -89,3 +89,6 @@ QCTX.push((x,z)=>{if(P.mode!==86)return null;
 QCTX.push(()=>P.mode<2&&P.y>QWO.y-1&&qNah(QWO.x,QWO.z,QWO.y)<QWO.r?{l:'Im Verlorenen wühlen',f:()=>{if(P.wuT>now){toast('Nur Wolke. Fühlt sich an wie Montag.');return}P.wuT=now+20;SFX.blaett();inc('drfund');const i=Math.random()*4|0;if(!i)geld(4);if(i===1)S.en=min(100,S.en+20);toast(['Vier Stäbli Trinkgeld. Von Uschi?','Ein halbes Sandwich. Noch in der Luft frisch.','Eine Socke. Nur eine. Hier sind also alle.','Ein Brief: «Lieber Rolf, bitte hör auf.»'][i])}}:null);
 QEV.qkm=()=>{qkMuT=now;if(P.y>12&&hypot(P.x-QX-QMUS[0],P.z-QMUS[1])<40){for(let i=0;i<16;i++)tone([262,330,392,330,294,349,440,349][i%8]*(i>7?1.500:1),0,.16,.18,'square',i*.2,.005);inc('drtanz')}};
 QTAKT.push(()=>{const t=now-qkMuT<5;for(const o of QLEUT)if(o.k==='gast'||o.k==='gast2')o.haltung=t?{up:1,ess:0,lach:0,hark:0}:null;if(t)for(const o of QLEUT)if(o.k==='gast'&&Math.random()<.03)puff(o.x,o.y-2.200,o.z,2,1,1)});
+
+// Kapitel 3 bis 5 melden hier, dass sie fertig sind. Die andern machen es dort, wo man sie spielt
+let qkFe=0;QTAKT.push(()=>{const n=S.dk|0;if(n<3||n>5){qkFe=0;return}if(!drF())qkFe=n;else if(qkFe===n){qkFe=0;setTimeout(()=>{if((S.dk|0)===n&&QLM){SFX.fanfare();toast(DKA[n].f,1)}},1400)}});

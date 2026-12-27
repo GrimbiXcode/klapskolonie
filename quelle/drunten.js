@@ -51,6 +51,8 @@ PAZ.drunten={f:'dt',n:'Drunten',o:['Steg','Post','Oberdrunten','Pub','Strand','S
 // ───────── Kopfstand: Bild und Steuerung drehen sich gemeinsam. Wer kopfüber steht, setzt jeden Schritt P.kz=now+.1 ─────────
 let kDr=0,kDrF=0;
 function kopfTick(dt){const z=P.kz>now?PI:0;if(calm){if(abs(kDr-z)>.01&&!kDrF){kDrF=1;fade(()=>{kDr=P.kz>now?PI:0;camInit=false;kDrF=0})}return}kDr=lerp(kDr,z,1-exp(-dt*4.200));if(abs(kDr-z)<.004)kDr=z}
+const kopfO=m=>m===86||m===87||m===92;                                  // hängt an der Decke. Sonst ist es ein Kopfstand am Boden
+let kDrH=0;const kopfH=dt=>{const z=kopfO(P.mode)?cos(kDr):1;return 1-(kDrH=calm?1-z:lerp(kDrH,1-z,1-exp(-dt*12)))};      // Kamerahöhe: an der Decke gespiegelt
 const kopfK=()=>kDr>PI/2?-1:1;                                         // Vorzeichen für links und rechts
 
 // ───────── Bumerang ─────────
