@@ -1,12 +1,13 @@
-// Prüft das Laden und Abräumen von Weltteilen im echten Spiel, mit der Probeinsel. Braucht Playwright wie spiel.mjs. Aufruf: node test/welt.mjs (alles) oder mit reisen, spielen, stand für einen Teil
+// Prüft das Laden und Abräumen von Weltteilen im echten Spiel, mit der Probeinsel. Braucht Playwright wie spiel.mjs. Aufruf: node test/welt.mjs (alles) oder mit reisen, spielen, stand für einen Teil. reisen geht auch mit einem anderen Ziel: node test/welt.mjs reisen tokoro
 import { oeffne, ende } from './spiel.mjs';
 let schlecht = 0; const ok = (t, c, z) => { if (!c) schlecht++; console.log(c ? 'ok    ' : 'FEHLER', t, z === undefined ? '' : JSON.stringify(z)); };
 const teil = process.argv[2], mit = n => !teil || teil === n;
-const s = await oeffne(teil === 'stand' ? { breit: 480, hoch: 270 } : {}), X = 5200, cdp = await s.seite.context().newCDPSession(s.seite);
+const ZIEL = process.argv[3] || 'probe';
+const s = await oeffne(teil === 'stand' ? { breit: 480, hoch: 270 } : {}), X = ZIEL === 'probe' ? 5200 : 3200, cdp = await s.seite.context().newCDPSession(s.seite);
 await s.js(() => { window.requestAnimationFrame = f => setTimeout(f, 0); }); // das Bild steht still, die Pausen beim Laden sollen trotzdem kurz sein
 const mb = async () => { await cdp.send('HeapProfiler.collectGarbage'); return Math.round((await cdp.send('Runtime.getHeapUsage')).usedSize / 1e5) / 10; };
 const lage = () => s.js(T => { const i = T.ren.info.memory; T.grBild(); return { geo: i.geometries, tex: i.textures, prog: T.ren.info.programs.length, fest: T.ASOL.length, raster: T.AGR.size }; });
-const laden = () => s.js(async T => { const r = await T.weltLaden('probe'); return { r, ...T.WSTAT }; });
+const laden = () => s.js(async (T, k) => { const r = await T.weltLaden(k); return { r, ...T.WSTAT }; }, ZIEL);
 if (mit('spielen')) {
   ok('ohne Weltteil liegt dort tiefes Meer', await s.js(T => T.H(5200, 0) === -20 && !T.WELT)); ok('lädt', (await laden()).r === '');
   await s.hin(X, 100); await s.vor(1.5); const p = await s.js(({ P }) => [P.x, P.y, P.z, P.mode].map(Math.round)); ok('steht auf der Insel', p[0] === X && p[1] > 3 && p[3] === 0, p); await s.bild(process.env.AUS || '/dev/null');

@@ -34,7 +34,7 @@ function menge(g,V,n,m=HFM){
    if(w.sit){y=-.22+(w.uh||0);rx=0;l0=-1.28;l1=-1.24}if(w.up){a0=-2.8+sin(t*11+i)*.25;a1=-2.8-sin(t*11+i)*.25}if(w.wink){a1=-2.7;z1=-.35+.4*sin(t*9+i)}if(w.schieb){a0=a1=-1.500;rx=.3}if(w.ess){a1=-2.150+.2*sin(t*3+i);z1=.35}
    if(w.zeig){a1=-1.5;z1=-.1}if(w.buch){a0=a1=-1.150;z0=-.3;z1=.3}if(w.tuck){a0=a1=-.8-.25*sin(t*4+i)}if(w.hark){a0=-1+.3*sin(t*2);a1=-1.1+.3*sin(t*2);rx=.2}if(w.lie){rx=-PI/2;y=.22}if(w.panik){a0=-2.900;a1=-2.700;z0=.5+.4*sin(t*17+i);z1=-z0}if(w.lach){rx=.25+.18*sin(t*15+i);a0=a1=-.8;z0=-.5;z1=.5}
    W.copy(M4(o.x,o.y+(w.gy||0),o.z,0,o.yaw||0,0,sc));if(w.m)W.multiply(w.m);W.multiply(M4(0,y,0,rx,0,rz));
-   if(d>900&&!w.sit){if(q.nf<n)q.f.setMatrixAt(q.nf++,W);return}
+   if(d>576&&!w.sit){if(q.nf<n)q.f.setMatrixAt(q.nf++,W);return}
    const U=w.bow?B_.copy(W).multiply(M4(0,.72,0,w.bow)).multiply(M4(0,-.72,0)):W;q.b.setMatrixAt(q.nb,U);q.a.setMatrixAt(q.nb*2,A.copy(U).multiply(M4(.3,1.370,0,a0,0,z0)));q.a.setMatrixAt(q.nb*2+1,A.copy(U).multiply(M4(-.3,1.370,0,a1,0,z1)));q.nb++;
    for(const[e,r]of[[1,l0],[-1,l1]]){A.copy(W).multiply(M4(e*.125,.68,0,r));if(w.sit){q.l1.setMatrixAt(q.ns,A);q.l2.setMatrixAt(q.ns++,A.multiply(M4(0,-.34,0,1.26+.1*sin(t*1.3+i+e))))}else q.l.setMatrixAt(q.nt++,A)}},
   fertig(){for(const q of L)for(const[o,c]of[[q.b,q.nb],[q.a,q.nb*2],[q.l,q.nt],[q.l1,q.ns],[q.l2,q.ns],[q.f,q.nf]]){o.count=c;o.visible=c>0;if(c)o.instanceMatrix.needsUpdate=true}}}}
