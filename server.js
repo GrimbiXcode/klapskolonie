@@ -176,11 +176,11 @@ function nachricht(s, roh) {
   if (m.t === 'ade') { s.ade = true; s.ws.close(1000); return; }
   if (m.t !== 'p' || !m.d || typeof m.d !== 'object' || Array.isArray(m.d)) return;
   const neu = [];
-  for (const k of Object.keys(m.d).slice(0, 24)) {
+  for (const k of Object.keys(m.d).slice(0, 32)) {
     if (!/^[a-z][a-z0-9]{0,7}$/.test(k)) continue;
     const v = m.d[k], alt = s.da.get(k);
     if (v === null) { if (alt === undefined) continue; s.da.delete(k); s.groesse -= alt.length; neu.push(k); continue; }
-    const j = JSON.stringify(v); if (j === alt || s.da.size >= 24 && alt === undefined) continue;
+    const j = JSON.stringify(v); if (j === alt || s.da.size >= 32 && alt === undefined) continue;
     if (s.groesse + j.length - (alt ? alt.length : 0) > 6000) continue;
     s.groesse += j.length - (alt ? alt.length : 0); s.da.set(k, j); neu.push(k);
     if (k === 'p' && Array.isArray(v)) {

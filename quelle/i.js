@@ -6,7 +6,7 @@ const segD=(x,z,a,b,c,d)=>{const dx=c-a,dz=d-b,t=clamp(((x-a)*dx+(z-b)*dz)/(dx*d
 const lrX=z=>{let i=1;while(i<LRD.length-1&&LRD[i][1]<z)i++;return lerp(LRD[i-1][0],LRD[i][0],clamp((z-LRD[i-1][1])/(LRD[i][1]-LRD[i-1][1]),0,1))};
 const lrD=(x,z)=>{let m=99;for(let i=1;i<LRD.length;i++)m=min(m,segD(x,z,...LRD[i-1],...LRD[i]));return m};
 // Strassen: x0,z0,x1,z1,halbe Breite. Ring = Tramlinie
-const RGX=68,RG0=504,RG1=808,STRS=[[0,500,0,812,4],[-RGX,RG0,RGX,RG0,4.5],[RGX,RG0,RGX,RG1,4.5],[-RGX,RG1,RGX,RG1,4.5],[-RGX,RG0,-RGX,RG1,4.5],[-64,636,64,636,4],[-20,566,20,566,16],[6,522.500,62,522.500,3],[-6,522.500,-62,522.500,3],[9,603.500,62,603.500,3.500],[-9,603.500,-62,603.500,3.500],[72,562,160,562,8],[70,700,168,700,4.500],[-70,562,-150,562,3.500],[72,741,150,741,3],[-172,727,-72,727,3],[-130,690,-130,765,4],[14,735,4,735,6],[-14,735,-4,735,6]];
+const RGX=68,RG0=504,RG1=808,STRS=[[0,500,0,812,4],[-RGX,RG0,RGX,RG0,4.5],[RGX,RG0,RGX,RG1,4.5],[-RGX,RG1,RGX,RG1,4.5],[-RGX,RG0,-RGX,RG1,4.5],[-64,636,64,636,4],[-20,566,20,566,16],[6,522.500,62,522.500,3],[-6,522.500,-62,522.500,3],[9,603.500,62,603.500,3.500],[-9,603.500,-62,603.500,3.500],[72,562,160,562,8],[70,700,168,700,4.500],[-70,562,-150,562,3.500],[72,741,150,741,3],[-172,727,-72,727,3],[-130,690,-130,765,4],[14,735,4,735,6],[-14,735,-4,735,6],[-262,727,-172,727,3.5]];
 const aufStr=(x,z)=>z>LZW?z<505?lrD(x,z)<4.3:STRS.some(s=>abs(x-clamp(x,min(s[0],s[2]),max(s[0],s[2])))<=(s[0]===s[2]?s[4]:0)&&abs(z-clamp(z,min(s[1],s[3]),max(s[1],s[3])))<=(s[1]===s[3]?s[4]:0)):false;
 // Stadtteile: Name, Mittelpunkt, Bereich
 const BEZ=[['Kuhweid',0,420,-184,341,184,498],['Altstadt',0,565,-64,498,64,632],['Bahnhofquartier',118,562,64,498,184,640],['Sonnenhalde',-120,562,-184,498,-64,640],['Käseviertel',120,715,64,640,184,830],['Blockhausen',0,730,-64,632,64,830],['Chilbiplatz',-125,725,-184,640,-64,830],['Klapsalp',0,1000,-184,896,184,1300]],bezI=(x,z)=>BEZ.findIndex(b=>x>=b[3]&&z>=b[4]&&x<b[5]&&z<b[6]);
@@ -32,7 +32,9 @@ const landR=(x,z)=>{ // ohne Hausplätze
  h+=9*sst(78,112,-x)*sst(500,520,z)*sst(640,618,z);                                             // Sonnenhalde
  h+=15*sst(84,158,x)*sst(645,662,z)*sst(800,770,z);                                             // Käsegasse am Hang
  const rim=max(sst(166,204,ax+4*sin(z*.05)),sst(815,848,z));h+=rim*(24+7*sin(x*.07+z*.05)+4*sin(z*.13-x*.03));
- h=lerp(h,-22,sst(214,238,ax));if(x>150&&z>670&&z<715)h=lerp(h,grSY(x),sst(8,4.500,abs(z-grSZ(x)))*sst(156,166,x)*sst(262,252,x));return h};
+ h=lerp(h,-22,sst(214,238,ax));if(x>150&&z>670&&z<715)h=lerp(h,grSY(x),sst(8,4.500,abs(z-grSZ(x)))*sst(156,166,x)*sst(262,252,x));
+ if(x<-155&&x>-250&&z>714&&z<740)h=lerp(h,12,sst(11,6,abs(z-727))*sst(-160,-172,x));                      // Einschnitt zum Flughafen
+ return h};
 for(const h of HAUS)h.y=landR(h.x,h.z);
 function rawW(x,z){let h=landR(x,z);if(z>400)for(const q of HAUS){const d=hypot(max(0,abs(x-q.x)-q.X),max(0,abs(z-q.z)-q.Z));if(d<7)h=lerp(h,q.y,sst(7,2.600,d))}return z<376?lerp(rawL(x,z),h,sst(LZW,376,z)):h}
 const HWG=new Float32Array((LNX+1)*(LNW+1));for(let j=0;j<=LNW;j++)for(let i=0;i<=LNX;i++)HWG[j*(LNX+1)+i]=rawW(LX0+i*LGS,LZW+j*LGS);

@@ -99,6 +99,11 @@ Der Wasserstand hat drei Stufen (`NLV`) und wandert mit 0,45 m/s aus der gemeins
 
 Hannes’ Bauch (Kapitel «Hannes hat Hunger») liegt im selben Raum, ist aber nur über die Klappe auf dem Bagger erreichbar. Das Tor von Stollen Null bleibt zu, der Dungeon dahinter ist noch offen.
 
+## Flughafen Klapswil
+Der Heimathafen von Klaps Air, auf einem Damm im Meer westlich von Klapswil und offen zusammen mit der Stadt. Die Strasse geht hinter dem Chilbiplatz durch den Fels weiter, vom Chilbiplatz fährt auch ein Shuttle. Lage, Gelände, Flugbahn und Gepäckband stehen als reine Daten in `quelle/flugr.js`, Bauten, Mechaniken, Ereignisse und Geschichte in `quelle/flug.js`, die Einrichtung des Terminals in `quelle/raum_flug.js`, der Plan mit Karte in `quelle/plan/flughafen.md`. `inFl(x, z)` schaltet Boden, Karte und Taste E um. `node quelle/plan/flughafen.mjs` prüft Gelände, Einschnitt und Flugbahn gegen das echte Gelände.
+
+Ein Rundflug beginnt mit dem Ereignis `fhbo` und der Startzeit. Danach rechnet `flAt()` den Ort des Flugzeugs allein aus der gemeinsamen Uhr. Das Anwesenheitsfeld `fl` (`flPack`) trägt die Startzeit für später Dazukommende, dazu den Platz an Bord, die Zahl der Anhänger und das eingewiesene Flugzeug. Die Ereignisse (`apEv`) folgen ebenfalls der Uhr. Modus 62 ist der Rundflug, 63 das Einweisen, 64 der Gepäckschlepper, 65 die Mitfahrt auf einem Anhänger, 66 das Gepäckband.
+
 ## Der Klapsträger
 Über der Klapsalp, hinter Klapswil, brummt eine Wolke. Man sieht sie schon aus der Stadt. Wer die Geschichte von Klapswil beendet hat und mit der Bahn hinauffährt, findet neben dem Schwingplatz einen Greifarm. Wer schon vor dem Umzug an Bord war, darf immer mitfahren (`S.s.vda`). Für alles, was nur am Boden der Alp gilt, `aufAlp()` benutzen statt `P.z>ALZ`. Darin steckt der Klapsträger, die fliegende Basis der Abklatscher (`quelle/traegr.js` Lage und Boden, `quelle/traeger.js` alles andere).
 
