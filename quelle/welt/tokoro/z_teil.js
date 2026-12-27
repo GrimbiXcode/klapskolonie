@@ -2,7 +2,7 @@
 function*tkBau(g){const y=function*(it,a,b){for(let r=it.next();!r.done;r=it.next())yield a+(b-a)*(r.value||0)};
  tMat();yield*y(tLand(g),0,.2);yield*y(tPflanzen(g),.2,.28);yield*y(tAtlas(),.28,.36);yield*y(tBauten(g),.36,.7);
  for(let i=0;i<TBAU.length;i++)yield*y(TBAU[i](g),.7+.28*i/TBAU.length,.7+.28*(i+1)/TBAU.length);
- const m=new T.Mesh(tAlt(),tAtMat());m.receiveShadow=true;g.add(m);yield 1;
+ const m=new T.Mesh(tAlt(),tAtMat(1));m.receiveShadow=true;g.add(m);yield 1;
 }
 const tErst=(L,...a)=>{for(const f of L){const r=f(...a);if(r)return r}return null};
 const WELTTEIL={w:468,tEvTest,ufer:[TX,222,PI],H:tHoch,bau:tkBau,text:()=>jkText(),
