@@ -71,6 +71,9 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 - `WELT.schwer()` gibt den Faktor für die Schwerkraft. Achtung: `P.vy-=…*f()` liest `P.vy`, **bevor** `f` läuft. Eine Grenze gehört darum in den Rückgabewert.
 - `bauFrei` baut ohne feste Körper (bewegte oder gedrehte Teile), `wKam(yaw)` setzt die Kamera neu an. Feste Körper mit `t:2` sind Rampen und brauchen `ya`/`yb`, sonst ist `t:0` richtig.
 - **Grosse Weltteile** melden ihre Teile in einer Anmeldestelle an (`quelle/welt/tokoro/a_kern.js`: `TBAU`, `TTAKT`, `TCTX`, `TKLAPS`, `TMODI`, `TEV`, `TNETZ` …). So lassen sich Dateien unabhängig voneinander bauen, auch gleichzeitig.
+- **Winzig** (`quelle/winzig.js`, Kern): `schrumpfe(sek)`, `klein()`, `P.gr` ist die eigene Grösse, `r.grN` die der Mitspieler. Kamera, Tempo, Sprung und Wandabstand richten sich danach. Feste Abstände in neuem Code mit `P.gr` malnehmen. Modi, in denen man klein bleiben darf, stehen in `kleinOk`.
+- **Innenraum eines Weltteils:** weit draussen auf der gleichen Platte bauen (Tokoro: örtlich x 640, y 200) und nur zeichnen, wenn die Kamera dort ist. Wer nach dem Neuladen drin aufwacht, wird hinausgestellt (`P.tiD`).
+- **Bildatlas Tokoro:** 2048², fast voll. Neue Felder über `TATL` anmelden, bei «Atlas voll» kleiner machen.
 - **Viele Menschen:** `menge(gruppe, trachten, n)` zeichnet sie mit wenigen Aufrufen, in der Ferne mit grober Fassung.
 - `bau` ist ein Generator: nach jedem Stück `yield`, höchstens etwa 10 ms Arbeit dazwischen. `WSTAT.stueck` nennt das längste.
 - Namen aus dem Spiel einfach benutzen, `bauen.mjs` trägt die Importe ein. Sie sind **nur lesbar**: Für `shake` und Ähnliches Setzer in `welt.js` anlegen (`setBebe`). Eigene Namen dürfen im Spiel nicht vorkommen. Beides meldet schon das Bauen.

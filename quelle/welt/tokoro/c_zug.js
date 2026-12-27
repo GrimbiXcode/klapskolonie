@@ -127,9 +127,9 @@ const tzAuf=(s,u)=>{P.tn={s,u,v:max(5,min(12,P.sp)),h:0,vh:0,t:0};P.mode=78;P.vx
 TCTX.push((x,z)=>P.mode<2&&tNah(-86.500,-96.300,33.500)<4.200?{t:'tznu',l:'Auf die Nudel',f:()=>tBogen(()=>tzNP(1,0,.2),.6,1.500,()=>tzAuf(1,0))}:null);
 TMODI[78]=dt=>{const n=P.tn;if(!n){P.mode=0;return}n.t+=dt;const q=tNudel(n.s),zv=9+q[4]*6+(I.dive?3.500:0)+min(0,I.y)*3;n.v=lerp(n.v,zv,1-exp(-dt*1.500));n.s+=n.v*dt;n.u+=(I.x*2.100+q[5]*n.v*n.v*.55-n.u*.5)*dt;
  if(n.h>0||n.vh>0){n.vh-=15*dt;n.h+=n.vh*dt;if(n.h<=0){n.h=n.vh=0;SFX.tznudel();puff(P.x,P.y+.1,P.z,8,2,2)}}else if(I.jp){n.vh=5.600;SFX.jump()}
- const p=tzNP(n.s,n.u,.12+n.h);P.x=TX+p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=1.250+q[4]*.6;P.roll=-n.u*.35;P.sp=n.v;if(Math.random()<dt*14)puff(P.x,P.y,P.z,1,1.200,1.500);
+ const p=tzNP(n.s,n.u,(klein()?-.12:.12)+n.h);P.x=TX+p[0];P.y=p[1];P.z=p[2];P.yaw=p[3];P.pitch=1.250+q[4]*.6;P.roll=-n.u*.35;P.sp=n.v;if(Math.random()<dt*14)puff(P.x,P.y,P.z,1,1.200,1.500);
  if(now>(n.k||0)){n.k=now+.7;SFX.tznudel()}
- if(abs(n.u)>1.280){const e=sign(n.u);P.tn=null;P.mode=0;toAir(1);P.vx=sin(p[3])*n.v*.7-cos(p[3])*e*4;P.vz=cos(p[3])*n.v*.7+sin(p[3])*e*4;P.vy=3;P.tzN=now+1.500;toast('Von der Nudel gerutscht. Passiert den Besten.');return}
+ if(klein())n.u=clamp(n.u,-.4,.4);else if(abs(n.u)>1.280){const e=sign(n.u);P.tn=null;P.mode=0;toAir(1);P.vx=sin(p[3])*n.v*.7-cos(p[3])*e*4;P.vz=cos(p[3])*n.v*.7+sin(p[3])*e*4;P.vy=3;P.tzN=now+1.500;toast('Von der Nudel gerutscht. Passiert den Besten.');return}
  for(const o of TZGA){const d=o.s-n.s;if(d>0&&d<15&&n.wn!==o.i){n.wn=o.i;sag_(tzGO(o),pick(['Da kommt etwas Grosses!','Meins!','Ist das der Pinguin im Menu?']),2.300);SFX.tzstab()}if(abs(d)<.75&&tzStab(o).k>.6&&n.h<.8&&n.u*o.e>-.35){P.tn=null;SFX.tzstab();SFX.squawk();sag_(tzGO(o),pick(['Hab dich!','Zu zäh. Ab in die Suppe!','Der war noch nicht durch.']),2.300);const w=TSTP[7];tBogen(()=>[w[0]+1.500,w[1]+.1,w[2]+.6],2.800,20,()=>{SFX.splash();puff(P.x,P.y+.4,P.z,50,4,5);S.en=min(100,S.en+40);inc('jksuppe');gain(15);toast('In der Suppe. Das war der kürzere Weg.',1)});return}}
  if(n.s>=TNL-.6){P.tn=null;P.mode=0;toAir(0);P.vx=sin(p[3])*n.v*.8;P.vz=cos(p[3])*n.v*.8;P.vy=3.500;P.tzN=now+2;inc('jknudel');gain(30);toast(n.b>2?'Unten. Die Nudel ist jetzt etwas kürzer.':'Unten! '+n.t.toFixed(1)+' Sekunden auf der Nudel',1);if(P.toA&&S.jk===4){inc('jkliefer');SFX.fanfare();confetti(P.x,P.y+2,P.z,40)}}};
 TKAM[78]=()=>8.500;
@@ -200,7 +200,7 @@ TKAM[80]=()=>7.500;TKLM[80]=()=>{P.vx+=sin(P.yaw)*5;P.vz+=cos(P.yaw)*5;puff(P.x,
 
 // ───────── Bau, Karte, Abräumen ─────────
 // Der Kreis der Inselgrenze endet vor dem Stegkopf, darum gilt hier eine eigene
-const tzGrenze=o=>{const x=o.x-TX;if(o.z>195&&o.z<236&&abs(x)<26)return false;const R=219,d=hypot(x,o.z);if(d<R)return false;o.x=TX+x*R/d;o.z*=R/d;return true};
+const tzGrenze=o=>{const x=o.x-TX;if(x>500)return false;if(o.z>195&&o.z<236&&abs(x)<26)return false;const R=219,d=hypot(x,o.z);if(d<R)return false;o.x=TX+x*R/d;o.z*=R/d;return true};
 TBAU.push(function*(g){WELTTEIL.grenze??=tzGrenze;Object.assign(WELTTEIL,{tzKr,TZGA,tzInfo:()=>({...tzZ,st:tzZ.st.k,e:tzZ.st.e,w:tzW,r:TROH}),tzFrei:v=>{for(const o of TZGA)o.fl=v?1e9:-99},tzSeite:s=>(TZGA.find(o=>o.s>s-.5)||TZGA[4]).e*.5}); // für Tests
  tzZ=tzPlan(tzUhr());tzWagen();yield*tzBauZug(g);yield*tzBauNudel(g);yield*tzBauRest(g)});
 TZIEL.push(dot=>{for(const q of tzW)dot(TX+q.x,q.z,'#fff',3,'#d8322f');dot(TX+14,222,'#d8322f',4,'#fff');if(S.jk===2)for(const r of TROH)dot(TX+r[0],r[2],'#ffc22e',5,'#fff');if(S.jk===4&&P.toA)dot(TX-86,-95,'#ffc22e',6,'#fff');if(tEreig(1))dot(TX+TZSW[0],TZSW[1],'#ff6fae',6,'#fff')});
