@@ -3,7 +3,11 @@ const P={x:NEST0[0],y:3.2,z:NEST0[1]+20,vx:0,vy:0,vz:0,yaw:PI,pitch:0,roll:0,mod
 let play=false,now=0,camYaw=PI,camPit=.3,camD=6.5,dragT=-9,build=null,race=null,avatar=null,avKey='';
 const I={x:0,y:0,jump:0,dive:0,act:0,jp:0,dp:0,sp:0};
 const toastBox=$('toasts');
-function toast(t,big){const d=document.createElement('div');d.textContent=t;if(big)d.className='t';toastBox.append(d);while(toastBox.children.length>3)toastBox.firstChild.remove();setTimeout(()=>d.remove(),big?2200:3400)}
+// Kurze grosse Meldungen knallen einzeln über den Pinguin, alles andere klebt als Zettel oben. Lange Texte bleiben länger stehen
+const GRQ=[];let grAn=0;
+function grossZeig(){const t=GRQ.shift();if(t===undefined){grAn=0;return}grAn=1;const d=document.createElement('div'),z=max(2400,1100+t.length*50);d.textContent=t;d.className=t.length>22?'l':t.length>12?'m':'';d.style.animationDuration=z+'ms';$('gross').replaceChildren(d);setTimeout(()=>d.remove(),z);setTimeout(grossZeig,1000)}
+function toast(t,big){t=String(t);if(big&&t.length<=40){if(GRQ.at(-1)!==t)GRQ.push(t);if(GRQ.length>3)GRQ.shift();if(!grAn)grossZeig();return}
+  for(const o of[...toastBox.children])if(o.textContent===t)o.remove();const d=document.createElement('div'),z=clamp(2000+t.length*60,3400,7500);d.textContent=t;if(big)d.className='t';d.style.animationDuration=z+'ms';toastBox.append(d);while(toastBox.children.length>(innerHeight<700?2:3))toastBox.firstChild.remove();setTimeout(()=>d.remove(),z)}
 function fade(fn){$('fade').style.opacity=1;setTimeout(()=>{fn();$('fade').style.opacity=0},380)}
 function gain(n){S.spu[2]+=n;
   S.xp+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts++;SFX.up();toast('Stufe '+S.lvl+'!',1);
