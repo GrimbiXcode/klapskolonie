@@ -153,7 +153,8 @@ function kabTick(dt){const f=P.fe;if(!f){if(!P.feX)feHeim();return}P.feX=0;   //
  const n=st>FEW?floor((st-FEW)/15):-1;if(t>8.500&&f.wn!==n){f.wn=n;SFX.gong();toast('«Turbulenzen. Bitte loslassen.»',1)}
  if(nul&&(P.mode<2||P.mode===4)){P.mode=71;P.vy=1.200;SFX.wupp();inc('jkschweb')}
  if(P.nul_&&!nul){SFX.dumpf();setBebe(.35);SFX.crash()}P.nul_=nul;
- if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
+ if(f.da&&st>FEW+(f.hin>0?45:20)&&!f.rf){f.rf=now;SFX.gong();toast('Landung, sobald es passt.',1)}if(f.rf&&now-f.rf>25&&P.mode===73&&!nul){SFX.gong();toast('«Wagen verstauen. Wir landen jetzt.»',1);kabAb()}   // sonst flöge man mit dem Wagen ewig weiter
+ if(f.rf&&now-f.rf>7&&!f.weg&&P.mode!==73&&!nul)feAnk();
  const s=f.err?'KEIN ZIEL':st<0?'BOARDING '+ceil(-st):f.rf?'LANDUNG, SOBALD ES PASST':f.da?'ZIEL IST DA. SCHLAFEN ERLAUBT.':'ZIEL WIRD GEBAUT '+round(f.q*100)+' %';if(f.an!==s){f.an=s;for(const m of[KANZ,KST]){const{k,x,tx}=m.userData;x.fillStyle='#14182b';x.fillRect(0,0,k.width,k.height);x.fillStyle='#ffc22e';x.fillText(s,256,k.height*.54,490);tx.needsUpdate=true}}
  // Reisende und alles, was nicht festgeschraubt ist
  const env=nul?sin((t-11)/4*PI):0,L=[0,0,0,0];KABM.neu();let red=null;
