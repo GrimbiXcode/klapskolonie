@@ -4,7 +4,7 @@
 const ZSN=['Letzter auf der Scholle','Volleyball','Verstecken als Möbel','Putschauto-Fussball'],ZSH=['Die Scholle zerbröselt. Klaps die anderen hinunter!','Klapsen schlägt den Ball. Im Sprung schmetterst du. Bis fünf.','Die Hälfte ist Möbel. Der Rest klapst Stühle.','Schieb den Cervelat ins andere Tor. Springen gibt Schub.'];
 const ZSD=[90,150,112,120],ZSM=[12,6,12,6],ZSL=20,ZSX=[cos(3.65)*108,1.15,sin(3.65)*108],ZSP=[0,LY,566],ZSB=['Frau Frisch','Herr Nass','Dolores Kalt'];
 // Ab Spiel 4 steht alles in ZSQ: {hin,tick,box,slap0,hit,ctx,ev,modi,ende,raus,klar,kennt}. zsNeu() in zusammen2.js trägt ein Spiel ein
-const ZSQ=[],ZSA=Array(10).fill(null),ZS={g:-1,t0:0,st:0,val:0,back:null,fin:0,gl:0,gt:0,a:0,le:0,ex:0,rob:0,sch:0,mk:0,ruf:-1,box:'',schub:0};
+const ZSQ=[],ZSA=Array(15).fill(null),ZS={g:-1,t0:0,st:0,val:0,back:null,fin:0,gl:0,gt:0,a:0,le:0,ex:0,rob:0,sch:0,mk:0,ruf:-1,box:'',schub:0};
 Object.assign(LBT,{zsmo:'Anderes Möbel'});
 Object.assign(SFX,{
  zgong:()=>{for(const[f,v,d]of[[98,.4,3.4],[147,.22,2.8],[233,.16,2.2],[311,.09,1.5],[466,.05,.9]])tone(f,f*.985,d,v,'sine',0,.004);hiss(2400,.8,.25,.18,700)},
@@ -17,11 +17,11 @@ const zsT=g=>ZSA[g]?ck()-ZSA[g].t0+(ZSA[g].off||0):-1e9,zsDrin=()=>ZS.g>=0,zsIn=
 const zsLeute=g=>{const s=ZSA[g],l=[];if(!s)return l;if(ZS.g===g)l.push(NET.me);for(const r of remotes.values())if(r.zs&&r.zs.g===g&&r.zs.t0===s.t0)l.push(r.id);return l.sort()},zsLeit=g=>zsLeute(g)[0]===NET.me;
 const zsSt=id=>id===NET.me?ZS.st:remotes.get(id)?.zs?.st??9,zsVal=id=>id===NET.me?ZS.val:remotes.get(id)?.zs?.val??0;
 const zsKennt=g=>ZSQ[g]?!!ZSQ[g].kennt():g===0||(g===1?S.s.strand:S.s.auf);
-const zsG=()=>{const g=new T.Group();g.visible=false;scene.add(g);return g},ZGR=Array.from({length:10},zsG); // Eis, Strand, Platz, Chilbi: nur in der Nähe gezeichnet
+const zsG=()=>{const g=new T.Group();g.visible=false;scene.add(g);return g},ZGR=Array.from({length:15},zsG); // Eis, Strand, Platz, Chilbi: nur in der Nähe gezeichnet
 
 // ───────── Klapsgong ─────────
 const ZGO=[[cos(1.78)*(coast(1.78)-10),sin(1.78)*(coast(1.78)-10),1.78],[VBX,VBZ-7.6,PI/2],[7.6,551.5,PI],[CHA[0]+6.6,CHA[1]-CHA[3]/2-3.4,PI/2]].map(([x,z,w],i)=>({i,x,z,y:i?HS(x,z):H(x,z),w:i?w:PI/2-w,t:-9,o:null}));
-function zsGongBau(q){const g=ZGR[q.i],F=i=>['#c8322f','#1f8fd6','#2f7d5b','#7a4fd0','#2f7d5b','#e8542f','#1c2442','#1f8f9a','#5a6fd0','#a045e0'][i];
+function zsGongBau(q){const g=ZGR[q.i],F=i=>['#c8322f','#1f8fd6','#2f7d5b','#7a4fd0','#2f7d5b','#e8542f','#1c2442','#1f8f9a','#5a6fd0','#a045e0','#b8322f','#5d6785','#ffb81c','#c98f25','#1c2442'][i];
  bau(()=>{kFrame(q.x,q.y,q.z,q.i?(q.i===3?0:q.w-PI/2):q.w);for(const s of[-1,1]){kBox(s*1.35,-.6,0,.24,3.5,.24,F(q.i),q.i===6?0:2);kBox(s*1.35,-.6,0,.5,.75,.9,'#5b3a28',0)}kBox(0,2.75,0,3.5,.26,.34,F(q.i),0);kP('box',M4(0,3.01,0,0,0,0,2.4,.14,.26),'#ffc22e')},HFM,g);
  const o=new T.Group(),d=mesh(merge([[cyl(.86,.86,.1,36),'#d9a23a',M4(0,-1.05,0,PI/2)],[new T.TorusGeometry(.86,.07,8,40),'#a86f1c',M4(0,-1.05,0)],[sph(20,12),'#f1c65a',M4(0,-1.05,.05,0,0,0,.27,.27,.12)],[new T.TorusGeometry(.55,.02,6,36),'#a86f1c',M4(0,-1.05,.055)],...[-1,1].map(s=>[cyl(.02,.02,.4,5),'#5b3a28',M4(s*.5,-.2,0)])]),SHINY);
  o.add(d);o.position.set(q.x,q.y+2.75,q.z);o.rotation.y=q.i?(q.i===3?0:q.w-PI/2):q.w;g.add(o);q.o=d;
@@ -190,7 +190,8 @@ function zsBox(){const e=$('zsb'),b=$('zsk');let tx='',bt='',f=null;const g=ZS.g
  e.hidden=!tx;if(tx&&ZS.box!==tx+bt){ZS.box=tx+bt;setT('zst',tx);b.textContent=bt;}ZS.f=f}
 const zsTaste=()=>{if($('zsb').hidden||!ZS.f)return false;ZS.f();return true};
 $('zsk').onclick=zsTaste;
-function zsTick(dt){zsNetz();ygSchiffGong();for(let i=0;i<ZSN.length;i++)ZGR[i].visible=hypot(cam.position.x-ZGO[i].x,cam.position.z-ZGO[i].z)<(i===2?95:120)&&(i===7?cam.position.y<-9:cam.position.y>-9&&cam.position.y<200);
+const zsSicht=i=>{const c=cam.position;return i===7?c.y<-9&&!inU(c.x,c.y,c.z):i===11?inU(c.x,c.y,c.z):i===12?c.y>180:c.y>-9&&c.y<200};
+function zsTick(dt){zsNetz();ygSchiffGong();for(let i=0;i<ZSN.length;i++)ZGR[i].visible=hypot(cam.position.x-ZGO[i].x,cam.position.z-ZGO[i].z)<(i===2?95:120)&&zsSicht(i);
  for(const q of ZGO){const u=now-q.t;q.o.rotation.x=u<5?sin(u*7)*.5*exp(-u*.9):0}
  for(let g=0;g<ZSN.length;g++){const s=ZSA[g];if(!s){if(zsIn(g))zsRaus();continue}const t=zsT(g),leer=!zsLeute(g).length;s.lt=leer?s.lt||now:0;
   if(t>ZSD[g]+3||leer&&now-s.lt>1.5&&(t>0||s.lt&&now-s.lt>3)){if(zsIn(g))zsRaus();zsKlar(0,g);continue}
@@ -203,7 +204,7 @@ function zsTick(dt){zsNetz();ygSchiffGong();for(let i=0;i<ZSN.length;i++)ZGR[i].
  // Robben: man selbst und die anderen
  if(P.mode===67&&avatar){avatar.visible=false;zsRobbe('ich',P.x,P.z,P.yaw,P.y)}for(const r of remotes.values())if(r.mode===67&&!r.weg){r.o.visible=false;zsRobbe(r.id,r.x,r.z,r.yaw,r.y)}
  for(const L of[ZROB,ZMB])for(const[id,m]of L)if(m.zt!==now){m.visible=false;if(id!=='ich'&&!/^b\d$/.test(id)&&!remotes.has(id)){m.removeFromParent();L.delete(id)}}
- ygRest();zsFische(dt);zsGlocke(dt);zeTick(dt);for(const o of ZFI)if(o.an!==now)o.s.g.visible=o.l.g.visible=false;zsBox()}
+ ygRest();zsFische(dt);zsGlocke(dt);zeTick(dt);xKuehe(dt);for(const o of ZFI)if(o.an!==now)o.s.g.visible=o.l.g.visible=false;zsBox()}
 // Klapstaste: Robben werfen, Möbel quietschen. true heisst erledigt
 function zsSlap0(){if(!zsDrin())return false;if(ZSQ[ZS.g]?.slap0?.())return true;if(P.mode===67){if(P.slapCd<=0){P.slapCd=1.15;P.slaps++;const w=clamp(adiff(camYaw,P.yaw),-.7,.7)+P.yaw,v=10.5+clamp(.3-camPit,-.3,.4)*6;act('zs','fi',r2(P.x),r2(P.z),r2(sin(w)*v),r2(cos(w)*v));gain(1)}return true}
  if(zsIn(2)&&zsT(2)<18&&zsD(2).r)return true;if(zmIch()){if(P.slapCd<=0){P.slapCd=1;zmKlaps()}return true}return false}
@@ -211,12 +212,12 @@ function zsHit(){if(P.mode===38)return false;const fx=sin(P.yaw),fz=cos(P.yaw),v
  for(const q of ZGO)if(vor(q.x,q.z,2.7)&&abs(P.y-q.y)<2.2){zsGong(q.i);return true}
  if(ZSQ[ZS.g]&&ZSQ[ZS.g].hit?.(vor))return true;if(zsIn(1)&&ZS.st===1&&zvSchlag())return true;if(zsIn(2)&&zmKlaps())return true;
  if(zsIn(0)&&ZS.st===1){const D=zsD(0),i=D.b.findIndex(b=>!b.st&&vor(b.x,b.z,2.5));if(i>=0){const b=D.b[i],l=hypot(b.x-P.x,b.z-P.z)||1,dx=(b.x-P.x)/l*.6+fx*.4,dz=(b.z-P.z)/l*.6+fz*.4;act('zs','bh',i,r2(dx),r2(dz),r2(8+attr('kla')*.5));gain(5);inc('slap');shake=max(shake,.18);return true}}
- return zeHit(vor)}
+ return xKuhHit(vor)||zeHit(vor)}
 function zsCtx(){if(!zsDrin())return undefined;if(ZSQ[ZS.g])return ZSQ[ZS.g].ctx?.()??null;if(zmIch())return{t:'zsmo',f:()=>{ZS.mk=(ZS.mk+1)%ZMO.length;SFX.plopp();puff(P.x,P.y+.6,P.z,10,2,2);inc('zsmoeb')}};return P.mode===41?undefined:null}
 const evZs=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,h]=e,my=by===NET.me;
  if(k==='lsp'&&zsAutoAn()){const D=ZSA[3].D,q=D&&D.b[0];if(num(a,0,4)===4&&q&&zsLeit(3)&&zsIn(3)){q.vx+=num(b,-1,1)*7;q.vz+=num(c,-1,1)*7}sfxAt('dumpf',CHA[0],CHA[1]);return}
  // Wer den Träger klapst, übernimmt die Glocke. Entschieden wird es beim Getroffenen
- if(k==='slap'&&zsDrin()&&ZSQ[ZS.g]?.hau?.(a,by,my,f))return;
+ if(k==='slap'&&zsDrin()&&ZSQ[ZS.g]?.hau?.(a,by,my,f,b,c,d))return;
  if(k==='slap'&&a===NET.me&&!my&&ZS.gl&&typeof f!=='string'&&remotes.has(by)&&!(P.safe>now)&&P.mode<6){act('zs','gl',by)}
  if(k!=='zs'){evZs(e,by);return}
  const g=num(b,0,ZSN.length-1)|0;if(a==='sp'){if(ZSQ[g]&&ZSA[g])ZSQ[g].ev(c,by,my,d,f,h);return}

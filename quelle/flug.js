@@ -296,7 +296,7 @@ const evFl=onEvent;onEvent=(e,by)=>{const[k,a,b,c]=e,my=by===NET.me;
 
 // ───────── Abgleich, Aussehen, Karte, Takt ─────────
 const flPack=()=>{const a=FLU.t0&&ck()-FLU.t0<FLB+FLT.T;return a||P.mode>61&&P.mode<67?[a?r2(FLU.t0):0,r2(P.fx||0),r2(P.fz||0),P.mode===64?P.fn|0:0,...(P.mode===63?[r2(FK2.x),r2(FK2.z),r2(FK2.yaw%TAU)]:[])]:null};
-function flSync(dt){const c=ck();for(const r of remotes.values()){const p=peersL().find(p=>p.peer===r.id),a=p&&p.presence.fl;r.fl_=Array.isArray(a)?[num(a[0],0,1e11),num(a[1],-13,13),num(a[2],-9,7),num(a[3],0,6)|0]:null;if(!r.fl_)continue;const t=r.fl_[0];if(t>0&&t<=c+5&&c-t<FLB+FLT.T&&(!FLU.t0||c-FLU.t0>FLB+FLT.T||t<FLU.t0-.5))FLU.t0=t;
+function flSync(dt){const c=ck();for(const r of remotes.values()){const p=peersL().find(p=>p.peer===r.id),a=p&&p.presence.fl;r.fl_=Array.isArray(a)?[num(a[0],0,1e11),num(a[1],-13,13),num(a[2],-9,7),num(a[3],0,14)|0]:null;if(!r.fl_)continue;const t=r.fl_[0];if(t>0&&t<=c+5&&c-t<FLB+FLT.T&&(!FLU.t0||c-FLU.t0>FLB+FLT.T||t<FLU.t0-.5))FLU.t0=t;
   if(r.mode===62&&r.o&&flPh()!=='gate'){const q=flWelt(r.fl_[1],r.fl_[2]);r.x=q.x;r.y=q.y;r.z=q.z;r.o.position.copy(q);r.lb.position.set(q.x,q.y+SCALE[r.o.u.st]*1.35+.55,q.z)}
   if(r.mode===64)flZug(r.id,r.x,r.y,r.z,r.yaw,r.fl_[3],dt);
   if(r.mode===63&&a.length>6&&FK2.own!==NET.me){FK2.own=r.id;FK2.t=now;const k=1-exp(-dt*8);FK2.x=lerp(FK2.x,num(a[4],-560,-200),k);FK2.z=lerp(FK2.z,num(a[5],520,880),k);FK2.yaw+=adiff(num(a[6],-9,9),FK2.yaw)*k}}

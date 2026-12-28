@@ -173,7 +173,7 @@ Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel,
 
 ## Zusammen spielen
 
-In zehn Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lang alle im Raum ein, die das Gebiet schon kennen. Mitmachen geht mit dem Knopf, mit **G** oder am Controller mit Steuerkreuz links. Die Rohrpost bringt einen hin und danach an die alte Stelle zurück. Leere Plätze füllen Leute, darum geht alles auch allein. Kern: `quelle/zusammen.js`, die sechs neueren Spiele stehen in `quelle/zusammen2.js`.
+In fünfzehn Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lang alle im Raum ein, die das Gebiet schon kennen. Mitmachen geht mit dem Knopf, mit **G** oder am Controller mit Steuerkreuz links. Die Rohrpost bringt einen hin und danach an die alte Stelle zurück. Leere Plätze füllen Leute, darum geht alles auch allein. Kern: `quelle/zusammen.js`, die neueren Spiele stehen in `quelle/zusammen2.js` und `quelle/zusammen3.js`.
 
 | Gong | Spiel |
 |---|---|
@@ -187,10 +187,15 @@ In zehn Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lan
 | Atlantis, Kuppel | **Statuenfangis:** Wer gefangen wird, erstarrt. Freunde klapsen ihn frei |
 | Skiberg, oben an der Piste | **Seilschaft:** Zu zweit am Seil ins Ziel. Fällt einer, fallen beide |
 | Klaps City, Promenade | **Geldkoffer:** Wer ihn trägt, sammelt Punkte. Ein Klaps nimmt ihn weg |
+| Klapsalp, Schwingplatz | **Schwingfest:** Turnier im Sägemehl. Jeder Treffer schiebt weiter. Der Preis ist eine Kuh, die einem nachläuft |
+| Unartigen-Amt, Halle | **Ausbruch:** Zwei Türen, je zwei Knöpfe, zwei Flossen gleichzeitig. Agenten klapsen einen in die Zelle zurück |
+| Klapsträger, Deck | **Entenjet-Staffel:** Fahnen in der Luft fangen und durch den eigenen Ring fliegen. Enten schiessen sie frei |
+| Grube Goldbraun, Sohle | **Lorenduell:** Klaps stellt die Weiche hinter einem, sie führt in die Friteuse. Drei Leben |
+| Flughafen, Vorfeld | **Zug frisst Zug:** Gepäckschlepper, denen man die Anhänger abklemmt |
 
 Wer gewinnt, trägt die **Wanderglocke**. Sie bimmelt beim Laufen, und wer den Träger klapst, hat sie. Ablegen geht wie bei allem, was man trägt, mit dem Rucksack-Knopf oder **T**. Abgelegte Hüte bleiben am Kleiderhaken im selben Fenster. Gewinne sind Erfahrung und Stäbli, nie Fähigkeitspunkte.
 
-Dazu kommen zehn **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`, `quelle/anlass2.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt) **Reise nach Jerusalem** auf dem Karussell der Chilbi, **Inventur** vor der Fabrik (wer sich vor Santa bewegt, wird etikettiert), **Gruppenfoto** auf der Station (das echte Bild hängt danach an der Tafel), **Schlagseite** auf der Polarfuchs, **Glockenchor** in Atlantis, **Yeti-Fangis** unten auf der Piste und **Blitzer-Gala** an der Promenade.
+Dazu kommen fünfzehn **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`, `quelle/anlass2.js`, `quelle/anlass3.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt), **Reise nach Jerusalem** auf dem Karussell der Chilbi, **Inventur** vor der Fabrik (wer sich vor Santa bewegt, wird etikettiert), **Gruppenfoto** auf der Station (das echte Bild hängt danach an der Tafel), **Schlagseite** auf der Polarfuchs, **Glockenchor** in Atlantis, **Yeti-Fangis** unten auf der Piste, **Blitzer-Gala** an der Promenade, **Alpabzug** auf der Klapsalp (fünf Kühe in den Zug treiben), **Denunziantenstunde** im Amt (jeder Klaps ist ein Formular, der Meistgenannte wird abgeholt), **Halbiert** auf dem Klapsträger (einer läuft, einer klapst), **Heisses Schnitzel** in der Grube und **Überbucht** im Terminal (ein Sitz zu wenig, manchmal wechselt das Gate).
 
 Ein Spiel beginnt mit `act('zs','go',spiel,startzeit)`. Alles Weitere steht im Anwesenheitsfeld `zs`. Unter den Mitspielenden rechnet die kleinste Kennung Ball, Figuren und Ende; fällt sie weg, übernimmt die nächste. Die Ereignisse rechnet `NET.host`.
 

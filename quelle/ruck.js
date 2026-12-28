@@ -56,10 +56,13 @@ const RK={gl:{n:'Wander\u00adglocke',g:'M7 16c0-8 1-11 5-11s5 3 5 11l2 2H5zM10 2
  fu:{n:'Ding auf dem Kopf',g:RUG.hut,t:'Sitzt wie angegossen. Leider.'},
  rk:{n:'Riesen\u00adkostüm',g:RUG.tuch,t:'Eine Nummer zu gross. Oder zwölf.'},
  et:{n:'Etikett',g:'M3 12l9-9h8v8l-9 9zM16 8h.1',t:'Santa merkt es bestimmt nicht.'},
- ye:{n:'Yetifell',g:RUG.tuch,t:'Zurück an den Yeti. Er wartet schon.'}},ruD=k=>RU[k]||RK[k];
+ ye:{n:'Yetifell',g:RUG.tuch,t:'Zurück an den Yeti. Er wartet schon.'},
+ ku:{n:'Preiskuh',g:'M5 8c0-3 3-3 3-1h8c0-2 3-2 3 1l-2 3v4c0 4-2 6-5 6s-5-2-5-6v-4zM10 16h.1M14 16h.1',t:'Läuft dir nach. Klapsen gibt Milch.'},
+ hs:{n:'Heisses Schnitzel',g:RUG.teller,t:'Es zischt. Fallen lassen!'}},ruD=k=>RU[k]||RK[k];
 const ruExtra=()=>{const l=[],f=(an,k,fn)=>{if(an)l.push([k,fn])};f(ZS.gl,'gl',()=>{ZS.gl=0;ZS.gm=0;toast('Diese Stille.')});f(S.ring,'ri',()=>{S.ring=0;ruGar('ri')});
  f(P.kar,'ka',()=>{P.kar=0;SFX.karip()});f(P.dyn,'dy',()=>P.dyn=0);f(P.br?.length,'br',()=>P.br=[]);f(P.mol,'mo',()=>P.mol=0);f(P.gab,'ga',()=>P.gab=null);f(KO_S.on&&KO_S.z>=0,'zu',()=>KO_S.z=-1);f(P.pan>now,'pa',()=>{P.pan=0;SFX.knusper()});f(P.qvW>now,'wo',()=>P.qvW=0);f(P.qvH>now,'fu',()=>P.qvH=0);f(P.trk&&P.mode<5,'rk',()=>P.trk=0);f(ZS.et,'et',()=>ZS.et=0);
- const E=ZE[8];f(E&&zeU(8).an&&E.n===zeU(8).n&&E.y===NET.me&&!E.e,'ye',()=>act('zs','yf','y'));return l};
+ const E=ZE[8];f(E&&zeU(8).an&&E.n===zeU(8).n&&E.y===NET.me&&!E.e,'ye',()=>act('zs','yf','y'));f(ZS.kuh,'ku',()=>{ZS.kuh=0;SFX.muh();toast('Sie geht heim. Ohne sich umzudrehen.')});
+ const H_=ZE[13];f(H_&&zeU(13).an&&H_.n===zeU(13).n&&H_.h===NET.me&&!H_.e,'hs',()=>act('zs','hs','b0'));return l};
 // Kleiderhaken: abgelegte Hüte gehen nicht verloren
 const ruGar=k=>{if(!S.gar.includes(k))S.gar.push(k);dirty=true};
 function ruAn(k){if(!S.gar.includes(k))return;S.gar=S.gar.filter(q=>q!==k);if(k==='ri')S.ring=1;else{if(S.wear>0)ruGar('w'+S.wear);S.wear=ruW=+k.slice(1);P.fa=0}puff(P.x,P.y+.8,P.z,12,2,2);SFX.gate();dirty=true}

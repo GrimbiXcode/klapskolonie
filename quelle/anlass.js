@@ -2,7 +2,7 @@
 // Beginn und Runden folgen der gemeinsamen Uhr. Was dabei entschieden wird, rechnet NET.host und schickt es im Feld zs mit, darum sehen es auch Spätere.
 const ZEN=['Eierwache','Badetuchkrieg','Gemeindeversammlung','Reise nach Jerusalem'],ZET=[[300,100,20],[280,75,110],[330,140,60],[300,118,205]]; // Takt, Dauer, Versatz
 const zeU=i=>{const[T_,d,v]=ZET[i],t=ck()+v,n=floor(t/T_),u=t-n*T_;return{n:n%9973,u,an:u<d}};
-const ZE=[{n:-1,p:0,f:0},{n:-1,L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{n:-1,ja:0,ne:0,w:{},s:0},{n:-1,r:-1,l:[],s:[],e:''}],ZEA=Array(10).fill(-1),ZEQ=[]; // Ab Ereignis 4 steht alles in ZEQ: {neu,tick,pack,lies,hit,ev}, siehe anlass2.js
+const ZE=[{n:-1,p:0,f:0},{n:-1,L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{n:-1,ja:0,ne:0,w:{},s:0},{n:-1,r:-1,l:[],s:[],e:''}],ZEA=Array(15).fill(-1),ZEQ=[]; // Ab Ereignis 4 steht alles in ZEQ: {neu,tick,pack,lies,hit,ev}, siehe anlass2.js
 const zeOrt=[()=>P.x*P.x+P.z*P.z<8100&&P.y>-2,()=>strand(),()=>inL(P.x,P.z)&&P.z<ALZ&&P.y>LY-3,()=>amFest()];
 const zeNah=(x,z,R)=>{const l=[];if(play&&!zsDrin()&&hypot(P.x-x,P.z-z)<R)l.push(NET.me);for(const r of remotes.values())if(!r.weg&&(!r.zs||r.zs.g<0)&&hypot(r.x-x,r.z-z)<R)l.push(r.id);return l.sort()};
 
@@ -12,7 +12,7 @@ const ZEZ=[-34,-4],zeStart=n=>{const a=[1.35,2.45,3.05][n%3],r=coast(a)-9;return
  for(let i=0;i<10;i++)L.push([sph(8,6),'#8d96b0',M4(cos(i*.63)*3.15,.1,sin(i*.63)*3.15,0,i,0,.34,.24,.3)]);const o=mesh(merge(L),FAB);o.position.set(ZEZ[0],H(...ZEZ),ZEZ[1]);ZGR[0].add(o)}
 const ZEE=(()=>{const o=mesh(EGGG,SHINY);o.scale.setScalar(1.35);o.visible=false;scene.add(o);const u=mesh(merge([[new T.SphereGeometry(1,24,8,0,TAU,PI/2,PI/2).scale(.8,1,.8),'#fff6e4']]),SHINY);u.material=u.material.clone();u.material.side=T.DoubleSide;u.scale.setScalar(1.35);u.visible=false;scene.add(u);return{o,u,p:0,w:0,ms:0}})();
 function eiTick(dt,E){const s=ZE[0],an=E.an&&s.n===E.n,W=zeWeg(E.n),da=an&&hypot(cam.position.x-ZEZ[0],cam.position.z-ZEZ[1])<150;ZEE.o.visible=da&&!s.f;ZEE.u.visible=da&&!!s.f;if(!an){ZEE.p=0;ZEE.meins=0;return}
- if(NET.host&&!s.f){let n=0;if(ZS.exv)n++;for(const r of remotes.values())if(r.zs&&r.zs.ex===1)n++;if(n)s.p=min(W,s.p+dt*[0,.62,1.45,2.1,2.6][min(4,n)]);if(s.p>=W)s.f=r2(E.u)}
+ if(NET.host&&!s.f){let n=0;if(ZS.exv)n++;for(const r of remotes.values())if(r.zs&&r.zs.ex&1)n++;if(n)s.p=min(W,s.p+dt*[0,.62,1.45,2.1,2.6][min(4,n)]);if(s.p>=W)s.f=r2(E.u)}
  ZEE.p=s.p<ZEE.p-3?s.p:lerp(ZEE.p,s.p,1-exp(-dt*6));const[x,z]=zeEi(E.n,ZEE.p),g=H(x,z),v=zeStart(E.n),yaw=atan2(ZEZ[0]-v[0],ZEZ[1]-v[1]);
  const d=hypot(P.x-x,P.z-z),nah=play&&!zsDrin()&&!s.f&&d<3&&P.mode<3&&abs(P.y-g)<2;ZS.exv=ZS.ex=nah&&hypot(I.x,I.y)>.2?1:0;
  if(ZS.ex){ZEE.meins+=dt;const ux=sin(yaw),uz=cos(yaw),a=(P.x-x)*ux+(P.z-z)*uz+.8;if(a>0){const q=min(a,dt*6);P.x-=ux*q;P.z-=uz*q}} // Wer schiebt, bleibt hinter dem Ei und rutscht nicht daran vorbei
@@ -88,7 +88,7 @@ function stuhlTick(dt,E){const s=ZE[3],an=E.an&&s.n===E.n,w=zkWinkel(E);ZKG.rota
  if(ZGR[3].visible)for(const b of ZKB){const id='b'+b.i,j=s.s.indexOf(id);if(!s.l.includes(id))continue;if(j>=0&&halt){const[x,z,y]=zkPlatz(j,w);b.x=x;b.z=z;zsFig(3+b.i,0,x,LY+.17,z,y,0,{sit:1},dt)}else{const a=b.i*2.1-E.u*(mu?.95:0)-now*.02,k=5.9;b.sp=0;geh(b,ZKA[0]+cos(a)*k,ZKA[1]+sin(a)*k,6,dt);zsFig(3+b.i,0,b.x,LY+.05,b.z,b.yaw,b.sp,s.e===id?{up:1}:{},dt)}}}
 SFX.zkton=()=>tone(ZKG.ton||523,ZKG.ton||523,.17,.09,'square',0,.008);
 // Wer sitzt, bleibt sitzen, bis die Runde vorbei ist
-function zeSitz(){const s=ZE[3],E=zeU(3);if(!E.an||s.n!==E.n||s.r<0||s.e||zsDrin())return;const i=s.s.indexOf(NET.me);if(i<0||P.mode>2)return;const[x,z,y]=zkPlatz(i,zkWinkel(E));P.mode=0;P.x=x;P.z=z;P.y=LY+.52;P.yaw=y;P.vx=P.vy=P.vz=P.sp=0;I.jp=I.dp=0}
+function zeSitz(){for(let i=4;i<ZEN.length;i++)ZEQ[i].sitz?.(zeU(i),ZE[i]);const s=ZE[3],E=zeU(3);if(!E.an||s.n!==E.n||s.r<0||s.e||zsDrin())return;const i=s.s.indexOf(NET.me);if(i<0||P.mode>2)return;const[x,z,y]=zkPlatz(i,zkWinkel(E));P.mode=0;P.x=x;P.z=z;P.y=LY+.52;P.yaw=y;P.vx=P.vy=P.vz=P.sp=0;I.jp=I.dp=0}
 
 // ── Gemeinsames ──
 const ZEH=['Ein Riesenei! Schiebt es ins grosse Nest.','Klapst Tücher auf die Liegen neben dem Volleyballfeld!','Klapst auf JA oder NEIN beim Brunnen.','Zum Karussell! Wenn die Musik stoppt: hinsetzen.'];
