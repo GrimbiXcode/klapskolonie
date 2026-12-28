@@ -101,7 +101,7 @@ Weitere Schlüssel: `kam()` Kameraabstand und `klapsM()` Klaps in eigenen Modi, 
 - Verfolger rechnet der verfolgte Spieler, frei laufende Gegner der Gastgeber (`NET.host`).
 - Mitfahrende übertragen Fahrzeug und Platz, nicht den Ort. Sonst fahren sie neben der Gondel her.
 - `Math.random` beim Aufbau ist verboten: Die Welt muss bei allen gleich sein. `rng(zahl)` nehmen. Die Reihenfolge in `DING` und `LEU_S` ist eine Netzkennung, darum nur hinten anhängen.
-- **Neues Spiel für mehrere:** in `quelle/zusammen.js` einhängen (Listen `ZSN`, `ZSH`, `ZSD`, `ZSM`, `ZGO`). Gong, Einladung, Rohrpost, Füllfiguren, Leitung und Preise sind dort schon gelöst. Gemeinsame Ereignisse nach Uhr gehören in `quelle/anlass.js`.
+- **Neues Spiel für mehrere:** in `quelle/zusammen.js` einhängen (am einfachsten wie in `quelle/zusammen2.js`: ein Eintrag mit `zsNeu(name, hinweis, dauer, plätze, siegtext, {gong, kennt, hin, tick, box, hit, hau, ev, …})`). Gong, Einladung, Rohrpost, Füllfiguren, Leitung und Preise sind dort schon gelöst. Gemeinsame Ereignisse nach Uhr gehören in `quelle/anlass2.js`, ebenfalls ein Eintrag, mit `zeNeu`. Dinge, die nur während eines Spiels da sind, mit `ygZeig` und `ygMensch` zeigen: Sie verschwinden von selbst. Was in Atlantis sichtbar sein soll und schon beim Laden entsteht, muss in die Liste `keep` in `quelle/y.js`, sonst blendet die Tiefe es aus. Zu zweit prüfen, auch dass jemand mittendrin aussteigt.
 - **Gewinne aus Mehrspielerspielen** sind Stäbli, Erfahrung und die Wanderglocke, nie Fähigkeitspunkte. Wer allein spielt, darf nichts verpassen.
 
 ## Boden, Wasser, Kollision

@@ -164,7 +164,7 @@ const moved=(o,v)=>{const[a,b]=toL(o.x,o.z,SH.old);[o.x,o.z]=toW(a,b);if(v){[o.v
 let hornT=0,lastHold=0;
 function shipMove(dt){
   SH.old={x:SH.x,z:SH.z,yaw:SH.yaw};
-  if(NET.host)shipHost(dt);else{const h=NET.room&&NET.room.peers().find(p=>p.peer===NET.hostId),a=h&&h.presence.sh;if(Array.isArray(a)&&a!==SH.la){SH.la=a;SH.T={x:num(a[0],-170,170),z:num(a[1],-170,170),yaw:num(a[2],-9,9)};SH.v=num(a[3],-3,16);SH.hold=num(a[4],0,60);SH.steam=num(a[5],0,60);SH.i=num(a[6],0,SN_-1)|0}
+  if(ygSchiff(dt));else if(NET.host)shipHost(dt);else{const h=NET.room&&NET.room.peers().find(p=>p.peer===NET.hostId),a=h&&h.presence.sh;if(Array.isArray(a)&&a!==SH.la){SH.la=a;SH.T={x:num(a[0],-170,170),z:num(a[1],-170,170),yaw:num(a[2],-9,9)};SH.v=num(a[3],-3,16);SH.hold=num(a[4],0,60);SH.steam=num(a[5],0,60);SH.i=num(a[6],0,SN_-1)|0}
     const t=SH.T;if(t){t.x+=sin(t.yaw)*SH.v*dt;t.z+=cos(t.yaw)*SH.v*dt;const k=hypot(t.x-SH.x,t.z-SH.z)>14?1:1-exp(-dt*3);SH.x=lerp(SH.x,t.x,k);SH.z=lerp(SH.z,t.z,k);SH.yaw+=adiff(t.yaw,SH.yaw)*k}}
   U.shp.value.set(SH.x,SH.z,cos(SH.yaw),sin(SH.yaw));const dy=SH.yaw-SH.old.yaw;
   if(play&&P.ab){moved(P,1);P.yaw+=dy;camYaw+=dy;moved(cam.position)}
@@ -205,7 +205,7 @@ function crewAI(o,pl,dt){
 
 // ───────── Spieler an Bord ─────────
 function boardCheck(){ // nach der Bewegung: gehört der Spieler zum Schiff?
-  if(P.mode>25||P.mode===3||P.mode===6||P.mode===8||P.mode===5&&!P.ab){P.ab=0;return}const[a,b]=toL(P.x,P.z),was=P.ab,vx=sin(SH.yaw)*SH.v,vz=cos(SH.yaw)*SH.v;P.ab=P.mode>10&&P.mode<14||nearS(P.x,P.z)&&inShip(a,P.y,b)&&(was||P.y>=sgl(a,b,P.y+.3)-.1&&sgl(a,b,P.y+.6)>-50)?1:0;
+  if(P.mode>25&&P.mode!==68||P.mode===3||P.mode===6||P.mode===8||P.mode===5&&!P.ab){P.ab=0;return}const[a,b]=toL(P.x,P.z),was=P.ab,vx=sin(SH.yaw)*SH.v,vz=cos(SH.yaw)*SH.v;P.ab=P.mode>10&&P.mode<14||nearS(P.x,P.z)&&inShip(a,P.y,b)&&(was||P.y>=sgl(a,b,P.y+.3)-.1&&sgl(a,b,P.y+.6)>-50)?1:0;
   if(P.ab&&!was){P.vx-=vx;P.vz-=vz;inc('bord')}else if(!P.ab&&was){P.vx+=vx;P.vz+=vz}
 }
 function pin(x,y,z,yaw){[P.x,P.z]=toW(x,z);P.y=y;P.yaw=SH.yaw+yaw;P.vx=P.vy=P.vz=P.sp=0}

@@ -2,7 +2,7 @@
 // Beginn und Runden folgen der gemeinsamen Uhr. Was dabei entschieden wird, rechnet NET.host und schickt es im Feld zs mit, darum sehen es auch Spätere.
 const ZEN=['Eierwache','Badetuchkrieg','Gemeindeversammlung','Reise nach Jerusalem'],ZET=[[300,100,20],[280,75,110],[330,140,60],[300,118,205]]; // Takt, Dauer, Versatz
 const zeU=i=>{const[T_,d,v]=ZET[i],t=ck()+v,n=floor(t/T_),u=t-n*T_;return{n:n%9973,u,an:u<d}};
-const ZE=[{n:-1,p:0,f:0},{n:-1,L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{n:-1,ja:0,ne:0,w:{},s:0},{n:-1,r:-1,l:[],s:[],e:''}],ZEA=[-1,-1,-1,-1];
+const ZE=[{n:-1,p:0,f:0},{n:-1,L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{n:-1,ja:0,ne:0,w:{},s:0},{n:-1,r:-1,l:[],s:[],e:''}],ZEA=Array(10).fill(-1),ZEQ=[]; // Ab Ereignis 4 steht alles in ZEQ: {neu,tick,pack,lies,hit,ev}, siehe anlass2.js
 const zeOrt=[()=>P.x*P.x+P.z*P.z<8100&&P.y>-2,()=>strand(),()=>inL(P.x,P.z)&&P.z<ALZ&&P.y>LY-3,()=>amFest()];
 const zeNah=(x,z,R)=>{const l=[];if(play&&!zsDrin()&&hypot(P.x-x,P.z-z)<R)l.push(NET.me);for(const r of remotes.values())if(!r.weg&&(!r.zs||r.zs.g<0)&&hypot(r.x-x,r.z-z)<R)l.push(r.id);return l.sort()};
 
@@ -11,8 +11,8 @@ const ZEZ=[-34,-4],zeStart=n=>{const a=[1.35,2.45,3.05][n%3],r=coast(a)-9;return
 {const R=rng(77),L=[];for(let i=0;i<64;i++){const a=R()*TAU,r=2.5+R()*.55;L.push([RBX(.16,.14,1.5+R()*.7),['#8a5a30','#a87444','#6b4526','#c79a5c'][i%4],M4(cos(a)*r,.12+R()*.6,sin(a)*r,(R()-.5)*.4,-a+(R()-.5)*.7,0)])}
  for(let i=0;i<10;i++)L.push([sph(8,6),'#8d96b0',M4(cos(i*.63)*3.15,.1,sin(i*.63)*3.15,0,i,0,.34,.24,.3)]);const o=mesh(merge(L),FAB);o.position.set(ZEZ[0],H(...ZEZ),ZEZ[1]);ZGR[0].add(o)}
 const ZEE=(()=>{const o=mesh(EGGG,SHINY);o.scale.setScalar(1.35);o.visible=false;scene.add(o);const u=mesh(merge([[new T.SphereGeometry(1,24,8,0,TAU,PI/2,PI/2).scale(.8,1,.8),'#fff6e4']]),SHINY);u.material=u.material.clone();u.material.side=T.DoubleSide;u.scale.setScalar(1.35);u.visible=false;scene.add(u);return{o,u,p:0,w:0,ms:0}})();
-function eiTick(dt,E){const s=ZE[0],an=E.an&&s.n===E.n,W=zeWeg(E.n),da=an&&hypot(cam.position.x-ZEZ[0],cam.position.z-ZEZ[1])<150;ZEE.o.visible=da&&!s.f;ZEE.u.visible=da&&!!s.f;ZS.ex=0;if(!an){ZEE.p=0;ZEE.meins=0;return}
- if(NET.host&&!s.f){let n=0;if(ZS.exv)n++;for(const r of remotes.values())if(r.zs&&r.zs.ex)n++;if(n)s.p=min(W,s.p+dt*[0,.62,1.45,2.1,2.6][min(4,n)]);if(s.p>=W)s.f=r2(E.u)}
+function eiTick(dt,E){const s=ZE[0],an=E.an&&s.n===E.n,W=zeWeg(E.n),da=an&&hypot(cam.position.x-ZEZ[0],cam.position.z-ZEZ[1])<150;ZEE.o.visible=da&&!s.f;ZEE.u.visible=da&&!!s.f;if(!an){ZEE.p=0;ZEE.meins=0;return}
+ if(NET.host&&!s.f){let n=0;if(ZS.exv)n++;for(const r of remotes.values())if(r.zs&&r.zs.ex===1)n++;if(n)s.p=min(W,s.p+dt*[0,.62,1.45,2.1,2.6][min(4,n)]);if(s.p>=W)s.f=r2(E.u)}
  ZEE.p=s.p<ZEE.p-3?s.p:lerp(ZEE.p,s.p,1-exp(-dt*6));const[x,z]=zeEi(E.n,ZEE.p),g=H(x,z),v=zeStart(E.n),yaw=atan2(ZEZ[0]-v[0],ZEZ[1]-v[1]);
  const d=hypot(P.x-x,P.z-z),nah=play&&!zsDrin()&&!s.f&&d<3&&P.mode<3&&abs(P.y-g)<2;ZS.exv=ZS.ex=nah&&hypot(I.x,I.y)>.2?1:0;
  if(ZS.ex){ZEE.meins+=dt;const ux=sin(yaw),uz=cos(yaw),a=(P.x-x)*ux+(P.z-z)*uz+.8;if(a>0){const q=min(a,dt*6);P.x-=ux*q;P.z-=uz*q}} // Wer schiebt, bleibt hinter dem Ei und rutscht nicht daran vorbei
@@ -92,21 +92,22 @@ function zeSitz(){const s=ZE[3],E=zeU(3);if(!E.an||s.n!==E.n||s.r<0||s.e||zsDrin
 
 // ── Gemeinsames ──
 const ZEH=['Ein Riesenei! Schiebt es ins grosse Nest.','Klapst Tücher auf die Liegen neben dem Volleyballfeld!','Klapst auf JA oder NEIN beim Brunnen.','Zum Karussell! Wenn die Musik stoppt: hinsetzen.'];
-function zeTick(dt){for(let i=0;i<4;i++){const E=zeU(i),s=ZE[i];if(E.an&&s.n!==E.n&&(NET.host||E.u>2.5)){const r=[{p:0,f:0},{L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{ja:0,ne:0,w:{},s:0},{r:-1,l:[],s:Array(6).fill(''),e:'',gw:-1}][i];Object.assign(s,r,{n:E.n});if(!i)Object.assign(ZEE,{p:0,meins:0,sag:0,bl:0})}
+function zeTick(dt){ZS.ex=0;for(let i=0;i<ZEN.length;i++){const E=zeU(i),s=ZE[i];if(E.an&&s.n!==E.n&&(NET.host||E.u>2.5)){const r=[{p:0,f:0},{L:Array(16).fill(-1),m:{},z:[-1,-1],e:0},{ja:0,ne:0,w:{},s:0},{r:-1,l:[],s:Array(6).fill(''),e:'',gw:-1}][i]||ZEQ[i].neu(E);Object.assign(s,r,{n:E.n});if(!i)Object.assign(ZEE,{p:0,meins:0,sag:0,bl:0})}
   if(E.an&&E.u<9&&s.sg!==E.n&&play&&hat0()<=0&&!zsDrin()&&zeOrt[i]()){s.sg=E.n;SFX.fanf();toast(ZEN[i]+'!',1);toast(i===2?ZVG[zvGes(E.n)][0]+'? '+ZEH[i]:ZEH[i])}
-  if(i===0)eiTick(dt,E);else if(i===1)tuchTick(dt,E);else if(i===2)wahlTick(dt,E);else stuhlTick(dt,E)}}
-const zePack=()=>{const A=[0,1,2,3].map(zeU),a=ZE,o=[0,0,0,0];if(A[0].an&&a[0].n===A[0].n&&a[0].p)o[0]=[a[0].n,r2(a[0].p),a[0].f];if(A[1].an&&a[1].n===A[1].n)o[1]=[a[1].n,a[1].L,Object.entries(a[1].m),a[1].z,a[1].e];if(A[2].an&&a[2].n===A[2].n&&(a[2].ja||a[2].ne||a[2].s))o[2]=[a[2].n,a[2].ja,a[2].ne,a[2].s];if(A[3].an&&a[3].n===A[3].n&&a[3].r>=0)o[3]=[a[3].n,a[3].r,a[3].l,a[3].s,a[3].e];return o.some(q=>q)?o:0};
+  if(i===0)eiTick(dt,E);else if(i===1)tuchTick(dt,E);else if(i===2)wahlTick(dt,E);else if(i===3)stuhlTick(dt,E);else ZEQ[i].tick(dt,E,s,E.an&&s.n===E.n)}}
+const zePack=()=>{const A=[0,1,2,3].map(zeU),a=ZE,o=[0,0,0,0];if(A[0].an&&a[0].n===A[0].n&&a[0].p)o[0]=[a[0].n,r2(a[0].p),a[0].f];if(A[1].an&&a[1].n===A[1].n)o[1]=[a[1].n,a[1].L,Object.entries(a[1].m),a[1].z,a[1].e];if(A[2].an&&a[2].n===A[2].n&&(a[2].ja||a[2].ne||a[2].s))o[2]=[a[2].n,a[2].ja,a[2].ne,a[2].s];if(A[3].an&&a[3].n===A[3].n&&a[3].r>=0)o[3]=[a[3].n,a[3].r,a[3].l,a[3].s,a[3].e];for(let i=4;i<ZEN.length;i++){const E=zeU(i),p=E.an&&ZE[i].n===E.n&&ZEQ[i].pack?.(ZE[i]);o[i]=p?[E.n,...p]:0}return o.some(q=>q)?o:0};
 function zeLies(v){if(NET.host||!Array.isArray(v))return;const T_=q=>typeof q==='string'?q.slice(0,64):'',jetzt=(i,q)=>Array.isArray(q)&&q[0]===zeU(i).n&&zeU(i).an;
  if(jetzt(0,v[0]))Object.assign(ZE[0],{n:v[0][0],p:num(v[0][1],0,200),f:num(v[0][2],0,200)});
  if(jetzt(1,v[1])&&Array.isArray(v[1][1])&&Array.isArray(v[1][2])&&Array.isArray(v[1][3]))Object.assign(ZE[1],{n:v[1][0],L:ZBL.map((_,i)=>num(v[1][1][i],-1,1,-1)|0),m:Object.fromEntries(v[1][2].slice(0,16).filter(Array.isArray).map(q=>[T_(q[0]),num(q[1],0,1)|0])),z:[0,1].map(i=>num(v[1][3][i],-1,15,-1)|0),e:v[1][4]?1:0});
  if(jetzt(2,v[2]))Object.assign(ZE[2],{n:v[2][0],ja:num(v[2][1],0,99)|0,ne:num(v[2][2],0,99)|0,s:num(v[2][3],0,3)|0});
- if(jetzt(3,v[3])&&Array.isArray(v[3][2])&&Array.isArray(v[3][3]))Object.assign(ZE[3],{n:v[3][0],r:num(v[3][1],-1,9,-1)|0,l:v[3][2].slice(0,7).map(T_),s:ZKS.map((_,i)=>T_(v[3][3][i])),e:T_(v[3][4])})}
-function zeHit(vor){if(zsDrin())return false;{const E=zeU(0),s=ZE[0];if(E.an&&s.n===E.n&&!s.f){const[x,z]=zeEi(E.n,ZEE.p);if(ZEE.o.visible&&vor(x,z,2.9)&&abs(P.y-H(x,z))<2){SFX.slap();act('zs','ek');ZEE.meins+=.6;gain(2);shake=max(shake,.15);return true}}}
+ if(jetzt(3,v[3])&&Array.isArray(v[3][2])&&Array.isArray(v[3][3]))Object.assign(ZE[3],{n:v[3][0],r:num(v[3][1],-1,9,-1)|0,l:v[3][2].slice(0,7).map(T_),s:ZKS.map((_,i)=>T_(v[3][3][i])),e:T_(v[3][4])});
+ for(let i=4;i<ZEN.length;i++)if(jetzt(i,v[i])){ZE[i].n=v[i][0];ZEQ[i].lies?.(ZE[i],v[i].slice(1),T_)}}
+function zeHit(vor){if(zsDrin())return false;for(let i=4;i<ZEN.length;i++)if(ZEQ[i].hit?.(vor,zeU(i),ZE[i]))return true;{const E=zeU(0),s=ZE[0];if(E.an&&s.n===E.n&&!s.f){const[x,z]=zeEi(E.n,ZEE.p);if(ZEE.o.visible&&vor(x,z,2.9)&&abs(P.y-H(x,z))<2){SFX.slap();act('zs','ek');ZEE.meins+=.6;gain(2);shake=max(shake,.15);return true}}}
  if(strand()&&tuchKlaps(vor))return true;
  for(const q of ZVK)if(vor(q.x,q.z,2.3)&&abs(P.y-LY)<2){SFX.slap();const E=zeU(2);if(!E.an||E.u>ZVH)toast('Die Urne ist zu. Demokratie hat Öffnungszeiten.');else if(ZS.vn===E.n)toast('Schon abgestimmt. Zweimal geht nur im Ausland.');else{ZS.vn=E.n;act('zs','vo',q.i);SFX.stempel?.();toast(q.i?'Nein gestimmt.':'Ja gestimmt.')}return true}
  if(ZGR[3].visible&&zeU(3).an)for(const b of ZKB)if(ZE[3].l.includes('b'+b.i)&&!ZE[3].s.includes('b'+b.i)&&vor(b.x,b.z,2.3)){SFX.slap();act('zs','jk',b.i);gain(3);return true}
  return false}
-function zeEv(a,b,c,d,by,my){const h=NET.host;
+function zeEv(a,b,c,d,by,my){const h=NET.host;for(let i=4;i<ZEN.length;i++)if(ZEQ[i].ev?.(a,b,c,d,by,my,zeU(i),ZE[i]))return;
  if(a==='ek'){const s=ZE[0];if(h&&zeU(0).an&&!s.f)s.p+=.55}
  else if(a==='bt'){const s=ZE[1],i=num(b,0,15)|0;if(h&&zeU(1).an&&!s.e){const war=s.m[by];s.L[i]=ztRein(by)??0;if(war===undefined&&my)toast('Du bist Team '+ZBNA[s.m[by]]+'.')}else if(my&&s.m[by]===undefined)setTimeout(()=>{const t=ztTeam(NET.me);if(t!==undefined)toast('Du bist Team '+ZBNA[t]+'.')},700)}
  else if(a==='bk'){const o=ZBP[num(b,0,1)|0];o.fl=now+4;ZE[1].z[o.i]=-1;puff(o.x,o.y+.8,o.z,12,3,3);sfxAt('zschrei',o.x,o.z,40);sag_({x:o.x,y:o.y,z:o.z},pick(['Das ist MEINE Liege!','Ich bin seit fünf wach!','Ich hole die Kurverwaltung!']),2.4)}

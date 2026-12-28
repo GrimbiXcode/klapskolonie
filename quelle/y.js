@@ -257,7 +257,7 @@ function atlPose(o,mode,hs,st){const u=o.u,s=SCALE[st];if(mode===14&&!u.ho){u.ho
 
 const amb0=()=>{};let upDone=0;
 function atlTick(dt){
-  if(!upDone){upDone=1;const keep=new Set([hemi,sun,sun.target,sky,PT,SNOW,SHAFT,fishM,DEC,sbM,ATG,avatar,shell,...bubO,...shO]);scene.add(UPG);for(const o of[...scene.children])if(!keep.has(o)&&o!==UPG)UPG.add(o)}
+  if(!upDone){upDone=1;const keep=new Set([hemi,sun,sun.target,sky,PT,SNOW,SHAFT,fishM,DEC,sbM,ATG,avatar,shell,...bubO,...shO,ZGR[7],...ZFI.slice(0,3).map(o=>o.s.g)]);scene.add(UPG);for(const o of[...scene.children])if(!keep.has(o)&&o!==UPG)UPG.add(o)}
   const pl=atPl=plyr(),ac=pl.some(p=>p.z<-120),me=play&&atlOn();
   if(!NET.host)atlSync();if(AT.aw>0){AT.aw-=dt;if(AT.aw<=0){AT.aw=0;if(NET.host)act('aend',AT.r+1);else AT.aw=.01}}
   if(NET.host&&ac)guardAI(pl,dt);

@@ -173,7 +173,7 @@ Plan und Karte: `quelle/plan/australien.md`. Code: `quelle/drunten.js` (Kapitel,
 
 ## Zusammen spielen
 
-In vier Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lang alle im Raum ein, die das Gebiet schon kennen. Mitmachen geht mit dem Knopf, mit **G** oder am Controller mit Steuerkreuz links. Die Rohrpost bringt einen hin und danach an die alte Stelle zurück. Leere Plätze füllen Leute, darum geht alles auch allein. Kern: `quelle/zusammen.js`.
+In zehn Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lang alle im Raum ein, die das Gebiet schon kennen. Mitmachen geht mit dem Knopf, mit **G** oder am Controller mit Steuerkreuz links. Die Rohrpost bringt einen hin und danach an die alte Stelle zurück. Leere Plätze füllen Leute, darum geht alles auch allein. Kern: `quelle/zusammen.js`, die sechs neueren Spiele stehen in `quelle/zusammen2.js`.
 
 | Gong | Spiel |
 |---|---|
@@ -181,10 +181,16 @@ In vier Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lan
 | Strand, Volleyballfeld | **Volleyball**, bis drei gegen drei, auf fünf Punkte |
 | Klapswil, Brunnenplatz | **Verstecken als Möbel:** Wer sucht, hat acht Klapse. Möbel müssen ab und zu husten |
 | Chilbi, Putschautos | **Putschauto-Fussball** mit einem Cervelat, auf fünf Tore |
+| Geschenkfabrik, Hof | **Falsch verpackt:** Zwei Teams tragen Spielzeug zum Packtisch. Geklapste Gegner stecken im Papier und zählen doppelt |
+| Forschungsstation | **Der Betrüger:** Alle sehen aus wie Forscher. Einer klaut fünf Kaffees, die anderen haben je drei Klapse |
+| Polarfuchs, Bug | **Alle ans Steuer:** Jeder hat andere Hebel des echten Schiffs. Dreimal einparken, Falschparker weghupen |
+| Atlantis, Kuppel | **Statuenfangis:** Wer gefangen wird, erstarrt. Freunde klapsen ihn frei |
+| Skiberg, oben an der Piste | **Seilschaft:** Zu zweit am Seil ins Ziel. Fällt einer, fallen beide |
+| Klaps City, Promenade | **Geldkoffer:** Wer ihn trägt, sammelt Punkte. Ein Klaps nimmt ihn weg |
 
 Wer gewinnt, trägt die **Wanderglocke**. Sie bimmelt bei jedem Schritt, und wer den Träger klapst, hat sie. Gewinne sind Erfahrung und Stäbli, nie Fähigkeitspunkte.
 
-Dazu kommen vier **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt) und **Reise nach Jerusalem** auf dem Karussell der Chilbi.
+Dazu kommen zehn **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`, `quelle/anlass2.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt) **Reise nach Jerusalem** auf dem Karussell der Chilbi, **Inventur** vor der Fabrik (wer sich vor Santa bewegt, wird etikettiert), **Gruppenfoto** auf der Station (das echte Bild hängt danach an der Tafel), **Schlagseite** auf der Polarfuchs, **Glockenchor** in Atlantis, **Yeti-Fangis** unten auf der Piste und **Blitzer-Gala** an der Promenade.
 
 Ein Spiel beginnt mit `act('zs','go',spiel,startzeit)`. Alles Weitere steht im Anwesenheitsfeld `zs`. Unter den Mitspielenden rechnet die kleinste Kennung Ball, Figuren und Ende; fällt sie weg, übernimmt die nächste. Die Ereignisse rechnet `NET.host`.
 
