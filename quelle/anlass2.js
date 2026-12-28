@@ -100,4 +100,4 @@ zeNeu('Blitzer-Gala','Rast an der Promenade durch den Blitzer. Je schneller, des
   if(k>best&&o&&ZGR[9].visible){const x=o.x,z=o.z;ynKnips(YFT.rt,[YFB[0]+(x>YF_[0]?2.4:-2.4),PRY+2,z-4.6],[x,(o.y||PRY)+.7,z]);YFT.m.visible=true}
   if(my){ZS.yb=E.n;toast(k+' km/h!',1);gain(6);if(k>best)toast('Neuer Rekord. Bitte lächeln.')}return true}});
 if(!SFX.knips)SFX.knips=()=>{hiss(5200,.05,.3,3);hiss(3000,.09,.25,2,1200,.07)};
-const DISC_YG=['ygpack','yggift','ygkaf','ygentl','yghorn','ygpark','ygstat','ygfrei','ygseil','ygkoff','ynetik','yninv','ynfoto','ynklav','ynschlag','ynchor','ynkrak','ynyeti','ynyfrei','ynblitz'].map(k=>()=>S.s[k]);
+const DISC_YG=['ygpack','yggift','ygkaf','ygentl','yghorn','ygpark','ygstat','ygfrei','ygseil','ygkoff','ynetik','yninv','ynfoto','ynklav','ynschlag','ynchor','ynkrak','ynyeti','ynyfrei','ynblitz','ruab'].map(k=>()=>S.s[k]);

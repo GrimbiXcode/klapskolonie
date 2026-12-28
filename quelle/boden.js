@@ -9,6 +9,7 @@ const BOFX=7800,BOY=100,boIn=x=>x>7600&&x<8000,boSl=id=>{let h=7;for(const c of 
 ORTZ.ruck=ORTZ.ruck||SK.ruck.g;
 ruDef('re','Rechnung',()=>5,'M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500zM9 8h6M9 12h6','Für «diverse Erschütterungen». Gib sie jemandem weiter.');
 ruDef('kk','Krebs mit Krawatte',()=>1,'M12 14m-5 0a5 4 0 1 0 10 0a5 4 0 1 0-10 0M7 12L3 9l2-4 2 3M17 12l4-3-2-4-2 3M12 13l-1.200 4L12 19l1.200-2z','Verhandelt für dich. Hart, aber mit Manieren.');
+[[24,'Grubenhelm','Riecht nach Schnitzel.'],[25,'Flughafenmütze','Darf überall durch. Glaubt sie.'],[26,'Bademantel','Mit Tuch auf dem Kopf.'],[27,'Monsterkapuze','Das Maul ist die Tür.'],[28,'Korkenhut','Hält Fliegen fern. Und Gespräche.'],[29,'Kipphelm','Oben ist, wo der Pfeil hinzeigt. Beide.'],[30,'Fingerhut','Für grosse Köpfe zu klein.'],[32,'Haimelone','Seriös, mit Flosse.']].forEach(([i,n,t])=>ruDef('w'+i,n,()=>1,RUG.hut,t));
 ruDef('w31','Lockenwickler',()=>1,RUG.hut,'Von Herrn Bodenmann. Noch warm.');
 ruDef('me','Mensch',()=>1,'M12 4a3 3 0 1 0 .1 0M6 21v-5a6 6 0 0 1 12 0v5','Ist freiwillig hier. Sagt der Rucksack.');
 Object.assign(LBT,{boreden:'Reden',boraus:'Hinausklettern',boku:'Anklopfen',boku2:'In seinen Rucksack klettern',bobett:'Hinlegen',bolicht:'An der Schnur ziehen',borein:'In den Rucksack klettern',boklo:'Am Rucksack klopfen',boein:'Menschen einpacken'});

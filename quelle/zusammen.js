@@ -47,8 +47,8 @@ let zsBl=0;function zsAugen(v){if(v===zsBl)return;zsBl=v;$('fade').style.opacity
 // ───────── Wanderglocke: Wer den Träger klapst, hat sie ─────────
 const ZGL=merge([[new T.LatheGeometry([[.02,.3],[.16,.29],[.2,.2],[.22,.02],[.3,-.22],[.27,-.22],[.2,0],[.02,.2]].map(p=>new T.Vector2(...p)),24).scale(1,1,.72),'#d9a23a'],[sph(10,8),'#7a4a1c',M4(0,-.24,0,0,0,0,.075)],[new T.TorusGeometry(.29,.055,6,26),'#c8322f',M4(0,.42,-.17,.95,0,0,1,1,1.6)],...[-.17,0,.17].map(x=>[sph(8,6),'#fff6e2',M4(x,.24-abs(x)*.5,.155,0,0,0,.035)])]);SHARED.add(ZGL);
 function zsAnhang(o,an){if(!o)return;let m=o.u.zgl;if(an&&!m){m=o.u.zgl=mesh(ZGL,SHINY);m.position.set(0,o.u.st?.58:.34,o.u.st?.44:.4);m.scale.setScalar(o.u.st?1:.7);(o.u.b||o).add(m)}if(m){m.visible=!!an;if(an)m.rotation.z=sin(now*7)*.16}}
-function zsGlocke(dt){zsAnhang(avatar,ZS.gl);if(ZS.gl&&play){if(P.mode<2&&P.sp>1&&now>ZS.gt){ZS.gt=now+.36;SFX.zbim()}ZS.gm=(ZS.gm||0)+dt;if(ZS.gm>60){ZS.gm=0;if(remotes.size){geld(3);toast('Glockengeld: 3 Stäbli')}}}
- for(const r of remotes.values()){const an=r.zs&&r.zs.gl;zsAnhang(r.o,an);if(an&&r.mode<2&&r.sp>1&&now>(r.zbt||0)){r.zbt=now+.36;sfxAt('zbim',r.x,r.z,45)}}}
+function zsGlocke(dt){zsAnhang(avatar,ZS.gl);if(ZS.gl&&play){if(P.mode<2&&P.sp>1&&now>ZS.gt){ZS.gt=now+.75;SFX.zbim()}ZS.gm=(ZS.gm||0)+dt;if(ZS.gm>60){ZS.gm=0;if(remotes.size){geld(3);toast('Glockengeld: 3 Stäbli')}}}
+ for(const r of remotes.values()){const an=r.zs&&r.zs.gl;zsAnhang(r.o,an);if(an&&r.mode<2&&r.sp>1&&now>(r.zbt||0)){r.zbt=now+.75;sfxAt('zbim',r.x,r.z,45)}}}
 
 // ───────── Figuren: Leute, die leere Plätze füllen ─────────
 const ZFI=[[4,2],[1,6],[6,3],[3,7],[0,8],[5,1],[2,9]].map(([a,b],i)=>{const s=rigB(BADH[a]),l=rigB(leutG(b));for(const r of[s,l]){r.g.visible=false;scene.add(r.g)}return{i,s,l,r:s,sc:1,x:0,y:0,z:0,yaw:0,sp:0,ph:i,an:0}});
@@ -222,7 +222,7 @@ const evZs=onEvent;onEvent=(e,by)=>{const[k,a,b,c,d,f,h]=e,my=by===NET.me;
  const g=num(b,0,ZSN.length-1)|0;if(a==='sp'){if(ZSQ[g]&&ZSA[g])ZSQ[g].ev(c,by,my,d,f,h);return}
  if(a==='go'){const t0=num(c,0,1e11),s=ZSA[g],off=my?0:num(d,0,1e11,ck())-ck();if(abs(off)>90)return;ZGO[g].t=now;sfxAt('zgong',ZGO[g].x,ZGO[g].z,120);if(t0-ck()-off>ZSL+4||t0<ck()+off-2||s&&zsT(g)<ZSD[g]&&s.t0<=t0)return;if(s)zsKlar(0,g);ZSA[g]={t0,by,off};if(zsIn(g))ZS.t0=t0}
  else if(a==='gk'){ZGO[g].t=now;if(!my)sfxAt('zgong',ZGO[g].x,ZGO[g].z,90)}
- else if(a==='gl'){const an=b===NET.me;if(an&&!ZS.gl){inc('zsglo');SFX.zbim();if(!my)toast('Du hast die Glocke!',1)}else if(!an&&ZS.gl){toast(zsWer(b)+' hat jetzt die Glocke.');SFX.zbim()}ZS.gl=an?1:0;ZS.gm=0}
+ else if(a==='gl'){const an=b===NET.me;if(an&&!ZS.gl){inc('zsglo');SFX.zbim();if(!my)toast('Du hast die Glocke!',1);toast(touch?'Zu laut? Ablegen: Rucksack-Knopf oben links.':gerA==='pad'?'Zu laut? Ablegen: Steuerkreuz rechts.':'Zu laut? Ablegen: Taste T.')}else if(!an&&ZS.gl){toast(zsWer(b)+' hat jetzt die Glocke.');SFX.zbim()}ZS.gl=an?1:0;ZS.gm=0}
  else if(a==='fi'){const x=num(b,-200,200),z=num(c,-200,200);if(ZSA[0]&&hypot(x-ZSX[0],z-ZSX[2])<20)zsWurf(x,z,num(d,-16,16),num(f,-16,16))}
  else if(a==='bh'){if(!ZSA[0])return;const o=zsD(0).b[num(b,0,2)|0];if(!o)return;fxSlap(o);if(zsIn(0)&&zsLeit(0)&&!o.st)zsStoss(o,num(c,-1,1),num(d,-1,1),num(f,0,14))}
  else if(a==='vh'){const s=ZSA[1];if(!s||!s.K||my||!zsIn(1)||!zsLeit(1))return;const K=s.K,w=num(h,0,1)|0,D=s.D;if(D.e||num(b,0,1e6)!==K[10]||K[6]===2||zvTeam(D,by)!==w)return;zvSchuss(K,clamp(num(c,-90,-30),VBX+(w?-7.6:1),VBX+(w?-1:7.6)),num(d,VBZ-3.8,VBZ+3.8),num(f,.7,1.6),w)}

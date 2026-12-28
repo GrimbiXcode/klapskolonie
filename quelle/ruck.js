@@ -42,7 +42,30 @@ function ruFluss(){for(const k in RUA){const c=RUA[k](),v=S[k]|0;if(v>=c&&ruPut(
 function ruGib(k,n=1){if(RUA[k]){const a=min(n,max(0,RUA[k]()-(S[k]|0)));S[k]=(S[k]|0)+a;n-=a}if(n>0&&k[0]==='h'&&!S.hd){S.hd=+k[1];n--}if(n>0)n-=ruPut(k,n);dirty=true;if(n>0)ruWirf([[k,n]]);return n}
 
 // ───────── Am Körper ─────────
-const ruKoerper=()=>{const l=[];if(S.hd)l.push(['h'+S.hd,()=>S.hd=0]);if(S.gk)l.push(['s'+S.gk,()=>S.gk=0]);if(S.wear>0)l.push(['w'+S.wear,()=>{S.wear=0;ruW=0}]);if(P.tu)l.push(['t'+P.tu,()=>P.tu=0]);if(P.bd&&P.mode!==28)l.push(['b'+P.bd,()=>P.bd=0]);if(P.rol&&P.mode===30)l.push(['ro',()=>{P.rol=0;P.mode=0;P.roll=P.pitch=0}]);if(P.gl)l.push(['g'+P.gl,()=>P.gl=0]);P.es.forEach((k,i)=>l.push(['e'+k,()=>P.es.splice(i,1)]));if(P.zw)l.push(['zw',()=>P.zw--]);return l.filter(q=>RU[q[0]])};
+// Alles, was man an sich hat, lässt sich ablegen. Neues hier eintragen: [Schlüssel, Ablegen]. Schlüssel aus RK lassen sich nicht einpacken
+const RK={gl:{n:'Wander\u00adglocke',g:'M7 16c0-8 1-11 5-11s5 3 5 11l2 2H5zM10 20h4M12 3v2',t:'Bimmelt bei jedem Schritt. Wer gewinnt, bekommt sie wieder.'},
+ ri:{n:'Fussring',g:'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',t:'Von der Forschung. Leuchtet.'},
+ ka:{n:'Kari',g:'M5 14c0-5 4-8 8-8l5 3-3 2c1 5-3 8-6 8s-4-2-4-5zM11 10h.1',t:'Fliegt zurück ins Nest.'},
+ dy:{n:'Dynamit',g:'M8 9h8v12H8zM8 13h8M12 9c0-4 4-2 4-6',t:'Ganz sanft hinlegen.'},
+ br:{n:'Brocken',g:'M4 16l3-8 6-3 6 5 1 7-6 3H7z',t:'Panade am Stück.'},
+ mo:{n:'Maulwurf',g:'M5 18c0-9 3-12 7-12s7 3 7 12zM9 11h.1M15 11h.1M12 14v1',t:'Schwimmt zurück.'},
+ ga:{n:'Geschenk',g:RUG.fund,t:'Für jemanden mit Gefühl.'},
+ zu:{n:'Zutat',g:RUG.teller,t:'Der Koch schaut schon.'},
+ pa:{n:'Panade',g:RUG.teller,t:'Knusprig. Schützt noch ein wenig.'},
+ wo:{n:'Wolle',g:'M7 16a4 4 0 0 1-1-8 5 5 0 0 1 9-2 4 4 0 0 1 4 7 4 4 0 0 1-5 4 5 5 0 0 1-7-1z',t:'Kratzt.'},
+ fu:{n:'Ding auf dem Kopf',g:RUG.hut,t:'Sitzt wie angegossen. Leider.'},
+ rk:{n:'Riesen\u00adkostüm',g:RUG.tuch,t:'Eine Nummer zu gross. Oder zwölf.'},
+ et:{n:'Etikett',g:'M3 12l9-9h8v8l-9 9zM16 8h.1',t:'Santa merkt es bestimmt nicht.'},
+ ye:{n:'Yetifell',g:RUG.tuch,t:'Zurück an den Yeti. Er wartet schon.'}},ruD=k=>RU[k]||RK[k];
+const ruExtra=()=>{const l=[],f=(an,k,fn)=>{if(an)l.push([k,fn])};f(ZS.gl,'gl',()=>{ZS.gl=0;ZS.gm=0;toast('Diese Stille.')});f(S.ring,'ri',()=>{S.ring=0;ruGar('ri')});
+ f(P.kar,'ka',()=>{P.kar=0;SFX.karip()});f(P.dyn,'dy',()=>P.dyn=0);f(P.br?.length,'br',()=>P.br=[]);f(P.mol,'mo',()=>P.mol=0);f(P.gab,'ga',()=>P.gab=null);f(KO_S.on&&KO_S.z>=0,'zu',()=>KO_S.z=-1);f(P.pan>now,'pa',()=>{P.pan=0;SFX.knusper()});f(P.qvW>now,'wo',()=>P.qvW=0);f(P.qvH>now,'fu',()=>P.qvH=0);f(P.trk&&P.mode<5,'rk',()=>P.trk=0);f(ZS.et,'et',()=>ZS.et=0);
+ const E=ZE[8];f(E&&zeU(8).an&&E.n===zeU(8).n&&E.y===NET.me&&!E.e,'ye',()=>act('zs','yf','y'));return l};
+// Kleiderhaken: abgelegte Hüte gehen nicht verloren
+const ruGar=k=>{if(!S.gar.includes(k))S.gar.push(k);dirty=true};
+function ruAn(k){if(!S.gar.includes(k))return;S.gar=S.gar.filter(q=>q!==k);if(k==='ri')S.ring=1;else{if(S.wear>0)ruGar('w'+S.wear);S.wear=ruW=+k.slice(1);P.fa=0}puff(P.x,P.y+.8,P.z,12,2,2);SFX.gate();dirty=true}
+function ruAb(q){const k=q[0],a=k[0];if(k in RUA){const n=S[k]|0;S[k]=0;ruWirf([[k,n]])}else if(RK[k])q[1]();else if(a==='w'){q[1]();ruGar(k)}else{q[1]();ruWirf([[k,1]])}SFX.swing();puff(P.x,P.y+.8,P.z,8,2,2);inc('ruab');dirty=true}
+const ruHand=()=>Object.keys(RUA).filter(k=>S[k]>0).map(k=>[k,()=>S[k]=0,S[k]|0]);
+const ruKoerper=()=>{const l=ruExtra();if(S.hd)l.push(['h'+S.hd,()=>S.hd=0]);if(S.gk)l.push(['s'+S.gk,()=>S.gk=0]);if(S.wear>0)l.push(['w'+S.wear,()=>{S.wear=0;ruW=0}]);if(P.tu)l.push(['t'+P.tu,()=>P.tu=0]);if(P.bd&&P.mode!==28)l.push(['b'+P.bd,()=>P.bd=0]);if(P.rol&&P.mode===30)l.push(['ro',()=>{P.rol=0;P.mode=0;P.roll=P.pitch=0}]);if(P.gl)l.push(['g'+P.gl,()=>P.gl=0]);P.es.forEach((k,i)=>l.push(['e'+k,()=>P.es.splice(i,1)]));if(P.zw)l.push(['zw',()=>P.zw--]);return l.filter(q=>ruD(q[0]))};
 let ruW=0; // zuletzt gesehene Verkleidung
 function ruRein(q){if(ruPut(q[0],1)){q[1]();SFX.swing();inc('ruein');return true}SFX.no();toast(rk('ruck')?'Der Rucksack ist voll.':'Dafür brauchst du einen Rucksack.');return false}
 const ruVerb=k=>{const a=k[0];return RUA[k]?'':a==='e'?inG(P.x,P.z)&&P.es.length<tabC()?'In die Flossen':'Essen':a==='g'?k==='gs'?'Trinken':'Schlecken':a==='w'?'Anziehen':a==='h'?'In die Flosse':a==='f'?'':k==='kr'?'Freilassen':k==='zw'?'Aufwecken':k==='re'?'Weitergeben':k==='kk'?'Verhandeln lassen':'Herausnehmen'};
@@ -188,7 +211,7 @@ function ruckTick(dt){
  if(!play)return;
  if(ruLv!==rk('ruck')){if(!ruLv)setTimeout(()=>toast(touch?'Dein Rucksack ist oben links.':gerA==='pad'?'Dein Rucksack: Steuerkreuz rechts':'Dein Rucksack: Taste T'),500);ruLv=rk('ruck')}
  // Neue Verkleidung angezogen: die alte kommt in den Rucksack
- if((S.wear|0)!==ruW){if(ruW>0&&S.wear>0&&rk('ruck')&&!ruCnt('w'+ruW)&&ruPut('w'+ruW,1))toast(RU['w'+ruW].n+' eingepackt.');ruW=S.wear|0}
+ if((S.wear|0)!==ruW){if(ruW>0&&S.wear>0&&!ruCnt('w'+ruW)){if(rk('ruck')&&ruPut('w'+ruW,1))toast(RU['w'+ruW].n+' eingepackt.');else ruGar('w'+ruW)}S.gar=S.gar.filter(k=>k!=='w'+S.wear);ruW=S.wear|0}
  if(P.rol&&P.mode===30&&P.z>LZW){const v=P.sp;if(v>4.5){const o=ruNah(1);if(o){ruHau(o,P.vx,P.vz,5);inc('rkegel')}}}
  if(S.hd===3)P.hz=max(0,P.hz-dt*3);
  if(now<ruT)return;ruT=now+.3;ruFluss();
@@ -206,21 +229,22 @@ let zbT=0;function zbTick(){if(!play||!S.zb||now<zbT||S.fi<capFi()||S.zn.length>
 const zbHtml=()=>S.zb?`<h3>Znünibox · ${S.zn.length} von ${ZBN}</h3><div class="rg">${S.zn.map((k,i)=>`<button class="rf" data-z="${i}" aria-label="${k==='fi'?'Fisch':FON[+k[1]]} essen">${ruSvg(k)}<b>${k==='fi'?'Fisch':FON[+k[1]]}</b></button>`).join('')}${'<div class="rf leer"></div>'.repeat(ZBN-S.zn.length)}</div><p>Antippen zum Essen. Mit der Box wirst du langsamer hungrig.</p>${(S.fi>0||P.es.length)&&S.zn.length<ZBN?'<div class="row"><button data-a="zin">Essen einpacken</button></div>':''}`:'';
 
 // ───────── Fenster ─────────
-let ruSel=null,ruHtml='';const ruSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${RU[k].g}"/></svg>`;
-function ruKnopf(){const b=$('brk'),r=rk('ruck');b.hidden=!r&&!S.hd&&!S.zb;setT('rkn',r?S.ru.length+'/'+ruN():S.zb?S.zn.length+'/'+ZBN:'');b.classList.toggle('voll',!!r&&S.ru.length>=ruN());b.classList.toggle('pl',now-ruPl<.5)}
-function ruZeig(){const n=ruN(),kb=ruKoerper(),z=(q,i,w)=>`<button class="rf" data-${w}="${i}" aria-pressed="${ruSel===w+i}">${ruSvg(q[0])}<b lang="de">${RU[q[0]].n}</b>${q[1]>1?`<i>${q[1]}</i>`:''}</button>`;
+let ruSel=null,ruHtml='';const ruSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ruD(k).g}"/></svg>`;
+const ruNix=()=>!rk('ruck')&&!S.hd&&!S.zb&&!S.gar.length&&!ruKoerper().length;
+function ruKnopf(){const b=$('brk'),r=rk('ruck');b.hidden=ruNix();b.setAttribute('aria-label',r?'Rucksack':'Ablegen');setT('rkn',r?S.ru.length+'/'+ruN():S.zb?S.zn.length+'/'+ZBN:'');b.classList.toggle('voll',!!r&&S.ru.length>=ruN());b.classList.toggle('pl',now-ruPl<.5)}
+function ruZeig(){const n=ruN(),kb=[...ruKoerper(),...ruHand()],z=(q,i,w)=>`<button class="rf" data-${w}="${i}" aria-pressed="${ruSel===w+i}">${ruSvg(q[0])}<b lang="de">${ruD(q[0]).n}</b>${q[1]>1?`<i>${q[1]}</i>`:''}</button>`;
  if(ruSel&&!(ruSel[0]==='k'?kb[ruSel.slice(1)]:S.ru[ruSel.slice(1)]))ruSel=null;
  const wahl=ruSel&&ruSel[0]==='r'?S.ru[ruSel.slice(1)]:null,kw=ruSel&&ruSel[0]==='k'?kb[ruSel.slice(1)]:null,k=wahl?wahl[0]:kw?kw[0]:'';
- const h=(n?`<div class="rg">${S.ru.map((q,i)=>z(q,i,'r')).join('')}${'<div class="rf leer"></div>'.repeat(max(0,n-S.ru.length))}</div>`:'<p>Noch kein Rucksack. Du lernst ihn im Skilltree.</p>')+boHtml()+zbHtml()+(kb.length?`<h3>Am Körper</h3><div class="rg">${kb.map((q,i)=>z([q[0],1],i,'k')).join('')}</div>`:'')+`<div id="rdet">${k?`<p><b>${RU[k].n}</b> ${RU[k].t}</p><div class="row">${wahl?(ruVerb(k)?`<button class="go" data-a="raus">${ruVerb(k)}</button>`:'')+''+(boFn()>S.bof.length?'<button data-a="boin">Nach unten geben</button>':'')+'<button data-a="weg">Hinlegen</button>':(n?'<button class="go" data-a="rein">Einpacken</button>':'')+(k[0]==='h'?'<button data-a="ab">Hinlegen</button>':'')}</div>`:'<p>'+(S.ru.length||kb.length?'Tippe etwas an.':n?'Leer. Steine, Fische und Muscheln packt er von selbst ein.':'')+'</p>'}</div>`+(rk('kipp')&&S.ru.length>2?'<div class="row rk"><button data-a="kipp">Alles auskippen</button></div>':'');
- setT('rkt',n?S.ru.length+' von '+n:'');if(h===ruHtml)return;ruHtml=h;const f=document.activeElement?.closest?.('#rkb button'),fs=f&&(f.dataset.r!==undefined?`[data-r="${f.dataset.r}"]`:f.dataset.k!==undefined?`[data-k="${f.dataset.k}"]`:f.dataset.b!==undefined?`[data-b="${f.dataset.b}"]`:f.dataset.z!==undefined?`[data-z="${f.dataset.z}"]`:f.dataset.a?`[data-a="${f.dataset.a}"]`:'');$('rkb').innerHTML=h;if(fs)$('rkb').querySelector(fs)?.focus({preventScroll:true})}
-function ruAuf(){if(!rk('ruck')&&!S.hd&&!S.zb)return;ruSel=null;ruHtml='';open_('ruckd');ruZeig()}
+ const h=(n?`<div class="rg">${S.ru.map((q,i)=>z(q,i,'r')).join('')}${'<div class="rf leer"></div>'.repeat(max(0,n-S.ru.length))}</div>`:'<p>Noch kein Rucksack. Du lernst ihn im Skilltree.</p>')+boHtml()+zbHtml()+(kb.length?`<h3>Am Körper</h3><div class="rg">${kb.map((q,i)=>z([q[0],q[2]||1],i,'k')).join('')}</div>`:'')+(S.gar.length?`<h3>Am Kleiderhaken</h3><div class="rg">${S.gar.map(k=>`<button class="rf" data-g="${k}" aria-label="${ruD(k).n} anziehen">${ruSvg(k)}<b lang="de">${ruD(k).n}</b></button>`).join('')}</div><p>Antippen zum Anziehen.</p>`:'')+`<div id="rdet">${k?`<p><b>${ruD(k).n}</b> ${ruD(k).t}</p><div class="row">${wahl?(ruVerb(k)?`<button class="go" data-a="raus">${ruVerb(k)}</button>`:'')+''+(boFn()>S.bof.length?'<button data-a="boin">Nach unten geben</button>':'')+'<button data-a="weg">Hinlegen</button>':'<button class="go" data-a="ab">Ablegen</button>'+(n&&RU[k]&&!(k in RUA)?'<button data-a="rein">Einpacken</button>':'')}</div>`:'<p>'+(S.ru.length||kb.length?'Tippe etwas an.':n?'Leer. Steine, Fische und Muscheln packt er von selbst ein.':'')+'</p>'}</div>`+(rk('kipp')&&S.ru.length>2?'<div class="row rk"><button data-a="kipp">Alles auskippen</button></div>':'');
+ setT('rkh',n?'Rucksack':'Ablegen');setT('rkt',n?S.ru.length+' von '+n:'');if(h===ruHtml)return;ruHtml=h;const f=document.activeElement?.closest?.('#rkb button'),fs=f&&(f.dataset.r!==undefined?`[data-r="${f.dataset.r}"]`:f.dataset.k!==undefined?`[data-k="${f.dataset.k}"]`:f.dataset.b!==undefined?`[data-b="${f.dataset.b}"]`:f.dataset.z!==undefined?`[data-z="${f.dataset.z}"]`:f.dataset.a?`[data-a="${f.dataset.a}"]`:'');$('rkb').innerHTML=h;if(fs)$('rkb').querySelector(fs)?.focus({preventScroll:true})}
+function ruAuf(){if(ruNix())return;ruSel=null;ruHtml='';open_('ruckd');ruZeig()}
 $('brk').onclick=e=>{e.currentTarget.blur();ruAuf()};
-$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.z!==undefined)zbEss(+d.z);else if(d.b!==undefined)boNimm(+d.b);else if(d.a==='borein'){dlgZu();boRein(NET.me);return}else if(d.a==='zin')zbFuell();else if(d.a){const i=+(ruSel||'').slice(1),zu=dlgZu;
+$('rkb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.r!==undefined)ruSel='r'+d.r;else if(d.k!==undefined)ruSel='k'+d.k;else if(d.z!==undefined)zbEss(+d.z);else if(d.b!==undefined)boNimm(+d.b);else if(d.g!==undefined){ruAn(d.g);ruSel=null}else if(d.a==='borein'){dlgZu();boRein(NET.me);return}else if(d.a==='zin')zbFuell();else if(d.a){const i=+(ruSel||'').slice(1),zu=dlgZu;
   if(d.a==='raus'){const k=S.ru[i]?.[0]||'';if(ruRaus(i)){ruSel=null;if('bhkrst'.includes(k[0])&&k!=='gs')zu()}}
   else if(d.a==='boin'){if(boGib(i))ruSel=null}
   else if(d.a==='weg'){const q=S.ru[i];if(q){S.ru.splice(i,1);ruWirf([q.slice()]);SFX.stone();dirty=true}ruSel=null}
   else if(d.a==='rein'){const q=ruKoerper()[i];if(q&&ruRein(q))ruSel=null}
-  else if(d.a==='ab'){const k='h'+S.hd;S.hd=0;ruWirf([[k,1]]);ruSel=null;dirty=true}
+  else if(d.a==='ab'){const q=[...ruKoerper(),...ruHand()][i];if(q)ruAb(q);ruSel=null}
   else if(d.a==='kipp'){zu();kippen();return}}
  ruKnopf();ruZeig()});
 function ruTaste(e){if(e.code==='KeyT'){ruAuf();return true}const m=/^Digit(\d)$/.exec(e.code);if(m&&rk('ruck')){const i=(+m[1]+9)%10;if(S.ru[i])ruRaus(i);return true}return false}

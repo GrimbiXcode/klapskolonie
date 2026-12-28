@@ -188,7 +188,7 @@ In zehn Gebieten hängt ein **Klapsgong**. Wer ihn klapst, lädt 20 Sekunden lan
 | Skiberg, oben an der Piste | **Seilschaft:** Zu zweit am Seil ins Ziel. Fällt einer, fallen beide |
 | Klaps City, Promenade | **Geldkoffer:** Wer ihn trägt, sammelt Punkte. Ein Klaps nimmt ihn weg |
 
-Wer gewinnt, trägt die **Wanderglocke**. Sie bimmelt bei jedem Schritt, und wer den Träger klapst, hat sie. Gewinne sind Erfahrung und Stäbli, nie Fähigkeitspunkte.
+Wer gewinnt, trägt die **Wanderglocke**. Sie bimmelt beim Laufen, und wer den Träger klapst, hat sie. Ablegen geht wie bei allem, was man trägt, mit dem Rucksack-Knopf oder **T**. Abgelegte Hüte bleiben am Kleiderhaken im selben Fenster. Gewinne sind Erfahrung und Stäbli, nie Fähigkeitspunkte.
 
 Dazu kommen zehn **Ereignisse** nach der gemeinsamen Uhr (`quelle/anlass.js`, `quelle/anlass2.js`): **Eierwache** auf der Startinsel, **Badetuchkrieg** am Strand, **Gemeindeversammlung** in Klapswil (Abstimmung über ein sinnloses Gesetz, das danach gilt) **Reise nach Jerusalem** auf dem Karussell der Chilbi, **Inventur** vor der Fabrik (wer sich vor Santa bewegt, wird etikettiert), **Gruppenfoto** auf der Station (das echte Bild hängt danach an der Tafel), **Schlagseite** auf der Polarfuchs, **Glockenchor** in Atlantis, **Yeti-Fangis** unten auf der Piste und **Blitzer-Gala** an der Promenade.
 

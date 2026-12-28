@@ -76,7 +76,7 @@ window.LADE=(()=>{const g=i=>document.getElementById(i),l=g('lade');let da=true;
 #net0:empty{display:none}#net0{margin:10px 0 0;font-size:14px;text-align:center}
 </style>
 <section id="start">
-  <div><h1>Klapskolonie</h1><p id="ver">Version 1.25.0</p><p id="pc" hidden></p></div>
+  <div><h1>Klapskolonie</h1><p id="ver">Version 1.25.1</p><p id="pc" hidden></p></div>
   <button id="vb0" data-vb hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
   <div id="card">
     <label for="nm">Wie heisst dein Pinguin?</label>
@@ -342,7 +342,7 @@ body[data-stil]:not([data-stil="0"]) .dlg button.go{border:1.5px solid var(--df)
   <p id="trm" role="status"></p>
 </div></div>
 <div class="dlg" id="ruckd" hidden><div>
-  <header><h2>Rucksack</h2><span class="big" id="rkt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <header><h2 id="rkh">Rucksack</h2><span class="big" id="rkt"></span><button class="zu" data-x aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="rkb"></div>
 </div></div>
 <div class="dlg" id="menu" hidden><div>
@@ -429,6 +429,6 @@ addEventListener('online',()=>{if(!ws){warte=0;auf()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ws&&K.grund!=='anderswo')auf()});
 })();
 </script>
-<script type="module" src="/spiel.js?v=38122b5d76" onerror="LADE.fehler()"></script>
+<script type="module" src="/spiel.js?v=6d0a064f9a" onerror="LADE.fehler()"></script>
 </body>
 </html>

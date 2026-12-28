@@ -154,7 +154,7 @@ function drawStation(dt){
   let any=0;he.forEach((h,i)=>{if(h.t<=0)return;any=1;h.t-=dt;h.y+=dt*1.1;if(h.t<=0){hideI(heM,i);return}D.position.set(h.x+sin(now*4+h.p)*.12,h.y,h.z);D.rotation.set(0,atan2(cam.position.x-h.x,cam.position.z-h.z),sin(now*5+h.p)*.2);D.scale.setScalar(.26*min(1,h.t*2.5));D.updateMatrix();heM.setMatrixAt(i,D.matrix)});if(any)heM.instanceMatrix.needsUpdate=true;
 }
 function carriedTick(dt){P.sp=0;const o=NPC[P.hi];if(o&&o.st===8&&o.tg===NET.me){P.lost=0;const k=1-exp(-dt*14);P.x=lerp(P.x,o.x+sin(o.yaw)*.62,k);P.z=lerp(P.z,o.z+cos(o.yaw)*.62,k);P.y=lerp(P.y,o.y+.75+abs(cos(o.ph))*.04,k);P.yaw=o.yaw+PI}else if((P.lost+=dt)>1.6)setDown()}
-function setDown(){P.mode=4;P.vy=3;P.vx=-3;P.vz=0;P.y+=.1;P.pk=now+6;toAir(0);if(!S.ring){S.ring=1;gain(40);SFX.gate();dirty=true}}
+function setDown(){P.mode=4;P.vy=3;P.vx=-3;P.vz=0;P.y+=.1;P.pk=now+6;toAir(0);if(!S.ring&&!S.gar.includes('ri')){S.ring=1;gain(40);SFX.gate();dirty=true}}
 const siteBreak=(p,by)=>{ // Zusatz zu breakProp für Dinge der Station
   const d=hypot(P.x-p.x,P.z-p.z);if(p===pRad)p.br=now+20;else if(NET.host)annoy(p.x,p.z,9);
   if(p===pPap&&d<60)for(let k=0;k<26;k++){const j=cfI=(cfI+1)%CFN,a=Math.random()*TAU;cf[j]={x:p.x,y:FY+1.1,z:p.z,vx:cos(a)*3,vy:3+Math.random()*5,vz:sin(a)*3,t:4+Math.random()*2,r:Math.random()*9}}

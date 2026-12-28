@@ -33,6 +33,7 @@
 - **Vier Kapitel** pro Etappe genügen, ein grosses Gebiet hat acht bis elf.
 - Ein Kapitel besteht aus: kurzem Dialog (3 bis 5 kurze Absätze), **einer** zählbaren Aufgabe, einem Hinweis, der den Weg nennt, und einer Belohnung. Jedes Kapitel führt eine Mechanik ein.
 - Belohnungen: Erfahrung, Stäbli, Fähigkeitspunkte, am Etappenende ein Hut.
+- **Alles lässt sich jederzeit ablegen:** Hüte, Verkleidungen, Werkzeuge, Getragenes, auch Scherzpreise wie die Wanderglocke. Ohne Fähigkeit und ohne bestimmten Ort. Dauergeräusche an der Figur nur sparsam. Neues trägt man in `quelle/ruck.js` ein: Hüte mit `ruDef('w…')`, alles andere in `RK` und `ruExtra`.
 - Mit Bestehendem verknüpfen: alte Figuren kommen wieder vor, Schmutzli hat die Panade gekauft.
 - **Grosses gehört nach hinten (B).** Starke Fahrzeuge und Basen entdeckt man in einem späteren Gebiet, nicht am Anfang. Wer etwas schon hatte, behält es.
 
